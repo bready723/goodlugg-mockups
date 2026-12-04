@@ -293,9 +293,9 @@
         COLORS.forEach(function (c, i) {
           html += textRow(page, c, i === 0);
         });
+        html += stripRow(page);
         if (page === "main") html += deskRow();
       });
-      html += stripRow("main") + stripRow("kd") + stripRow("d2d");
       document.getElementById("canvas").innerHTML = html;
     </script>
   </body>
