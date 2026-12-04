@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>74 Countries Copy: Main, KD, Door2Door</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --purple: #512a72;
+        --lime: #c7c22e;
+        --ink: #121212;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Poppins, "Noto Sans KR", sans-serif;
+        color: var(--ink);
+        background: #ecebee;
+      }
+      .topbar {
+        background: #fff;
+        border-bottom: 1px solid #dcdbe0;
+        padding: 14px 24px;
+      }
+      .topbar h1 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .canvas {
+        padding: 28px 24px 70px;
+        display: flex;
+        flex-direction: column;
+        gap: 44px;
+      }
+      .row-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--purple);
+        margin-bottom: 12px;
+      }
+      .frames {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      .fw {
+        flex: none;
+      }
+      .frames.col {
+        flex-direction: column;
+        gap: 22px;
+      }
+      .cap {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #444;
+      }
+      .cap.opt {
+        color: var(--purple);
+      }
+      .arrow {
+        flex: none;
+        align-self: center;
+        font-size: 34px;
+        color: var(--purple);
+        padding: 0 2px;
+      }
+      /* phone frame: real 393px page, shown at 80% */
+      .phone {
+        width: 409px;
+        border: 8px solid #1d1d1f;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #fff;
+        zoom: 0.8;
+      }
+      .view {
+        width: 393px;
+        height: 760px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .sl {
+        width: 393px;
+        background-repeat: no-repeat;
+        background-size: 393px auto;
+      }
+      .main .sl {
+        background-image: url(img/main-m.jpg);
+      }
+      .kd .sl {
+        background-image: url(img/kd-m.jpg);
+      }
+      .d2d .sl {
+        background-image: url(img/d2d-m.jpg);
+      }
+
+      /* the new line, text format */
+      .tl {
+        text-align: center;
+        color: var(--ink);
+        background: #fff;
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+      .tl b {
+        color: #512772;
+        font-weight: 800;
+        font-size: 1.24em;
+        letter-spacing: -0.02em;
+      }
+      .main .tl {
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        padding: 20px 14px 0;
+      }
+      .main .tl b {
+        font-weight: 900;
+      }
+      .kd .tl {
+        font-size: 16.5px;
+        padding: 22px 16px 0;
+      }
+      .d2d .tl {
+        font-size: 16.5px;
+        padding: 6px 16px 22px;
+      }
+
+      /* the new line, header strip format */
+      .st {
+        background: linear-gradient(90deg, #321b49, #41215e);
+        color: #fff;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+        padding: 8px 12px;
+      }
+      .st b {
+        color: var(--lime);
+        font-weight: 700;
+      }
+      .main .st {
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+      }
+
+      /* desktop frame: real 1280px page, shown at 84% */
+      .desk {
+        width: 1282px;
+        border: 1px solid #cfcfd4;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        zoom: 0.84;
+      }
+      .desk .sl {
+        width: 1280px;
+        background-image: url(img/main-pc.jpg);
+        background-size: 1280px auto;
+        background-repeat: no-repeat;
+      }
+      .desk .tl {
+        font-family: "Noto Sans KR", sans-serif;
+        background: #4d3866;
+        color: #fff;
+        font-size: 24px;
+        font-weight: 700;
+        padding: 30px 20px 0;
+      }
+      .desk .tl b {
+        color: var(--lime);
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar"><h1>74 Countries Copy: Main, KD, Door2Door</h1></div>
+    <div class="canvas" id="canvas"></div>
+
+    <script>
+      // Change the number here only.
+      var N = 74;
+
+      var num = "<b>" + N + " Countries</b>";
+      // br = line break used when the line is too long for a phone
+      var COPY = {
+        A: { one: "Goodlugg, Trusted By Travelers from " + num, two: "Goodlugg, Trusted By<br/>Travelers from " + num },
+        B: { one: "Travelers from " + num + " Go Bagless in Korea With Goodlugg", two: "Travelers from " + num + "<br/>Go Bagless in Korea With Goodlugg" },
+        C: { one: "Travelers from " + num + " Chose Goodlugg", two: "Travelers from " + num + "<br/>Chose Goodlugg" },
+      };
+
+      // y = where the page is cut (px from top of the real page) to insert the line
+      var PAGES = {
+        main: { name: "Main", textY: 252, stripY: 61 },
+        kd: { name: "KD", textY: 537, stripY: 61 },
+        d2d: { name: "Door2Door", textY: 432, stripY: 61 },
+      };
+      var VIEW_H = 760;
+
+      function slice(from, h) {
+        return '<div class="sl" style="height:' + h + "px;background-position:0 -" + from + 'px"></div>';
+      }
+      function phone(page, y, insert) {
+        var body = insert ? slice(0, y) + insert + slice(y, 900 - y) : slice(0, 900);
+        return '<div class="phone ' + page + '"><div class="view">' + body + "</div></div>";
+      }
+      function frame(cap, html, opt) {
+        return '<div class="fw"><div class="cap' + (opt ? " opt" : "") + '">' + cap + "</div>" + html + "</div>";
+      }
+      function row(name, frames) {
+        return '<section><div class="row-name">' + name + '</div><div class="frames">' + frames + "</div></section>";
+      }
+      function phoneRow(page, kind) {
+        var p = PAGES[page];
+        var y = kind === "text" ? p.textY : p.stripY;
+        var cls = kind === "text" ? "tl" : "st";
+        var out = frame("Current", phone(page, 0, "")) + '<div class="arrow">&rarr;</div>';
+        ["A", "B", "C"].forEach(function (k) {
+          var copy = kind === "text" ? COPY[k].two : k === "B" ? COPY[k].two : COPY[k].one;
+          out += frame(k, phone(page, y, '<div class="' + cls + '">' + copy + "</div>"), true);
+        });
+        return row(p.name + ": " + (kind === "text" ? "Text Line" : "Header Strip"), out);
+      }
+      function deskRow() {
+        var y = 268;
+        var out = "";
+        ["A", "B", "C"].forEach(function (k) {
+          out += frame(k, '<div class="desk">' + slice(0, y) + '<div class="tl">' + COPY[k].one + "</div>" + slice(y, 720 - y) + "</div>", true);
+        });
+        return row("Main: Text Line, Desktop", out).replace('class="frames"', 'class="frames col"');
+      }
+
+      document.getElementById("canvas").innerHTML =
+        phoneRow("main", "text") + deskRow() + phoneRow("kd", "text") + phoneRow("d2d", "text") + phoneRow("main", "strip") + phoneRow("kd", "strip") + phoneRow("d2d", "strip");
+    </script>
+  </body>
+</html>
