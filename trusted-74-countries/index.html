@@ -75,6 +75,39 @@
         color: var(--purple);
         padding: 0 2px;
       }
+      /* the three copies, shown big before the mockups */
+      .copies {
+        background: #fff;
+        border-radius: 16px;
+        padding: 14px 36px;
+      }
+      .copy {
+        display: flex;
+        align-items: baseline;
+        gap: 28px;
+        padding: 26px 0;
+        border-top: 1px solid #e6e5ea;
+      }
+      .copy:first-child {
+        border-top: 0;
+      }
+      .copy .k {
+        flex: none;
+        width: 44px;
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--lime);
+      }
+      .copy .t {
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .copy .t b {
+        color: var(--purple);
+        white-space: nowrap;
+      }
       /* phone frame: real 393px page, shown at 80% */
       .phone {
         width: 409px;
@@ -288,7 +321,11 @@
         return row("Main: Text Line, Desktop", out).replace('class="frames"', 'class="frames col"');
       }
 
-      var html = "";
+      var html = '<section><div class="row-name">Copy</div><div class="copies">';
+      ["A", "B", "C"].forEach(function (k) {
+        html += '<div class="copy"><div class="k">' + k + '</div><div class="t">' + COPY[k].one + "</div></div>";
+      });
+      html += "</div></section>";
       ["main", "kd", "d2d"].forEach(function (page) {
         html += stripRow(page);
         COLORS.forEach(function (c) {
