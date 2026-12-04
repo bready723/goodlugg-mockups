@@ -138,6 +138,36 @@
         padding: 6px 16px 22px;
       }
 
+      /* optional background color behind the copy */
+      .pill {
+        display: inline-block;
+        padding: 9px 18px 10px;
+        border-radius: 22px;
+        white-space: nowrap;
+        font-size: 15.5px;
+      }
+      .tl b {
+        white-space: nowrap;
+      }
+      .pill.lav {
+        background: #f1eaf7;
+      }
+      .pill.grn {
+        background: #eef6d2;
+      }
+      .pill.pnk {
+        background: #fde8f0;
+      }
+      .main .tl.haspill {
+        padding-top: 16px;
+      }
+      .kd .tl.haspill {
+        padding-top: 18px;
+      }
+      .d2d .tl.haspill {
+        padding: 2px 16px 18px;
+      }
+
       /* the new line, header strip format */
       .st {
         background: linear-gradient(90deg, #321b49, #41215e);
@@ -195,12 +225,18 @@
       var N = 74;
 
       var num = "<b>" + N + " Countries</b>";
-      // br = line break used when the line is too long for a phone
+      // Website copy: no brand name (the logo is already in the header).
+      // one = single line, two = line break used on a phone
       var COPY = {
-        A: { one: "Goodlugg, Trusted By Travelers from " + num, two: "Goodlugg, Trusted By<br/>Travelers from " + num },
-        B: { one: "Travelers from " + num + " Go Bagless in Korea With Goodlugg", two: "Travelers from " + num + "<br/>Go Bagless in Korea With Goodlugg" },
-        C: { one: "Travelers from " + num + " Chose Goodlugg", two: "Travelers from " + num + "<br/>Chose Goodlugg" },
+        A: { one: "Trusted By Travelers from " + num, two: "Trusted By Travelers from " + num },
+        B: { one: "Travelers from " + num + " Go Bagless in Korea", two: "Travelers from " + num + "<br/>Go Bagless in Korea" },
+        C: { one: "Chosen By Travelers from " + num, two: "Chosen By Travelers from " + num },
       };
+      var COLORS = [
+        { key: "lav", name: "Light Purple" },
+        { key: "grn", name: "Light Green" },
+        { key: "pnk", name: "Light Pink" },
+      ];
 
       // y = where the page is cut (px from top of the real page) to insert the line
       var PAGES = {
@@ -208,7 +244,6 @@
         kd: { name: "KD", textY: 537, stripY: 61 },
         d2d: { name: "Door2Door", textY: 432, stripY: 61 },
       };
-      var VIEW_H = 760;
 
       function slice(from, h) {
         return '<div class="sl" style="height:' + h + "px;background-position:0 -" + from + 'px"></div>';
@@ -223,16 +258,26 @@
       function row(name, frames) {
         return '<section><div class="row-name">' + name + '</div><div class="frames">' + frames + "</div></section>";
       }
-      function phoneRow(page, kind) {
+      function current(page) {
+        return frame("Current", phone(page, 0, "")) + '<div class="arrow">&rarr;</div>';
+      }
+      // text line, optional background color behind the copy
+      function textRow(page, color) {
         var p = PAGES[page];
-        var y = kind === "text" ? p.textY : p.stripY;
-        var cls = kind === "text" ? "tl" : "st";
-        var out = frame("Current", phone(page, 0, "")) + '<div class="arrow">&rarr;</div>';
+        var out = color ? "" : current(page);
         ["A", "B", "C"].forEach(function (k) {
-          var copy = kind === "text" ? COPY[k].two : k === "B" ? COPY[k].two : COPY[k].one;
-          out += frame(k, phone(page, y, '<div class="' + cls + '">' + copy + "</div>"), true);
+          var copy = color ? '<span class="pill ' + color.key + '">' + COPY[k].two + "</span>" : COPY[k].two;
+          out += frame(k, phone(page, p.textY, '<div class="tl' + (color ? " haspill" : "") + '">' + copy + "</div>"), true);
         });
-        return row(p.name + ": " + (kind === "text" ? "Text Line" : "Header Strip"), out);
+        return row(p.name + ": Text Line" + (color ? ", " + color.name : ""), out);
+      }
+      function stripRow(page) {
+        var p = PAGES[page];
+        var out = current(page);
+        ["A", "B", "C"].forEach(function (k) {
+          out += frame(k, phone(page, p.stripY, '<div class="st">' + COPY[k].one + "</div>"), true);
+        });
+        return row(p.name + ": Header Strip", out);
       }
       function deskRow() {
         var y = 268;
@@ -243,8 +288,16 @@
         return row("Main: Text Line, Desktop", out).replace('class="frames"', 'class="frames col"');
       }
 
-      document.getElementById("canvas").innerHTML =
-        phoneRow("main", "text") + deskRow() + phoneRow("kd", "text") + phoneRow("d2d", "text") + phoneRow("main", "strip") + phoneRow("kd", "strip") + phoneRow("d2d", "strip");
+      var html = "";
+      ["main", "kd", "d2d"].forEach(function (page) {
+        html += textRow(page, null);
+        COLORS.forEach(function (c) {
+          html += textRow(page, c);
+        });
+        if (page === "main") html += deskRow();
+      });
+      html += stripRow("main") + stripRow("kd") + stripRow("d2d");
+      document.getElementById("canvas").innerHTML = html;
     </script>
   </body>
 </html>
