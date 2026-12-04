@@ -262,9 +262,9 @@
         return frame("Current", phone(page, 0, "")) + '<div class="arrow">&rarr;</div>';
       }
       // text line, optional background color behind the copy
-      function textRow(page, color) {
+      function textRow(page, color, withCurrent) {
         var p = PAGES[page];
-        var out = color ? "" : current(page);
+        var out = withCurrent ? current(page) : "";
         ["A", "B", "C"].forEach(function (k) {
           var copy = color ? '<span class="pill ' + color.key + '">' + COPY[k].two + "</span>" : COPY[k].two;
           out += frame(k, phone(page, p.textY, '<div class="tl' + (color ? " haspill" : "") + '">' + copy + "</div>"), true);
@@ -290,9 +290,8 @@
 
       var html = "";
       ["main", "kd", "d2d"].forEach(function (page) {
-        html += textRow(page, null);
-        COLORS.forEach(function (c) {
-          html += textRow(page, c);
+        COLORS.forEach(function (c, i) {
+          html += textRow(page, c, i === 0);
         });
         if (page === "main") html += deskRow();
       });
