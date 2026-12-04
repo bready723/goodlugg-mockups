@@ -290,10 +290,10 @@
 
       var html = "";
       ["main", "kd", "d2d"].forEach(function (page) {
-        COLORS.forEach(function (c, i) {
-          html += textRow(page, c, i === 0);
-        });
         html += stripRow(page);
+        COLORS.forEach(function (c) {
+          html += textRow(page, c, false);
+        });
         if (page === "main") html += deskRow();
       });
       document.getElementById("canvas").innerHTML = html;
