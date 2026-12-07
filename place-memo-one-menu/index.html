@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장소 메모 한 곳에서만 입력</title>
+<style>
+@font-face{font-family:Pretendard;font-weight:400;src:url(../fonts/Pretendard-Regular.otf)}
+@font-face{font-family:Pretendard;font-weight:600;src:url(../fonts/Pretendard-SemiBold.otf)}
+@font-face{font-family:Pretendard;font-weight:700;src:url(../fonts/Pretendard-Bold.otf)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:#252424;background:#f4f3f6;line-height:1.5;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:22px;margin:4px 0 16px;color:#512a72}
+h2{font-size:17px;margin:0 0 12px;color:#512a72}
+section{background:#fff;border:1px solid #e3dfe9;border-radius:14px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{border:1px solid #dcd7e3;border-radius:12px;padding:12px;background:#fff}
+.card h3{font-size:14px;margin:0 0 8px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.tag.chg{background:#512a72;color:#fff}
+.tag.keep{background:#eceaf0;color:#555}
+.tag.bad{background:#fde8e8;color:#b42318}
+.tag.ok{background:#e7f6ec;color:#17713a}
+.tag.moved{background:#f3f0c8;color:#5c5a10}
+.driver{background:#fffbe6;border:1px solid #efe3a4;border-radius:10px;padding:10px 12px;font-size:14px}
+.driver p{margin:0 0 6px}
+.driver p:last-child{margin:0}
+.src{display:block;font-size:11px;color:#777;margin-top:1px}
+.dup{background:#fde8e8;border-radius:6px;padding:2px 6px}
+.admin{border:1px solid #cfd4da;border-radius:10px;overflow:hidden;background:#fff}
+.admin .bar{background:#f1f3f5;border-bottom:1px solid #cfd4da;padding:9px 12px;font-weight:700;font-size:14px}
+.admin .body{padding:12px}
+.f{margin-bottom:10px}
+.f label{display:block;font-size:12px;color:#555;margin-bottom:3px;font-weight:600}
+.in{border:1px solid #ced4da;border-radius:6px;padding:8px 10px;font-size:14px;background:#fff;min-height:38px}
+.in.ro{background:#f1f3f5;color:#666}
+.two{display:grid;grid-template-columns:1fr;gap:10px}
+.notice{border:1px solid #512a72;background:#f6f1fa;border-radius:10px;padding:12px;margin:4px 0 10px}
+.notice strong{color:#512a72}
+.btn{display:inline-block;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;border:1px solid #512a72;color:#512a72;background:#fff;margin-top:8px}
+.btn.fill{background:#512a72;color:#fff}
+.btn.gray{border-color:#adb5bd;color:#555}
+.memo{border:1px solid #e3dfe9;border-radius:10px;padding:10px;margin-bottom:10px}
+.memo .t{font-weight:700;font-size:14px;margin-bottom:6px}
+.box{border-radius:8px;padding:8px 10px;font-size:13.5px;margin-bottom:6px}
+.box.inl{background:#f1f3f5}
+.box.kt{background:#fffbe6;border:1px solid #efe3a4}
+.box small{display:block;font-size:11px;color:#777;font-weight:600;margin-bottom:2px}
+.link{font-size:13px;color:#512a72;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{word-break:keep-all;border:1px solid #d9d4e0;padding:8px 9px;text-align:left;vertical-align:middle}
+th{background:#512a72;color:#fff;font-weight:600;text-align:center}
+td.c{text-align:center;font-weight:700}
+.scroll{overflow-x:auto}
+ul{margin:8px 0 0;padding-left:18px}
+li{margin-bottom:4px}
+@media(min-width:760px){
+ .grid.g2{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1fr 1fr}
+ h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>장소 메모 한 곳에서만 입력</h1>
+
+<section>
+<h2>1. 왜 필요한가: 같은 장소가 두 메뉴에 있으면</h2>
+<div class="grid g2">
+ <div class="card">
+  <h3>지금 그대로 올리면 <span class="tag bad">문구 중복</span></h3>
+  <div class="driver">
+   <p><span class="dup">아파트 정문 경비실에 맡겨 주세요</span><span class="src">[KD] Locations 도착지 전달사항</span></p>
+   <p>Test Claude이름으로 배송완료 후 사진 공유<span class="src">예약 기본 문구</span></p>
+   <p><span class="dup">오피스텔입니다 (경희궁의아침 4단지). 1층 로비 통해 호수로 전달</span><span class="src">달파 장소 메모</span></p>
+  </div>
+  <ul><li>우선순위 없이 둘 다 기사에게 전달</li><li>내용이 달라도 걸러 주지 않음</li></ul>
+ </div>
+ <div class="card">
+  <h3>변경 후 <span class="tag ok">한 문구</span></h3>
+  <div class="driver">
+   <p>Test Claude이름으로 배송완료 후 사진 공유<span class="src">예약 기본 문구</span></p>
+   <p>오피스텔입니다 (경희궁의아침 4단지). 1층 로비 통해 호수로 전달<span class="src">장소 메모 (한 곳)</span></p>
+  </div>
+  <ul><li>메모는 장소 메모 메뉴에서만 입력</li><li>[KD] Locations 는 장소 목록과 상세주소만 관리</li></ul>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>2. [KD] Locations 수정 화면</h2>
+<div class="admin">
+ <div class="bar">[KD] Locations: 장소 수정</div>
+ <div class="body">
+  <div class="two">
+   <div class="f"><label>NAME (KO) <span class="tag keep">그대로</span></label><div class="in">경희궁의아침 4단지</div></div>
+   <div class="f"><label>CITY <span class="tag keep">그대로</span></label><div class="in">서울</div></div>
+  </div>
+  <div class="f"><label>ADDRESS (KO) <span class="tag keep">그대로</span></label><div class="in">서울특별시 종로구 새문안로3길 23</div></div>
+  <div class="two">
+   <div class="f"><label>출발지 상세주소 <span class="tag keep">그대로</span></label><div class="in">1층 로비 앞</div></div>
+   <div class="f"><label>도착지 상세주소 <span class="tag keep">그대로</span></label><div class="in">1층 로비 앞</div></div>
+  </div>
+  <div class="notice">
+   <strong>전달사항과 내부 메모는 장소 메모 메뉴에서 입력합니다</strong> <span class="tag chg">변경</span>
+   <div style="font-size:13px;margin-top:4px">이 장소의 메모 1개 / 기본 메모: 오피스텔입니다 (경희궁의아침 4단지)</div>
+   <span class="btn fill">장소 메모 열기</span>
+  </div>
+  <div style="font-size:12.5px;color:#777">없어지는 입력 칸: 출발지 전달사항, 도착지 전달사항, 내부 메모</div>
+  <div style="text-align:right"><span class="btn gray">취소</span> <span class="btn fill">저장</span></div>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>3. 장소 메모 화면</h2>
+<div class="admin">
+ <div class="bar">[KD/D2D] 장소 메모: 서울특별시 종로구 새문안로3길 23</div>
+ <div class="body">
+  <div class="memo">
+   <div class="t">기본 메모 <span class="tag ok">다음 예약에 자동 적용</span></div>
+   <div class="box inl"><small>내부 메모 (직원 공유용)</small>경희궁의아침 4단지는 오피스텔. 아파트 단지와 혼동 주의</div>
+   <div class="box kt"><small>카카오T 전달 문구 (기사 전달용)</small>오피스텔입니다 (경희궁의아침 4단지). 1층 로비 통해 호수로 전달</div>
+  </div>
+  <div class="memo">
+   <div class="t">공사 기간 안내 <span class="tag moved">[KD] Locations 에서 이전</span> <span class="tag chg">변경</span></div>
+   <div class="box inl"><small>내부 메모 (직원 공유용)</small>정문 공사 중, 짐은 후문 데스크로</div>
+  </div>
+  <div class="link">상세주소는 [KD] Locations 에서 관리: 1층 로비 앞 →</div>
+  <div><span class="btn">메모 추가</span></div>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>4. 필요한 작업</h2>
+<div class="scroll">
+<table>
+ <tr><th>작업</th><th>내용</th><th>대상</th></tr>
+ <tr><td>기존 안내 이전</td><td>[KD] Locations 의 내부 메모와 전달사항을 장소 메모로 한 번 옮김</td><td class="c">내부 메모 20곳, 전달사항 0곳</td></tr>
+ <tr><td>입력 칸 막기</td><td>[KD] Locations 의 전달사항 2칸, 내부 메모 1칸을 안내 상자로 대체</td><td class="c">화면 1개</td></tr>
+ <tr><td>기사 문구 연결 끊기</td><td>[KD] Locations 전달사항이 카카오T 문구에 붙는 부분 제거</td><td class="c">KD, D2D 주문</td></tr>
+ <tr><td>그대로 두는 것</td><td>장소 목록, 출발지/도착지 상세주소</td><td class="c">장소 1,569곳, 상세주소 픽업 58곳, 도착 56곳</td></tr>
+</table>
+</div>
+<ul>
+ <li>숫자는 운영 DB 기준</li>
+ <li>2, 3번 화면의 상세주소와 "공사 기간 안내" 메모는 예시 문구</li>
+</ul>
+</section>
+</div>
+</body>
+</html>
