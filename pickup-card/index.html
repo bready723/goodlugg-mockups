@@ -1575,7 +1575,7 @@
                     <h2>
                       사진
                       <span class="hint"
-                        >카드에 넣을 사진 선택 / 대표 사진 1장 / 짐 특징
+                        >카드에 넣을 사진 / 대표 사진에 넣을 사진 / 짐 특징
                         입력</span
                       >
                     </h2>
@@ -1767,6 +1767,10 @@
         };
       }
       function mk(name, no, hotel, qty, date, memos, photos) {
+        var grp = photos.length && photos[0].all;
+        photos.forEach(function (p, i) {
+          p.inRep = grp ? i === 0 : true;
+        });
         while (memos.length < 3) memos.push("");
         return {
           name: name,
@@ -1778,7 +1782,7 @@
           ver: 0,
           img: "",
           photos: photos,
-          rep: photos.length && photos[0].all ? photos[0].id : 0,
+          rep: 0,
         };
       }
       var D8 = "2026-12-08 (화)";
@@ -2287,6 +2291,33 @@
           });
         }
       }
+      function repList() {
+        return state.photos.filter(function (p) {
+          return p.on && p.inRep;
+        });
+      }
+      function gridList() {
+        return state.photos.filter(function (p) {
+          return p.on && !(p.all && p.inRep);
+        });
+      }
+      function repTag(r) {
+        if (r.length === 1)
+          return r[0].all
+            ? "전체 사진 " + r[0].bags.length + "개"
+            : "대표 사진";
+        var allSingles =
+          r.every(function (p) {
+            return !p.all;
+          }) &&
+          r.length ===
+            state.photos.filter(function (p) {
+              return p.on && !p.all;
+            }).length;
+        return allSingles
+          ? "전체 " + r.length + "개"
+          : "대표 사진 " + r.length + "장";
+      }
       function gridCols(n) {
         return n <= 1 ? 1 : n <= 4 ? 2 : 3;
       }
@@ -2294,18 +2325,14 @@
         var cv = $("card");
         var W = 1080;
         var P = 40;
-        var rep = state.photos.filter(function (p) {
-          return p.on && p.id === state.rep;
-        })[0];
-        var singles = state.photos.filter(function (p) {
-          return p.on && p.id !== state.rep;
-        });
+        var reps = repList();
+        var singles = gridList();
         var memos = state.memos.filter(function (m) {
           return m.trim();
         });
         var bandH = 224;
-        var mosaic = !rep && singles.length > 1;
-        var hero = rep || mosaic;
+        var mosaic = reps.length > 1;
+        var hero = reps.length > 0;
         var heroH = hero ? 640 : 0;
         var memoH = memos.length ? 34 + memos.length * 58 : 0;
         var cols = hero ? 3 : gridCols(singles.length);
@@ -2361,13 +2388,8 @@
           });
         }
         if (hero) {
-          if (rep) drawPhoto(c, P, y, W - P * 2, heroH, rep);
-          else drawMosaic(c, P, y, W - P * 2, heroH, singles);
-          var tag = mosaic
-            ? "전체 " + singles.length + "개"
-            : rep.all
-              ? "전체 사진 " + rep.bags.length + "개"
-              : "대표 사진";
+          drawMosaic(c, P, y, W - P * 2, heroH, reps);
+          var tag = repTag(reps);
           c.font = "700 32px " + FONT;
           var tw = c.measureText(tag).width + 44;
           c.fillStyle = "rgba(20,35,63,0.86)";
@@ -2432,7 +2454,7 @@
             '<div class="img"><canvas width="320" height="320"></canvas><span class="kind"></span></div>' +
             '<div class="ctl">' +
             '<label><input type="checkbox" class="c-on" /> 카드에 포함</label>' +
-            '<label><input type="radio" name="rep" class="c-rep" /> 대표 사진</label>' +
+            '<label><input type="checkbox" class="c-rep" /> 대표 사진에 포함</label>' +
             '<input type="text" class="inp c-lb" maxlength="14" placeholder="짐 특징" aria-label="짐 특징" />' +
             "</div>";
           tray.appendChild(d);
@@ -2450,12 +2472,11 @@
           lb.value = p.label;
           on.addEventListener("change", function () {
             p.on = on.checked;
-            if (!p.on && state.rep === p.id) state.rep = 0;
             sync();
           });
           rep.addEventListener("change", function () {
-            state.rep = p.id;
-            p.on = true;
+            p.inRep = rep.checked;
+            if (p.inRep) p.on = true;
             sync();
           });
           lb.addEventListener("input", function () {
@@ -2546,7 +2567,7 @@
       function sync(light) {
         state.photos.forEach(function (p) {
           var d = $("ph-" + p.id);
-          var isRep = state.rep === p.id;
+          var isRep = p.on && p.inRep;
           d.classList.toggle("off", !p.on);
           d.classList.toggle("rep", isRep);
           d.querySelector(".c-on").checked = p.on;
@@ -2686,17 +2707,13 @@
         $("d-name").textContent = state.name.toUpperCase();
         $("d-hotel").textContent = state.hotel;
         $("d-cnt").textContent = "총 " + state.qty + "개";
-        var rep = state.photos.filter(function (p) {
-          return p.on && p.id === state.rep;
-        })[0];
-        var dsing = state.photos.filter(function (p) {
-          return p.on && p.id !== state.rep;
-        });
-        var dmos = !rep && dsing.length > 1;
+        var dreps = repList();
+        var dsing = gridList();
+        var dmos = dreps.length > 1;
+        var rep = dreps.length === 1;
         var hc = $("d-hero").getContext("2d");
-        if (rep) drawPhoto(hc, 0, 0, 800, 500, rep);
-        else if (dmos) drawMosaic(hc, 0, 0, 800, 500, dsing);
-        $("d-hero").style.display = rep || dmos ? "block" : "none";
+        if (dreps.length) drawMosaic(hc, 0, 0, 800, 500, dreps);
+        $("d-hero").style.display = dreps.length ? "block" : "none";
         $("d-memo").textContent = memoText;
         $("d-memo").style.display = memos.length ? "block" : "none";
         $("d-memo").style.position = rep ? "absolute" : "static";
@@ -2704,36 +2721,32 @@
           "repeat(" + (rep || dmos ? 3 : gridCols(dsing.length)) + ", 1fr)";
         var grid = $("d-grid");
         grid.innerHTML = "";
-        state.photos
-          .filter(function (p) {
-            return p.on && p.id !== state.rep;
-          })
-          .forEach(function (p) {
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "dcell" + (checked[p.id] ? " on" : "");
-            b.setAttribute("aria-pressed", checked[p.id] ? "true" : "false");
-            b.innerHTML =
-              '<canvas width="480" height="480"></canvas><span class="ck">✓</span><span class="lb"></span>';
-            b.querySelector(".lb").textContent = p.label || "짐";
-            drawPhoto(
-              b.querySelector("canvas").getContext("2d"),
-              0,
-              0,
-              480,
-              480,
-              p,
-            );
-            b.addEventListener("click", function () {
-              checked[p.id] = !checked[p.id];
-              $("d-msg").classList.remove("on");
-              buildDriver();
-            });
-            grid.appendChild(b);
+        dsing.forEach(function (p) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "dcell" + (checked[p.id] ? " on" : "");
+          b.setAttribute("aria-pressed", checked[p.id] ? "true" : "false");
+          b.innerHTML =
+            '<canvas width="480" height="480"></canvas><span class="ck">✓</span><span class="lb"></span>';
+          b.querySelector(".lb").textContent = p.label || "짐";
+          drawPhoto(
+            b.querySelector("canvas").getContext("2d"),
+            0,
+            0,
+            480,
+            480,
+            p,
+          );
+          b.addEventListener("click", function () {
+            checked[p.id] = !checked[p.id];
+            $("d-msg").classList.remove("on");
+            buildDriver();
           });
+          grid.appendChild(b);
+        });
         var total = Number(state.qty) || 0;
-        var n = state.photos.filter(function (p) {
-          return p.on && p.id !== state.rep && checked[p.id];
+        var n = dsing.filter(function (p) {
+          return checked[p.id];
         }).length;
         $("d-prog").textContent = "확인 " + n + " / " + total;
         $("d-bar").style.width =
