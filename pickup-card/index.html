@@ -2104,6 +2104,7 @@
       var state = BOOKINGS[0].card;
       var checked = {};
       var extra = 0;
+      var extraSet = false;
       var PRESETS = [
         "프론트 데스크 보관",
         "컨시어지 보관",
@@ -2789,7 +2790,7 @@
           return !p.all;
         }).length;
         var gap = Math.max(0, total - tickable);
-        extra = Math.min(extra, gap);
+        extra = extraSet ? Math.min(extra, gap) : gap;
         $("d-extra").style.display = gap ? "flex" : "none";
         $("d-extra-t").textContent = "사진 없는 짐 " + gap + "개: 실은 개수";
         $("d-extra-n").textContent = extra;
@@ -2803,11 +2804,13 @@
         $("d-done").disabled = !(total && n >= total);
       }
       $("d-minus").addEventListener("click", function () {
+        extraSet = true;
         extra = Math.max(0, extra - 1);
         $("d-msg").classList.remove("on");
         buildDriver();
       });
       $("d-plus").addEventListener("click", function () {
+        extraSet = true;
         extra += 1;
         $("d-msg").classList.remove("on");
         buildDriver();
@@ -3113,6 +3116,7 @@
         state = b.card;
         checked = {};
         extra = 0;
+        extraSet = false;
         loadFields();
         buildTray();
         buildMemos();
