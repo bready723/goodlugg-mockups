@@ -605,6 +605,22 @@
         border-color: var(--green);
         color: #fff;
       }
+      .dextra {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 16px 12px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .dextra span {
+        margin-right: auto;
+      }
+      .dextra strong {
+        font-size: 18px;
+        min-width: 22px;
+        text-align: center;
+      }
       .done {
         padding: 4px 16px 18px;
       }
@@ -978,6 +994,9 @@
         margin-left: 6px;
       }
       .ttabs .bbtn {
+        color: #fff;
+        padding: 6px 10px;
+        font-size: 12.5px;
         margin-left: auto;
         margin-bottom: 8px;
       }
@@ -1723,6 +1742,26 @@
                 <div class="bar"><i id="d-bar"></i></div>
               </div>
               <div class="dgrid" id="d-grid"></div>
+              <div class="dextra" id="d-extra">
+                <span id="d-extra-t"></span>
+                <button
+                  type="button"
+                  class="x"
+                  id="d-minus"
+                  aria-label="하나 빼기"
+                >
+                  −
+                </button>
+                <strong id="d-extra-n">0</strong>
+                <button
+                  type="button"
+                  class="x"
+                  id="d-plus"
+                  aria-label="하나 더하기"
+                >
+                  +
+                </button>
+              </div>
               <div class="done">
                 <button type="button" class="btn primary" id="d-done" disabled>
                   픽업 완료
@@ -2064,6 +2103,7 @@
       ];
       var state = BOOKINGS[0].card;
       var checked = {};
+      var extra = 0;
       var PRESETS = [
         "프론트 데스크 보관",
         "컨시어지 보관",
@@ -2745,14 +2785,33 @@
           grid.appendChild(b);
         });
         var total = Number(state.qty) || 0;
-        var n = dsing.filter(function (p) {
-          return checked[p.id];
+        var tickable = dsing.filter(function (p) {
+          return !p.all;
         }).length;
+        var gap = Math.max(0, total - tickable);
+        extra = Math.min(extra, gap);
+        $("d-extra").style.display = gap ? "flex" : "none";
+        $("d-extra-t").textContent = "사진 없는 짐 " + gap + "개: 실은 개수";
+        $("d-extra-n").textContent = extra;
+        var n =
+          dsing.filter(function (p) {
+            return checked[p.id] && !p.all;
+          }).length + extra;
         $("d-prog").textContent = "확인 " + n + " / " + total;
         $("d-bar").style.width =
           (total ? Math.min(100, (n / total) * 100) : 0) + "%";
         $("d-done").disabled = !(total && n >= total);
       }
+      $("d-minus").addEventListener("click", function () {
+        extra = Math.max(0, extra - 1);
+        $("d-msg").classList.remove("on");
+        buildDriver();
+      });
+      $("d-plus").addEventListener("click", function () {
+        extra += 1;
+        $("d-msg").classList.remove("on");
+        buildDriver();
+      });
       $("d-done").addEventListener("click", function () {
         var d = new Date();
         var t =
@@ -3053,6 +3112,7 @@
         cur = b;
         state = b.card;
         checked = {};
+        extra = 0;
         loadFields();
         buildTray();
         buildMemos();
