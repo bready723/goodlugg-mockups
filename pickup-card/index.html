@@ -669,6 +669,150 @@
           width: 100%;
         }
       }
+      .adm.open {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .adm[hidden],
+      #edit[hidden],
+      .drw[hidden],
+      .box[hidden] {
+        display: none;
+      }
+      .adm.open .lst {
+        opacity: 0.55;
+      }
+      .lst,
+      .drw {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .lst-h,
+      .drw-h {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+      .drw-h .x {
+        margin-left: auto;
+      }
+      .trow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+        width: 100%;
+        text-align: left;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        color: var(--text);
+      }
+      .trow:first-child {
+        border-color: var(--blue);
+        background: #f7f9ff;
+      }
+      .trow .rt {
+        color: #495057;
+      }
+      .trow .sg {
+        flex-basis: 100%;
+        color: #5b3fd3;
+        font-weight: 600;
+      }
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+      }
+      .box-t {
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .box-t .mk {
+        margin-left: auto;
+        padding: 9px 14px;
+      }
+      .kv {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        row-gap: 8px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .kv dt {
+        color: var(--muted);
+      }
+      .kv dd {
+        margin: 0;
+      }
+      .thumbs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 6px;
+      }
+      .thumbs canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+      }
+      .cb {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .cb img {
+        width: 130px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      .cb-a {
+        display: grid;
+        gap: 8px;
+        flex: 1;
+        max-width: 220px;
+      }
+      .sgm {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+        align-items: center;
+        font-size: 13px;
+        background: #efeafb;
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .btn.back {
+        padding: 7px 12px;
+      }
+      .bk {
+        padding-bottom: 12px;
+      }
+      @media (max-width: 900px) {
+        .adm.open {
+          display: block;
+        }
+        .adm.open .lst {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -682,7 +826,7 @@
           role="tab"
           aria-selected="true"
         >
-          1차: 어드민 편집
+          1차: 어드민
         </button>
         <button type="button" data-view="v2" role="tab" aria-selected="false">
           2차: 기사 화면
@@ -693,96 +837,179 @@
     <main class="wrap">
       <!-- ================= 1차 ================= -->
       <section class="view on" id="v1">
-        <div class="bk">
-          <div class="row1">
-            <span class="pill">D2D</span>
-            <strong>예약번호 끝 4자리 4821</strong>
-            <span class="pill gray">호텔 픽업 구간</span>
-            <span class="pill kakao">카카오T 퀵</span>
-            <span class="pill gray">예시 데이터</span>
+        <div class="adm" id="adm">
+          <div class="lst">
+            <div class="lst-h">
+              <strong>트래킹</strong>
+              <span class="pill gray">개별 배송</span>
+              <span class="pill gray">예시 데이터</span>
+            </div>
+            <div id="rows"></div>
           </div>
-          <div class="tabs">
-            <span>예약 정보</span>
-            <span>트래킹</span>
-            <span>고객 사진</span>
-            <span class="on">픽업카드<b class="new">NEW</b></span>
+
+          <div class="drw" id="drw" hidden>
+            <div class="drw-h">
+              <span class="pill">D2D</span>
+              <strong>M7QK2R4821</strong>
+              <button type="button" class="x" id="drw-x" aria-label="닫기">
+                ×
+              </button>
+            </div>
+            <div class="box">
+              <div class="box-t">예약 정보</div>
+              <dl class="kv">
+                <dt>짐</dt>
+                <dd>위탁용 캐리어 3 / 기내용 1 / 기타 2</dd>
+                <dt>출발</dt>
+                <dd>
+                  <span class="pill gray">HOTEL</span> Nine Tree Premier Hotel
+                  Myeongdong 2<br />2026-12-08 09:00 / 프론트 데스크 보관
+                </dd>
+                <dt>도착</dt>
+                <dd>
+                  <span class="pill gray">공항</span> 인천공항 T1<br />2026-12-08
+                  By 15:00
+                </dd>
+              </dl>
+            </div>
+            <div class="box">
+              <div class="box-t">
+                맡긴 짐 사진 <span class="hint">7장</span>
+                <button type="button" class="btn primary mk" id="b-make">
+                  픽업카드 만들기
+                </button>
+              </div>
+              <div class="thumbs" id="thumbs"></div>
+            </div>
+            <div class="box" id="cardbox" hidden>
+              <div class="box-t">
+                픽업카드 <span class="pill" id="cb-ver"></span>
+              </div>
+              <div class="cb">
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+                  id="cb-img"
+                  alt="저장된 픽업카드"
+                />
+                <div class="cb-a">
+                  <button type="button" class="btn" id="cb-edit">수정</button>
+                  <button type="button" class="btn" id="cb-down">
+                    이미지 내려받기
+                  </button>
+                  <button type="button" class="btn" id="cb-copy">
+                    이미지 복사
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="box">
+              <div class="box-t">배송 단계</div>
+              <div class="sgm">
+                <span class="pill">1 배송</span>
+                나인트리 프리미어 명동2 → 인천공항 T1
+                <span class="pill kakao">카카오T</span>
+                <span class="pill gray">배차완료</span>
+                <span class="pill gray" id="sg-card">픽업카드 없음</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="cols">
-          <div>
-            <div class="panel">
-              <h2>
-                사진
-                <span class="hint"
-                  >카드에 넣을 사진 선택 / 대표 사진 1장 / 짐 특징 입력</span
-                >
-              </h2>
-              <div class="warn" id="warn"></div>
-              <div class="ok" id="ok"></div>
-              <div class="tray" id="tray"></div>
-            </div>
-
-            <div class="panel">
-              <h2>
-                기본 정보
-                <span class="hint">예약에서 자동 입력, 수정 가능</span>
-              </h2>
-              <div class="grid2">
-                <label class="fld"
-                  ><span>고객 영문명 (성은 첫 글자만)</span
-                  ><input type="text" class="inp" id="f-name" maxlength="24"
-                /></label>
-                <label class="fld"
-                  ><span>예약번호 끝 4자리</span
-                  ><input
-                    type="text"
-                    class="inp"
-                    id="f-no"
-                    maxlength="4"
-                    inputmode="numeric"
-                /></label>
-                <label class="fld"
-                  ><span>호텔명</span
-                  ><input type="text" class="inp" id="f-hotel" maxlength="40"
-                /></label>
-                <label class="fld"
-                  ><span>총 짐 수량</span
-                  ><input class="inp" id="f-qty" type="number" min="1" max="20"
-                /></label>
-                <label class="fld"
-                  ><span>픽업일</span
-                  ><input type="text" class="inp" id="f-date" maxlength="20"
-                /></label>
-              </div>
-            </div>
-
-            <div class="panel">
-              <h2>
-                픽업 메모
-                <span class="hint">최대 3줄, 줄당 20자</span>
-              </h2>
-              <div id="memos"></div>
-              <div class="chip-cap">구간 (수량 자동 입력)</div>
-              <div class="chips" id="rchips"></div>
-              <div class="chip-cap">보관 / 짐 특징</div>
-              <div class="chips" id="chips"></div>
+        <div id="edit" hidden>
+          <div class="bk">
+            <div class="row1">
+              <button type="button" class="btn back" id="b-back">
+                ← 예약 상세
+              </button>
+              <span class="pill">D2D</span>
+              <strong>M7QK2R4821 픽업카드</strong>
+              <span class="pill gray">1 배송: 호텔 픽업</span>
+              <span class="pill kakao">카카오T</span>
             </div>
           </div>
 
-          <aside class="preview">
-            <canvas id="card" width="1080" height="1600"></canvas>
-            <div class="acts">
-              <button type="button" class="btn primary" id="b-save">
-                저장
-              </button>
-              <button type="button" class="btn" id="b-down">
-                이미지 내려받기
-              </button>
-              <button type="button" class="btn" id="b-copy">이미지 복사</button>
+          <div class="cols">
+            <div>
+              <div class="panel">
+                <h2>
+                  사진
+                  <span class="hint"
+                    >카드에 넣을 사진 선택 / 대표 사진 1장 / 짐 특징 입력</span
+                  >
+                </h2>
+                <div class="warn" id="warn"></div>
+                <div class="ok" id="ok"></div>
+                <div class="tray" id="tray"></div>
+              </div>
+
+              <div class="panel">
+                <h2>
+                  기본 정보
+                  <span class="hint">예약에서 자동 입력, 수정 가능</span>
+                </h2>
+                <div class="grid2">
+                  <label class="fld"
+                    ><span>고객 영문명 (성은 첫 글자만)</span
+                    ><input type="text" class="inp" id="f-name" maxlength="24"
+                  /></label>
+                  <label class="fld"
+                    ><span>예약번호 끝 4자리</span
+                    ><input
+                      type="text"
+                      class="inp"
+                      id="f-no"
+                      maxlength="4"
+                      inputmode="numeric"
+                  /></label>
+                  <label class="fld"
+                    ><span>호텔명</span
+                    ><input type="text" class="inp" id="f-hotel" maxlength="40"
+                  /></label>
+                  <label class="fld"
+                    ><span>총 짐 수량</span
+                    ><input
+                      class="inp"
+                      id="f-qty"
+                      type="number"
+                      min="1"
+                      max="20"
+                  /></label>
+                  <label class="fld"
+                    ><span>픽업일</span
+                    ><input type="text" class="inp" id="f-date" maxlength="20"
+                  /></label>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h2>
+                  픽업 메모
+                  <span class="hint">최대 3줄, 줄당 20자</span>
+                </h2>
+                <div id="memos"></div>
+                <div class="chip-cap">구간 (수량 자동 입력)</div>
+                <div class="chips" id="rchips"></div>
+                <div class="chip-cap">보관 / 짐 특징</div>
+                <div class="chips" id="chips"></div>
+              </div>
             </div>
-            <div class="ver" id="ver">저장 전</div>
-          </aside>
+
+            <aside class="preview">
+              <canvas id="card" width="1080" height="1600"></canvas>
+              <div class="acts">
+                <button type="button" class="btn primary" id="b-save">
+                  저장
+                </button>
+                <button type="button" class="btn" id="b-down">
+                  이미지 내려받기
+                </button>
+                <button type="button" class="btn" id="b-copy">
+                  이미지 복사
+                </button>
+              </div>
+              <div class="ver" id="ver">저장 전</div>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -1420,6 +1647,13 @@
       $("b-save").addEventListener("click", function () {
         state.ver += 1;
         $("ver").textContent = "저장됨 v" + state.ver + " / 예약에 연결";
+        $("cardbox").hidden = false;
+        $("cb-img").src = $("card").toDataURL("image/png");
+        $("cb-ver").textContent = "v" + state.ver;
+        $("sg-card").textContent = "픽업카드 v" + state.ver;
+        $("sg-card").className = "pill";
+        $("b-make").textContent = "픽업카드 수정";
+        buildRows();
         toast("카드 저장 완료 (v" + state.ver + ")");
       });
       $("b-down").addEventListener("click", function () {
@@ -1552,6 +1786,118 @@
           window.scrollTo(0, 0);
         });
       });
+
+      /* ---------- 트래킹 목록과 예약 상세 ---------- */
+      var ROWS = [
+        [
+          "D2D",
+          "M7QK2R4821",
+          "서울 → 인천",
+          6,
+          "나인트리 프리미어 명동2 → 인천공항 T1",
+          "배차완료",
+          7,
+        ],
+        [
+          "KD",
+          "C4T9W2H6031",
+          "서울 → 부산",
+          2,
+          "미조 호텔 → 제로데이 서울경부",
+          "대기",
+          2,
+        ],
+        [
+          "KD",
+          "T8N3G5Y7715",
+          "서울 → 부산",
+          5,
+          "L7 명동 → 제로데이 서울경부",
+          "대기",
+          0,
+        ],
+        [
+          "KD",
+          "V2D6A8J0946",
+          "서울 → 김포",
+          2,
+          "호텔안테룸서울 → 김포공항 국제선",
+          "대기",
+          3,
+        ],
+      ];
+      function buildRows() {
+        var box = $("rows");
+        box.innerHTML = "";
+        ROWS.forEach(function (r, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "trow";
+          var card =
+            i === 0 && state.ver
+              ? '<span class="pill">픽업카드 v' + state.ver + "</span>"
+              : "";
+          b.innerHTML =
+            '<span class="pill' +
+            (r[0] === "KD" ? " gray" : "") +
+            '">' +
+            r[0] +
+            "</span><strong>" +
+            r[1] +
+            '</strong><span class="rt">' +
+            r[2] +
+            " / " +
+            r[3] +
+            '개</span><span class="sg">' +
+            r[4] +
+            '</span><span class="pill kakao">카카오T</span><span class="pill gray">' +
+            r[5] +
+            '</span><span class="pill gray">사진 ' +
+            r[6] +
+            "</span>" +
+            card;
+          b.addEventListener("click", function () {
+            if (i) return toast("예시는 첫 번째 예약만 열림");
+            $("drw").hidden = false;
+            $("adm").classList.add("open");
+            window.scrollTo(0, 0);
+          });
+          box.appendChild(b);
+        });
+      }
+      function show(edit) {
+        $("edit").hidden = !edit;
+        $("adm").hidden = edit;
+        window.scrollTo(0, 0);
+        if (edit) drawCard();
+      }
+      $("drw-x").addEventListener("click", function () {
+        $("drw").hidden = true;
+        $("adm").classList.remove("open");
+      });
+      $("b-make").addEventListener("click", function () {
+        show(true);
+      });
+      $("cb-edit").addEventListener("click", function () {
+        show(true);
+      });
+      $("b-back").addEventListener("click", function () {
+        show(false);
+      });
+      $("cb-down").addEventListener("click", function () {
+        $("b-down").click();
+      });
+      $("cb-copy").addEventListener("click", function () {
+        $("b-copy").click();
+      });
+      state.photos.forEach(function (p) {
+        var c = document.createElement("canvas");
+        c.width = 200;
+        c.height = 200;
+        $("thumbs").appendChild(c);
+        drawPhoto(c.getContext("2d"), 0, 0, 200, 200, p);
+      });
+      buildRows();
 
       buildTray();
       buildMemos();
