@@ -2792,7 +2792,7 @@
         var gap = Math.max(0, total - tickable);
         extra = extraSet ? Math.min(extra, gap) : gap;
         $("d-extra").style.display = gap ? "flex" : "none";
-        $("d-extra-t").textContent = "사진 없는 짐 " + gap + "개: 실은 개수";
+        $("d-extra-t").textContent = tickable ? "그 외 짐 개수" : "총 짐 개수";
         $("d-extra-n").textContent = extra;
         var n =
           dsing.filter(function (p) {
