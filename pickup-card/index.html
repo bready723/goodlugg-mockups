@@ -1737,10 +1737,6 @@
                 <canvas id="d-hero" width="800" height="500"></canvas>
                 <div class="memo" id="d-memo"></div>
               </div>
-              <div class="prog">
-                <span id="d-prog"></span>
-                <div class="bar"><i id="d-bar"></i></div>
-              </div>
               <div class="dgrid" id="d-grid"></div>
               <div class="dextra" id="d-extra">
                 <span id="d-extra-t"></span>
@@ -2763,12 +2759,11 @@
         var grid = $("d-grid");
         grid.innerHTML = "";
         dsing.forEach(function (p) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "dcell" + (checked[p.id] ? " on" : "");
-          b.setAttribute("aria-pressed", checked[p.id] ? "true" : "false");
+          var b = document.createElement("div");
+          b.className = "dcell";
+          b.style.cursor = "default";
           b.innerHTML =
-            '<canvas width="480" height="480"></canvas><span class="ck">✓</span><span class="lb"></span>';
+            '<canvas width="480" height="480"></canvas><span class="lb"></span>';
           b.querySelector(".lb").textContent = p.label || "짐";
           drawPhoto(
             b.querySelector("canvas").getContext("2d"),
@@ -2778,30 +2773,14 @@
             480,
             p,
           );
-          b.addEventListener("click", function () {
-            checked[p.id] = !checked[p.id];
-            $("d-msg").classList.remove("on");
-            buildDriver();
-          });
           grid.appendChild(b);
         });
         var total = Number(state.qty) || 0;
-        var tickable = dsing.filter(function (p) {
-          return !p.all;
-        }).length;
-        var gap = Math.max(0, total - tickable);
-        extra = extraSet ? Math.min(extra, gap) : gap;
-        $("d-extra").style.display = gap ? "flex" : "none";
-        $("d-extra-t").textContent = tickable ? "그 외 짐 개수" : "총 짐 개수";
-        $("d-extra-n").textContent = extra;
-        var n =
-          dsing.filter(function (p) {
-            return checked[p.id] && !p.all;
-          }).length + extra;
-        $("d-prog").textContent = "확인 " + n + " / " + total;
-        $("d-bar").style.width =
-          (total ? Math.min(100, (n / total) * 100) : 0) + "%";
-        $("d-done").disabled = !(total && n >= total);
+        extra = extraSet ? Math.min(extra, total) : total;
+        $("d-extra").style.display = total ? "flex" : "none";
+        $("d-extra-t").textContent = "총 짐 개수";
+        $("d-extra-n").textContent = extra + "개";
+        $("d-done").disabled = !(total && extra >= total);
       }
       $("d-minus").addEventListener("click", function () {
         extraSet = true;
