@@ -708,21 +708,21 @@
               <div class="grid2">
                 <label class="fld"
                   ><span>고객 영문명 (성은 첫 글자만)</span
-                  ><input class="inp" id="f-name" maxlength="24"
+                  ><input type="text" class="inp" id="f-name" maxlength="24"
                 /></label>
                 <label class="fld"
                   ><span>예약번호 끝 4자리</span
-                  ><input class="inp" id="f-no" maxlength="4" inputmode="numeric"
+                  ><input type="text" class="inp" id="f-no" maxlength="4" inputmode="numeric"
                 /></label>
                 <label class="fld"
-                  ><span>호텔명</span><input class="inp" id="f-hotel" maxlength="40"
+                  ><span>호텔명</span><input type="text" class="inp" id="f-hotel" maxlength="40"
                 /></label>
                 <label class="fld"
                   ><span>총 짐 수량</span
                   ><input class="inp" id="f-qty" type="number" min="1" max="20"
                 /></label>
                 <label class="fld"
-                  ><span>픽업일</span><input class="inp" id="f-date" maxlength="20"
+                  ><span>픽업일</span><input type="text" class="inp" id="f-date" maxlength="20"
                 /></label>
               </div>
             </div>
@@ -738,7 +738,7 @@
           </div>
 
           <aside class="preview">
-            <canvas id="card" width="1080" height="1600" aria-label="픽업카드 미리보기"></canvas>
+            <canvas id="card" width="1080" height="1600"></canvas>
             <div class="acts">
               <button type="button" class="btn primary" id="b-save">저장</button>
               <button type="button" class="btn" id="b-down">이미지 내려받기</button>
@@ -1165,7 +1165,7 @@
             '<div class="ctl">' +
             '<label><input type="checkbox" class="c-on" /> 카드에 포함</label>' +
             '<label><input type="radio" name="rep" class="c-rep" /> 대표 사진</label>' +
-            '<input class="inp c-lb" maxlength="14" placeholder="짐 특징" aria-label="짐 특징" />' +
+            '<input type="text" class="inp c-lb" maxlength="14" placeholder="짐 특징" aria-label="짐 특징" />' +
             "</div>";
           tray.appendChild(d);
           drawPhoto(d.querySelector("canvas").getContext("2d"), 0, 0, 320, 320, p);
@@ -1196,7 +1196,7 @@
           var d = document.createElement("div");
           d.className = "memo-line";
           d.innerHTML =
-            '<input class="inp" maxlength="20" aria-label="메모 ' +
+            '<input type="text" class="inp" maxlength="20" aria-label="메모 ' +
             (i + 1) +
             '줄" placeholder="메모 ' +
             (i + 1) +
