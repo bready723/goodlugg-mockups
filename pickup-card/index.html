@@ -8,6 +8,10 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
     <style>
       :root {
         --bg: #f4f5f7;
@@ -813,6 +817,665 @@
           display: none;
         }
       }
+      /* ---------- real admin look ---------- */
+      .wrap.adminw {
+        max-width: none;
+        padding: 0;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 232px minmax(0, 1fr);
+        min-height: 100vh;
+        background: #fff;
+      }
+      .side {
+        border-right: 1px solid var(--line);
+        padding: 14px 0;
+        background: #fff;
+      }
+      .side .brand {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        padding: 6px 0 22px;
+      }
+      .side .mi {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 20px;
+        color: #495057;
+        font-size: 14px;
+      }
+      .side .mi i:first-child {
+        color: #868e96;
+        width: 16px;
+      }
+      .side .mi .chev {
+        margin-left: auto;
+        font-size: 10px;
+        color: #adb5bd;
+      }
+      .side .mi.on {
+        color: var(--blue);
+        font-weight: 600;
+      }
+      .mainc {
+        padding: 14px 18px 60px;
+        min-width: 0;
+        background: #fff;
+      }
+      .fpanel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 18px 10px;
+        margin-bottom: 14px;
+      }
+      .frow {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 9px 0;
+        flex-wrap: wrap;
+      }
+      .frow .lbl {
+        width: 72px;
+        font-weight: 500;
+        color: #343a40;
+      }
+      .fc {
+        border: 1px solid #ced4da;
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 12px;
+        color: #868e96;
+        background: #fff;
+      }
+      .fc.on {
+        background: var(--dark);
+        border-color: var(--dark);
+        color: #fff;
+      }
+      .finp {
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-size: 12px;
+        color: #adb5bd;
+        min-width: 150px;
+        margin-left: 8px;
+      }
+      .duty {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      .duty strong {
+        font-weight: 600;
+      }
+      .duty .note {
+        border: 0;
+        padding: 0;
+        color: #495057;
+        background: none;
+      }
+      .bbtn {
+        background: #2f6fd0;
+        border: 1px solid #2f6fd0;
+        color: #fff;
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+      .bbtn {
+        white-space: nowrap;
+        display: inline-block;
+      }
+      .top {
+        z-index: 30;
+      }
+      #v2 {
+        padding: 16px;
+      }
+      .bbtn.o {
+        background: #fff;
+        color: #2f6fd0;
+      }
+      .bbtn.g {
+        background: #fff;
+        color: #495057;
+        border-color: #868e96;
+      }
+      .ttabs {
+        display: flex;
+        align-items: flex-end;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 14px;
+      }
+      .ttabs span {
+        padding: 10px 14px;
+        font-size: 14px;
+        color: #868e96;
+      }
+      .ttabs span.on {
+        color: #212529;
+        border: 1px solid var(--line);
+        border-bottom-color: #fff;
+        border-radius: 6px 6px 0 0;
+        margin-bottom: -1px;
+      }
+      .ttabs b {
+        background: #eef0f3;
+        border-radius: 4px;
+        padding: 1px 7px;
+        font-weight: 400;
+        margin-left: 6px;
+      }
+      .ttabs .bbtn {
+        margin-left: auto;
+        margin-bottom: 8px;
+      }
+      .res {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .res-h {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        flex-wrap: wrap;
+      }
+      .res-h .cnt {
+        font-size: 15px;
+        color: #495057;
+        margin-right: 10px;
+      }
+      .res-h .r {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+      }
+      .tagd {
+        background: #e6dff7;
+        color: #5b3fd3;
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-size: 12.5px;
+      }
+      .tags {
+        background: #f8ead9;
+        color: #b5651d;
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-size: 12.5px;
+      }
+      table.tk {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .tk th {
+        text-align: center;
+        font-weight: 500;
+        font-size: 12px;
+        color: #343a40;
+        padding: 9px 6px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid #ced4da;
+        white-space: nowrap;
+      }
+      .tk td {
+        padding: 6px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      .tk tr.brow {
+        cursor: pointer;
+      }
+      .tk tr.brow:hover td,
+      .tk tr.brow.cur td {
+        background: #f7f9ff;
+      }
+      .tk .num {
+        text-align: center;
+        color: #868e96;
+        width: 34px;
+      }
+      .svc {
+        display: inline-block;
+        border-radius: 4px;
+        padding: 1px 7px;
+        font-size: 11.5px;
+        font-weight: 700;
+        background: #e3ecfb;
+        color: #2f5fd8;
+      }
+      .svc.d2d {
+        background: #ece8fb;
+        color: #5b3fd3;
+      }
+      .bno {
+        font-weight: 600;
+        font-size: 14px;
+        display: block;
+        margin: 3px 0;
+      }
+      .none {
+        display: inline-block;
+        background: #eef0f3;
+        color: #868e96;
+        border-radius: 4px;
+        padding: 1px 8px;
+        font-size: 11.5px;
+      }
+      .pcb {
+        display: inline-block;
+        background: var(--navy);
+        color: var(--yellow);
+        border-radius: 4px;
+        padding: 1px 8px;
+        font-size: 11.5px;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .phc {
+        display: inline-block;
+        color: #868e96;
+        font-size: 11.5px;
+        margin-left: 4px;
+      }
+      .tk .rt {
+        white-space: nowrap;
+      }
+      .tk .bags {
+        text-align: center;
+        width: 36px;
+      }
+      .st {
+        border-radius: 6px;
+        padding: 6px 8px;
+        background: #e6dff7;
+        color: #5b3fd3;
+        min-width: 170px;
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+      .st.s {
+        background: #f8ead9;
+        color: #b5651d;
+      }
+      .st .st-t {
+        font-weight: 700;
+      }
+      .st .st-b {
+        padding-left: 22px;
+      }
+      .st .red {
+        color: #d63333;
+        font-weight: 700;
+      }
+      .st .cd {
+        display: inline-block;
+        background: #fff;
+        border-radius: 999px;
+        padding: 0 8px;
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      .st .cd b {
+        font-family: ui-monospace, Menlo, monospace;
+      }
+      .st-f {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 4px;
+      }
+      .st-f .w {
+        background: rgba(255, 255, 255, 0.6);
+        color: #343a40;
+        border-radius: 3px;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+      .kk {
+        background: #fae84b;
+        color: #3a2f00;
+        border-radius: 3px;
+        padding: 0 6px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .kk.limo {
+        background: #3b6fd6;
+        color: #fff;
+      }
+      .tk .dash {
+        text-align: center;
+        color: #ced4da;
+      }
+      .tk .pl small {
+        color: #868e96;
+        font-size: 12.5px;
+      }
+      .meet {
+        display: inline-block;
+        background: #3d8b3d;
+        color: #fff;
+        border-radius: 3px;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+      /* ---------- drawer ---------- */
+      .dim {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 24;
+      }
+      .dim[hidden],
+      .drawer[hidden],
+      #dview[hidden],
+      #edit[hidden] {
+        display: none;
+      }
+      .drawer {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        top: 58px;
+        width: max(640px, 52vw);
+        max-width: 100vw;
+        background: #fff;
+        z-index: 25;
+        overflow-y: auto;
+        box-shadow: -6px 0 24px rgba(0, 0, 0, 0.12);
+        -webkit-overflow-scrolling: touch;
+      }
+      .drawer.wide {
+        width: min(1240px, 96vw);
+      }
+      .dh {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 2;
+        flex-wrap: wrap;
+      }
+      .dh .bn {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .dh .lk {
+        color: var(--blue);
+        font-size: 12.5px;
+      }
+      .dh .cl {
+        margin-left: auto;
+        border: 0;
+        background: none;
+        font-size: 22px;
+        color: #868e96;
+        cursor: pointer;
+      }
+      .dbody {
+        padding: 14px;
+      }
+      .sec {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        margin-bottom: 16px;
+      }
+      .sec-t {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sec-t i {
+        color: #868e96;
+      }
+      .ci {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 16px;
+        font-size: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed var(--line);
+        margin-bottom: 12px;
+      }
+      .ci span {
+        color: #495057;
+        margin-right: 8px;
+        font-size: 13px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .inb {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 13.5px;
+        line-height: 1.7;
+      }
+      .inb .t {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .ptag {
+        background: #eef0f3;
+        border-radius: 3px;
+        padding: 1px 7px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #495057;
+        margin-right: 4px;
+      }
+      .inb .tm {
+        color: #495057;
+      }
+      .inb dl {
+        margin: 6px 0 0;
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        font-size: 13px;
+      }
+      .inb dt {
+        color: #868e96;
+        padding: 6px 0;
+      }
+      .inb dd {
+        margin: 0;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .inb .sec-t .mk {
+        margin-left: auto;
+        padding: 8px 14px;
+      }
+      .nophoto {
+        color: #adb5bd;
+        font-size: 13px;
+      }
+      .thumbs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 6px;
+      }
+      .thumbs canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+      }
+      .pcbox {
+        border: 2px solid var(--navy);
+        border-radius: 6px;
+        padding: 12px;
+        margin-top: 10px;
+      }
+      .cb {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .cb img {
+        width: 130px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      .cb-a {
+        display: grid;
+        gap: 8px;
+        flex: 1;
+        max-width: 220px;
+      }
+      .seg-add {
+        border: 1px dashed var(--line);
+        border-radius: 6px;
+        text-align: center;
+        color: #ced4da;
+        padding: 8px;
+        font-size: 12.5px;
+        margin-bottom: 14px;
+      }
+      .sgb {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+      .sgh {
+        background: #ece8fb;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .sgb.s .sgh {
+        background: #f8ead9;
+      }
+      .sgh .n {
+        background: #fff;
+        border-radius: 4px;
+        padding: 1px 8px;
+        font-weight: 600;
+        font-size: 12.5px;
+      }
+      .sgh .dt {
+        color: #868e96;
+        font-size: 13px;
+      }
+      .sgh .stt {
+        margin-left: auto;
+        background: #fdf0c4;
+        color: #8a6500;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .sgc {
+        padding: 12px;
+        font-size: 13.5px;
+      }
+      .sgc .way {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .edh {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+        font-size: 14px;
+      }
+      .btn.back {
+        padding: 7px 12px;
+      }
+      .mnote {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .shell {
+          display: block;
+        }
+        .side,
+        .fpanel,
+        .duty,
+        .res-h .r,
+        .tk thead,
+        .ttabs .bbtn {
+          display: none;
+        }
+        .mainc {
+          padding: 10px;
+        }
+        .tk,
+        .tk tbody {
+          display: block;
+        }
+        .tk tr.brow {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 6px 10px;
+          border: 1px solid var(--line);
+          border-radius: 8px;
+          margin: 8px;
+          padding: 10px;
+        }
+        .tk td {
+          border: 0;
+          padding: 0;
+        }
+        .tk .num,
+        .tk .dash,
+        .tk .lab {
+          display: none;
+        }
+        .tk .idc,
+        .tk .stc {
+          grid-column: 1 / -1;
+        }
+        .tk .bags {
+          text-align: left;
+          width: auto;
+        }
+        .drawer,
+        .drawer.wide {
+          width: 100vw;
+        }
+        .two,
+        .ci {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -834,181 +1497,174 @@
       </div>
     </header>
 
-    <main class="wrap">
+    <main class="wrap adminw">
       <!-- ================= 1차 ================= -->
       <section class="view on" id="v1">
-        <div class="adm" id="adm">
-          <div class="lst">
-            <div class="lst-h">
-              <strong>트래킹</strong>
-              <span class="pill gray">개별 배송</span>
-              <span class="pill gray">예시 데이터</span>
+        <div class="shell">
+          <nav class="side" aria-label="어드민 메뉴">
+            <div class="brand">Goodlugg Admin</div>
+            <div id="menu"></div>
+          </nav>
+          <div class="mainc">
+            <div class="fpanel" id="fpanel"></div>
+            <div class="duty">
+              <strong>오늘 당번 연락처</strong>
+              <span class="finp">010-1234-5678</span>
+              <span class="bbtn">현재 목록에 일괄 적용</span>
+              <span class="note"
+                >카카오T 미주문 건의 픽업/드롭오프 연락처를 한 번에
+                변경합니다.</span
+              >
             </div>
-            <div id="rows"></div>
-          </div>
-
-          <div class="drw" id="drw" hidden>
-            <div class="drw-h">
-              <span class="pill">D2D</span>
-              <strong>M7QK2R4821</strong>
-              <button type="button" class="x" id="drw-x" aria-label="닫기">
-                ×
-              </button>
+            <div class="ttabs">
+              <span class="on">개별 배송</span>
+              <span>합배송<b>0</b></span>
+              <span class="bbtn">+ 합배송 만들기</span>
             </div>
-            <div class="box">
-              <div class="box-t">예약 정보</div>
-              <dl class="kv">
-                <dt>짐</dt>
-                <dd>위탁용 캐리어 3 / 기내용 1 / 기타 2</dd>
-                <dt>출발</dt>
-                <dd>
-                  <span class="pill gray">HOTEL</span> Nine Tree Premier Hotel
-                  Myeongdong 2<br />2026-12-08 09:00 / 프론트 데스크 보관
-                </dd>
-                <dt>도착</dt>
-                <dd>
-                  <span class="pill gray">공항</span> 인천공항 T1<br />2026-12-08
-                  By 15:00
-                </dd>
-              </dl>
-            </div>
-            <div class="box">
-              <div class="box-t">
-                맡긴 짐 사진 <span class="hint">7장</span>
-                <button type="button" class="btn primary mk" id="b-make">
-                  픽업카드 만들기
-                </button>
-              </div>
-              <div class="thumbs" id="thumbs"></div>
-            </div>
-            <div class="box" id="cardbox" hidden>
-              <div class="box-t">
-                픽업카드 <span class="pill" id="cb-ver"></span>
-              </div>
-              <div class="cb">
-                <img
-                  src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
-                  id="cb-img"
-                  alt="저장된 픽업카드"
-                />
-                <div class="cb-a">
-                  <button type="button" class="btn" id="cb-edit">수정</button>
-                  <button type="button" class="btn" id="cb-down">
-                    이미지 내려받기
-                  </button>
-                  <button type="button" class="btn" id="cb-copy">
-                    이미지 복사
-                  </button>
+            <div class="res">
+              <div class="res-h">
+                <span class="cnt">6 results</span>
+                <span class="tagd">배송 8</span>
+                <span class="tags">보관 1</span>
+                <span class="pill gray">예시 데이터</span>
+                <div class="r">
+                  <span class="bbtn">오늘 출력</span>
+                  <span class="bbtn o">일괄 출력</span>
+                  <span class="bbtn g">선택 출력</span>
                 </div>
               </div>
-            </div>
-            <div class="box">
-              <div class="box-t">배송 단계</div>
-              <div class="sgm">
-                <span class="pill">1 배송</span>
-                나인트리 프리미어 명동2 → 인천공항 T1
-                <span class="pill kakao">카카오T</span>
-                <span class="pill gray">배차완료</span>
-                <span class="pill gray" id="sg-card">픽업카드 없음</span>
-              </div>
+              <table class="tk">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>예약번호</th>
+                    <th>루트</th>
+                    <th>짐</th>
+                    <th>1단계</th>
+                    <th>2단계</th>
+                    <th>3단계</th>
+                    <th>출발</th>
+                    <th>도착</th>
+                    <th>고객</th>
+                    <th>라벨</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <div id="edit" hidden>
-          <div class="bk">
-            <div class="row1">
-              <button type="button" class="btn back" id="b-back">
-                ← 예약 상세
-              </button>
-              <span class="pill">D2D</span>
-              <strong>M7QK2R4821 픽업카드</strong>
-              <span class="pill gray">1 배송: 호텔 픽업</span>
-              <span class="pill kakao">카카오T</span>
-            </div>
-          </div>
-
-          <div class="cols">
-            <div>
-              <div class="panel">
-                <h2>
-                  사진
-                  <span class="hint"
-                    >카드에 넣을 사진 선택 / 대표 사진 1장 / 짐 특징 입력</span
-                  >
-                </h2>
-                <div class="warn" id="warn"></div>
-                <div class="ok" id="ok"></div>
-                <div class="tray" id="tray"></div>
+        <div class="dim" id="dim" hidden></div>
+        <div class="drawer" id="drw" hidden>
+          <div id="dview"></div>
+          <div id="edit" hidden>
+            <div class="dbody">
+              <div class="edh">
+                <button type="button" class="btn back" id="b-back">
+                  ← 예약 상세
+                </button>
+                <span class="svc" id="e-svc"></span>
+                <strong id="e-no"></strong>
+                <span class="pcb">픽업카드</span>
+                <span class="pill gray" id="e-seg"></span>
               </div>
+              <div class="cols">
+                <div>
+                  <div class="panel">
+                    <h2>
+                      사진
+                      <span class="hint"
+                        >카드에 넣을 사진 선택 / 대표 사진 1장 / 짐 특징
+                        입력</span
+                      >
+                    </h2>
+                    <div class="warn" id="warn"></div>
+                    <div class="ok" id="ok"></div>
+                    <div class="tray" id="tray"></div>
+                  </div>
 
-              <div class="panel">
-                <h2>
-                  기본 정보
-                  <span class="hint">예약에서 자동 입력, 수정 가능</span>
-                </h2>
-                <div class="grid2">
-                  <label class="fld"
-                    ><span>고객 영문명 (성은 첫 글자만)</span
-                    ><input type="text" class="inp" id="f-name" maxlength="24"
-                  /></label>
-                  <label class="fld"
-                    ><span>예약번호 끝 4자리</span
-                    ><input
-                      type="text"
-                      class="inp"
-                      id="f-no"
-                      maxlength="4"
-                      inputmode="numeric"
-                  /></label>
-                  <label class="fld"
-                    ><span>호텔명</span
-                    ><input type="text" class="inp" id="f-hotel" maxlength="40"
-                  /></label>
-                  <label class="fld"
-                    ><span>총 짐 수량</span
-                    ><input
-                      class="inp"
-                      id="f-qty"
-                      type="number"
-                      min="1"
-                      max="20"
-                  /></label>
-                  <label class="fld"
-                    ><span>픽업일</span
-                    ><input type="text" class="inp" id="f-date" maxlength="20"
-                  /></label>
+                  <div class="panel">
+                    <h2>
+                      기본 정보
+                      <span class="hint">예약에서 자동 입력, 수정 가능</span>
+                    </h2>
+                    <div class="grid2">
+                      <label class="fld"
+                        ><span>고객 영문명 (성은 첫 글자만)</span
+                        ><input
+                          type="text"
+                          class="inp"
+                          id="f-name"
+                          maxlength="24"
+                      /></label>
+                      <label class="fld"
+                        ><span>예약번호 끝 4자리</span
+                        ><input
+                          type="text"
+                          class="inp"
+                          id="f-no"
+                          maxlength="4"
+                          inputmode="numeric"
+                      /></label>
+                      <label class="fld"
+                        ><span>호텔명</span
+                        ><input
+                          type="text"
+                          class="inp"
+                          id="f-hotel"
+                          maxlength="40"
+                      /></label>
+                      <label class="fld"
+                        ><span>총 짐 수량</span
+                        ><input
+                          class="inp"
+                          id="f-qty"
+                          type="number"
+                          min="1"
+                          max="20"
+                      /></label>
+                      <label class="fld"
+                        ><span>픽업일</span
+                        ><input
+                          type="text"
+                          class="inp"
+                          id="f-date"
+                          maxlength="20"
+                      /></label>
+                    </div>
+                  </div>
+
+                  <div class="panel">
+                    <h2>
+                      픽업 메모
+                      <span class="hint">최대 3줄, 줄당 20자</span>
+                    </h2>
+                    <div id="memos"></div>
+                    <div class="chip-cap">구간 (수량 자동 입력)</div>
+                    <div class="chips" id="rchips"></div>
+                    <div class="chip-cap">보관 / 짐 특징</div>
+                    <div class="chips" id="chips"></div>
+                  </div>
                 </div>
-              </div>
 
-              <div class="panel">
-                <h2>
-                  픽업 메모
-                  <span class="hint">최대 3줄, 줄당 20자</span>
-                </h2>
-                <div id="memos"></div>
-                <div class="chip-cap">구간 (수량 자동 입력)</div>
-                <div class="chips" id="rchips"></div>
-                <div class="chip-cap">보관 / 짐 특징</div>
-                <div class="chips" id="chips"></div>
+                <aside class="preview">
+                  <canvas id="card" width="1080" height="1600"></canvas>
+                  <div class="acts">
+                    <button type="button" class="btn primary" id="b-save">
+                      저장
+                    </button>
+                    <button type="button" class="btn" id="b-down">
+                      이미지 내려받기
+                    </button>
+                    <button type="button" class="btn" id="b-copy">
+                      이미지 복사
+                    </button>
+                  </div>
+                  <div class="ver" id="ver">저장 전</div>
+                </aside>
               </div>
             </div>
-
-            <aside class="preview">
-              <canvas id="card" width="1080" height="1600"></canvas>
-              <div class="acts">
-                <button type="button" class="btn primary" id="b-save">
-                  저장
-                </button>
-                <button type="button" class="btn" id="b-down">
-                  이미지 내려받기
-                </button>
-                <button type="button" class="btn" id="b-copy">
-                  이미지 복사
-                </button>
-              </div>
-              <div class="ver" id="ver">저장 전</div>
-            </aside>
           </div>
         </div>
       </section>
@@ -1030,7 +1686,7 @@
                   <dd>
                     <div class="note">
                       <span id="k-note"></span><br />
-                      짐 사진 확인: <b>goodlugg.com/pc/4821-x7Kq</b>
+                      짐 사진 확인: <b id="k-link"></b>
                     </div>
                   </dd>
                 </dl>
@@ -1090,32 +1746,320 @@
         golf: { kind: "golf", color: "#1f4e79", size: 1.12 },
         box: { kind: "box", color: "#c69a62", size: 0.6 },
         pack: { kind: "pack", color: "#27365e", size: 0.58 },
+        navy: { kind: "case", color: "#24407a", size: 1.0 },
+        green: { kind: "case", color: "#2f7d5b", size: 0.74 },
+        pink: { kind: "case", color: "#e08aa6", size: 0.76 },
+        yellow: { kind: "case", color: "#e2b93b", size: 0.92 },
+        gray: { kind: "case", color: "#6d737c", size: 0.98 },
+        orange: { kind: "case", color: "#e0752d", size: 0.7 },
+        bpack: { kind: "pack", color: "#33363d", size: 0.56 },
+        white: { kind: "case", color: "#e6e8ec", size: 0.9 },
       };
-      var state = {
-        name: "EMMA W.",
-        no: "4821",
-        hotel: "Nine Tree Premier Hotel Myeongdong 2",
-        qty: 6,
-        date: "2026-12-08 (화)",
-        memos: ["프론트 데스크 보관", "골프백 포함", ""],
-        ver: 0,
-        photos: [
-          {
-            id: 1,
-            all: true,
-            bags: ["black", "red", "silver", "golf", "box", "pack"],
-            on: true,
-            label: "",
+      var PID = 0;
+      function ph(bags, label) {
+        PID += 1;
+        return {
+          id: PID,
+          all: bags.length > 1,
+          bags: bags,
+          on: true,
+          label: label || "",
+        };
+      }
+      function mk(name, no, hotel, qty, date, memos, photos) {
+        while (memos.length < 3) memos.push("");
+        return {
+          name: name,
+          no: no.slice(-4),
+          hotel: hotel,
+          qty: qty,
+          date: date,
+          memos: memos,
+          ver: 0,
+          img: "",
+          photos: photos,
+          rep: photos.length && photos[0].all ? photos[0].id : 0,
+        };
+      }
+      var D8 = "2026-12-08 (화)";
+      var BOOKINGS = [
+        {
+          svc: "D2D",
+          no: "M7QK2R4821",
+          route: ["서울", "인천"],
+          bagText: "위탁용 캐리어 3 / 기내용 1 / 기타 2",
+          booked: "2026-12-07 22:28",
+          steps: [
+            {
+              t: "d",
+              a: "나인트리 프리미어 명동2 (충무로2가)",
+              b: "인천공항 T1",
+              date: "12-08",
+              status: "배차완료",
+              codes: ["Q3RW8K", "FT2M9B"],
+            },
+          ],
+          dep: {
+            tag: "HOTEL",
+            name: "Nine Tree Premier Hotel Myeongdong 2",
+            short: "Nine Tree Premier Myeongdong 2",
+            time: "12-08 09:00",
+            full: "2026-12-08 09:00",
+            how: "프론트 데스크 보관",
           },
-          { id: 2, bags: ["black"], on: true, label: "검정 28인치" },
-          { id: 3, bags: ["silver"], on: true, label: "실버 기내용" },
-          { id: 4, bags: ["red"], on: true, label: "빨강, 리본 부착" },
-          { id: 5, bags: ["golf"], on: true, label: "골프백" },
-          { id: 6, bags: ["box"], on: true, label: "박스" },
-          { id: 7, bags: ["pack"], on: true, label: "남색 백팩" },
-        ],
-        rep: 1,
-      };
+          arr: {
+            tag: "공항",
+            name: "인천공항 T1",
+            short: "인천공항 T1",
+            time: "12-08 By 15:00",
+            full: "2026-12-08 By 15:00",
+          },
+          card: mk(
+            "EMMA W.",
+            "M7QK2R4821",
+            "Nine Tree Premier Hotel Myeongdong 2",
+            6,
+            D8,
+            ["프론트 데스크 보관", "골프백 포함"],
+            [
+              ph(["black", "red", "silver", "golf", "box", "pack"]),
+              ph(["black"], "검정 28인치"),
+              ph(["silver"], "실버 기내용"),
+              ph(["red"], "빨강, 리본 부착"),
+              ph(["golf"], "골프백"),
+              ph(["box"], "박스"),
+              ph(["pack"], "남색 백팩"),
+            ],
+          ),
+        },
+        {
+          svc: "KD",
+          no: "C4T9W2H603",
+          route: ["서울", "부산"],
+          bagText: "위탁용 캐리어 1 / 기내용 1",
+          booked: "2026-12-06 14:02",
+          steps: [
+            {
+              t: "d",
+              a: "미조 호텔 (충무로2가)",
+              b: "제로데이 서울경부",
+              date: "12-08",
+              status: "대기",
+            },
+            {
+              t: "d",
+              a: "제로데이 부산",
+              b: "유나비즈니스호텔 (부전동)",
+              date: "12-08",
+              status: "대기",
+            },
+          ],
+          dep: {
+            tag: "HOTEL",
+            name: "MIZO Hotel",
+            short: "MIZO",
+            time: "12-08 Before 10:00",
+            full: "2026-12-08 Before 10:00",
+            how: "프론트 데스크 보관",
+          },
+          arr: {
+            tag: "HOTEL",
+            name: "YUNA Hotel",
+            short: "YUNA Hotel",
+            time: "12-08 By 22:00",
+            full: "2026-12-08 By 22:00",
+          },
+          card: mk(
+            "MARCO L.",
+            "C4T9W2H603",
+            "MIZO Hotel",
+            2,
+            D8,
+            ["프론트 데스크 보관"],
+            [ph(["navy"], "남색 28인치"), ph(["green"], "초록 기내용")],
+          ),
+        },
+        {
+          svc: "KD",
+          no: "T8N3G5Y771",
+          route: ["서울", "부산"],
+          bagText: "위탁용 캐리어 3 / 기내용 2",
+          booked: "2026-12-05 09:41",
+          steps: [
+            {
+              t: "d",
+              a: "L7 MYEONGDONG by LOTTE (충무로2가)",
+              b: "제로데이 서울경부",
+              date: "12-08",
+              status: "대기",
+            },
+            {
+              t: "s",
+              a: "제로데이 부산",
+              date: "12-08 ~ 12-09",
+              status: "대기",
+            },
+            {
+              t: "d",
+              a: "제로데이 부산",
+              b: "롯데호텔 부산 (부전동)",
+              date: "12-09",
+              red: true,
+              status: "대기",
+            },
+          ],
+          dep: {
+            tag: "HOTEL",
+            name: "L7 MYEONGDONG by LOTTE",
+            short: "L7 명동",
+            time: "12-08 10:00이전",
+            full: "2026-12-08 10:00 이전",
+            how: "벨데스크 보관",
+          },
+          arr: {
+            tag: "HOTEL",
+            name: "롯데호텔 부산",
+            short: "롯데호텔 부산",
+            time: "12-09 15:00 이후",
+            full: "2026-12-09 15:00 이후",
+          },
+          card: mk(
+            "MAAYA K.",
+            "T8N3G5Y771",
+            "L7 MYEONGDONG by LOTTE",
+            5,
+            D8,
+            ["벨데스크 보관"],
+            [ph(["gray", "yellow", "white", "orange", "pink"])],
+          ),
+        },
+        {
+          svc: "KD",
+          no: "V2D6A8J094",
+          route: ["서울", "김포"],
+          bagText: "기내용 1 / 기타 1",
+          booked: "2026-12-07 08:15",
+          steps: [
+            {
+              t: "d",
+              a: "호텔안테룸서울 (신사동)",
+              b: "김포공항 국제선 터미널",
+              date: "12-08",
+              status: "대기",
+            },
+          ],
+          dep: {
+            tag: "HOTEL",
+            name: "Hotel Anteroom Seoul",
+            short: "Hotel Anteroom Seoul",
+            time: "12-08 Before 11:00",
+            full: "2026-12-08 Before 11:00",
+            how: "프론트 데스크 보관",
+          },
+          arr: {
+            tag: "공항",
+            name: "김포공항 국제선 터미널",
+            short: "김포공항 국제선",
+            time: "12-08 17:00-18:00",
+            full: "2026-12-08 17:00-18:00",
+          },
+          card: mk(
+            "YUKO S.",
+            "V2D6A8J094",
+            "Hotel Anteroom Seoul",
+            2,
+            D8,
+            ["프론트 데스크 보관"],
+            [
+              ph(["pink", "bpack"]),
+              ph(["pink"], "분홍 기내용"),
+              ph(["bpack"], "검정 백팩"),
+            ],
+          ),
+        },
+        {
+          svc: "KD",
+          no: "H5L9C3X218",
+          route: ["서울", "인천"],
+          bagText: "위탁용 캐리어 3 / 기내용 1",
+          booked: "2026-12-07 19:33",
+          steps: [
+            {
+              t: "d",
+              a: "도심공항 (삼성동)",
+              b: "인천공항 T2",
+              date: "12-08",
+              status: "대기",
+              limo: true,
+            },
+          ],
+          dep: {
+            tag: "보관소",
+            name: "도심공항터미널 굿럭 데스크",
+            short: "도심공항",
+            time: "12-08 11:00",
+            full: "2026-12-08 11:00",
+            how: "데스크 접수",
+          },
+          arr: {
+            tag: "공항",
+            name: "인천공항 T2",
+            short: "인천공항 T2",
+            time: "12-08 By 16:00",
+            full: "2026-12-08 By 16:00",
+          },
+          card: mk(
+            "LIAM C.",
+            "H5L9C3X218",
+            "도심공항터미널",
+            4,
+            D8,
+            ["도심공항 → 인천공항 T2 짐 4개"],
+            [
+              ph(["white"], "흰색 26인치"),
+              ph(["yellow"], "노랑 26인치"),
+              ph(["gray"], "회색 28인치"),
+              ph(["orange"], "주황 기내용"),
+            ],
+          ),
+        },
+        {
+          svc: "D2D",
+          no: "R9B4E7N356",
+          route: ["서울", "인천"],
+          bagText: "위탁용 캐리어 7",
+          booked: "2026-12-07 22:28",
+          steps: [
+            {
+              t: "d",
+              a: "후암동 숙소",
+              b: "파라다이스시티 (운서동)",
+              date: "12-08",
+              status: "배차완료",
+              codes: ["K8ZD4P", "WN6T2H"],
+            },
+          ],
+          dep: {
+            tag: "STAY",
+            name: "서울 용산구 후암동",
+            short: "후암동 숙소",
+            time: "12-08 09:00",
+            full: "2026-12-08 09:00",
+            how: "만나서 전달",
+            meet: true,
+          },
+          arr: {
+            tag: "HOTEL",
+            name: "Paradise City",
+            short: "Paradise City",
+            time: "12-08 By 22:00",
+            full: "2026-12-08 By 22:00",
+          },
+          card: mk("NOAH P.", "R9B4E7N356", "후암동 숙소", 7, D8, [], []),
+        },
+      ];
+      var state = BOOKINGS[0].card;
+      var checked = {};
       var PRESETS = [
         "프론트 데스크 보관",
         "컨시어지 보관",
@@ -1605,15 +2549,15 @@
         drawCard();
         buildDriver();
       }
-      [
+      var FIELDS = [
         ["f-name", "name"],
         ["f-no", "no"],
         ["f-hotel", "hotel"],
         ["f-qty", "qty"],
         ["f-date", "date"],
-      ].forEach(function (f) {
+      ];
+      FIELDS.forEach(function (f) {
         var el = $(f[0]);
-        el.value = state[f[1]];
         el.addEventListener("input", function () {
           state[f[1]] = el.value;
           if (f[1] === "qty") {
@@ -1629,6 +2573,11 @@
         });
       });
 
+      function loadFields() {
+        FIELDS.forEach(function (f) {
+          $(f[0]).value = state[f[1]];
+        });
+      }
       var toastT;
       function toast(t) {
         var el = $("toast");
@@ -1646,15 +2595,10 @@
       }
       $("b-save").addEventListener("click", function () {
         state.ver += 1;
+        state.img = $("card").toDataURL("image/png");
         $("ver").textContent = "저장됨 v" + state.ver + " / 예약에 연결";
-        $("cardbox").hidden = false;
-        $("cb-img").src = $("card").toDataURL("image/png");
-        $("cb-ver").textContent = "v" + state.ver;
-        $("sg-card").textContent = "픽업카드 v" + state.ver;
-        $("sg-card").className = "pill";
-        $("b-make").textContent = "픽업카드 수정";
-        buildRows();
         toast("카드 저장 완료 (v" + state.ver + ")");
+        buildRows();
       });
       $("b-down").addEventListener("click", function () {
         $("card").toBlob(function (b) {
@@ -1686,13 +2630,13 @@
       });
 
       /* ---------- 2차: 기사 화면 ---------- */
-      var checked = {};
       function buildDriver() {
         var memos = state.memos.filter(function (m) {
           return m.trim();
         });
         var memoText = memos.length ? memos.join(" / ") : "없음";
         $("k-hotel").textContent = state.hotel;
+        $("k-link").textContent = "goodlugg.com/pc/" + state.no + "-x7Kq";
         $("k-qty").textContent = "짐 " + state.qty + "개";
         $("k-note").textContent =
           state.name.toUpperCase() +
@@ -1720,7 +2664,7 @@
           state.photos.filter(function (p) {
             return p.on && p.id === state.rep;
           })[0] || state.photos[0];
-        drawPhoto($("d-hero").getContext("2d"), 0, 0, 800, 500, rep);
+        if (rep) drawPhoto($("d-hero").getContext("2d"), 0, 0, 800, 500, rep);
         $("d-memo").textContent = memoText;
         $("d-memo").style.display = memos.length ? "block" : "none";
         var grid = $("d-grid");
@@ -1783,121 +2727,322 @@
           document.querySelectorAll(".view").forEach(function (v) {
             v.classList.toggle("on", v.id === b.dataset.view);
           });
+          closeDrawer();
           window.scrollTo(0, 0);
         });
       });
 
-      /* ---------- 트래킹 목록과 예약 상세 ---------- */
-      var ROWS = [
-        [
-          "D2D",
-          "M7QK2R4821",
-          "서울 → 인천",
-          6,
-          "나인트리 프리미어 명동2 → 인천공항 T1",
-          "배차완료",
-          7,
-        ],
-        [
-          "KD",
-          "C4T9W2H6031",
-          "서울 → 부산",
-          2,
-          "미조 호텔 → 제로데이 서울경부",
-          "대기",
-          2,
-        ],
-        [
-          "KD",
-          "T8N3G5Y7715",
-          "서울 → 부산",
-          5,
-          "L7 명동 → 제로데이 서울경부",
-          "대기",
-          0,
-        ],
-        [
-          "KD",
-          "V2D6A8J0946",
-          "서울 → 김포",
-          2,
-          "호텔안테룸서울 → 김포공항 국제선",
-          "대기",
-          3,
-        ],
+      /* ---------- 트래킹 목록과 예약 상세 (실제 어드민 화면 구성) ---------- */
+      var cur = BOOKINGS[0];
+      var MENU = [
+        ["person-fill", "관리자"],
+        ["table", "Booking List"],
+        ["briefcase-fill", "Service Operations", 1],
+        ["truck", "국내 배송사 연동"],
+        ["chat-dots-fill", "Ask AI"],
+        ["people-fill", "Users"],
+        ["hand-thumbs-up-fill", "Partner"],
+        ["tag-fill", "Promotions"],
+        ["envelope-fill", "Hotel Email"],
+        ["chat-fill", "Alimtalk"],
+        ["card-list", "Notices"],
+        ["star-fill", "Reviews"],
+        ["display", "Main Page"],
+        ["gear-fill", "Settings"],
       ];
+      $("menu").innerHTML = MENU.map(function (m) {
+        return (
+          '<div class="mi' +
+          (m[2] ? " on" : "") +
+          '"><i class="bi bi-' +
+          m[0] +
+          '"></i>' +
+          m[1] +
+          '<i class="bi bi-chevron-down chev"></i></div>'
+        );
+      }).join("");
+      var TYPES = [
+        "All",
+        "공항",
+        "호텔",
+        "숙소",
+        "KTX 역",
+        "크루즈터미널",
+        "기타",
+      ];
+      function chipRow(label, arr, extra) {
+        return (
+          '<div class="frow"><span class="lbl">' +
+          label +
+          "</span>" +
+          arr
+            .map(function (t, i) {
+              return (
+                '<span class="fc' + (i ? "" : " on") + '">' + t + "</span>"
+              );
+            })
+            .join("") +
+          (extra ? '<span class="finp">' + extra + "</span>" : "") +
+          "</div>"
+        );
+      }
+      $("fpanel").innerHTML =
+        chipRow("트래킹 상태", [
+          "All",
+          "NONE",
+          "DROPPED_OFF",
+          "PICKED_UP",
+          "ARRIVED",
+        ]) +
+        chipRow("출발 타입", TYPES, "출발지 이름/주소") +
+        chipRow("도착 타입", TYPES, "도착지 이름/주소") +
+        chipRow("라벨 출력", ["All", "출력됨", "미출력"]);
+
+      function stepHtml(s) {
+        if (s.t === "s")
+          return (
+            '<div class="st s"><div class="st-t"><i class="bi bi-archive-fill"></i> 보관</div><div class="st-b">' +
+            s.a +
+            "<br />" +
+            s.date +
+            '</div><div class="st-f"><span class="w">' +
+            s.status +
+            "</span></div></div>"
+          );
+        return (
+          '<div class="st"><div class="st-t"><i class="bi bi-truck"></i> 배송</div><div class="st-b">' +
+          s.a +
+          "<br />→" +
+          s.b +
+          '<br /><span class="' +
+          (s.red ? "red" : "") +
+          '">' +
+          s.date +
+          "</span>" +
+          (s.codes
+            ? '<br /><span class="cd">주문 <b>' +
+              s.codes[0] +
+              '</b></span><br /><span class="cd">피커 <b>' +
+              s.codes[1] +
+              "</b></span>"
+            : "") +
+          '</div><div class="st-f"><span class="w">' +
+          s.status +
+          '</span><span class="kk' +
+          (s.limo ? " limo" : "") +
+          '">' +
+          (s.limo ? "리무진" : "카카오T") +
+          "</span></div></div>"
+        );
+      }
       function buildRows() {
         var box = $("rows");
         box.innerHTML = "";
-        ROWS.forEach(function (r, i) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "trow";
-          var card =
-            i === 0 && state.ver
-              ? '<span class="pill">픽업카드 v' + state.ver + "</span>"
-              : "";
-          b.innerHTML =
-            '<span class="pill' +
-            (r[0] === "KD" ? " gray" : "") +
+        BOOKINGS.forEach(function (b, i) {
+          var tr = document.createElement("tr");
+          tr.className = "brow" + (b === cur && !$("drw").hidden ? " cur" : "");
+          var steps = "";
+          for (var k = 0; k < 3; k++)
+            steps += b.steps[k]
+              ? '<td class="stc">' + stepHtml(b.steps[k]) + "</td>"
+              : '<td class="dash">—</td>';
+          tr.innerHTML =
+            '<td class="num">' +
+            (i + 1) +
+            '</td><td class="idc"><span class="svc' +
+            (b.svc === "D2D" ? " d2d" : "") +
             '">' +
-            r[0] +
-            "</span><strong>" +
-            r[1] +
-            '</strong><span class="rt">' +
-            r[2] +
-            " / " +
-            r[3] +
-            '개</span><span class="sg">' +
-            r[4] +
-            '</span><span class="pill kakao">카카오T</span><span class="pill gray">' +
-            r[5] +
-            '</span><span class="pill gray">사진 ' +
-            r[6] +
+            b.svc +
+            '</span><span class="bno">' +
+            b.no +
+            '</span><span class="none">NONE</span><span class="phc"><i class="bi bi-image"></i> ' +
+            b.card.photos.length +
             "</span>" +
-            card;
-          b.addEventListener("click", function () {
-            if (i) return toast("예시는 첫 번째 예약만 열림");
-            $("drw").hidden = false;
-            $("adm").classList.add("open");
-            window.scrollTo(0, 0);
+            (b.card.ver
+              ? '<br /><span class="pcb">픽업카드 v' + b.card.ver + "</span>"
+              : "") +
+            '</td><td class="rt">' +
+            b.route[0] +
+            "<br />→ " +
+            b.route[1] +
+            '</td><td class="bags">' +
+            b.card.qty +
+            "개</td>" +
+            steps +
+            '<td class="pl">' +
+            (b.dep.meet ? '<span class="meet">만나서 전달</span><br />' : "") +
+            b.dep.short +
+            "<br /><small>" +
+            b.dep.time +
+            '</small></td><td class="pl">' +
+            b.arr.short +
+            "<br /><small>" +
+            b.arr.time +
+            '</small></td><td class="pl">' +
+            b.card.name +
+            '</td><td class="lab"><span class="bbtn o">출력</span></td>';
+          tr.addEventListener("click", function () {
+            openBooking(b);
           });
-          box.appendChild(b);
+          box.appendChild(tr);
         });
+      }
+      function renderDrawer() {
+        var b = cur;
+        var c = b.card;
+        var n = c.photos.length;
+        var segs = b.steps
+          .map(function (s, i) {
+            var first = s.t === "d" && i === 0;
+            return (
+              '<div class="sgb' +
+              (s.t === "s" ? " s" : "") +
+              '"><div class="sgh"><span class="n">' +
+              (i + 1) +
+              "</span>" +
+              (s.t === "s"
+                ? '<span class="tags">보관</span>' + s.a
+                : '<span class="tagd">배송</span>' + s.a + " → " + s.b) +
+              '<span class="dt">' +
+              s.date +
+              '</span><span class="stt">' +
+              (s.status === "배차완료" ? "준비 완료" : "대기") +
+              "</span></div>" +
+              (s.t === "d"
+                ? '<div class="sgc"><div class="way"><i class="bi bi-truck"></i><strong>배송 방법</strong><span class="kk' +
+                  (s.limo ? " limo" : "") +
+                  '">' +
+                  (s.limo ? "리무진" : "카카오T") +
+                  "</span>" +
+                  s.status +
+                  (first
+                    ? c.ver
+                      ? '<span class="pcb">픽업카드 v' + c.ver + "</span>"
+                      : '<span class="none">픽업카드 없음</span>'
+                    : "") +
+                  "</div></div>"
+                : "") +
+              "</div>"
+            );
+          })
+          .join("");
+        $("dview").innerHTML =
+          '<div class="dh"><span class="svc' +
+          (b.svc === "D2D" ? " d2d" : "") +
+          '">' +
+          b.svc +
+          '</span><span class="bn">' +
+          b.no +
+          '</span><span class="lk">예약내역 <i class="bi bi-box-arrow-up-right"></i></span><span class="lk">고객 트래킹 <i class="bi bi-box-arrow-up-right"></i></span><button type="button" class="cl" id="drw-x" aria-label="닫기">×</button></div>' +
+          '<div class="dbody"><div class="sec"><div class="sec-t"><i class="bi bi-person-fill"></i>고객 정보</div>' +
+          '<div class="ci"><div><span>고객명</span>' +
+          c.name +
+          "</div><div><span>짐</span>" +
+          b.bagText +
+          "</div><div><span>연락처</span>(목업 미표시)</div><div><span>예약일</span>" +
+          b.booked +
+          "</div></div>" +
+          '<div class="two"><div class="inb"><div class="t"><i class="bi bi-geo-alt-fill"></i> 출발</div><span class="ptag">' +
+          b.dep.tag +
+          "</span>" +
+          b.dep.name +
+          '<div class="tm"><i class="bi bi-clock"></i> ' +
+          b.dep.full +
+          "</div><dl><dt>짐 맡기는 방법</dt><dd>" +
+          b.dep.how +
+          '</dd></dl></div><div class="inb"><div class="t"><i class="bi bi-flag"></i> 도착</div><span class="ptag">' +
+          b.arr.tag +
+          "</span>" +
+          b.arr.name +
+          '<div class="tm"><i class="bi bi-clock"></i> ' +
+          b.arr.full +
+          "</div></div></div>" +
+          '<div class="inb"><div class="sec-t"><i class="bi bi-image"></i>맡긴 짐 사진' +
+          (n ? ' <span class="hint">' + n + "장</span>" : "") +
+          '<button type="button" class="btn primary mk" id="b-make"' +
+          (n ? "" : " disabled") +
+          ">" +
+          (n ? (c.ver ? "픽업카드 수정" : "픽업카드 만들기") : "사진 없음") +
+          "</button></div>" +
+          (n
+            ? '<div class="thumbs" id="thumbs"></div>'
+            : '<div class="nophoto">없음</div>') +
+          (c.ver
+            ? '<div class="pcbox"><div class="sec-t">픽업카드 <span class="pcb">v' +
+              c.ver +
+              '</span></div><div class="cb"><img id="cb-img" src="' +
+              c.img +
+              '" alt="저장된 픽업카드" /><div class="cb-a"><button type="button" class="btn" id="cb-edit">수정</button><button type="button" class="btn" id="cb-down">이미지 내려받기</button><button type="button" class="btn" id="cb-copy">이미지 복사</button></div></div></div>'
+            : "") +
+          "</div></div>" +
+          '<div class="sec-t"><i class="bi bi-list-ol"></i>배송 단계</div><div class="seg-add">+ 세그먼트 추가</div>' +
+          segs +
+          "</div>";
+        c.photos.forEach(function (p) {
+          var cv = document.createElement("canvas");
+          cv.width = 200;
+          cv.height = 200;
+          $("thumbs").appendChild(cv);
+          drawPhoto(cv.getContext("2d"), 0, 0, 200, 200, p);
+        });
+        $("drw-x").addEventListener("click", closeDrawer);
+        $("b-make").addEventListener("click", function () {
+          show(true);
+        });
+        if (c.ver) {
+          $("cb-edit").addEventListener("click", function () {
+            show(true);
+          });
+          $("cb-down").addEventListener("click", function () {
+            $("b-down").click();
+          });
+          $("cb-copy").addEventListener("click", function () {
+            $("b-copy").click();
+          });
+        }
+      }
+      function openBooking(b) {
+        cur = b;
+        state = b.card;
+        checked = {};
+        loadFields();
+        buildTray();
+        buildMemos();
+        sync();
+        $("drw").hidden = false;
+        $("dim").hidden = false;
+        $("drw").style.top = document.querySelector(".top").offsetHeight + "px";
+        show(false);
+        buildRows();
+      }
+      function closeDrawer() {
+        $("drw").hidden = true;
+        $("dim").hidden = true;
+        buildRows();
       }
       function show(edit) {
         $("edit").hidden = !edit;
-        $("adm").hidden = edit;
-        window.scrollTo(0, 0);
-        if (edit) drawCard();
+        $("dview").hidden = edit;
+        $("drw").classList.toggle("wide", edit);
+        $("drw").scrollTop = 0;
+        if (edit) {
+          $("e-svc").textContent = cur.svc;
+          $("e-svc").className = "svc" + (cur.svc === "D2D" ? " d2d" : "");
+          $("e-no").textContent = cur.no;
+          $("e-seg").textContent =
+            "1 배송: " + cur.steps[0].a + " → " + cur.steps[0].b;
+          $("ver").textContent = state.ver
+            ? "저장됨 v" + state.ver + " / 예약에 연결"
+            : "저장 전";
+          drawCard();
+        } else renderDrawer();
       }
-      $("drw-x").addEventListener("click", function () {
-        $("drw").hidden = true;
-        $("adm").classList.remove("open");
-      });
-      $("b-make").addEventListener("click", function () {
-        show(true);
-      });
-      $("cb-edit").addEventListener("click", function () {
-        show(true);
-      });
+      $("dim").addEventListener("click", closeDrawer);
       $("b-back").addEventListener("click", function () {
         show(false);
       });
-      $("cb-down").addEventListener("click", function () {
-        $("b-down").click();
-      });
-      $("cb-copy").addEventListener("click", function () {
-        $("b-copy").click();
-      });
-      state.photos.forEach(function (p) {
-        var c = document.createElement("canvas");
-        c.width = 200;
-        c.height = 200;
-        $("thumbs").appendChild(c);
-        drawPhoto(c.getContext("2d"), 0, 0, 200, 200, p);
-      });
       buildRows();
+      loadFields();
 
       buildTray();
       buildMemos();
