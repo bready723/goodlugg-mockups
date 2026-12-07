@@ -2271,6 +2271,22 @@
           size -= 2;
         } while (c.measureText(text).width > maxW && size > 20);
       }
+      function drawMosaic(c, x, y, w, h, list) {
+        var n = list.length;
+        var mc = n <= 3 ? n : n === 4 ? 2 : 3;
+        var mr = Math.ceil(n / mc);
+        var g = 6;
+        var ch = (h - g * (mr - 1)) / mr;
+        c.fillStyle = "#fff";
+        c.fillRect(x, y, w, h);
+        for (var r = 0; r < mr; r++) {
+          var row = list.slice(r * mc, r * mc + mc);
+          var cw = (w - g * (row.length - 1)) / row.length;
+          row.forEach(function (p, i) {
+            drawPhoto(c, x + i * (cw + g), y + r * (ch + g), cw, ch, p);
+          });
+        }
+      }
       function gridCols(n) {
         return n <= 1 ? 1 : n <= 4 ? 2 : 3;
       }
@@ -2288,16 +2304,18 @@
           return m.trim();
         });
         var bandH = 224;
-        var heroH = rep ? 640 : 0;
+        var mosaic = !rep && singles.length > 1;
+        var hero = rep || mosaic;
+        var heroH = hero ? 640 : 0;
         var memoH = memos.length ? 34 + memos.length * 58 : 0;
-        var cols = rep ? 3 : gridCols(singles.length);
+        var cols = hero ? 3 : gridCols(singles.length);
         var cellW = (W - P * 2 - 20 * (cols - 1)) / cols;
         var cellH = cellW + 66;
         var rows = Math.ceil(singles.length / cols);
         var H =
           bandH +
           30 +
-          (rep ? heroH + 30 : memoH ? memoH + 30 : 0) +
+          (hero ? heroH + 30 + (mosaic ? memoH : 0) : memoH ? memoH + 30 : 0) +
           rows * (cellH + 20) +
           (rows ? 10 : 0) +
           96;
@@ -2342,11 +2360,14 @@
             c.fillText(m, px + 30, py + 62 + i * 58);
           });
         }
-        if (rep) {
-          drawPhoto(c, P, y, W - P * 2, heroH, rep);
-          var tag = rep.all
-            ? "전체 사진 " + rep.bags.length + "개"
-            : "대표 사진";
+        if (hero) {
+          if (rep) drawPhoto(c, P, y, W - P * 2, heroH, rep);
+          else drawMosaic(c, P, y, W - P * 2, heroH, singles);
+          var tag = mosaic
+            ? "전체 " + singles.length + "개"
+            : rep.all
+              ? "전체 사진 " + rep.bags.length + "개"
+              : "대표 사진";
           c.font = "700 32px " + FONT;
           var tw = c.measureText(tag).width + 44;
           c.fillStyle = "rgba(20,35,63,0.86)";
@@ -2354,8 +2375,9 @@
           c.fill();
           c.fillStyle = "#fff";
           c.fillText(tag, P + 42, y + 61);
-          if (memoH) memoPanel(P, y + heroH - memoH, W - P * 2);
-          y += heroH + 30;
+          if (memoH)
+            memoPanel(P, mosaic ? y + heroH : y + heroH - memoH, W - P * 2);
+          y += heroH + 30 + (mosaic ? memoH : 0);
         } else if (memoH) {
           memoPanel(P, y, W - P * 2);
           y += memoH + 30;
@@ -2667,16 +2689,19 @@
         var rep = state.photos.filter(function (p) {
           return p.on && p.id === state.rep;
         })[0];
-        if (rep) drawPhoto($("d-hero").getContext("2d"), 0, 0, 800, 500, rep);
-        $("d-hero").style.display = rep ? "block" : "none";
+        var dsing = state.photos.filter(function (p) {
+          return p.on && p.id !== state.rep;
+        });
+        var dmos = !rep && dsing.length > 1;
+        var hc = $("d-hero").getContext("2d");
+        if (rep) drawPhoto(hc, 0, 0, 800, 500, rep);
+        else if (dmos) drawMosaic(hc, 0, 0, 800, 500, dsing);
+        $("d-hero").style.display = rep || dmos ? "block" : "none";
         $("d-memo").textContent = memoText;
         $("d-memo").style.display = memos.length ? "block" : "none";
         $("d-memo").style.position = rep ? "absolute" : "static";
-        var dn = state.photos.filter(function (p) {
-          return p.on && p.id !== state.rep;
-        }).length;
         $("d-grid").style.gridTemplateColumns =
-          "repeat(" + (rep ? 3 : gridCols(dn)) + ", 1fr)";
+          "repeat(" + (rep || dmos ? 3 : gridCols(dsing.length)) + ", 1fr)";
         var grid = $("d-grid");
         grid.innerHTML = "";
         state.photos
