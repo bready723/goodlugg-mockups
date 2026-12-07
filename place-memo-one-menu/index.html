@@ -107,7 +107,7 @@ li{margin-bottom:4px}
  <div class="menu dalm">
   <h3>장소 메모 <span class="tag dal">달파 장소 관리 메뉴</span></h3>
   <div class="sub">달파가 알파3에 만든 메뉴. 운영에는 아직 없음</div>
-  <ul><li>내부 메모</li><li>카카오T 전달 문구</li><li>다음 예약에 자동 적용</li></ul>
+  <ul><li>내부 메모</li><li>카카오T 전달 문구</li><li>다음 예약에 자동 적용</li><li>기존 장소 연결</li></ul>
  </div>
 </div>
 <div class="legend">
@@ -116,7 +116,7 @@ li{margin-bottom:4px}
  <span><span class="tag chg">새 개발</span>추가로 만들어야 하는 것</span>
 </div>
 <ul>
- <li>두 메뉴는 합치지 않고 버튼으로 연결. 같은 장소는 주소와 좌표로 찾음</li>
+ <li>두 메뉴는 합치지 않고 버튼으로 연결. 짝짓기는 달파의 "기존 장소 연결" 기능 활용</li>
  <li>이름과 주소는 [KD] Locations 에서, 메모는 장소 메모에서 한 번씩만 입력</li>
 </ul>
 </section>
@@ -190,7 +190,8 @@ li{margin-bottom:4px}
   </div>
   <div class="notice">
    <strong>장소 정보는 [KD] Locations 에서 관리합니다</strong> <span class="tag chg">새 개발</span>
-   <div style="font-size:13px;margin-top:4px">경희궁의아침 4단지 / 서울 / 상세주소: 1층 로비 앞</div>
+   <div style="font-size:13px;margin-top:4px">기존 장소 연결 1개 <span class="tag dal">달파 개발</span></div>
+   <div style="font-size:13px;margin-top:4px">[KD] Locations: 경희궁의아침 4단지 / 서울 / 상세주소: 1층 로비 앞</div>
    <button type="button" class="btn fill go" data-go="kd">장소 정보 수정</button>
   </div>
   <div style="font-size:12.5px;color:#777;margin-bottom:6px">메뉴 이름 "[KD/D2D] 장소 메모"는 제안. 달파 버전의 이름은 "[국내짐배송] 장소 관리(Dalpha)"</div>
@@ -208,7 +209,8 @@ li{margin-bottom:4px}
  <tr><td>기존 안내 이전</td><td>[KD] Locations 의 내부 메모와 전달사항을 장소 메모로 한 번 옮김</td><td class="c">내부 메모 20곳, 전달사항 0곳</td></tr>
  <tr><td>입력 칸 막기</td><td>[KD] Locations 의 전달사항 2칸, 내부 메모 1칸을 안내 상자로 대체</td><td class="c">화면 1개</td></tr>
  <tr><td>기사 문구 연결 끊기</td><td>[KD] Locations 전달사항이 카카오T 문구에 붙는 부분 제거</td><td class="c">KD, D2D 주문</td></tr>
- <tr><td>두 메뉴 연결</td><td>양쪽 화면에 서로 여는 버튼. 주소와 좌표로 같은 장소 찾기</td><td class="c">화면 2개</td></tr>
+ <tr><td>두 메뉴 연결</td><td>달파의 "기존 장소 연결"에 저장된 짝을 따라 양쪽 화면에 서로 여는 버튼 추가</td><td class="c">화면 2개</td></tr>
+ <tr><td>자동 짝짓기 (선택)</td><td>예약으로 새 장소가 생길 때 [KD] Locations 와 자동 연결. 지금은 직원이 직접 선택</td><td class="c">신규 장소</td></tr>
  <tr><td>그대로 두는 것</td><td>장소 목록, 출발지/도착지 상세주소</td><td class="c">장소 1,569곳, 상세주소 픽업 58곳, 도착 56곳</td></tr>
 </table>
 </div>
