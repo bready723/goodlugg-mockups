@@ -2271,6 +2271,9 @@
           size -= 2;
         } while (c.measureText(text).width > maxW && size > 20);
       }
+      function gridCols(n) {
+        return n <= 1 ? 1 : n <= 4 ? 2 : 3;
+      }
       function drawCard() {
         var cv = $("card");
         var W = 1080;
@@ -2287,9 +2290,10 @@
         var bandH = 224;
         var heroH = rep ? 640 : 0;
         var memoH = memos.length ? 34 + memos.length * 58 : 0;
-        var cellW = (W - P * 2 - 40) / 3;
+        var cols = rep ? 3 : gridCols(singles.length);
+        var cellW = (W - P * 2 - 20 * (cols - 1)) / cols;
         var cellH = cellW + 66;
-        var rows = Math.ceil(singles.length / 3);
+        var rows = Math.ceil(singles.length / cols);
         var H =
           bandH +
           30 +
@@ -2359,8 +2363,8 @@
 
         /* 개별 사진 그리드 */
         singles.forEach(function (p, i) {
-          var gx = P + (i % 3) * (cellW + 20);
-          var gy = y + Math.floor(i / 3) * (cellH + 20);
+          var gx = P + (i % cols) * (cellW + 20);
+          var gy = y + Math.floor(i / cols) * (cellH + 20);
           drawPhoto(c, gx, gy, cellW, cellW, p);
           c.fillStyle = "#f1f3f5";
           c.fillRect(gx, gy + cellW, cellW, 66);
@@ -2660,13 +2664,19 @@
         $("d-name").textContent = state.name.toUpperCase();
         $("d-hotel").textContent = state.hotel;
         $("d-cnt").textContent = "총 " + state.qty + "개";
-        var rep =
-          state.photos.filter(function (p) {
-            return p.on && p.id === state.rep;
-          })[0] || state.photos[0];
+        var rep = state.photos.filter(function (p) {
+          return p.on && p.id === state.rep;
+        })[0];
         if (rep) drawPhoto($("d-hero").getContext("2d"), 0, 0, 800, 500, rep);
+        $("d-hero").style.display = rep ? "block" : "none";
         $("d-memo").textContent = memoText;
         $("d-memo").style.display = memos.length ? "block" : "none";
+        $("d-memo").style.position = rep ? "absolute" : "static";
+        var dn = state.photos.filter(function (p) {
+          return p.on && p.id !== state.rep;
+        }).length;
+        $("d-grid").style.gridTemplateColumns =
+          "repeat(" + (rep ? 3 : gridCols(dn)) + ", 1fr)";
         var grid = $("d-grid");
         grid.innerHTML = "";
         state.photos
@@ -2679,14 +2689,14 @@
             b.className = "dcell" + (checked[p.id] ? " on" : "");
             b.setAttribute("aria-pressed", checked[p.id] ? "true" : "false");
             b.innerHTML =
-              '<canvas width="240" height="240"></canvas><span class="ck">✓</span><span class="lb"></span>';
+              '<canvas width="480" height="480"></canvas><span class="ck">✓</span><span class="lb"></span>';
             b.querySelector(".lb").textContent = p.label || "짐";
             drawPhoto(
               b.querySelector("canvas").getContext("2d"),
               0,
               0,
-              240,
-              240,
+              480,
+              480,
               p,
             );
             b.addEventListener("click", function () {
