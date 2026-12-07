@@ -296,6 +296,21 @@
         font-size: 12.5px;
         cursor: pointer;
       }
+      .chip.route {
+        border-color: var(--navy);
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .chip.route.on {
+        background: var(--navy);
+        color: #fff;
+      }
+      .chip-cap {
+        font-size: 12px;
+        color: #495057;
+        font-weight: 600;
+        margin-top: 12px;
+      }
       .warn {
         display: none;
         background: var(--amber-bg);
@@ -660,7 +675,13 @@
     <header class="top">
       <h1>픽업카드</h1>
       <div class="seg" role="tablist" aria-label="화면 선택">
-        <button type="button" class="on" data-view="v1" role="tab" aria-selected="true">
+        <button
+          type="button"
+          class="on"
+          data-view="v1"
+          role="tab"
+          aria-selected="true"
+        >
           1차: 어드민 편집
         </button>
         <button type="button" data-view="v2" role="tab" aria-selected="false">
@@ -693,7 +714,9 @@
             <div class="panel">
               <h2>
                 사진
-                <span class="hint">카드에 넣을 사진 선택 / 대표 사진 1장 / 짐 특징 입력</span>
+                <span class="hint"
+                  >카드에 넣을 사진 선택 / 대표 사진 1장 / 짐 특징 입력</span
+                >
               </h2>
               <div class="warn" id="warn"></div>
               <div class="ok" id="ok"></div>
@@ -712,17 +735,24 @@
                 /></label>
                 <label class="fld"
                   ><span>예약번호 끝 4자리</span
-                  ><input type="text" class="inp" id="f-no" maxlength="4" inputmode="numeric"
+                  ><input
+                    type="text"
+                    class="inp"
+                    id="f-no"
+                    maxlength="4"
+                    inputmode="numeric"
                 /></label>
                 <label class="fld"
-                  ><span>호텔명</span><input type="text" class="inp" id="f-hotel" maxlength="40"
+                  ><span>호텔명</span
+                  ><input type="text" class="inp" id="f-hotel" maxlength="40"
                 /></label>
                 <label class="fld"
                   ><span>총 짐 수량</span
                   ><input class="inp" id="f-qty" type="number" min="1" max="20"
                 /></label>
                 <label class="fld"
-                  ><span>픽업일</span><input type="text" class="inp" id="f-date" maxlength="20"
+                  ><span>픽업일</span
+                  ><input type="text" class="inp" id="f-date" maxlength="20"
                 /></label>
               </div>
             </div>
@@ -733,6 +763,9 @@
                 <span class="hint">최대 3줄, 줄당 20자</span>
               </h2>
               <div id="memos"></div>
+              <div class="chip-cap">구간 (수량 자동 입력)</div>
+              <div class="chips" id="rchips"></div>
+              <div class="chip-cap">보관 / 짐 특징</div>
               <div class="chips" id="chips"></div>
             </div>
           </div>
@@ -740,8 +773,12 @@
           <aside class="preview">
             <canvas id="card" width="1080" height="1600"></canvas>
             <div class="acts">
-              <button type="button" class="btn primary" id="b-save">저장</button>
-              <button type="button" class="btn" id="b-down">이미지 내려받기</button>
+              <button type="button" class="btn primary" id="b-save">
+                저장
+              </button>
+              <button type="button" class="btn" id="b-down">
+                이미지 내려받기
+              </button>
               <button type="button" class="btn" id="b-copy">이미지 복사</button>
             </div>
             <div class="ver" id="ver">저장 전</div>
@@ -804,7 +841,9 @@
               </div>
               <div class="dgrid" id="d-grid"></div>
               <div class="done">
-                <button type="button" class="btn primary" id="d-done" disabled>픽업 완료</button>
+                <button type="button" class="btn primary" id="d-done" disabled>
+                  픽업 완료
+                </button>
                 <div class="msg" id="d-msg"></div>
               </div>
             </div>
@@ -834,7 +873,13 @@
         memos: ["프론트 데스크 보관", "골프백 포함", ""],
         ver: 0,
         photos: [
-          { id: 1, all: true, bags: ["black", "red", "silver", "golf", "box", "pack"], on: true, label: "" },
+          {
+            id: 1,
+            all: true,
+            bags: ["black", "red", "silver", "golf", "box", "pack"],
+            on: true,
+            label: "",
+          },
           { id: 2, bags: ["black"], on: true, label: "검정 28인치" },
           { id: 3, bags: ["silver"], on: true, label: "실버 기내용" },
           { id: 4, bags: ["red"], on: true, label: "빨강, 리본 부착" },
@@ -855,6 +900,17 @@
         "빨간 리본 부착",
         "태그 확인 후 수거",
       ];
+      var ROUTES = [
+        "인천공항 T1 → 도심공항",
+        "인천공항 T2 → 도심공항",
+        "도심공항 → 인천공항 T1",
+        "도심공항 → 인천공항 T2",
+      ];
+      var ROUTE_RE =
+        /^(인천공항 T[12] → 도심공항|도심공항 → 인천공항 T[12]) 짐 \d*개$/;
+      function routeLine(r) {
+        return r + " 짐 " + state.qty + "개";
+      }
       var NAVY = "#14233f";
       var YEL = "#ffd400";
       var FONT = 'Pretendard, -apple-system, "Noto Sans KR", sans-serif';
@@ -942,7 +998,14 @@
             c.lineTo(cx + w * o * 1.3, gt - h * (0.1 + i * 0.03));
             c.stroke();
             c.fillStyle = i === 1 ? "#e9ecef" : "#3a3f47";
-            rr(c, cx + w * o * 1.3 - w * 0.16, gt - h * (0.16 + i * 0.03), w * 0.32, h * 0.07, 4);
+            rr(
+              c,
+              cx + w * o * 1.3 - w * 0.16,
+              gt - h * (0.16 + i * 0.03),
+              w * 0.32,
+              h * 0.07,
+              4,
+            );
             c.fill();
           });
           c.fillStyle = b.color;
@@ -1019,7 +1082,13 @@
         p.bags.forEach(function (k, i) {
           var cx = x + (w * (i + 0.5)) / n;
           var b = BAGS[k];
-          drawBag(c, cx, base - (n > 1 && i % 2 ? h * 0.05 : 0), n > 3 ? Math.min(H, (w / n) * 1.5) : H, b);
+          drawBag(
+            c,
+            cx,
+            base - (n > 1 && i % 2 ? h * 0.05 : 0),
+            n > 3 ? Math.min(H, (w / n) * 1.5) : H,
+            b,
+          );
         });
         c.restore();
       }
@@ -1100,7 +1169,9 @@
         }
         if (rep) {
           drawPhoto(c, P, y, W - P * 2, heroH, rep);
-          var tag = rep.all ? "전체 사진 " + rep.bags.length + "개" : "대표 사진";
+          var tag = rep.all
+            ? "전체 사진 " + rep.bags.length + "개"
+            : "대표 사진";
           c.font = "700 32px " + FONT;
           var tw = c.measureText(tag).width + 44;
           c.fillStyle = "rgba(20,35,63,0.86)";
@@ -1168,7 +1239,14 @@
             '<input type="text" class="inp c-lb" maxlength="14" placeholder="짐 특징" aria-label="짐 특징" />' +
             "</div>";
           tray.appendChild(d);
-          drawPhoto(d.querySelector("canvas").getContext("2d"), 0, 0, 320, 320, p);
+          drawPhoto(
+            d.querySelector("canvas").getContext("2d"),
+            0,
+            0,
+            320,
+            320,
+            p,
+          );
           var on = d.querySelector(".c-on");
           var rep = d.querySelector(".c-rep");
           var lb = d.querySelector(".c-lb");
@@ -1222,13 +1300,41 @@
         });
         var chips = $("chips");
         chips.innerHTML = "";
+        var rchips = $("rchips");
+        rchips.innerHTML = "";
+        ROUTES.forEach(function (r) {
+          var b = document.createElement("button");
+          b.type = "button";
+          var cur = state.memos.indexOf(routeLine(r)) > -1;
+          b.className = "chip route" + (cur ? " on" : "");
+          b.textContent = r + " 짐 { }개";
+          b.addEventListener("click", function () {
+            var k = state.memos.findIndex(function (m) {
+              return ROUTE_RE.test(m);
+            });
+            if (cur) {
+              state.memos.splice(k, 1);
+              state.memos.push("");
+            } else if (k > -1) {
+              state.memos[k] = routeLine(r);
+            } else {
+              if (state.memos[2].trim()) return toast("메모는 3줄까지");
+              state.memos.pop();
+              state.memos.unshift(routeLine(r));
+            }
+            buildMemos();
+            sync();
+          });
+          rchips.appendChild(b);
+        });
         PRESETS.forEach(function (t) {
           var b = document.createElement("button");
           b.type = "button";
           b.className = "chip";
           b.textContent = "+ " + t;
           b.addEventListener("click", function () {
-            if (state.memos.indexOf(t) > -1) return toast("이미 들어 있는 메모");
+            if (state.memos.indexOf(t) > -1)
+              return toast("이미 들어 있는 메모");
             var k = state.memos.findIndex(function (m) {
               return !m.trim();
             });
@@ -1261,8 +1367,14 @@
         var bad = singles !== Number(state.qty);
         w.classList.toggle("on", bad);
         ok.classList.toggle("on", !bad);
-        w.textContent = "개별 사진 " + singles + "장, 총 수량 " + state.qty + "개: 수량 확인 필요 (카드에는 표시 안 됨)";
-        ok.textContent = "개별 사진 " + singles + "장 = 총 수량 " + state.qty + "개";
+        w.textContent =
+          "개별 사진 " +
+          singles +
+          "장, 총 수량 " +
+          state.qty +
+          "개: 수량 확인 필요 (카드에는 표시 안 됨)";
+        ok.textContent =
+          "개별 사진 " + singles + "장 = 총 수량 " + state.qty + "개";
         drawCard();
         buildDriver();
       }
@@ -1277,6 +1389,15 @@
         el.value = state[f[1]];
         el.addEventListener("input", function () {
           state[f[1]] = el.value;
+          if (f[1] === "qty") {
+            var had = false;
+            state.memos = state.memos.map(function (m) {
+              if (!ROUTE_RE.test(m)) return m;
+              had = true;
+              return m.replace(/짐 \d*개$/, "짐 " + state.qty + "개");
+            });
+            if (had) buildMemos();
+          }
           sync(true);
         });
       });
@@ -1292,7 +1413,9 @@
         }, 2200);
       }
       function fileName() {
-        return "PickupCard_" + state.no + "_v" + Math.max(1, state.ver) + ".png";
+        return (
+          "PickupCard_" + state.no + "_v" + Math.max(1, state.ver) + ".png"
+        );
       }
       $("b-save").addEventListener("click", function () {
         state.ver += 1;
@@ -1337,7 +1460,12 @@
         var memoText = memos.length ? memos.join(" / ") : "없음";
         $("k-hotel").textContent = state.hotel;
         $("k-qty").textContent = "짐 " + state.qty + "개";
-        $("k-note").textContent = state.name.toUpperCase() + " 고객 짐 " + state.qty + "개. " + memoText;
+        $("k-note").textContent =
+          state.name.toUpperCase() +
+          " 고객 짐 " +
+          state.qty +
+          "개. " +
+          memoText;
         $("t-body").innerHTML = "";
         [
           "고객: " + state.name.toUpperCase(),
@@ -1372,9 +1500,17 @@
             b.type = "button";
             b.className = "dcell" + (checked[p.id] ? " on" : "");
             b.setAttribute("aria-pressed", checked[p.id] ? "true" : "false");
-            b.innerHTML = '<canvas width="240" height="240"></canvas><span class="ck">✓</span><span class="lb"></span>';
+            b.innerHTML =
+              '<canvas width="240" height="240"></canvas><span class="ck">✓</span><span class="lb"></span>';
             b.querySelector(".lb").textContent = p.label || "짐";
-            drawPhoto(b.querySelector("canvas").getContext("2d"), 0, 0, 240, 240, p);
+            drawPhoto(
+              b.querySelector("canvas").getContext("2d"),
+              0,
+              0,
+              240,
+              240,
+              p,
+            );
             b.addEventListener("click", function () {
               checked[p.id] = !checked[p.id];
               $("d-msg").classList.remove("on");
@@ -1387,14 +1523,19 @@
           return p.on && p.id !== state.rep && checked[p.id];
         }).length;
         $("d-prog").textContent = "확인 " + n + " / " + total;
-        $("d-bar").style.width = (total ? Math.min(100, (n / total) * 100) : 0) + "%";
+        $("d-bar").style.width =
+          (total ? Math.min(100, (n / total) * 100) : 0) + "%";
         $("d-done").disabled = !(total && n >= total);
       }
       $("d-done").addEventListener("click", function () {
         var d = new Date();
-        var t = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+        var t =
+          ("0" + d.getHours()).slice(-2) +
+          ":" +
+          ("0" + d.getMinutes()).slice(-2);
         var m = $("d-msg");
-        m.textContent = "픽업 완료 " + t + " / " + state.qty + "개: 어드민에 기록";
+        m.textContent =
+          "픽업 완료 " + t + " / " + state.qty + "개: 어드민에 기록";
         m.classList.add("on");
       });
 
@@ -1416,11 +1557,14 @@
       buildMemos();
       sync();
       if (document.fonts && document.fonts.ready) {
-        document.fonts.load("800 40px Pretendard").then(function () {
-          return document.fonts.ready;
-        }).then(function () {
-          drawCard();
-        });
+        document.fonts
+          .load("800 40px Pretendard")
+          .then(function () {
+            return document.fonts.ready;
+          })
+          .then(function () {
+            drawCard();
+          });
       }
     </script>
   </body>
