@@ -2321,8 +2321,15 @@
           size -= 2;
         } while (c.measureText(text).width > maxW && size > 20);
       }
+      function splitRows(n) {
+        var r = Math.ceil(n / 3);
+        var out = [];
+        for (var i = 0; i < r; i++)
+          out.push(Math.floor(n / r) + (i < n % r ? 1 : 0));
+        return out;
+      }
       function mosaicRows(n) {
-        return Math.ceil(n / (n <= 3 ? n || 1 : n === 4 ? 2 : 3));
+        return Math.ceil(n / 3);
       }
       function numOf(p) {
         var all = state.photos.filter(function (q) {
@@ -2332,14 +2339,16 @@
       }
       function drawMosaic(c, x, y, w, h, list, s) {
         var n = list.length;
-        var mc = n <= 3 ? n : n === 4 ? 2 : 3;
-        var mr = Math.ceil(n / mc);
+        var split = splitRows(n);
+        var mr = split.length;
         var g = 6;
         var ch = (h - g * (mr - 1)) / mr;
         c.fillStyle = "#fff";
         c.fillRect(x, y, w, h);
+        var at = 0;
         for (var r = 0; r < mr; r++) {
-          var row = list.slice(r * mc, r * mc + mc);
+          var row = list.slice(at, at + split[r]);
+          at += split[r];
           var cw = (w - g * (row.length - 1)) / row.length;
           row.forEach(function (p, i) {
             var tx = x + i * (cw + g);
@@ -2409,10 +2418,17 @@
         var hero = reps.length > 0;
         var heroH = hero ? Math.max(640, mosaicRows(reps.length) * 480) : 0;
         var memoH = memos.length ? 34 + memos.length * 58 : 0;
-        var cols = hero ? 3 : gridCols(singles.length);
-        var cellW = (W - P * 2 - 20 * (cols - 1)) / cols;
-        var cellH = cellW + 66;
-        var rows = Math.ceil(singles.length / cols);
+        var gsplit = splitRows(singles.length);
+        var gmax = gsplit[0] || 1;
+        var photoH = gmax === 3 ? (W - P * 2 - 40) / 3 : gmax === 2 ? 420 : 560;
+        var cellH = photoH + 66;
+        var rows = gsplit.length;
+        var cellAt = [];
+        gsplit.forEach(function (cnt, r) {
+          var cw = (W - P * 2 - 20 * (cnt - 1)) / cnt;
+          for (var k = 0; k < cnt; k++)
+            cellAt.push([P + k * (cw + 20), r * (cellH + 20), cw]);
+        });
         var H =
           bandH +
           30 +
@@ -2481,14 +2497,15 @@
 
         /* 개별 사진 그리드 */
         singles.forEach(function (p, i) {
-          var gx = P + (i % cols) * (cellW + 20);
-          var gy = y + Math.floor(i / cols) * (cellH + 20);
-          drawPhoto(c, gx, gy, cellW, cellW, p);
+          var gx = cellAt[i][0];
+          var gy = y + cellAt[i][1];
+          var cellW = cellAt[i][2];
+          drawPhoto(c, gx, gy, cellW, photoH, p);
           c.fillStyle = "#f1f3f5";
-          c.fillRect(gx, gy + cellW, cellW, 66);
+          c.fillRect(gx, gy + photoH, cellW, 66);
           c.fillStyle = "#212529";
           fit(c, p.label || " ", 700, 32, cellW - 28);
-          c.fillText(p.label || "", gx + 14, gy + cellW + 44);
+          c.fillText(p.label || "", gx + 14, gy + photoH + 44);
           if (!p.all) {
             var num = numOf(p);
             c.font = "800 30px " + FONT;
@@ -2796,22 +2813,29 @@
         $("d-memo").textContent = memoText;
         $("d-memo").style.display = memos.length ? "block" : "none";
         $("d-memo").style.position = rep ? "absolute" : "static";
-        $("d-grid").style.gridTemplateColumns =
-          "repeat(" + (rep || dmos ? 3 : gridCols(dsing.length)) + ", 1fr)";
+        $("d-grid").style.gridTemplateColumns = "repeat(6, 1fr)";
+        var dspan = [];
+        splitRows(dsing.length).forEach(function (cnt) {
+          for (var k = 0; k < cnt; k++) dspan.push(6 / cnt);
+        });
         var grid = $("d-grid");
         grid.innerHTML = "";
-        dsing.forEach(function (p) {
+        dsing.forEach(function (p, di) {
           var b = document.createElement("div");
           b.className = "dcell";
           b.style.cursor = "default";
+          var dw = 240 * dspan[di];
+          b.style.gridColumn = "span " + dspan[di];
           b.innerHTML =
-            '<canvas width="480" height="480"></canvas><span class="lb"></span>';
+            '<canvas width="' +
+            dw +
+            '" height="480"></canvas><span class="lb"></span>';
           b.querySelector(".lb").textContent = p.label || "짐";
           drawPhoto(
             b.querySelector("canvas").getContext("2d"),
             0,
             0,
-            480,
+            dw,
             480,
             p,
           );
