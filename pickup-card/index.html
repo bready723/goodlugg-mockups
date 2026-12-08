@@ -1594,8 +1594,7 @@
                     <h2>
                       사진
                       <span class="hint"
-                        >카드에 넣을 사진 / 대표 사진에 넣을 사진 / 짐 특징
-                        입력</span
+                        >대표 사진에 넣을 사진 선택 / 짐 특징 입력</span
                       >
                     </h2>
                     <div class="warn" id="warn"></div>
@@ -2312,7 +2311,16 @@
           size -= 2;
         } while (c.measureText(text).width > maxW && size > 20);
       }
-      function drawMosaic(c, x, y, w, h, list) {
+      function mosaicRows(n) {
+        return Math.ceil(n / (n <= 3 ? n || 1 : n === 4 ? 2 : 3));
+      }
+      function numOf(p) {
+        var all = state.photos.filter(function (q) {
+          return q.on && !q.all;
+        });
+        return all.indexOf(p) + 1 + "/" + all.length;
+      }
+      function drawMosaic(c, x, y, w, h, list, s) {
         var n = list.length;
         var mc = n <= 3 ? n : n === 4 ? 2 : 3;
         var mr = Math.ceil(n / mc);
@@ -2324,7 +2332,26 @@
           var row = list.slice(r * mc, r * mc + mc);
           var cw = (w - g * (row.length - 1)) / row.length;
           row.forEach(function (p, i) {
-            drawPhoto(c, x + i * (cw + g), y + r * (ch + g), cw, ch, p);
+            var tx = x + i * (cw + g);
+            var ty = y + r * (ch + g);
+            drawPhoto(c, tx, ty, cw, ch, p);
+            if (!s || p.all) return;
+            var lh = 60 * s;
+            if (p.label) {
+              c.fillStyle = "rgba(255,255,255,0.9)";
+              c.fillRect(tx, ty + ch - lh, cw, lh);
+              c.fillStyle = "#212529";
+              fit(c, p.label, 700, 32 * s, cw - 28 * s);
+              c.fillText(p.label, tx + 14 * s, ty + ch - lh + 41 * s);
+            }
+            var num = numOf(p);
+            c.font = "800 " + 30 * s + "px " + FONT;
+            var nw = c.measureText(num).width + 32 * s;
+            c.fillStyle = YEL;
+            rr(c, tx + cw - nw - 12 * s, ty + 12 * s, nw, 50 * s, 25 * s);
+            c.fill();
+            c.fillStyle = NAVY;
+            c.fillText(num, tx + cw - nw + 4 * s, ty + 48 * s);
           });
         }
       }
@@ -2335,7 +2362,7 @@
       }
       function gridList() {
         return state.photos.filter(function (p) {
-          return p.on && !(p.all && p.inRep);
+          return p.on && !p.inRep;
         });
       }
       function repTag(r) {
@@ -2370,7 +2397,7 @@
         var bandH = 224;
         var mosaic = reps.length > 1;
         var hero = reps.length > 0;
-        var heroH = hero ? 640 : 0;
+        var heroH = hero ? Math.max(640, mosaicRows(reps.length) * 480) : 0;
         var memoH = memos.length ? 34 + memos.length * 58 : 0;
         var cols = hero ? 3 : gridCols(singles.length);
         var cellW = (W - P * 2 - 20 * (cols - 1)) / cols;
@@ -2425,7 +2452,7 @@
           });
         }
         if (hero) {
-          drawMosaic(c, P, y, W - P * 2, heroH, reps);
+          drawMosaic(c, P, y, W - P * 2, heroH, reps, 1);
           var tag = repTag(reps);
           c.font = "700 32px " + FONT;
           var tw = c.measureText(tag).width + 44;
@@ -2452,7 +2479,7 @@
           c.fillStyle = "#212529";
           fit(c, p.label || " ", 700, 32, cellW - 28);
           c.fillText(p.label || "", gx + 14, gy + cellW + 44);
-          var num = i + 1 + "/" + singles.length;
+          var num = numOf(p);
           c.font = "800 30px " + FONT;
           var nw = c.measureText(num).width + 32;
           c.fillStyle = YEL;
@@ -2490,7 +2517,6 @@
           d.innerHTML =
             '<div class="img"><canvas width="320" height="320"></canvas><span class="kind"></span></div>' +
             '<div class="ctl">' +
-            '<label><input type="checkbox" class="c-on" /> 카드에 포함</label>' +
             '<label><input type="checkbox" class="c-rep" /> 대표 사진에 포함</label>' +
             '<input type="text" class="inp c-lb" maxlength="14" placeholder="짐 특징" aria-label="짐 특징" />' +
             "</div>";
@@ -2503,14 +2529,9 @@
             320,
             p,
           );
-          var on = d.querySelector(".c-on");
           var rep = d.querySelector(".c-rep");
           var lb = d.querySelector(".c-lb");
           lb.value = p.label;
-          on.addEventListener("change", function () {
-            p.on = on.checked;
-            sync();
-          });
           rep.addEventListener("change", function () {
             p.inRep = rep.checked;
             if (p.inRep) p.on = true;
@@ -2607,7 +2628,6 @@
           var isRep = p.on && p.inRep;
           d.classList.toggle("off", !p.on);
           d.classList.toggle("rep", isRep);
-          d.querySelector(".c-on").checked = p.on;
           d.querySelector(".c-rep").checked = isRep;
           var k = d.querySelector(".kind");
           k.textContent = isRep ? "대표" : p.all ? "전체샷" : "개별";
@@ -2749,7 +2769,9 @@
         var dmos = dreps.length > 1;
         var rep = dreps.length === 1;
         var hc = $("d-hero").getContext("2d");
-        if (dreps.length) drawMosaic(hc, 0, 0, 800, 500, dreps);
+        var dh = Math.max(500, mosaicRows(dreps.length) * 380);
+        $("d-hero").height = dh;
+        if (dreps.length) drawMosaic(hc, 0, 0, 800, dh, dreps, 0.8);
         $("d-hero").style.display = dreps.length ? "block" : "none";
         $("d-memo").textContent = memoText;
         $("d-memo").style.display = memos.length ? "block" : "none";
