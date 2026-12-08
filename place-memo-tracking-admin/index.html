@@ -149,6 +149,8 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .ptab{width:100%;border-collapse:collapse;min-width:0}.ptab td{border:1px solid #e3e6ea;padding:11px 14px;font-size:14px;vertical-align:top}.ptab td:first-child{width:200px;background:#fafbfc;font-weight:600}
 .ptab .grp td{background:#e9f2fd;text-align:center;font-weight:700}
 .pl8{background:#ece4f8;color:#3d1f5c;border-radius:3px;padding:0 3px}
+.cpy{margin-left:auto;font-weight:500;font-size:12.5px;color:#2f6fdb;cursor:pointer;border:1px solid #cfdcf7;background:#fff;border-radius:5px;padding:2px 8px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #cfdcf7;color:#2f6fdb;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer;margin-bottom:14px}
 .legend{font-size:12.5px;color:#666;margin-top:10px}
 </style>
 </head>
@@ -166,7 +168,7 @@ const P={
  lec:{id:872,name:'르컬렉티브 해운대 패러그라프',addr:'부산광역시 해운대구 해운대로570번길 30',city:'부산',ns:'KAKAO',as:'GOOGLE',updated:'2026-09-11 11:40:57'},
  shr:{id:1009,name:'더 쉐어 서울, Apartment THE SHARE Myeongdong',addr:'서울특별시 중구 충무로 24',city:'서울',ns:'GOOGLE',as:'GOOGLE',updated:'2026-09-30 10:49:06'}
 };
-let menuOpen=false, otab='edit', osd='arr';
+let back=null;let menuOpen=false, otab='edit', osd='arr';
 let cur='t', ctx={place:'bot',side:'arr'}, draft=null, kdOpen=true, from='t';
 const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const nowKst=()=>{const d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,19).replace('T',' ')};
@@ -231,7 +233,7 @@ function modalView(){
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div>${v(k,'등록된 문구 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div>${v(p.internal,'등록된 메모 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">4</span>고객에게 확인<span class="who">직원 공유</span></div>${v(p.cust,'등록된 항목 없음')}</div>
- <div class="prev">카카오T 주문 상세주소 → <b>${esc(p.detail)||'(없음)'}</b>, (이번 예약 상세주소)${k?`<br>카카오T 주문 전달사항 → <b>${esc(k)}</b>`:''}</div>
+ <div class="prev">카카오T 주문 상세주소 → (이번 예약 상세주소), <b>${esc(p.detail)||'(없음)'}</b>${k?`<br>카카오T 주문 전달사항 → (이번 예약 전달사항) 다음 줄에 <b>${esc(k)}</b>`:''}</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft={...P[ctx.place]};if(!draft.type)draft.type='desk';cur='e';render()">편집</button></div></div>`;
 }
 function setD(f,el){draft[f]=el.value}
@@ -243,7 +245,8 @@ function modalEdit(){
  <div class="chips"><span class="chip ok">[KD] Locations 연결됨</span>${isNew?'<span class="chip">등록된 안내 없음</span>':''}</div>
  <div class="fl">숙소 유형 <span class="new">NEW</span></div>${typeSel()}
  <div class="sec kak" style="margin-top:14px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"></div>
- <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('${kf}',this)">${esc(p[kf])}</textarea></div>
+ <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('${kf}',this)">${esc(p[kf])}</textarea>
+ <div style="margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#666"><a class="cpy" style="margin:0" onclick="draft['${kf=='kPick'?'kDrop':'kPick'}']=draft['${kf}'];render();toast('${lab=='출발지'?'도착지':'출발지'}일 때 칸에도 복사됨 (저장해야 반영)')">${lab=='출발지'?'도착지':'출발지'}일 때도 같은 문구로 복사</a>${(()=>{const o=p[kf=='kPick'?'kDrop':'kPick'];return o?`<span>현재 ${lab=='출발지'?'도착지':'출발지'}일 때: ${esc(o)}</span>`:''})()}</div></div>
  <div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div><textarea rows="${p.internal?3:6}" placeholder="${ph.i}" oninput="setD('internal',this)">${esc(p.internal)}</textarea></div>
  <div class="sec int"><div class="h"><span class="num">4</span>고객에게 확인<span class="who">직원 공유</span> <span class="new">NEW</span></div><textarea rows="${p.type=='bnb'?6:3}" placeholder="${ph.c}" oninput="setD('cust',this)">${esc(p.cust)}</textarea></div>
  <div class="note">상세주소는 이 장소가 출발지일 때와 도착지일 때 모두 카카오T 주문에 붙습니다. 기사 전달사항은 ${lab}일 때만 붙습니다. 다음 주문부터 반영되고, 이미 보낸 주문은 바뀌지 않습니다.</div>
@@ -267,10 +270,10 @@ function drawerH(){
  <div class="row2 hl" style="margin-top:14px"><span>💬 전달사항 (이번 예약만)</span><span>✎</span></div></div></div>
  </div></div>`;
 }
-function toKd(){from=cur=='e'?'e':'v';if(cur=='e'&&draft)P[ctx.place]._pending=true;kdOpen=true;draft={...P[ctx.place],key:ctx.place};if(!draft.type)draft.type='desk';cur='k';render()}
+function toKd(){back='t';from=cur=='e'?'e':'v';if(cur=='e'&&draft)P[ctx.place]._pending=true;kdOpen=true;draft={...((cur=='e'&&draft)?draft:P[ctx.place]),key:ctx.place};if(!draft.type)draft.type='desk';cur='k';render()}
 function kdPage(){
  const order=Object.keys(P).sort((a,b)=>P[b].updated.localeCompare(P[a].updated));
- let h=`<div class="main"><div class="kdh"><h2>[KD] Locations</h2><button class="btn b1 ml" style="padding:7px 14px;font-size:14px">+ 새 장소</button></div>
+ let h=`<div class="main">${back?`<div class="back" onclick="go('${back}')">← 트래킹 1H95OPK2A8 로 돌아가기</div>`:''}<div class="kdh"><h2>[KD] Locations</h2><button class="btn b1 ml" style="padding:7px 14px;font-size:14px">+ 새 장소</button></div>
  <div class="card"><div class="srch"><input type="text" placeholder="이름 / 주소 검색 (입력하면 자동 검색)"><span class="chk"><i></i>검토 필요만</span><span class="chk"><i></i>장소 메모 있는 것만 <span class="new">NEW</span></span></div>
  <table style="min-width:0"><tr><th>NAME (KO)</th><th>ADDRESS (KO)</th><th>CITY</th><th>SOURCE</th><th>UPDATED</th><th></th></tr>
  ${order.map(k=>{const p=P[k];return `<tr class="${draft&&draft.key==k?'sel':''}"><td><b style="font-weight:600">${p.name}</b>${has(p)?'<br><span class="memo-b">장소 메모 있음</span>':''}</td><td>${p.addr}</td><td>${p.city}</td><td><span class="src ${p.ns=='KAKAO'?'k':''}">N:${p.ns}</span><br><span class="src">A:${p.as}</span></td><td class="mono">${p.updated}</td><td><div class="act"><span>검토완료</span><span onclick="${p.pid?`draft={...P['${k}'],key:'${k}'};if(!draft.type)draft.type='desk';kdOpen=true;render()`:''}">편집</span><span>이력</span><span class="del">삭제</span></div></td></tr>`}).join('')}
@@ -288,10 +291,10 @@ function kdPage(){
  <div class="fl">숙소 유형</div>${typeSel()}
  <div class="sec kak" style="margin-top:12px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"></div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항<span class="who">카카오T 기사 전달</span></div>
- <div class="f2"><div><div class="fl" style="margin-top:2px">출발지일 때</div><textarea rows="2" placeholder="${ph.k}" oninput="setD('kPick',this)">${esc(p.kPick)}</textarea></div><div><div class="fl" style="margin-top:2px">도착지일 때</div><textarea rows="2" placeholder="${ph.k}" oninput="setD('kDrop',this)">${esc(p.kDrop)}</textarea></div></div></div>
+ <div class="f2"><div><div class="fl" style="margin-top:2px">출발지일 때<a class="cpy" onclick="draft.kDrop=draft.kPick;render()">도착지에도 복사 →</a></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('kPick',this)">${esc(p.kPick)}</textarea></div><div><div class="fl" style="margin-top:2px">도착지일 때<a class="cpy" onclick="draft.kPick=draft.kDrop;render()">← 출발지에도 복사</a></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('kDrop',this)">${esc(p.kDrop)}</textarea></div></div></div>
  <div class="f2"><div class="sec int" style="margin:0"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div><textarea rows="6" placeholder="${ph.i}" oninput="setD('internal',this)">${esc(p.internal)}</textarea></div>
  <div class="sec int" style="margin:0"><div class="h"><span class="num">4</span>고객에게 확인<span class="who">직원 공유</span></div><textarea rows="6" placeholder="${ph.c}" oninput="setD('cust',this)">${esc(p.cust)}</textarea></div></div>
- </div><div class="mf"><span class="meta">최근 수정 ${p.updated}</span><button class="btn b0 ml" onclick="kdOpen=false;render()">취소</button><button class="btn b1" onclick="saveDraft('k');kdOpen=false;render()">저장</button></div></div>`;
+ </div><div class="mf"><span class="meta">최근 수정 ${p.updated}</span><button class="btn b0 ml" onclick="kdOpen=false;render()">취소</button><button class="btn b1" onclick="saveDraft('k');kdOpen=false;render()">저장</button>${back?`<button class="btn b0" onclick="saveDraft('k');kdOpen=false;go(back)">저장 후 트래킹으로</button>`:''}</div></div>`;
 }
 
 const SEG={pick:{detail:'호텔로비에서 픽업',note:'굿럭에서 픽업왔다고 하고 {hotelReservationName}으로 픽업'},drop:{detail:'호텔로비로 배송',note:'{hotelReservationName}이름으로 배송완료 후 사진 공유\n호텔 체크인 날짜: {hotelCheckinDate}'}};
@@ -299,11 +302,11 @@ const MASK='010-****-****';
 function autoBox(key,sd){
  const p=P[key],k=sd=='dep'?p.kPick:p.kDrop,lab=sd=='dep'?'출발지':'도착지';
  if(!p.detail&&!k) return `<div class="auto"><div class="ah">💬 장소 전달사항 (${p.name}) <span class="new">NEW</span><a onclick="ctx={place:'${key}',side:'${sd}'};draft={...P['${key}']};if(!draft.type)draft.type='desk';cur='e';render()">+ 추가</a></div><span style="color:#8a7aa8">자동으로 붙는 내용 없음</span></div>`;
- return `<div class="auto"><div class="ah">💬 장소 전달사항에서 자동으로 맨 앞에 붙음 <span class="new">NEW</span><a onclick="ctx={place:'${key}',side:'${sd}'};cur='v';render()">${lab} 전달사항에서 수정 ›</a></div>
+ return `<div class="auto"><div class="ah">💬 장소 전달사항에서 자동으로 뒤에 붙음 <span class="new">NEW</span><a onclick="ctx={place:'${key}',side:'${sd}'};cur='v';render()">${lab} 전달사항에서 수정 ›</a></div>
  <div class="ar"><span>상세주소</span><span>${esc(p.detail)||'<span style="color:#aaa">없음</span>'}</span></div><div class="ar"><span>전달사항</span><span>${esc(k)||'<span style="color:#aaa">없음</span>'}</span></div></div>`;
 }
 const fillT=t=>esc(t).replace(/\{hotelReservationName\}/g,'(예약자 이름)').replace(/\{hotelCheckinDate\}/g,'2026-12-09').replace(/\n/g,'<br>');
-function join(pre,base,sep){pre=esc(pre);return pre?`<span class="pl8">${pre}</span>${base?sep+base:''}`:base}
+function join(add,base,sep){add=esc(add);return add?`${base?base+sep:''}<span class="pl8">${add}</span>`:base}
 function orderModal(){
  const tabs=`<div class="otabs"><span class="${otab=='edit'?'on':''}" onclick="otab='edit';render()">편집</span><span class="${otab=='prev'?'on':''}" onclick="otab='prev';render()">최종 미리보기</span></div>`;
  let b;
@@ -312,7 +315,7 @@ function orderModal(){
   <div class="fl">상세주소 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.detail)}</textarea>
   <div class="f2"><div><div class="fl">이름</div><input type="text" value="굿럭"></div><div><div class="fl">연락처</div><input type="text" value="${MASK}"></div></div>
   <div class="fl">전달사항 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.note)}</textarea></div>`;
-  b=`<div class="vinfo">{}는 변수로, 주문할 때 실제 데이터로 대체됩니다. 보라색 칸은 [KD] Locations 장소 전달사항이며 주문할 때 맨 앞에 자동으로 붙습니다.</div>
+  b=`<div class="vinfo">{}는 변수로, 주문할 때 실제 데이터로 대체됩니다. 보라색 칸은 [KD] Locations 장소 전달사항이며 주문할 때 아래 내용 뒤에 자동으로 붙습니다.</div>
   ${sec('p','픽업','nine','dep',SEG.pick)}${sec('d','도착','bot','arr',SEG.drop)}`;
  }else{
   const n=P.nine,o=P.bot;
@@ -321,7 +324,7 @@ function orderModal(){
   <tr><td>주소</td><td>서울특별시 용산구 한강대로23길 25, 나인트리 프리미어 로카우스 호텔 서울 용산</td></tr>
   <tr><td>상세주소</td><td>${join(n.detail,esc(SEG.pick.detail),', ')}</td></tr>
   <tr><td>이름</td><td>굿럭</td></tr><tr><td>연락처</td><td>${MASK}</td></tr>
-  <tr><td>전달사항</td><td>${join(n.kPick,fillT(SEG.pick.note),'<br>')}<br>과적요금(5천원) 카카오T 고객센터에 바로 요청</td></tr>
+  <tr><td>전달사항</td><td>${join(n.kPick,fillT(SEG.pick.note)+'<br>과적요금(5천원) 카카오T 고객센터에 바로 요청','<br>')}</td></tr>
   <tr class="grp"><td colspan="2">도착지</td></tr>
   <tr><td>주소</td><td>서울특별시 중구 을지로19길 23-1, 호텔 더 보타닉 세운 명동</td></tr>
   <tr><td>상세주소</td><td>${join(o.detail,esc(SEG.drop.detail),', ')}</td></tr>
@@ -344,7 +347,7 @@ function go(s){
  if(s=='v'){ctx={place:'bot',side:'arr'}}
  if(s=='e'){ctx={place:'bot',side:'arr'};draft={...P.bot}}
  if(s=='n'){ctx={place:'nine',side:'dep'};draft={...P.nine};if(!draft.type)draft.type='desk';s='e'}
- if(s=='k'){draft={...P.bot,key:'bot'};kdOpen=true}
+ if(s=='k'){draft={...P.bot,key:'bot'};kdOpen=true;back='t'}
  if(s=='o')otab='edit';menuOpen=false;cur=s;render();scrollTo(0,0)
 }
 const h0=location.hash.slice(1);if(h0)go(h0);else render();
