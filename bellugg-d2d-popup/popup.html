@@ -33,22 +33,44 @@
       }
       .logo {
         position: absolute;
-        top: 92px;
+        top: 70px;
         left: 50%;
         transform: translateX(-50%);
-        height: 104px;
+        height: 92px;
       }
       .eyebrow {
         position: absolute;
-        top: 268px;
+        top: 206px;
         width: 100%;
-        font-size: 50px;
+        font-size: 48px;
         font-weight: 600;
         color: #e7dcf2;
       }
+      .premium {
+        position: absolute;
+        top: 290px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 30px 10px 24px;
+        border-radius: 14px;
+        background: #fff;
+        color: #512a72;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 5px;
+        white-space: nowrap;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      }
+      .premium svg {
+        width: 34px;
+        height: 34px;
+      }
       .headline {
         position: absolute;
-        top: 340px;
+        top: 378px;
         width: 100%;
         font-size: 104px;
         line-height: 1.08;
@@ -57,7 +79,7 @@
       }
       .pill {
         position: absolute;
-        top: 592px;
+        top: 626px;
         left: 50%;
         transform: translateX(-50%);
         padding: 14px 54px 18px;
@@ -71,27 +93,27 @@
       }
       .photos {
         position: absolute;
-        top: 760px;
+        top: 788px;
         left: 60px;
         width: 960px;
-        height: 540px;
+        height: 520px;
         border-radius: 36px;
-        background: url("assets/d2d_landmarks_5.jpg") center / 960px 540px;
+        background: url("assets/d2d_landmarks_5.jpg") center / cover;
       }
       .tiger {
         position: absolute;
-        top: 1086px;
+        top: 1094px;
         right: 34px;
         height: 250px;
       }
       .benefits {
         position: absolute;
-        top: 1350px;
+        top: 1346px;
         left: 50%;
         transform: translateX(-50%);
         white-space: nowrap;
         text-align: left;
-        font-size: 50px;
+        font-size: 40px;
         font-weight: 700;
         line-height: 1.25;
       }
@@ -104,12 +126,12 @@
       }
       .benefits svg {
         flex: none;
-        width: 50px;
-        height: 50px;
+        width: 42px;
+        height: 42px;
       }
       .cta {
         position: absolute;
-        top: 1548px;
+        top: 1540px;
         left: 50%;
         transform: translateX(-50%);
         width: 620px;
@@ -153,12 +175,71 @@
         font-weight: 800;
         color: #512a72;
       }
+      .band {
+        display: none;
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        height: 66px;
+        background-size: 1080px 66px;
+      }
+      .band.top {
+        top: 0;
+        background-image: url("assets/pattern_top.jpg");
+      }
+      .band.bottom {
+        bottom: 0;
+        background-image: url("assets/pattern_bottom.jpg");
+      }
+      .yellow .popup {
+        background: #e5e13c;
+        color: #512a72;
+      }
+      .yellow .band {
+        display: block;
+      }
+      .yellow .logo {
+        top: 92px;
+        content: url("assets/goodlugg_logo_purple.png");
+      }
+      .yellow .eyebrow {
+        color: #512a72;
+      }
+      .yellow .pill,
+      .yellow .cta {
+        background: #512a72;
+        color: #f2ee5a;
+      }
+      .yellow .benefits svg {
+        stroke: #512a72;
+      }
+      .yellow .footer {
+        background: none;
+        border-radius: 0;
+        bottom: 66px;
+        height: 150px;
+        padding-top: 0;
+      }
+      .yellow .footer .sep {
+        background: #512a72;
+      }
+      .yellow .footer .l {
+        color: #512a72;
+      }
     </style>
   </head>
   <body>
+    <script>
+      if (/theme=yellow/.test(location.search)) document.documentElement.className = "yellow";
+    </script>
     <div class="popup">
+      <div class="band top"></div>
+      <div class="band bottom"></div>
       <img class="logo" src="assets/goodlugg_logo_white.png" alt="Goodlugg" />
       <div class="eyebrow">Heading to Korea?</div>
+      <div class="premium">
+        <svg viewBox="0 0 24 24"><path fill="#c7c22e" d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" /></svg>PREMIUM
+      </div>
       <div class="headline">Door2Door<br />Luggage Delivery</div>
       <div class="pill">Across Korea</div>
       <div class="photos"></div>
@@ -173,7 +254,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#c7c22e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 12.5l5 5L20 6.5" />
           </svg>
-          Hotel, Airbnb, KTX Station, Airport
+          Hotel, Airbnb, KTX Station, Airport and Beyond
         </li>
       </ul>
       <div class="cta">Book Now &rarr;</div>
