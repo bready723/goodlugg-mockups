@@ -134,6 +134,22 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .blk{font-weight:700;font-size:15px;margin:14px 0 4px;display:flex;align-items:center;gap:8px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1f1f2e;color:#fff;padding:11px 20px;border-radius:8px;font-size:14px;z-index:200}
 .both{font-size:11.5px;color:#512a72;background:#f4f0fb;border:1px solid #cdbfe6;border-radius:10px;padding:1px 8px;font-weight:500}
+
+.box{position:relative}.menu{top:40px}
+.dots{float:right;cursor:pointer;font-size:20px;color:#555;padding:0 6px;line-height:1}
+.menu{position:absolute;right:28px;margin-top:-6px;background:#fff;border:1px solid #e3e6ea;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:5;width:180px}
+.menu div{padding:11px 16px;cursor:pointer;font-size:14.5px}.menu div:hover{background:#f4f6f9}
+.otabs{display:flex;border-bottom:1px solid #e3e6ea;margin-bottom:16px}.otabs span{padding:10px 18px;cursor:pointer;color:#666}.otabs span.on{border:1px solid #e3e6ea;border-bottom:1px solid #fff;margin-bottom:-1px;border-radius:6px 6px 0 0;color:#222;background:#fff}
+.vinfo{background:#eef4ff;border-radius:8px;padding:11px 14px;font-size:13.5px;color:#2a4a85;margin-bottom:14px}
+.osec{border:1px solid #e3e6ea;border-radius:9px;padding:14px 16px;margin-bottom:14px}
+.osec .tt{font-weight:600;margin-bottom:8px}.osec .tt.p{color:#2f6fdb}.osec .tt.d{color:#d9480f}
+.auto{background:#f4f0fb;border:1px solid #cdbfe6;border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:13.5px}
+.auto .ah{display:flex;align-items:center;gap:6px;font-weight:600;color:#512a72;margin-bottom:6px}.auto .ah a{margin-left:auto;font-weight:500;color:#2f6fdb;cursor:pointer;font-size:12.5px}
+.auto .ar{display:grid;grid-template-columns:70px 1fr;gap:6px;padding:2px 0}.auto .ar span:first-child{color:#777}
+.ptab{width:100%;border-collapse:collapse;min-width:0}.ptab td{border:1px solid #e3e6ea;padding:11px 14px;font-size:14px;vertical-align:top}.ptab td:first-child{width:200px;background:#fafbfc;font-weight:600}
+.ptab .grp td{background:#e9f2fd;text-align:center;font-weight:700}
+.pl8{background:#ece4f8;color:#3d1f5c;border-radius:3px;padding:0 3px}
+.legend{font-size:12.5px;color:#666;margin-top:10px}
 </style>
 </head>
 <body>
@@ -141,7 +157,7 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 <div class="app" id="app"></div>
 <div id="toast"></div>
 <script>
-const S=[['t','1 트래킹 상세'],['v','2 도착지 전달사항'],['e','3 편집'],['n','4 처음 입력하는 장소'],['h','5 거점 구간'],['k','6 [KD] Locations']];
+const S=[['t','1 트래킹 상세'],['v','2 도착지 전달사항'],['e','3 편집'],['n','4 처음 입력하는 장소'],['h','5 거점 구간'],['k','6 [KD] Locations'],['o','7 카카오T 주문 정보']];
 const P={
  bot:{id:8,name:'호텔 더 보타닉 세운 명동',addr:'서울특별시 중구 을지로19길 23-1',city:'서울',pid:'ChIJxWzJhrSjfDURdg6TMKgNJ_o',lat:'37.5675203',lng:'126.9942974',ns:'GOOGLE',as:'GOOGLE',type:'desk',detail:'호텔로비 A동 2층',kPick:'',kDrop:'',internal:'건물이 2개라, A동 2층에 로비 있다고 안내',cust:'',updated:'2025-09-25 17:05:03'},
  nine:{id:140,name:'나인트리 프리미어 로카우스 호텔 서울 용산',addr:'서울특별시 용산구 한강대로23길 25',city:'서울',pid:'ChIJycrBzfujfDURpyWnvaJkfLQ',lat:'37.527685',lng:'126.9643726',ns:'GOOGLE',as:'GOOGLE',type:'',detail:'',kPick:'',kDrop:'',internal:'',cust:'',updated:'2025-11-26 02:25:46'},
@@ -150,6 +166,7 @@ const P={
  lec:{id:872,name:'르컬렉티브 해운대 패러그라프',addr:'부산광역시 해운대구 해운대로570번길 30',city:'부산',ns:'KAKAO',as:'GOOGLE',updated:'2026-09-11 11:40:57'},
  shr:{id:1009,name:'더 쉐어 서울, Apartment THE SHARE Myeongdong',addr:'서울특별시 중구 충무로 24',city:'서울',ns:'GOOGLE',as:'GOOGLE',updated:'2026-09-30 10:49:06'}
 };
+let menuOpen=false, otab='edit', osd='arr';
 let cur='t', ctx={place:'bot',side:'arr'}, draft=null, kdOpen=true, from='t';
 const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const nowKst=()=>{const d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,19).replace('T',' ')};
@@ -196,7 +213,7 @@ function drawerT(){
  <div><div class="lbl">도착지 <span class="pen">✎</span></div><div class="addr">서울특별시 중구 을지로19길 23-1, 호텔 더 보타닉 세운 명동 (입정동)</div>${summary('bot','arr')}</div>
  </div>
  <div class="lbl" style="margin-top:14px">배송일</div><div class="dt">2026-12-09</div>
- <div class="box"><div style="font-weight:600">🚚 배송 방법</div><div style="margin:8px 0"><span class="kk" style="font-size:13px;padding:3px 8px;margin:0">카카오T</span></div><div style="border:1px solid #eee;border-radius:7px;padding:10px 12px;color:#555">➤ 자동주문 대기</div></div>
+ <div class="box"><div style="font-weight:600">🚚 배송 방법<span class="dots" onclick="menuOpen=!menuOpen;render()">⋮</span></div>${menuOpen?`<div class="menu"><div>➤ 주문하기</div><div onclick="menuOpen=false;otab='edit';cur='o';render()">ⓘ 주문 정보</div></div>`:''}<div style="margin:8px 0"><span class="kk" style="font-size:13px;padding:3px 8px;margin:0">카카오T</span></div><div style="border:1px solid #eee;border-radius:7px;padding:10px 12px;color:#555">➤ 자동주문 대기</div></div>
  <div class="row2"><span>🖼 픽업 사진 (고객 노출)</span><span>+</span></div>
  <div class="row2"><span>🖼 도착 사진 (고객 노출)</span><span>+</span></div>
  <div class="row2 hl"><span>💬 전달사항 (이번 예약만)</span><span>✎</span></div>
@@ -276,12 +293,51 @@ function kdPage(){
  <div class="sec int" style="margin:0"><div class="h"><span class="num">4</span>고객에게 확인<span class="who">직원 공유</span></div><textarea rows="6" placeholder="${ph.c}" oninput="setD('cust',this)">${esc(p.cust)}</textarea></div></div>
  </div><div class="mf"><span class="meta">최근 수정 ${p.updated}</span><button class="btn b0 ml" onclick="kdOpen=false;render()">취소</button><button class="btn b1" onclick="saveDraft('k');kdOpen=false;render()">저장</button></div></div>`;
 }
+
+const SEG={pick:{detail:'호텔로비에서 픽업',note:'굿럭에서 픽업왔다고 하고 {hotelReservationName}으로 픽업'},drop:{detail:'호텔로비로 배송',note:'{hotelReservationName}이름으로 배송완료 후 사진 공유\n호텔 체크인 날짜: {hotelCheckinDate}'}};
+const MASK='010-****-****';
+function autoBox(key,sd){
+ const p=P[key],k=sd=='dep'?p.kPick:p.kDrop,lab=sd=='dep'?'출발지':'도착지';
+ if(!p.detail&&!k) return `<div class="auto"><div class="ah">💬 장소 전달사항 (${p.name}) <span class="new">NEW</span><a onclick="ctx={place:'${key}',side:'${sd}'};draft={...P['${key}']};if(!draft.type)draft.type='desk';cur='e';render()">+ 추가</a></div><span style="color:#8a7aa8">자동으로 붙는 내용 없음</span></div>`;
+ return `<div class="auto"><div class="ah">💬 장소 전달사항에서 자동으로 맨 앞에 붙음 <span class="new">NEW</span><a onclick="ctx={place:'${key}',side:'${sd}'};cur='v';render()">${lab} 전달사항에서 수정 ›</a></div>
+ <div class="ar"><span>상세주소</span><span>${esc(p.detail)||'<span style="color:#aaa">없음</span>'}</span></div><div class="ar"><span>전달사항</span><span>${esc(k)||'<span style="color:#aaa">없음</span>'}</span></div></div>`;
+}
+const fillT=t=>esc(t).replace(/\{hotelReservationName\}/g,'(예약자 이름)').replace(/\{hotelCheckinDate\}/g,'2026-12-09').replace(/\n/g,'<br>');
+function join(pre,base,sep){pre=esc(pre);return pre?`<span class="pl8">${pre}</span>${base?sep+base:''}`:base}
+function orderModal(){
+ const tabs=`<div class="otabs"><span class="${otab=='edit'?'on':''}" onclick="otab='edit';render()">편집</span><span class="${otab=='prev'?'on':''}" onclick="otab='prev';render()">최종 미리보기</span></div>`;
+ let b;
+ if(otab=='edit'){
+  const sec=(cls,title,key,sd,seg)=>`<div class="osec"><div class="tt ${cls}">${title}</div>${autoBox(key,sd)}
+  <div class="fl">상세주소 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.detail)}</textarea>
+  <div class="f2"><div><div class="fl">이름</div><input type="text" value="굿럭"></div><div><div class="fl">연락처</div><input type="text" value="${MASK}"></div></div>
+  <div class="fl">전달사항 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.note)}</textarea></div>`;
+  b=`<div class="vinfo">{}는 변수로, 주문할 때 실제 데이터로 대체됩니다. 보라색 칸은 [KD] Locations 장소 전달사항이며 주문할 때 맨 앞에 자동으로 붙습니다.</div>
+  ${sec('p','픽업','nine','dep',SEG.pick)}${sec('d','도착','bot','arr',SEG.drop)}`;
+ }else{
+  const n=P.nine,o=P.bot;
+  b=`<table class="ptab"><tr><td>주문 타입</td><td>QUICK</td></tr><tr><td>차량</td><td>승용차</td></tr>
+  <tr class="grp"><td colspan="2">출발지</td></tr>
+  <tr><td>주소</td><td>서울특별시 용산구 한강대로23길 25, 나인트리 프리미어 로카우스 호텔 서울 용산</td></tr>
+  <tr><td>상세주소</td><td>${join(n.detail,esc(SEG.pick.detail),', ')}</td></tr>
+  <tr><td>이름</td><td>굿럭</td></tr><tr><td>연락처</td><td>${MASK}</td></tr>
+  <tr><td>전달사항</td><td>${join(n.kPick,fillT(SEG.pick.note),'<br>')}<br>과적요금(5천원) 카카오T 고객센터에 바로 요청</td></tr>
+  <tr class="grp"><td colspan="2">도착지</td></tr>
+  <tr><td>주소</td><td>서울특별시 중구 을지로19길 23-1, 호텔 더 보타닉 세운 명동</td></tr>
+  <tr><td>상세주소</td><td>${join(o.detail,esc(SEG.drop.detail),', ')}</td></tr>
+  <tr><td>이름</td><td>굿럭</td></tr><tr><td>연락처</td><td>${MASK}</td></tr>
+  <tr><td>전달사항</td><td>${join(o.kDrop,fillT(SEG.drop.note),'<br>')}</td></tr></table>
+  <div class="legend"><span class="pl8">보라색</span> = [KD] Locations 장소 전달사항에서 붙은 부분</div>`;
+ }
+ return `<div class="mdim"></div><div class="modal" style="width:900px;top:24px"><div class="mh" style="font-size:18px;font-weight:500">카카오T퀵 주문 정보<span class="x" onclick="go('t')">✕</span></div><div class="mb">${tabs}${b}</div>
+ <div class="mf">${otab=='edit'?'<button class="btn b0 ml" onclick="go(\'t\')">취소</button><button class="btn b1" onclick="toast(\'이번 예약 주문 정보 저장됨\');go(\'t\')">저장</button>':'<button class="btn b0 ml" onclick="go(\'t\')">취소</button>'}</div></div>`;
+}
 function render(){
  document.getElementById('steps').innerHTML=S.map(s=>`<button class="${s[0]==cur||(cur=='e'&&s[0]=='n'&&ctx.place=='nine')?'on':''}" onclick="go('${s[0]}')">${s[1]}</button>`).join('');
  let h=side;
  if(cur=='k') h+=kdPage();
  else if(cur=='h') h+=list('69RNT7RDLM')+drawerH();
- else { h+=list('1H95OPK2A8')+drawerT(); if(cur=='v')h+=modalView(); if(cur=='e')h+=modalEdit(); }
+ else { h+=list('1H95OPK2A8')+drawerT(); if(cur=='v')h+=modalView(); if(cur=='e')h+=modalEdit(); if(cur=='o')h+=orderModal(); }
  document.getElementById('app').innerHTML=h;
 }
 function go(s){
@@ -289,7 +345,7 @@ function go(s){
  if(s=='e'){ctx={place:'bot',side:'arr'};draft={...P.bot}}
  if(s=='n'){ctx={place:'nine',side:'dep'};draft={...P.nine};if(!draft.type)draft.type='desk';s='e'}
  if(s=='k'){draft={...P.bot,key:'bot'};kdOpen=true}
- cur=s;render();scrollTo(0,0)
+ if(s=='o')otab='edit';menuOpen=false;cur=s;render();scrollTo(0,0)
 }
 const h0=location.hash.slice(1);if(h0)go(h0);else render();
 </script>
