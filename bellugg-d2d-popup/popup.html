@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080" />
+    <title>Goodlugg D2D Popup for Bellugg</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .popup {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        font-family: Pretendard, sans-serif;
+        color: #fff;
+        text-align: center;
+        background: linear-gradient(180deg, #33184d 0%, #512a72 48%, #5e3486 100%);
+        overflow: hidden;
+      }
+      .logo {
+        position: absolute;
+        top: 92px;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 104px;
+      }
+      .eyebrow {
+        position: absolute;
+        top: 268px;
+        width: 100%;
+        font-size: 50px;
+        font-weight: 600;
+        color: #e7dcf2;
+      }
+      .headline {
+        position: absolute;
+        top: 340px;
+        width: 100%;
+        font-size: 104px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -2px;
+      }
+      .pill {
+        position: absolute;
+        top: 600px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 14px 54px 18px;
+        border-radius: 999px;
+        background: #c7c22e;
+        color: #512a72;
+        font-size: 74px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        white-space: nowrap;
+      }
+      .photos {
+        position: absolute;
+        top: 772px;
+        left: 60px;
+        width: 960px;
+        height: 384px;
+        border-radius: 36px;
+        background: url("assets/d2d_landmarks.jpg") center / cover;
+      }
+      .tiger {
+        position: absolute;
+        top: 818px;
+        right: 26px;
+        height: 400px;
+      }
+      .benefits {
+        position: absolute;
+        top: 1262px;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        text-align: left;
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .benefits li {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-bottom: 26px;
+      }
+      .benefits svg {
+        flex: none;
+        width: 50px;
+        height: 50px;
+      }
+      .cta {
+        position: absolute;
+        top: 1486px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 620px;
+        height: 132px;
+        border-radius: 999px;
+        background: #c7c22e;
+        color: #512a72;
+        font-size: 60px;
+        font-weight: 800;
+        line-height: 132px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+      }
+      .footer {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 1080px;
+        height: 200px;
+        background: #fff;
+        border-radius: 60% 60% 0 0 / 46px 46px 0 0;
+        color: #2b1740;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 44px;
+        padding-top: 14px;
+      }
+      .footer .l {
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: left;
+      }
+      .footer .sep {
+        width: 3px;
+        height: 92px;
+        background: #2b1740;
+      }
+      .footer .r {
+        font-size: 44px;
+        font-weight: 800;
+        color: #512a72;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="popup">
+      <img class="logo" src="assets/goodlugg_logo_white.png" alt="Goodlugg" />
+      <div class="eyebrow">Heading to Korea?</div>
+      <div class="headline">Door2Door<br />Luggage Delivery</div>
+      <div class="pill">Across Korea</div>
+      <div class="photos"></div>
+      <ul class="benefits">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c7c22e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12.5l5 5L20 6.5" />
+          </svg>
+          Same-Day or Scheduled
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c7c22e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12.5l5 5L20 6.5" />
+          </svg>
+          Hotel, Airbnb, KTX Station, Airport
+        </li>
+      </ul>
+      <div class="cta">Book Now &rarr;</div>
+      <img class="tiger" src="assets/tiger_suitcase.png" alt="" />
+      <div class="footer">
+        <div class="l">Korea's AI Bagless<br />Travel Platform</div>
+        <div class="sep"></div>
+        <div class="r">goodlugg.com</div>
+      </div>
+    </div>
+  </body>
+</html>
