@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Goodlugg D2D Bottom Banner for Bellugg</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overflow: hidden;
+      }
+      .b {
+        position: relative;
+        overflow: hidden;
+        font-family: Pretendard, sans-serif;
+        color: #fff;
+        background: linear-gradient(135deg, #3a1c58 0%, #512a72 55%, #5e3486 100%);
+      }
+      .band {
+        display: none;
+        position: absolute;
+        left: 0;
+        width: 100%;
+        background-repeat: repeat-x;
+      }
+      .band.top {
+        top: 0;
+        background-image: url("assets/pattern_top.jpg");
+      }
+      .band.bottom {
+        bottom: 0;
+        background-image: url("assets/pattern_bottom.jpg");
+      }
+      .logo {
+        position: absolute;
+      }
+      .premium {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 10px;
+        background: #fff;
+        color: #512a72;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .premium svg {
+        flex: none;
+      }
+      .headline {
+        position: absolute;
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.08;
+        white-space: nowrap;
+      }
+      .pill {
+        position: absolute;
+        border-radius: 999px;
+        background: #c7c22e;
+        color: #512a72;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .sub {
+        position: absolute;
+        font-weight: 700;
+        white-space: nowrap;
+        color: #ece3f5;
+      }
+      .cta {
+        position: absolute;
+        border-radius: 999px;
+        background: #c7c22e;
+        color: #512a72;
+        font-weight: 800;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      }
+      .photos {
+        position: absolute;
+        border-radius: 22px;
+        background: url("assets/d2d_landmarks_5.jpg") center / cover;
+      }
+      .tiger-l,
+      .tiger-r {
+        position: absolute;
+      }
+
+      /* Mobile 1080 x 623 */
+      .m {
+        width: 1080px;
+        height: 623px;
+      }
+      .m .band {
+        height: 44px;
+        background-size: auto 44px;
+      }
+      .m .logo {
+        left: 56px;
+        top: 66px;
+        height: 54px;
+      }
+      .m .premium {
+        left: 290px;
+        top: 70px;
+        padding: 6px 16px 6px 12px;
+        font-size: 24px;
+        letter-spacing: 3px;
+      }
+      .m .premium svg {
+        width: 24px;
+        height: 24px;
+      }
+      .m .headline {
+        left: 56px;
+        top: 150px;
+        font-size: 66px;
+      }
+      .m .pill {
+        left: 56px;
+        top: 312px;
+        padding: 8px 30px 11px;
+        font-size: 46px;
+      }
+      .m .cta {
+        left: 56px;
+        top: 440px;
+        width: 400px;
+        height: 100px;
+        line-height: 100px;
+        font-size: 46px;
+      }
+      .m .photos {
+        left: 636px;
+        top: 66px;
+        width: 400px;
+        height: 450px;
+        background-image: url("assets/d2d_landmarks_3.jpg");
+        background-size: 400px 450px;
+      }
+      .m .tiger-l {
+        left: 618px;
+        top: 410px;
+        height: 170px;
+      }
+      .m .tiger-r {
+        left: 905px;
+        top: 390px;
+        height: 190px;
+      }
+
+      /* PC 2400 x 492 */
+      .pc {
+        width: 2400px;
+        height: 492px;
+      }
+      .pc .band {
+        height: 44px;
+        background-size: auto 44px;
+      }
+      .pc .tiger-l {
+        left: 80px;
+        top: 84px;
+        height: 360px;
+      }
+      .pc .logo {
+        left: 400px;
+        top: 86px;
+        height: 62px;
+      }
+      .pc .premium {
+        left: 672px;
+        top: 92px;
+        padding: 6px 18px 6px 14px;
+        font-size: 28px;
+        letter-spacing: 4px;
+      }
+      .pc .premium svg {
+        width: 28px;
+        height: 28px;
+      }
+      .pc .headline {
+        left: 400px;
+        top: 170px;
+        font-size: 92px;
+      }
+      .pc .pill {
+        left: 400px;
+        top: 312px;
+        padding: 8px 32px 11px;
+        font-size: 50px;
+      }
+      .pc .sub {
+        left: 790px;
+        top: 328px;
+        font-size: 40px;
+      }
+      .pc .cta {
+        left: 1700px;
+        top: 296px;
+        width: 320px;
+        height: 104px;
+        line-height: 104px;
+        font-size: 46px;
+      }
+      .pc .photos {
+        left: 2060px;
+        top: 66px;
+        width: 300px;
+        height: 360px;
+        background-image: url("assets/d2d_landmarks_3.jpg");
+        background-size: cover;
+      }
+      .pc .tiger-r {
+        left: 2210px;
+        top: 260px;
+        height: 210px;
+      }
+
+      /* Yellow theme */
+      .yellow .b {
+        background: #e5e13c;
+        color: #512a72;
+      }
+      .yellow .band {
+        display: block;
+      }
+      .yellow .sub {
+        color: #512a72;
+      }
+      .yellow .pill,
+      .yellow .cta {
+        background: #512a72;
+        color: #f2ee5a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="b m" id="b">
+    <div class="band top"></div>
+    <div class="band bottom"></div>
+    <img class="logo" id="logo" src="assets/goodlugg_logo_white.png" alt="Goodlugg" />
+    <div class="premium">
+      <svg viewBox="0 0 24 24"><path fill="#c7c22e" d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" /></svg>PREMIUM
+    </div>
+    <div class="headline">Door2Door<br class="mbr" /> Luggage Delivery</div>
+    <div class="pill">Across Korea</div>
+    <div class="sub">Hotel, Airbnb, KTX Station, Airport and Beyond</div>
+    <div class="cta">Book Now &rarr;</div>
+    <div class="photos"></div>
+    <img class="tiger-l" src="assets/tiger_seated.png" alt="" />
+    <img class="tiger-r" src="assets/tiger_suitcase.png" alt="" />
+    </div>
+    <script>
+      var q = location.search;
+      if (/v=pc/.test(q)) document.getElementById("b").className = "b pc";
+      if (/theme=yellow/.test(q)) {
+        document.documentElement.className = "yellow";
+        document.getElementById("logo").src = "assets/goodlugg_logo_purple.png";
+      }
+    </script>
+    <style>
+      .pc .mbr {
+        display: none;
+      }
+      .m .sub {
+        display: none;
+      }
+    </style>
+  </body>
+</html>
