@@ -107,7 +107,7 @@ li{margin-bottom:4px}
  <div class="menu dalm">
   <h3>장소 메모 <span class="tag dal">달파 장소 관리 메뉴</span></h3>
   <div class="sub">달파가 알파3에 만든 메뉴. 운영에는 아직 없음</div>
-  <ul><li>내부 메모</li><li>카카오T 전달 문구</li><li>다음 예약에 자동 적용</li><li>기존 장소 연결</li></ul>
+  <ul><li>내부 메모</li><li>카카오T 전달 문구</li><li>다음 예약에 자동 적용</li><li>기존 장소 연결</li><li>장소 공통 메모 <span class="tag chg">새 개발</span></li></ul>
  </div>
 </div>
 <div class="legend">
@@ -167,7 +167,7 @@ li{margin-bottom:4px}
   </div>
   <div class="notice">
    <strong>전달사항과 내부 메모는 장소 메모 메뉴에서 입력합니다</strong> <span class="tag chg">새 개발</span>
-   <div style="font-size:13px;margin-top:4px">이 장소의 메모 1개 / 기본 메모: 오피스텔입니다 (경희궁의아침 4단지)</div>
+   <div style="font-size:13px;margin-top:4px">공통 메모: 오피스텔입니다 (경희궁의아침 4단지) / 도착지 메모 1개</div>
    <button type="button" class="btn fill go" data-go="memo">장소 메모 열기</button>
   </div>
   <div style="font-size:12.5px;color:#777">없어지는 입력 칸: 출발지 전달사항, 도착지 전달사항, 내부 메모</div>
@@ -180,9 +180,13 @@ li{margin-bottom:4px}
  <div class="bar">[KD/D2D] 장소 메모: 서울특별시 종로구 새문안로3길 23</div>
  <div class="body">
   <div class="memo">
-   <div class="t">기본 메모 <span class="tag ok">다음 예약에 자동 적용</span> <span class="tag dal">달파 개발</span></div>
-   <div class="box inl"><small>내부 메모 (직원 공유용)</small>경희궁의아침 4단지는 오피스텔. 아파트 단지와 혼동 주의</div>
-   <div class="box kt"><small>카카오T 전달 문구 (기사 전달용)</small>오피스텔입니다 (경희궁의아침 4단지). 1층 로비 통해 호수로 전달</div>
+   <div class="t">장소 공통 메모 <span class="tag ok">출발지, 도착지 모두 적용</span> <span class="tag chg">새 개발</span></div>
+   <div class="box inl"><small>공통 내부 메모 (직원 공유용)</small>경희궁의아침 4단지는 오피스텔. 아파트 단지와 혼동 주의</div>
+   <div class="box kt"><small>공통 기사 전달 문구</small>오피스텔입니다 (경희궁의아침 4단지)</div>
+  </div>
+  <div class="memo">
+   <div class="t">도착지 메모 (기본) <span class="tag ok">다음 예약에 자동 적용</span> <span class="tag dal">달파 개발</span></div>
+   <div class="box kt"><small>도착지 기사 전달 문구</small>1층 로비 통해 호수로 전달</div>
   </div>
   <div class="memo">
    <div class="t">공사 기간 안내 <span class="tag moved">[KD] Locations 에서 이전</span> <span class="tag chg">새 개발</span></div>
@@ -206,7 +210,8 @@ li{margin-bottom:4px}
 <div class="scroll">
 <table>
  <tr><th>작업</th><th>내용</th><th>대상</th></tr>
- <tr><td>기존 안내 이전</td><td>[KD] Locations 의 내부 메모와 전달사항을 장소 메모로 한 번 옮김</td><td class="c">내부 메모 20곳, 전달사항 0곳</td></tr>
+ <tr><td>기존 안내 이전</td><td>[KD] Locations 의 내부 메모를 장소 공통 메모로 한 번 옮김. 공통 칸이 생기기 전에는 출발지와 도착지 양쪽에 입력</td><td class="c">내부 메모 20건, 전달사항 0건</td></tr>
+ <tr><td>공통 메모 칸 추가</td><td>달파 장소 정보에 공통 내부 메모, 공통 기사 전달 문구 칸 추가. 지금은 출발지용과 도착지용 칸만 있음</td><td class="c">칸 2개</td></tr>
  <tr><td>입력 칸 막기</td><td>[KD] Locations 의 전달사항 2칸, 내부 메모 1칸을 안내 상자로 대체</td><td class="c">화면 1개</td></tr>
  <tr><td>기사 문구 연결 끊기</td><td>[KD] Locations 전달사항이 카카오T 문구에 붙는 부분 제거</td><td class="c">KD, D2D 주문</td></tr>
  <tr><td>두 메뉴 연결</td><td>달파의 "기존 장소 연결"에 저장된 짝을 따라 양쪽 화면에 서로 여는 버튼 추가</td><td class="c">화면 2개</td></tr>
