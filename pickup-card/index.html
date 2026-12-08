@@ -1094,6 +1094,15 @@
         padding: 1px 8px;
         font-size: 11.5px;
       }
+      .none.pk {
+        background: #d3f9d8;
+        color: #2b8a3e;
+        font-weight: 700;
+      }
+      .st-f .w.pk {
+        background: #2b8a3e;
+        color: #fff;
+      }
       .pcb {
         display: inline-block;
         background: var(--navy);
@@ -2837,6 +2846,12 @@
         m.textContent =
           "픽업 완료 " + t + " / " + state.qty + "개: 어드민에 기록";
         m.classList.add("on");
+        cur.picked = t;
+        var first = cur.steps.filter(function (s) {
+          return s.t === "d";
+        })[0];
+        if (first) first.status = "픽업완료 " + t;
+        buildRows();
       });
 
       /* ---------- 화면 전환 ---------- */
@@ -2948,7 +2963,9 @@
               s.codes[1] +
               "</b></span>"
             : "") +
-          '</div><div class="st-f"><span class="w">' +
+          '</div><div class="st-f"><span class="w' +
+          (s.status.indexOf("픽업완료") === 0 ? " pk" : "") +
+          '">' +
           s.status +
           '</span><span class="kk' +
           (s.limo ? " limo" : "") +
@@ -2977,7 +2994,11 @@
             b.svc +
             '</span><span class="bno">' +
             b.no +
-            '</span><span class="none">NONE</span><span class="phc"><i class="bi bi-image"></i> ' +
+            "</span>" +
+            (b.picked
+              ? '<span class="none pk">PICKED_UP</span>'
+              : '<span class="none">NONE</span>') +
+            '<span class="phc"><i class="bi bi-image"></i> ' +
             b.card.photos.length +
             "</span>" +
             (b.card.ver
@@ -3028,7 +3049,11 @@
               '<span class="dt">' +
               s.date +
               '</span><span class="stt">' +
-              (s.status === "배차완료" ? "준비 완료" : "대기") +
+              (s.status.indexOf("픽업완료") === 0
+                ? s.status
+                : s.status === "배차완료"
+                  ? "준비 완료"
+                  : "대기") +
               "</span></div>" +
               (s.t === "d"
                 ? '<div class="sgc"><div class="way"><i class="bi bi-truck"></i><strong>배송 방법</strong><span class="kk' +
