@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>트래킹 장소 전달사항</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,-apple-system,sans-serif;color:#212529;background:#e9ecef;font-size:14px;min-width:1400px}
+.steps{position:sticky;top:0;z-index:100;background:#1f1f2e;display:flex;gap:6px;padding:10px 16px;align-items:center}
+.steps button{border:0;background:#33334a;color:#cfd0e0;padding:8px 14px;border-radius:18px;font:inherit;font-size:13px;cursor:pointer}
+.steps button.on{background:#512a72;color:#fff;font-weight:600}
+.app{display:flex;min-height:calc(100vh - 52px);position:relative;background:#f6f7f9}
+.side{width:300px;background:#fff;border-right:1px solid #e3e6ea;padding:26px 0;flex-shrink:0}
+.side h1{font-size:26px;margin:0 0 30px 48px;font-weight:600}
+.side .m{display:flex;justify-content:space-between;padding:14px 26px 14px 48px;font-size:17px;color:#444}
+.side .m:after{content:"⌄";color:#999}
+.main{flex:1;padding:22px 26px;overflow:hidden}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:8px}
+.tabs{display:flex;gap:4px;margin-bottom:16px}
+.tabs span{padding:10px 18px;border-radius:6px 6px 0 0;color:#666;font-size:16px}
+.tabs span.on{background:#fff;border:1px solid #e3e6ea;border-bottom:0;color:#222}
+.cnt{background:#eef0f3;border-radius:5px;padding:1px 7px;margin-left:6px;font-size:13px}
+.bar{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #eee}
+.pill{border-radius:6px;padding:3px 9px;font-size:13px}
+.p-del{background:#ece6fb;color:#5b3fbf}.p-st{background:#fdf0e1;color:#b26a1e}
+.chk{display:flex;align-items:center;gap:6px;color:#333}
+.chk i{width:18px;height:18px;border:1px solid #bbb;border-radius:4px;display:inline-block}
+.chk.on i{background:#2f6fdb;border-color:#2f6fdb}
+.new{background:#512a72;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:.3px;vertical-align:middle}
+table{width:100%;min-width:1500px;border-collapse:collapse}.card{overflow:hidden}td:nth-child(3){white-space:nowrap}
+th{font-weight:500;color:#555;text-align:left;padding:12px 10px;border-bottom:1px solid #eee;font-size:14px}
+td{padding:10px;border-bottom:1px solid #f0f0f0;vertical-align:middle;font-size:14px}
+tr.sel td{background:#f4f1fb}
+.svc{background:#e8f0fe;color:#1a56c4;font-size:12px;font-weight:600;padding:2px 6px;border-radius:4px}
+.bno{font-weight:600;font-size:16px;margin:4px 0}
+.none{background:#eef0f3;color:#777;font-size:12px;padding:2px 8px;border-radius:4px}
+.seg{background:#ebe4f7;border-radius:8px;padding:9px 11px;width:230px;color:#5b2d8e;font-size:13.5px;line-height:1.45}
+.seg.st{background:#fbecd9;color:#9a5a14}
+.seg b{display:block;font-size:13px}
+.seg .ft{display:flex;justify-content:space-between;margin-top:6px}
+.seg .ft span{font-size:11px;background:#fff8;padding:1px 5px;border-radius:3px;color:#444}
+.seg .ft .k{background:#f7e600;color:#222;font-weight:700}
+.memo-b{display:inline-block;margin-top:6px;font-size:11.5px;background:#fff;border:1px solid #c9b8e8;color:#512a72;border-radius:4px;padding:2px 6px;margin-right:4px}
+.dim{position:absolute;inset:0;background:rgba(20,20,30,.38);z-index:10}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:820px;background:#fff;z-index:11;box-shadow:-4px 0 18px rgba(0,0,0,.08);overflow:auto}
+.dh{display:flex;align-items:center;gap:14px;padding:22px 28px;border-bottom:1px solid #eee}
+.dh .svc{font-size:15px;padding:4px 9px}
+.dh .no{font-size:22px;font-weight:600}
+.dh a{color:#2f6fdb;text-decoration:none;font-size:15px}
+.dh .x{margin-left:auto;color:#999;font-size:22px}
+.db{padding:20px 28px}
+.sh{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;margin:6px 0 12px}
+.addseg{border:1px dashed #d5d8dc;border-radius:8px;text-align:center;color:#aaa;padding:9px;margin-bottom:14px}
+.sc{border:1px solid #e1e4e8;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sc-h{background:#ece6f6;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.sc-h .n{background:#fff;border-radius:5px;padding:2px 9px;font-weight:600}
+.sc-h .t{background:#dcd0f2;color:#5b2d8e;border-radius:5px;padding:2px 8px;font-size:13px}
+.sc-h .st{margin-left:auto;background:#fff;border-radius:12px;padding:3px 10px;color:#666;font-size:13px}
+.sc-b{padding:16px}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lbl{color:#777;font-size:13px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.lbl .pen{color:#2f6fdb}
+.addr{font-size:15px;margin-bottom:10px;line-height:1.45}
+.pm{border:1px solid #d9cdee;background:#faf8fe;border-radius:8px;padding:11px 13px;cursor:pointer}
+.pm:hover{border-color:#512a72}
+.pm .ph{display:flex;align-items:center;gap:7px;font-weight:600;color:#512a72;margin-bottom:8px}
+.pm .ph .ed{margin-left:auto;color:#2f6fdb;font-weight:500;font-size:13px}
+.pm .r{display:grid;grid-template-columns:118px 1fr;gap:8px;font-size:13.5px;padding:4px 0}
+.pm .r span:first-child{color:#777}
+.pm .r .em{color:#aaa}
+.kk{background:#f7e600;color:#222;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:3px;margin-left:4px}
+.pm.empty{background:#fff;border:1px dashed #cfc3e6;color:#8a7aa8;display:flex;align-items:center;gap:8px;font-size:13.5px}
+.pm.empty .ed{margin-left:auto;color:#2f6fdb}
+.pm.hub{background:#f5f6f8;border:1px solid #e3e6ea;color:#666;cursor:default;font-size:13.5px}
+.pm.hub a{color:#2f6fdb;text-decoration:none}
+.dt{margin:14px 0 4px;font-size:15px}
+.box{border:1px solid #e6e8eb;border-radius:8px;padding:12px 14px;margin-top:12px}
+.row2{border:1px dashed #dfe2e6;border-radius:7px;padding:9px 12px;color:#888;margin-top:8px;display:flex;justify-content:space-between;font-size:13.5px}
+.row2.hl{border-style:solid;border-color:#cfd8ea;color:#333}
+.ev{color:#2f6fdb;margin-top:14px;font-size:14px}
+/* modal */
+.mdim{position:absolute;inset:0;background:rgba(20,20,30,.45);z-index:20}
+.modal{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:760px;background:#fff;border-radius:12px;z-index:21;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.mh{display:flex;align-items:center;padding:20px 26px;border-bottom:1px solid #eee;font-size:20px;font-weight:600}
+.mh .x{margin-left:auto;color:#999;font-weight:400}
+.mb{padding:18px 26px}
+.pl{font-weight:600;font-size:16px}
+.pa{color:#777;font-size:13.5px;margin:3px 0 8px}
+.chips{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.chip{border:1px solid #d9dde2;border-radius:12px;padding:2px 10px;font-size:12.5px;color:#555}
+.chip.ok{border-color:#b7d8c4;background:#eef8f1;color:#25774a}
+.chip.ty{border-color:#cdbfe6;background:#f4f0fb;color:#512a72}
+.sec{border:1px solid #e3e6ea;border-radius:9px;padding:12px 14px;margin-bottom:10px}
+.sec.kak{background:#fffbe6;border-color:#f0e08a}
+.sec.int{background:#f6f7f9}
+.sec .h{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:7px}
+.sec .h .num{width:20px;height:20px;border-radius:50%;background:#512a72;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.sec .h .who{margin-left:auto;font-weight:500;font-size:12px;color:#777;border:1px solid #ddd;background:#fff;border-radius:10px;padding:1px 8px}
+.sec .v{font-size:14.5px;line-height:1.5;white-space:pre-line}
+.sec .v.em{color:#aaa}
+.ex{font-size:10.5px;background:#e8f0fe;color:#1a56c4;border-radius:3px;padding:1px 5px;margin-left:4px;font-weight:600}
+.prev{border:1px solid #e3e6ea;border-radius:9px;padding:10px 14px;font-size:13px;color:#555;background:#fff}
+.prev b{color:#222}
+.mf{display:flex;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid #eee;background:#fafbfc;border-radius:0 0 12px 12px}
+.mf a{color:#2f6fdb;text-decoration:none;font-size:15px;cursor:pointer}
+.mf .meta{color:#888;font-size:12.5px}
+.btn{border:0;border-radius:7px;padding:10px 20px;font:inherit;font-size:15px;cursor:pointer}
+.b1{background:#2f6fdb;color:#fff}.b0{background:#fff;border:1px solid #d5d8dc;color:#333}
+.ml{margin-left:auto}
+textarea,input[type=text]{width:100%;border:1px solid #d5d8dc;border-radius:7px;padding:9px 11px;font:inherit;font-size:14px;background:#fff;resize:vertical}
+textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
+.sec.kak textarea,.sec.kak input{border-color:#e9d870}
+.seg2{display:inline-flex;border:1px solid #cdbfe6;border-radius:8px;overflow:hidden}
+.seg2 span{padding:7px 16px;cursor:pointer;color:#512a72;font-size:14px}
+.seg2 span.on{background:#512a72;color:#fff}
+.note{background:#eef4ff;border:1px solid #cfdcf7;border-radius:8px;padding:9px 12px;font-size:13px;color:#2a4a85;margin-top:4px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fl{font-size:13.5px;font-weight:600;margin:12px 0 6px;display:flex;align-items:center;gap:6px}
+.fl small{font-weight:400;color:#888}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="steps" id="steps"></div>
+<div class="app" id="app"></div>
+<script>
+const S=[
+ ['t','1 트래킹 상세'],['v','2 도착지 전달사항'],['e','3 편집'],['n','4 처음 입력하는 장소'],['h','5 거점 구간'],['k','6 [KD] Locations']
+];
+let cur='t', ptype='desk';
+const side=`<div class="side"><h1>Goodlugg Admin</h1>${['goodlugg 관리자','Booking List','Service Operations','국내 배송사 연동','Ask AI','Users','Partner','Promotions','Hotel Email','Alimtalk','Notices','Reviews','Main Page','Settings'].map(m=>`<div class="m">${m}</div>`).join('')}</div>`;
+const rows=[
+ {n:1,no:'6D9QJJ912B',r:'서울<br>→ 서울',q:'1개',s:[['배송','호텔 페이토 삼성 (삼성동)<br>→롯데시티호텔 김포공항 (방화동)','카카오T']],f:'Hotel PE TO Samseong<br><small>12-09 11:00이전</small>',t:'롯데시티호텔 김포공항<br><small>12-09 20:00 이후</small>'},
+ {n:2,no:'RBU0O8ALF9',r:'서울<br>→ 서울',q:'1개',s:[['배송','목시 서울 명동 (충무로1가)<br>→조선 팰리스 서울 강남 (역삼동)','카카오T',['출발지 메모 있음','도착지 메모 있음']]],f:'Moxy Seoul, Myeongdong<br><small>12-09 Before 11:00</small>',t:'조선 팰리스 서울 강남<br><small>12-09 By 20:00</small>'},
+ {n:3,no:'69RNT7RDLM',r:'서울<br>→ 인천T1',q:'2개',s:[['배송','Hotel Cappuccino (논현동)<br>→도심공항터미널','카카오T'],['보관','도심공항터미널<br>12-09 ~ 12-09','CALT'],['배송','도심공항터미널<br>→인천공항 터미널 1','공항리무진']],f:'Hotel Cappuccino<br><small>12-09 Before 11:00</small>',t:'Incheon Airport Terminal 1<br><small>12-09 19:00-20:00</small>'},
+ {n:4,no:'HW73DQX7U9',r:'부산<br>→ 서울',q:'2개',s:[['배송','Fairfield by Marriott Busan (중동)<br>→제로데이 부산','카카오T'],['배송','제로데이 서울경부<br>→머큐어 서울 마곡 (마곡동)','카카오T']],f:'Fairfield by Marriott Busan<br><small>12-09 Before 10:00</small>',t:'Mercure Ambassador Seoul<br><small>12-09 By 22:00</small>'},
+ {n:5,no:'1H95OPK2A8',r:'서울<br>→ 서울',q:'1개',s:[['배송','나인트리 프리미어 로카우스 호텔 서울 용산 (한강로3가)<br>→호텔 더 보타닉 세운 명동 (입정동)','카카오T',['도착지 메모 있음']]],f:'나인트리 프리미어 로카우스 호텔<br><small>12-09 11:00이전</small>',t:'호텔 더 보타닉 세운 명동<br><small>12-09 20:00 이후</small>'}
+];
+function list(sel){
+ return `<div class="main"><div class="tabs"><span class="on">개별 배송</span><span>합배송<span class="cnt">0</span></span><span>짐 보관소<span class="cnt">7</span></span></div>
+ <div class="card"><div class="bar"><span style="font-size:17px;color:#555">12 results</span><span class="pill p-del">배송 12</span><span class="pill p-st">보관 3</span>
+ <span class="chk" style="margin-left:24px"><i></i>확인 필요만</span><span class="chk"><i></i>장소 메모 있는 건만 <span class="new">NEW</span></span></div>
+ <table><tr><th>#</th><th>예약번호</th><th>루트</th><th>짐</th><th>1단계</th><th>2단계</th><th>3단계</th><th>출발</th><th>도착</th></tr>
+ ${rows.map(r=>`<tr class="${r.no==sel?'sel':''}"><td>${r.n}</td><td><span class="svc">KD</span><div class="bno">${r.no}</div><span class="none">NONE</span></td><td>${r.r}</td><td>${r.q}</td>
+ ${[0,1,2].map(i=>{const s=r.s[i];if(!s)return '<td style="color:#ccc;text-align:center">—</td>';return `<td><div class="seg ${s[0]=='보관'?'st':''}"><b>${s[0]=='보관'?'▣':'🚚'} ${s[0]}</b>${s[1]}<br>12-09${(s[3]||[]).map(m=>`<br><span class="memo-b">${m}</span>`).join('')}<div class="ft"><span>대기</span><span class="${s[2]=='카카오T'?'k':''}">${s[2]}</span></div></div></td>`}).join('')}
+ <td>${r.f}</td><td>${r.t}</td></tr>`).join('')}</table></div></div>`;
+}
+const B={place:'호텔 더 보타닉 세운 명동',addr:'서울특별시 중구 을지로19길 23-1',detail:'호텔로비 A동 2층',internal:'건물이 2개라, A동 2층에 로비 있다고 안내'};
+function drawerT(){
+ return `<div class="dim"></div><div class="drawer"><div class="dh"><span class="svc">KD</span><span class="no">1H95OPK2A8</span><a>예약내역 ↗</a><a>고객 트래킹 ↗</a><span class="x">✕</span></div>
+ <div class="db"><div class="sh">☰ 배송 단계</div><div class="addseg">+ 세그먼트 추가</div>
+ <div class="sc"><div class="sc-h"><span class="n">1</span><span class="t">배송</span><b>나인트리 프리미어 로카우스 호텔 서울 용산 → 호텔 더 보타닉 세운 명동</b><span style="color:#777">2026-12-09</span><span class="st">대기 ▾</span></div>
+ <div class="sc-b"><div class="ends">
+ <div><div class="lbl">출발지 <span class="pen">✎</span></div><div class="addr">서울특별시 용산구 한강대로23길 25, 나인트리 프리미어 로카우스 호텔 서울 용산 (한강로3가)</div>
+ <div class="pm empty" onclick="go('n')">💬 출발지 전달사항 <span class="new">NEW</span><span style="color:#aaa">등록된 장소 안내 없음</span><span class="ed">+ 추가</span></div></div>
+ <div><div class="lbl">도착지 <span class="pen">✎</span></div><div class="addr">서울특별시 중구 을지로19길 23-1, 호텔 더 보타닉 세운 명동 (입정동)</div>
+ <div class="pm" onclick="go('v')"><div class="ph">💬 도착지 전달사항 <span class="new">NEW</span><span class="ed">열기 ›</span></div>
+ <div class="r"><span>상세주소<span class="kk">기사</span></span><span>${B.detail}</span></div>
+ <div class="r"><span>기사 전달사항<span class="kk">기사</span></span><span class="em">없음</span></div>
+ <div class="r"><span>숙소 특이사항</span><span>${B.internal}</span></div>
+ <div class="r"><span>고객에게 확인</span><span class="em">없음</span></div></div></div>
+ </div>
+ <div class="lbl" style="margin-top:14px">배송일</div><div class="dt">2026-12-09</div>
+ <div class="box"><div style="font-weight:600">🚚 배송 방법</div><div style="margin:8px 0"><span class="kk" style="font-size:13px;padding:3px 8px;margin:0">카카오T</span></div><div style="border:1px solid #eee;border-radius:7px;padding:10px 12px;color:#555">➤ 자동주문 대기</div></div>
+ <div class="row2"><span>🖼 픽업 사진 (고객 노출)</span><span>+</span></div>
+ <div class="row2"><span>🖼 도착 사진 (고객 노출)</span><span>+</span></div>
+ <div class="row2 hl"><span>💬 전달사항 (이번 예약만)</span><span>✎</span></div>
+ <div class="row2"><span>⚠ 파손</span><span>✎</span></div>
+ <div class="ev">◷ 이벤트 기록 (2)</div></div></div></div></div>`;
+}
+function modalView(){
+ return `<div class="mdim"></div><div class="modal"><div class="mh">도착지 전달사항<span class="x" onclick="go('t')">✕</span></div><div class="mb">
+ <div class="pl">${B.place}</div><div class="pa">${B.addr}</div>
+ <div class="chips"><span class="chip ok">[KD] Locations 연결됨</span><span class="chip ty">데스크형 호텔</span></div>
+ <div class="sec kak"><div class="h"><span class="num">1</span>상세주소<span class="who">카카오T 기사 전달</span></div><div class="v">${B.detail}</div></div>
+ <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항<span class="who">카카오T 기사 전달</span></div><div class="v em">등록된 문구 없음</div></div>
+ <div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div><div class="v">${B.internal}</div></div>
+ <div class="sec int"><div class="h"><span class="num">4</span>고객에게 확인<span class="who">직원 공유</span></div><div class="v em">등록된 항목 없음</div></div>
+ <div class="prev">카카오T 주문 상세주소 → <b>${B.detail}</b>, (이번 예약 상세주소)</div>
+ </div><div class="mf"><a onclick="go('k')">장소 관리 ↗</a><span class="meta">최근 수정 2025-09-25</span><button class="btn b1 ml" onclick="go('e')">편집</button></div></div>`;
+}
+const PH={
+ desk:{d:'예: 호텔로비 A동 2층 프런트',k:'예: 건물 2개, A동 정문으로 진입 후 2층 프런트에 인계',i:'로비와 프런트의 정확한 위치, 층수\n짐 보관실 위치\n프런트 운영시간\n건물 출입구와 접근 방법\n차량 진입 가능 여부, 주차 위치\n짐 보관 정책',c:'체크인 전 짐 보관 가능 여부\n그 밖에 예약마다 고객에게 확인할 것'},
+ bnb:{d:'예: 101동 12층 1203호',k:'예: 공동현관 앞 지정 장소에 인계, 도착 후 사진 전송',i:'건물 동, 층수, 호수\n공동현관과 출입구 위치\n엘리베이터 유무\n차량 진입 가능 여부, 주차 위치\n지정된 짐 인계 장소\n프런트, 상주 직원 유무',c:'체크인 전, 체크아웃 후 짐 보관 가능 여부\n호스트 상주 시간, 짐 인계 가능 시간\n공동현관, 보관실 비밀번호\n비대면 픽업, 배송 가능 여부\n정확한 짐 인계 장소\n배송 후 사진 공유 등 별도 요청'}
+};
+function typeSel(){return `<div class="seg2"><span class="${ptype=='desk'?'on':''}" onclick="ptype='desk';render()">데스크형 호텔</span><span class="${ptype=='bnb'?'on':''}" onclick="ptype='bnb';render()">에어비앤비 / 레지던스</span></div>`}
+function editBody(v,side){
+ const p=PH[ptype];
+ return `<div class="fl">숙소 유형 <span class="new">NEW</span></div>${typeSel()}
+ <div class="sec kak" style="margin-top:14px"><div class="h"><span class="num">1</span>상세주소<span class="who">카카오T 기사 전달</span></div><input type="text" value="${v.detail||''}" placeholder="${p.d}"></div>
+ <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항<span class="who">카카오T 기사 전달</span>${v.k?'<span class="ex">예시 입력</span>':''}</div><textarea rows="2" placeholder="${p.k}">${v.k||''}</textarea></div>
+ <div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div><textarea rows="${v.internal?3:6}" placeholder="${p.i}">${v.internal||''}</textarea></div>
+ <div class="sec int"><div class="h"><span class="num">4</span>고객에게 확인<span class="who">직원 공유</span> <span class="new">NEW</span></div><textarea rows="${ptype=='bnb'?6:3}" placeholder="${p.c}"></textarea></div>
+ <div class="note">1, 2는 이 장소가 ${side}인 다음 카카오T 주문부터 붙습니다. 이미 보낸 주문은 바뀌지 않습니다. 3, 4는 출발지와 도착지 공통입니다.</div>`;
+}
+function modalEdit(){
+ return `<div class="mdim"></div><div class="modal"><div class="mh">도착지 전달사항 편집<span class="x" onclick="go('t')">✕</span></div><div class="mb">
+ <div class="pl">${B.place}</div><div class="pa">${B.addr}</div>
+ ${editBody({detail:B.detail,internal:B.internal,k:'건물 2개, A동 정문으로 진입 후 2층 프런트에 인계'},'도착지')}
+ </div><div class="mf"><a onclick="go('k')">장소 관리 ↗</a><button class="btn b0 ml" onclick="go('v')">취소</button><button class="btn b1" onclick="go('v')">저장</button></div></div>`;
+}
+function modalNew(){
+ return `<div class="mdim"></div><div class="modal"><div class="mh">출발지 전달사항<span class="x" onclick="go('t')">✕</span></div><div class="mb">
+ <div class="pl">나인트리 프리미어 로카우스 호텔 서울 용산</div><div class="pa">서울특별시 용산구 한강대로23길 25</div>
+ <div class="chips"><span class="chip ok">[KD] Locations 연결됨</span><span class="chip">등록된 안내 없음</span></div>
+ ${editBody({},'출발지')}
+ </div><div class="mf"><a onclick="go('k')">장소 관리 ↗</a><button class="btn b0 ml" onclick="go('t')">취소</button><button class="btn b1" onclick="go('t')">저장</button></div></div>`;
+}
+function drawerH(){
+ return `<div class="dim"></div><div class="drawer"><div class="dh"><span class="svc">KD</span><span class="no">69RNT7RDLM</span><a>예약내역 ↗</a><a>고객 트래킹 ↗</a><span class="x">✕</span></div>
+ <div class="db"><div class="sh">☰ 배송 단계</div>
+ <div class="sc"><div class="sc-h"><span class="n">1</span><span class="t">배송</span><b>Hotel Cappuccino → 도심공항터미널</b><span style="color:#777">2026-12-09</span><span class="st">대기 ▾</span></div>
+ <div class="sc-b"><div class="ends">
+ <div><div class="lbl">출발지 <span class="pen">✎</span></div><div class="addr">서울특별시 강남구 봉은사로 155, Hotel Cappuccino (논현동)</div>
+ <div class="pm empty" onclick="go('n')">💬 출발지 전달사항 <span class="new">NEW</span><span style="color:#aaa">등록된 장소 안내 없음</span><span class="ed">+ 추가</span></div></div>
+ <div><div class="lbl">도착지</div><div class="addr">서울특별시 강남구 테헤란로87길 22, 도심공항터미널</div>
+ <div class="pm hub">🏢 거점 장소입니다. 안내는 <a>도심공항 터미널 메뉴 ↗</a>에서 관리</div></div></div></div></div>
+ <div class="sc" style="opacity:.75"><div class="sc-h" style="background:#fbecd9"><span class="n">2</span><span class="t" style="background:#f3d9b5;color:#9a5a14">보관</span><b>도심공항터미널</b><span style="color:#777">12-09 ~ 12-09</span><span class="st">대기 ▾</span></div></div>
+ <div class="sc"><div class="sc-h"><span class="n">3</span><span class="t">배송</span><b>도심공항터미널 → 인천공항 터미널 1</b><span style="color:#777">2026-12-09</span><span class="st">대기 ▾</span></div>
+ <div class="sc-b"><div class="ends">
+ <div><div class="lbl">출발지</div><div class="addr">도심공항터미널</div><div class="pm hub">🏢 거점 장소입니다. 안내는 <a>도심공항 터미널 메뉴 ↗</a>에서 관리</div></div>
+ <div><div class="lbl">도착지</div><div class="addr">인천광역시 중구 공항로 272, 인천 국제공항 제1여객터미널</div><div class="pm hub">✈ 공항입니다. 안내는 <a>공항 장소 메뉴 ↗</a>에서 관리</div></div></div>
+ <div class="row2 hl" style="margin-top:14px"><span>💬 전달사항 (이번 예약만)</span><span>✎</span></div></div></div>
+ </div></div>`;
+}
+function kdLoc(){
+ const L=[['호텔 더 보타닉 세운 명동','서울','2025-09-25 17:05'],['나인트리 프리미어 로카우스 호텔 서울 용산','서울','2025-11-26 02:25'],['르컬렉티브 해운대 패러그라프','부산','2026-09-11 11:40'],['더 쉐어 서울, Apartment THE SHARE Myeongdong','서울','2026-09-30 10:49']];
+ return `<div class="main"><div style="display:flex;align-items:center;margin-bottom:16px"><h2 style="margin:0;font-weight:500;font-size:20px">[KD] Locations</h2><button class="btn b1 ml" style="padding:7px 14px;font-size:14px">+ 새 장소</button></div>
+ <div class="card"><table><tr><th>NAME (KO)</th><th>CITY</th><th>숙소 유형</th><th>UPDATED</th><th></th></tr>${L.map((l,i)=>`<tr class="${i==0?'sel':''}"><td>${l[0]}</td><td>${l[1]}</td><td>${i>1?'에어비앤비 / 레지던스':'데스크형 호텔'}</td><td style="font-family:monospace">${l[2]}</td><td>편집 이력</td></tr>`).join('')}</table></div></div>
+ <div class="mdim"></div><div class="modal" style="width:900px;top:24px"><div class="mh">장소 편집<span class="x" onclick="go('v')">✕</span></div><div class="mb">
+ <div class="f2"><div><div class="fl">NAME (KO) *</div><input type="text" value="${B.place}"></div><div><div class="fl">CITY *</div><input type="text" value="서울"></div></div>
+ <div class="fl">ADDRESS (KO)</div><input type="text" value="대한민국 ${B.addr}">
+ <div class="fl" style="margin-top:16px">숙소 유형 <span class="new">NEW</span></div>${typeSel()}
+ <div class="f2" style="margin-top:14px">
+ <div class="sec kak" style="margin:0"><div class="h">출발지일 때<span class="who">카카오T 기사 전달</span></div><div class="fl" style="margin-top:4px">1 상세주소</div><input type="text" value="${B.detail}"><div class="fl">2 기사 전달사항</div><textarea rows="2" placeholder="${PH[ptype].k}"></textarea></div>
+ <div class="sec kak" style="margin:0"><div class="h">도착지일 때<span class="who">카카오T 기사 전달</span></div><div class="fl" style="margin-top:4px">1 상세주소</div><input type="text" value="${B.detail}"><div class="fl">2 기사 전달사항</div><textarea rows="2" placeholder="${PH[ptype].k}"></textarea></div></div>
+ <div class="f2" style="margin-top:10px">
+ <div class="sec int" style="margin:0"><div class="h">3 숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div><textarea rows="6" placeholder="${PH[ptype].i}">${B.internal}</textarea></div>
+ <div class="sec int" style="margin:0"><div class="h">4 고객에게 확인 <span class="new">NEW</span><span class="who">직원 공유</span></div><textarea rows="6" placeholder="${PH[ptype].c}"></textarea></div></div>
+ </div><div class="mf"><a>변경 이력 ↗</a><span class="meta">트래킹 전달사항 창에서 수정한 내용도 같은 칸에 저장됩니다</span><button class="btn b0 ml" onclick="go('v')">취소</button><button class="btn b1" onclick="go('v')">저장</button></div></div>`;
+}
+function render(){
+ document.getElementById('steps').innerHTML=S.map(s=>`<button class="${s[0]==cur?'on':''}" onclick="go('${s[0]}')">${s[1]}</button>`).join('');
+ let h=side;
+ if(cur=='k') h+=kdLoc();
+ else if(cur=='h') h+=list('69RNT7RDLM')+drawerH();
+ else { h+=list('1H95OPK2A8')+drawerT(); if(cur=='v')h+=modalView(); if(cur=='e')h+=modalEdit(); if(cur=='n')h+=modalNew(); }
+ document.getElementById('app').innerHTML=h;
+}
+function go(s){cur=s;if(s=='e'||s=='v')ptype='desk';render();scrollTo(0,0)}
+if(location.hash)cur=location.hash.slice(1);render();
+</script>
+</body>
+</html>
