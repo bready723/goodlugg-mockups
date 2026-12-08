@@ -2355,14 +2355,6 @@
             var ty = y + r * (ch + g);
             drawPhoto(c, tx, ty, cw, ch, p);
             if (!s || p.all) return;
-            var lh = 60 * s;
-            if (p.label) {
-              c.fillStyle = "rgba(255,255,255,0.9)";
-              c.fillRect(tx, ty + ch - lh, cw, lh);
-              c.fillStyle = "#212529";
-              fit(c, p.label, 700, 32 * s, cw - 28 * s);
-              c.fillText(p.label, tx + 14 * s, ty + ch - lh + 41 * s);
-            }
             var num = numOf(p);
             c.font = "800 " + 30 * s + "px " + FONT;
             var nw = c.measureText(num).width + 32 * s;
