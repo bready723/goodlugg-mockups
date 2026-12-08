@@ -1594,7 +1594,7 @@
                     <h2>
                       사진
                       <span class="hint"
-                        >대표 사진에 넣을 사진 선택 / 짐 특징 입력</span
+                        >대표 / 개별 영역에 넣을 사진 선택, 짐 특징 입력</span
                       >
                     </h2>
                     <div class="warn" id="warn"></div>
@@ -1804,6 +1804,7 @@
         var grp = photos.length && photos[0].all;
         photos.forEach(function (p, i) {
           p.inRep = grp ? i === 0 : true;
+          p.inGrid = grp ? i !== 0 : false;
         });
         while (memos.length < 3) memos.push("");
         return {
@@ -2357,12 +2358,12 @@
       }
       function repList() {
         return state.photos.filter(function (p) {
-          return p.on && p.inRep;
+          return p.inRep;
         });
       }
       function gridList() {
         return state.photos.filter(function (p) {
-          return p.on && !p.inRep;
+          return p.inGrid;
         });
       }
       function repTag(r) {
@@ -2479,14 +2480,16 @@
           c.fillStyle = "#212529";
           fit(c, p.label || " ", 700, 32, cellW - 28);
           c.fillText(p.label || "", gx + 14, gy + cellW + 44);
-          var num = numOf(p);
-          c.font = "800 30px " + FONT;
-          var nw = c.measureText(num).width + 32;
-          c.fillStyle = YEL;
-          rr(c, gx + 12, gy + 12, nw, 50, 25);
-          c.fill();
-          c.fillStyle = NAVY;
-          c.fillText(num, gx + 28, gy + 48);
+          if (!p.all) {
+            var num = numOf(p);
+            c.font = "800 30px " + FONT;
+            var nw = c.measureText(num).width + 32;
+            c.fillStyle = YEL;
+            rr(c, gx + 12, gy + 12, nw, 50, 25);
+            c.fill();
+            c.fillStyle = NAVY;
+            c.fillText(num, gx + 28, gy + 48);
+          }
           c.strokeStyle = "#dee2e6";
           c.lineWidth = 2;
           c.strokeRect(gx, gy, cellW, cellH);
@@ -2517,7 +2520,8 @@
           d.innerHTML =
             '<div class="img"><canvas width="320" height="320"></canvas><span class="kind"></span></div>' +
             '<div class="ctl">' +
-            '<label><input type="checkbox" class="c-rep" /> 대표 사진에 포함</label>' +
+            '<label><input type="checkbox" class="c-rep" /> 대표에 포함</label>' +
+            '<label><input type="checkbox" class="c-grid" /> 개별에 포함</label>' +
             '<input type="text" class="inp c-lb" maxlength="14" placeholder="짐 특징" aria-label="짐 특징" />' +
             "</div>";
           tray.appendChild(d);
@@ -2534,7 +2538,13 @@
           lb.value = p.label;
           rep.addEventListener("change", function () {
             p.inRep = rep.checked;
-            if (p.inRep) p.on = true;
+            p.on = p.inRep || p.inGrid;
+            sync();
+          });
+          var gr = d.querySelector(".c-grid");
+          gr.addEventListener("change", function () {
+            p.inGrid = gr.checked;
+            p.on = p.inRep || p.inGrid;
             sync();
           });
           lb.addEventListener("input", function () {
@@ -2625,10 +2635,11 @@
       function sync(light) {
         state.photos.forEach(function (p) {
           var d = $("ph-" + p.id);
-          var isRep = p.on && p.inRep;
+          var isRep = p.inRep;
           d.classList.toggle("off", !p.on);
           d.classList.toggle("rep", isRep);
           d.querySelector(".c-rep").checked = isRep;
+          d.querySelector(".c-grid").checked = p.inGrid;
           var k = d.querySelector(".kind");
           k.textContent = isRep ? "대표" : p.all ? "전체샷" : "개별";
           k.classList.toggle("rep", isRep);
