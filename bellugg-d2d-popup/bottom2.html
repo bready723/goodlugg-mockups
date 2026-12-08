@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Goodlugg D2D Bottom Banner for Bellugg, Airporter style</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overflow: hidden;
+      }
+      .b {
+        position: relative;
+        overflow: hidden;
+        font-family: Pretendard, sans-serif;
+        color: #fff;
+      }
+      .beta {
+        display: inline-block;
+        border-radius: 999px;
+        background: #f4511e;
+        color: #fff;
+        font-weight: 700;
+        letter-spacing: 1px;
+        vertical-align: top;
+      }
+
+      /* ---------- Mobile 1080 x 623: Airporter hero style ---------- */
+      .m {
+        display: none;
+        width: 1080px;
+        height: 623px;
+        background: url("assets/d2d_landmarks_5.jpg") center / cover;
+      }
+      .m::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(20, 10, 40, 0.55) 0%, rgba(20, 10, 40, 0) 48%),
+          linear-gradient(0deg, rgba(20, 10, 40, 0.5) 0%, rgba(20, 10, 40, 0) 30%);
+      }
+      .m .copy {
+        position: absolute;
+        left: 50%;
+        top: 62px;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+      }
+      .m .premium {
+        align-self: flex-start;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 18px 6px 12px;
+        border-radius: 10px;
+        background: #fff;
+        color: #4b1979;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-shadow: none;
+        margin-bottom: 18px;
+      }
+      .m .premium svg {
+        width: 26px;
+        height: 26px;
+      }
+      .m .h1 {
+        position: relative;
+        font-size: 78px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.05;
+        white-space: nowrap;
+      }
+      .m .h1 .beta {
+        position: absolute;
+        right: -22px;
+        top: -26px;
+        padding: 4px 14px;
+        font-size: 22px;
+        text-shadow: none;
+      }
+      .m .h2 {
+        font-size: 62px;
+        font-weight: 600;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      .m .tiger-l {
+        position: absolute;
+        left: 34px;
+        bottom: 22px;
+        height: 150px;
+      }
+      .m .logo {
+        position: absolute;
+        left: 168px;
+        bottom: 42px;
+        height: 70px;
+      }
+      .m .tiger-r {
+        position: absolute;
+        right: 36px;
+        bottom: 8px;
+        height: 270px;
+      }
+
+      /* ---------- PC 2400 x 492: Airporter partner card style ---------- */
+      .pc {
+        display: none;
+        width: 2400px;
+        height: 492px;
+        background: #4b1979;
+      }
+      .pc .label {
+        position: absolute;
+        left: 58px;
+        top: 34px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+      .pc .label svg {
+        width: 28px;
+        height: 28px;
+      }
+      .pc .ad {
+        position: absolute;
+        left: 914px;
+        top: 32px;
+        padding: 2px 12px;
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        border-radius: 6px;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .pc .h {
+        position: absolute;
+        left: 54px;
+        top: 92px;
+        font-size: 72px;
+        line-height: 1.04;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .pc .h b {
+        font-weight: 800;
+      }
+      .pc .h .beta {
+        margin-left: 12px;
+        margin-top: -2px;
+        padding: 3px 14px;
+        font-size: 26px;
+      }
+      .pc .checks {
+        position: absolute;
+        left: 58px;
+        top: 290px;
+        font-size: 40px;
+        line-height: 1.5;
+      }
+      .pc .checks div {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .pc .checks svg {
+        width: 30px;
+        height: 30px;
+        flex: none;
+      }
+      .pc .checks .s {
+        padding-left: 44px;
+        font-size: 32px;
+        line-height: 1.2;
+        color: rgba(255, 255, 255, 0.62);
+      }
+      .pc .chev {
+        position: absolute;
+        right: 74px;
+        top: 66px;
+        width: 44px;
+        height: 44px;
+      }
+      .pc .panel {
+        display: none;
+      }
+      .pc .circle {
+        position: absolute;
+        right: 40px;
+        bottom: 0;
+        height: 424px;
+      }
+
+      /* ---------- Yellow theme ---------- */
+      .yellow .m .premium {
+        background: #e5e13c;
+      }
+      .yellow .m .premium path {
+        fill: #4b1979;
+      }
+      .yellow .m .h2 {
+        color: #f2ee5a;
+      }
+      .yellow .pc {
+        background: #e5e13c;
+        color: #4b1979;
+      }
+      .yellow .pc .ad {
+        border-color: rgba(75, 25, 121, 0.55);
+        color: rgba(75, 25, 121, 0.85);
+      }
+      .yellow .pc .label path {
+        fill: #4b1979;
+      }
+      .yellow .pc .checks .s {
+        color: rgba(75, 25, 121, 0.7);
+      }
+      .yellow .pc .panel {
+        display: block;
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 760px;
+        height: 492px;
+        background: #4b1979;
+        clip-path: polygon(70px 0, 100% 0, 100% 100%, 70px 100%, 0 50%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="b m" id="m">
+      <div class="copy">
+        <div class="premium">
+          <svg viewBox="0 0 24 24"><path fill="#c7c22e" d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" /></svg>PREMIUM
+        </div>
+        <div class="h1">Door2Door Delivery<span class="beta">BETA</span></div>
+        <div class="h2">across Korea</div>
+      </div>
+      <img class="tiger-l" src="assets/tiger_seated.png" alt="" />
+      <img class="logo" src="assets/goodlugg_logo_white.png" alt="Goodlugg" />
+      <img class="tiger-r" src="assets/tiger_suitcase.png" alt="" />
+    </div>
+
+    <div class="b pc" id="pc">
+      <div class="panel"></div>
+      <div class="label">
+        <svg viewBox="0 0 24 24"><path fill="#e5c63c" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z" /></svg>PARTNER SERVICE
+      </div>
+      <div class="ad">AD</div>
+      <div class="h">Try <b>Door2Door Delivery</b><span class="beta">BETA</span><br />across Korea</div>
+      <div class="checks">
+        <div><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3 12.5l6 6L21 6" /></svg>Anywhere in Korea</div>
+        <div><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M3 12.5l6 6L21 6" /></svg>Any accommodation</div>
+        <div class="s">hotel, Airbnb, guesthouse</div>
+      </div>
+      <img class="circle" src="assets/lime_circle_suitcase.png" alt="" />
+      <svg class="chev" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3" d="M8 3l9 9-9 9" /></svg>
+    </div>
+
+    <script>
+      var q = location.search;
+      document.getElementById(/v=pc/.test(q) ? "pc" : "m").style.display = "block";
+      if (/theme=yellow/.test(q)) document.documentElement.className = "yellow";
+    </script>
+  </body>
+</html>
