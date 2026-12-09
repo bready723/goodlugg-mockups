@@ -257,8 +257,10 @@ const CIE=['whether bags can be kept before check-in or after check-out','the ho
 const CID={hotel:[0],bnb:[2,4,5],meet:[1,4]};
 const jos=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'};
 const KOH='참고로, 이 숙소를 이용한 기존 고객들은 아래 내용을 호스트에게 미리 확인해야 했습니다.';const ENH='For reference, previous guests at this property needed to check the following with their host in advance.';
-const sentKo=ci=>{const it=[...ci].sort().map(i=>CI[i]);return it.length?KOH+'\n'+it.map(x=>'• '+x).join('\n'):''};
-const sentEn=ci=>{const it=[...ci].sort().map(i=>CIE[i]);return it.length?ENH+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
+const KOHH='참고로, 이 호텔을 이용한 기존 고객들은 아래 내용을 미리 확인해야 했습니다.';const ENHH='For reference, previous guests at this hotel needed to check the following in advance.';
+const T4=t=>t=='hotel'?'고객 확인사항':'고객이 호스트에게 확인할 것';
+const sentKo=(ci,t)=>{const it=[...ci].sort().map(i=>CI[i]);return it.length?(t=='hotel'?KOHH:KOH)+'\n'+it.map(x=>'• '+x).join('\n'):''};
+const sentEn=(ci,t)=>{const it=[...ci].sort().map(i=>CIE[i]);return it.length?(t=='hotel'?ENHH:ENH)+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
 const bl=t=>esc(t).split('\n').map(l=>`<div class="${l.startsWith('• ')?'bi':''}">${l}</div>`).join('');
 function toast(m){const t=document.getElementById('toast');t.innerHTML=`<div class="toast">${m}</div>`;setTimeout(()=>t.innerHTML='',2600)}
 function copy(t){try{navigator.clipboard.writeText(t)}catch(e){}}
@@ -292,7 +294,7 @@ function summary(key,sd){
  <div class="r"><span>상세주소<span class="kk">기사</span></span><span>${v(p.detail)}</span></div>
  <div class="r"><span>기사 전달사항<span class="kk">기사</span></span><span>${v(k)}</span></div>
  <div class="r"><span>숙소 특이사항</span><span style="white-space:pre-line">${v(p.internal)}</span></div>
- <div class="r"><span>고객이 호스트에게 확인</span><span>${v(c)}</span></div></div>`;
+ <div class="r"><span>${p.type=='hotel'?'고객 확인사항':'고객이 호스트에게 확인'}</span><span>${v(c)}</span></div></div>`;
 }
 const fullAddr=(p,d)=>`${p.addr}, ${p.name}${d?` (${d})`:''}`;
 function drawerT(){
@@ -314,7 +316,7 @@ function drawerT(){
 }
 function mkDraft(key){const d={...P[key],key};if(!d.type)d.type=(d.sug&&d.sug[0])||'hotel';if(!d.ci)d.ci=has(P[key])?[]:[...CID[d.type]];else d.ci=[...d.ci];return d}
 function openM(key,sd,edit){ctx={place:key,side:sd};if(edit){draft=mkDraft(key);cur='e'}else cur='v';render()}
-function sent4(ci){const s=sentKo(ci);return s?`<div class="sent"><div class="st1">웹사이트 예약 화면 문구 <span>고객이 이 장소를 고르면 표시, 예약 화면에는 영어로 나감</span></div>${bl(s)}<div class="sa"><a onclick="copy(${JSON.stringify(s).replace(/"/g,'&quot;')});toast('문구 복사됨')">문구 복사</a><a onclick="go('w')">예약 화면에서 보기 ›</a></div></div>`:`<div class="sent em">체크한 항목이 없어서 예약 화면에 문구가 뜨지 않습니다</div>`}
+function sent4(ci,t){const s=sentKo(ci,t);return s?`<div class="sent"><div class="st1">웹사이트 예약 화면 문구 <span>고객이 이 장소를 고르면 표시, 예약 화면에는 영어로 나감</span></div>${bl(s)}<div class="sa"><a onclick="copy(${JSON.stringify(s).replace(/"/g,'&quot;')});toast('문구 복사됨')">문구 복사</a><a onclick="go('w')">예약 화면에서 보기 ›</a></div></div>`:`<div class="sent em">체크한 항목이 없어서 예약 화면에 문구가 뜨지 않습니다</div>`}
 function modalView(){
  const p=P[ctx.place],lab=ctx.side=='dep'?'출발지':'도착지',k=ctx.side=='dep'?p.kPick:p.kDrop;
  const v=(x,e)=>x?`<div class="v">${esc(x)}</div>`:`<div class="v em">${e}</div>`;
@@ -325,7 +327,7 @@ function modalView(){
  <div class="sec kak"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div>${v(p.detail,'등록된 상세주소 없음')}</div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div>${v(k,'등록된 문구 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div>${v(p.internal,'등록된 메모 없음')}</div>
- <div class="sec int"><div class="h"><span class="num">4</span>고객이 호스트에게 확인할 것<span class="who">예약 화면 노출</span></div>${ci.length?`<div class="v">${ci.map(i=>'✓ '+CI[i]).join('\n')}</div>`:''}${p.cust?v(p.cust):''}${ci.length?sent4(ci):(p.cust?'':v('','등록된 항목 없음'))}</div>
+ <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>${ci.length?`<div class="v">${ci.map(i=>'✓ '+CI[i]).join('\n')}</div>`:''}${p.cust?v(p.cust):''}${ci.length?sent4(ci,p.type):(p.cust?'':v('','등록된 항목 없음'))}</div>
  <div class="prev">카카오T 주문 상세주소 → (이번 예약 상세주소), <b>${esc(p.detail)||'(없음)'}</b>${k?`<br>카카오T 주문 전달사항 → (이번 예약 전달사항) 다음 줄에 <b>${esc(k)}</b>`:''}</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft=mkDraft(ctx.place);cur='e';render()">편집</button></div></div>`;
 }
@@ -343,10 +345,10 @@ function sec34(rows3){
  const p=draft;
  return `<div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div><textarea rows="${rows3}" placeholder="아래 항목을 눌러 넣고, 콜론 뒤에 내용을 적으세요" oninput="setD('internal',this)">${esc(p.internal)}</textarea>
  <div class="lns"><span class="lt">${TY[p.type]} 기본 항목</span>${L3[p.type].map((l,i)=>`<span class="ln ${(p.internal||'').includes(l)?'used':''}" onclick="addLine(${i})">${l}</span>`).join('')}<a class="cpy" style="margin-left:0" onclick="addAll()">전체 넣기</a></div></div>
- <div class="sec int"><div class="h"><span class="num">4</span>고객이 호스트에게 확인할 것<span class="who">예약 화면 노출</span></div>
+ <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>
  <div class="cis">${CI.map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
  <div class="help" style="margin:6px 0 4px">고객이 알려준 정보로 확인된 항목만 체크. 체크한 항목이 아래 문구로 만들어져 이 장소 예약 화면에 뜹니다.</div>
- ${sent4(p.ci)}</div>`;
+ ${sent4(p.ci,p.type)}</div>`;
 }
 function modalEdit(){
  const p=draft,lab=ctx.side=='dep'?'출발지':'도착지',kf=ctx.side=='dep'?'kPick':'kDrop',ph=PH[p.type],isNew=!has(P[ctx.place]),o=kf=='kPick'?'kDrop':'kPick',ol=lab=='출발지'?'도착지':'출발지';
@@ -463,7 +465,7 @@ function webPage(){
   if((P[b.dep].ci||[]).length){key=b.dep;sd='dep'}
   else{const k=!has(P[b.dep])&&P[b.dep].sug&&P[b.dep].sug[0]!='hotel'?b.dep:(!has(P[b.arr])&&P[b.arr].sug&&P[b.arr].sug[0]!='hotel'?b.arr:b.dep);key=k;sd=k==b.dep?'dep':'arr';pre=!has(P[k])}
  }
- const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]),en=EN[key]||[p.name,p.addr],s=sentEn(ci),stay=t!='hotel';
+ const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]),en=EN[key]||[p.name,p.addr],s=sentEn(ci,t),stay=t!='hotel';
  const tabs=[['Airport',0],['Hotel',!stay],['Airbnb',stay],['KTX Station',0],['Cruise Terminal',0],['Other',0]];
  const fl=(l,ph,big)=>`<div class="rf"><div class="rl">${l}</div>${big?`<textarea rows="2" placeholder="${ph}"></textarea>`:`<input type="text" placeholder="${ph}">`}</div>`;
  const hand=t=='meet'?1:0;
@@ -475,7 +477,7 @@ function webPage(){
  <div class="rl">Place type</div><div class="rtabs">${tabs.map(x=>`<span class="${x[1]?'on':''}">${x[0]}</span>`).join('')}</div>
  <div class="sbox">🔍 ${esc(WQ[key]||'')}</div>
  <div class="res on"><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small></div>
- ${s?`<div class="hn"><span class="newx">NEW</span><div class="hn1">ⓘ Check with your host first</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
+ ${s?`<div class="hn"><span class="newx">NEW</span><div class="hn1">ⓘ ${stay?'Check with your host first':'Please check before you book'}</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
  ${fl('Detailed address','Building/unit, floor, etc.')}
  ${stay?`<div class="rf"><div class="rl">Handoff method</div>
   <label class="rr ${hand?'':'on'}"><i></i><span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></span></label>
@@ -487,7 +489,7 @@ function webPage(){
  <p>고객이 <b>${esc(en[0])}</b> 을 고르는 순간, 장소 카드 바로 아래에 노란 안내 박스가 새로 뜹니다. <b>NEW 는 이 박스 하나뿐</b>이고, 나머지 칸은 지금도 있는 실제 입력칸입니다.</p>
  <p>그 아래 Detailed address, Access info 같은 칸은 원래 있던 칸이라 안내 박스와 상관없습니다. 고객은 안내를 보고 호스트에게 확인한 뒤, 알게 된 정보(동, 호수, 비밀번호 등)를 이 기존 칸에 적으면 됩니다.</p>
  ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다.</p>`:''}
- <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci)):'체크한 항목 없음'}</div>
+ <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci,t)):'체크한 항목 없음'}</div>
  <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 편집 ›</a></div></div></div>`;
 }
 function render(){
