@@ -202,6 +202,14 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .wnote{width:380px;background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;font-size:14px;line-height:1.6}.wnote h4{margin:0 0 8px}
 .wlang{display:inline-flex;border:1px solid #cdbfe6;border-radius:8px;overflow:hidden;margin-bottom:12px}.wlang span{padding:6px 14px;cursor:pointer;color:#512a72}.wlang span.on{background:#512a72;color:#fff}
 .bi{padding-left:13px;text-indent:-13px;margin-top:2px}
+.rsteps{display:flex;gap:6px;margin-bottom:12px}.rsteps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#eee;color:#999;font-size:12px;display:flex;align-items:center;justify-content:center}.rsteps i.on{background:#512a72;color:#fff}
+.rt{font-size:20px;font-weight:700}.rs{color:#666;font-size:14px;margin:2px 0 14px}
+.rl{font-size:13.5px;font-weight:600;margin:12px 0 6px}
+.rtabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e3e6ea;border-radius:8px;overflow:hidden;margin-bottom:10px}.rtabs span{text-align:center;font-size:12.5px;padding:9px 2px;color:#666;font-weight:600}.rtabs span:nth-child(-n+3){border-bottom:1px solid #e3e6ea}.rtabs span:not(:nth-child(3n)){border-right:1px solid #e3e6ea}.rtabs span.on{background:#512a72;color:#fff}
+.rdone{display:flex;gap:8px;align-items:center;background:#f6f7f9;border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:6px}.rdone span{color:#888}.rdone a{margin-left:auto;color:#2f6fdb}
+.rf .rr{display:flex;gap:10px;border:1px solid #e3e6ea;border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:13.5px}.rr i{width:16px;height:16px;border-radius:50%;border:1.5px solid #bbb;flex-shrink:0;margin-top:2px}.rr.on{border-color:#512a72;background:#faf8fe}.rr.on i{border:5px solid #512a72}.rr small{display:block;color:#888;font-size:12px;margin-top:2px}
+.hn{position:relative}.newx{position:absolute;top:-9px;right:10px;background:#512a72;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
+.hn .bi b{font-weight:700;color:#2b2200}
 </style>
 </head>
 <body>
@@ -447,26 +455,38 @@ function orderModal(){
  <div class="mf">${otab=='edit'?'<button class="btn b0 ml" onclick="go(\'t\')">취소</button><button class="btn b1" onclick="toast(\'이번 예약 주문 정보 저장됨\');go(\'t\')">저장</button>':'<button class="btn b0 ml" onclick="go(\'t\')">취소</button>'}</div></div>`;
 }
 const EN={bot:['Hotel The Botanic Seoun Myeongdong','23-1 Eulji-ro 19-gil, Jung-gu, Seoul'],nine:['Ninetree Premier ROKAUS Hotel Seoul Yongsan','25 Hangang-daero 23-gil, Yongsan-gu, Seoul'],l7:['L7 HAEUNDAE','55 Haeun-daero 570beon-gil, Haeundae, Busan'],gyeong:['Gyeonghuigung Achim Complex 4','23 Saemunan-ro 3-gil, Jongno District, Seoul'],whee:['18-5','18-5 Jahamun-ro 5-gil, Jongno District, Seoul'],pal:['PALATIUM HAEUNDAE','18 Gunam-ro 30beon-gil, Busan']};
-const WQ={1:'Botanic',2:'Gyeonghui',3:'Jahamun-ro 5-gil 18-5'};
+const WQ={bot:'Botanic',nine:'Ninetree',l7:'L7 Haeundae',gyeong:'Gyeonghui',whee:'Jahamun-ro 5-gil 18-5',pal:'Palatium'};
+const blB=t=>esc(t).split('\n').map(l=>l.startsWith('• ')?`<div class="bi">• <b>${l.slice(2)}</b></div>`:`<div>${l}</div>`).join('');
 function webPage(){
  const b=B();let key=b.arr,sd='arr',pre=false;
  if(!(P[b.arr].ci||[]).length){
   if((P[b.dep].ci||[]).length){key=b.dep;sd='dep'}
-  else{const k=!has(P[b.dep])&&P[b.dep].sug&&P[b.dep].sug[0]!='hotel'?b.dep:(!has(P[b.arr])&&P[b.arr].sug&&P[b.arr].sug[0]!='hotel'?b.arr:null);if(k){key=k;sd=k==b.dep?'dep':'arr';pre=true}}
+  else{const k=!has(P[b.dep])&&P[b.dep].sug&&P[b.dep].sug[0]!='hotel'?b.dep:(!has(P[b.arr])&&P[b.arr].sug&&P[b.arr].sug[0]!='hotel'?b.arr:b.dep);key=k;sd=k==b.dep?'dep':'arr';pre=!has(P[k])}
  }
- const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]);
- const en=EN[key]||[p.name,p.addr],nm=en[0];
- const s=sentEn(ci);
+ const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]),en=EN[key]||[p.name,p.addr],s=sentEn(ci),stay=t!='hotel';
+ const tabs=[['Airport',0],['Hotel',!stay],['Airbnb',stay],['KTX Station',0],['Cruise Terminal',0],['Other',0]];
+ const fl=(l,ph,big)=>`<div class="rf"><div class="rl">${l}</div>${big?`<textarea rows="2" placeholder="${ph}"></textarea>`:`<input type="text" placeholder="${ph}">`}</div>`;
+ const hand=t=='meet'?1:0;
  return `<div class="main wpg"><div class="wl">
- <div class="phone"><div class="pt"><b>Goodlugg</b><span>${b.svc=='D2D'?'Door to Door':'Korea Delivery'}</span></div><div class="pb">
- <div class="stp">${sd=='dep'?'1 Pickup':'2 Drop-off'}</div><h3>${sd=='dep'?'Where should we pick up your luggage?':'Where should we deliver your luggage?'}</h3>
- <div class="sbox">🔍 ${WQ[bk]}</div>
- <div class="res on"><div><b>${esc(nm)}</b></div><small>${esc(en[1])}</small></div>
- ${s?`<div class="hn"><div class="hn1">ⓘ Check with your host first</div>${bl(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
- <input type="text" placeholder="Unit, floor, building details" style="margin-top:12px"><button class="pbtn">Next</button></div></div></div>
+ <div class="phone"><div class="pt"><b>Good<em style="font-style:normal;color:#c7c22e">lugg</em></b><span>${b.svc=='D2D'?'Door2Door':'Korea Delivery'}</span></div><div class="pb">
+ <div class="rsteps">${[1,2,3,4].map(i=>`<i class="${(sd=='dep'?1:2)==i?'on':''}">${i}</i>`).join('')}</div>
+ <div class="rt">📍 ${sd=='dep'?'From':'To'}</div><div class="rs">${sd=='dep'?'Where does your delivery start?':'Where will you pick up your luggage?'}</div>
+ ${sd=='arr'?`<div class="rdone"><span>From</span><b>${esc((EN[b.dep]||[P[b.dep].name])[0])}</b><a>Edit</a></div>`:''}
+ <div class="rl">Place type</div><div class="rtabs">${tabs.map(x=>`<span class="${x[1]?'on':''}">${x[0]}</span>`).join('')}</div>
+ <div class="sbox">🔍 ${esc(WQ[key]||'')}</div>
+ <div class="res on"><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small></div>
+ ${s?`<div class="hn"><span class="newx">NEW</span><div class="hn1">ⓘ Check with your host first</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
+ ${fl('Detailed address','Building/unit, floor, etc.')}
+ ${stay?`<div class="rf"><div class="rl">Handoff method</div>
+  <label class="rr ${hand?'':'on'}"><i></i><span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></span></label>
+  <label class="rr ${hand?'on':''}"><i></i><span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></span></label></div>
+  ${hand?`<div class="rf"><div class="rl">Meet location</div><label class="rr on"><i></i><span><b>Building main entrance / gate</b><small>Main door or security gate of your building</small></span></label></div>`:`${fl(sd=='dep'?'Drop-off spot':'Storage spot','e.g. in front of the door, left of entrance, near reception, with security desk')}${fl('Access info','Door code, etc.')}${fl('Host contact','e.g. host phone number')}`}`:''}
+ <button class="pbtn">Next</button></div></div></div>
  <div class="wnote"><h4>이 화면 설명</h4>
- <p>고객 예약 화면은 영어로만 표시합니다. 고객이 <b>${esc(nm)}</b> 을 고르면, [KD] Locations 의 이 장소 <b>4 고객이 호스트에게 확인할 것</b> 에서 체크한 항목 ${ci.length}개가 한 줄씩 뜹니다.</p>
- ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다. 3 편집에서 저장하면 저장한 항목으로 바뀝니다.</p>`:''}
+ <p>실제 D2D 예약 화면 순서를 그대로 따랐어요 (문구는 운영 DB 의 실제 영어 문구). ${sd=='dep'?'출발지 단계라 도착지는 아직 안 보입니다.':'도착지 단계라 출발지는 위에 요약만 보입니다.'}</p>
+ <p>고객이 <b>${esc(en[0])}</b> 을 고르는 순간, 장소 카드 바로 아래에 노란 안내 박스가 새로 뜹니다. <b>NEW 는 이 박스 하나뿐</b>이고, 나머지 칸은 지금도 있는 실제 입력칸입니다.</p>
+ <p>그 아래 Detailed address, Access info 같은 칸은 원래 있던 칸이라 안내 박스와 상관없습니다. 고객은 안내를 보고 호스트에게 확인한 뒤, 알게 된 정보(동, 호수, 비밀번호 등)를 이 기존 칸에 적으면 됩니다.</p>
+ ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다.</p>`:''}
  <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci)):'체크한 항목 없음'}</div>
  <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 편집 ›</a></div></div></div>`;
 }
