@@ -3,123 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>k.ride Airport Ride Coupon 5% OFF | Goodlugg</title>
+<title>k.ride Airport Ride 5% OFF | Goodlugg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
-  @font-face{font-family:'Pretendard';font-weight:400;src:url('fonts/Pretendard-Regular.otf') format('opentype');}
-  @font-face{font-family:'Pretendard';font-weight:500;src:url('fonts/Pretendard-Medium.otf') format('opentype');}
-  @font-face{font-family:'Pretendard';font-weight:700;src:url('fonts/Pretendard-Bold.otf') format('opentype');}
-  @font-face{font-family:'Pretendard';font-weight:800;src:url('fonts/Pretendard-ExtraBold.otf') format('opentype');}
-  :root{--kblue:#143CD2;--kblue-soft:#E8EDFC;--kred:#FF1E3C;--purple:#512a72;--text:#252424;--text2:#666;--meta:#888;--line:#e6e6e6;}
   *{box-sizing:border-box;margin:0;padding:0;}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-  body{font-family:'Pretendard',-apple-system,sans-serif;color:var(--text);background:#fff;line-height:1.5;}
-  .page{max-width:480px;margin:0 auto;padding:0 20px 120px;}
+  body{font-family:'Poppins','Apple SD Gothic Neo',sans-serif;color:#1F1D24;background:#fff;}
 
-  /* logos */
-  .brandbar{display:flex;align-items:center;justify-content:center;gap:14px;padding:26px 0 6px;}
-  .brandbar .kr{height:24px;}
-  .brandbar .x{font-size:18px;color:#999;font-weight:400;}
-  .brandbar .gl{height:26px;}
+  /* ---------- simplified Goodlugg main page (background) ---------- */
+  .gl-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eee;}
+  .gl-top img{height:22px;}
+  .gl-top .menu{font-size:20px;color:#555;}
+  .roll{position:relative;display:block;cursor:pointer;}
+  .roll img{width:100%;display:block;}
+  .roll .dots{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;border-radius:10px;padding:2px 8px;}
+  .svc{padding:16px;}
+  .svc .t{font-size:15px;font-weight:600;margin-bottom:10px;}
+  .svc .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .svc .grid div{background:#f2eef6;border-radius:10px;padding:14px 10px;font-size:12px;font-weight:600;color:#512a72;}
+  .adbn{display:block;padding:0 16px;cursor:pointer;}
+  .adbn img{width:100%;display:block;border-radius:6px;}
+  .ev-head{padding:20px 16px 4px;}
+  .ev-head .t{font-size:18px;} .ev-head .t b{font-weight:700;}
+  .ev-head .s{font-size:12px;color:#999;}
+  .partner-events{overflow-x:auto;white-space:nowrap;padding:12px 20px 30px 0;scrollbar-width:none;}
+  .partner-events::-webkit-scrollbar{display:none;}
+  .partner-event-banner{display:inline-block;vertical-align:top;width:170px;background:#fff;border-radius:8px;margin-left:20px;box-shadow:0 4px 4px rgba(0,0,0,.25);white-space:normal;}
+  .partner-event-banner:not(:first-child){margin-left:12px;}
+  .partner-event-banner a{color:#252424;text-decoration:none;display:block;cursor:pointer;}
+  .partner-event-banner .logo-wrapper{padding:16px;display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0;height:70px;}
+  .partner-event-banner .text-wrapper{display:flex;flex-direction:column;gap:6px;padding:14px;}
+  .partner-event-banner .title{font-size:11px;font-weight:700;margin-bottom:4px;white-space:nowrap;}
+  .partner-event-banner .content{font-size:10px;white-space:break-spaces;line-height:17.38px;}
+  .link{text-align:right;font-size:11px;font-weight:700;}
 
-  /* title */
-  .hero{text-align:center;padding:26px 0 8px;}
-  .hero h1{font-size:28px;font-weight:800;line-height:1.2;letter-spacing:-.3px;}
-  .hero h1 .off{display:block;font-size:44px;color:var(--kblue);margin-top:4px;}
-  .hero p{font-size:15px;color:var(--text2);margin-top:10px;}
+  /* ---------- bottom sheet: same frame and values as the live Visa sheet ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s;z-index:10;}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;background:#fff;border-radius:20px 20px 0 0;z-index:11;
+      transform:translateY(100%);transition:transform .3s ease;display:flex;flex-direction:column;
+      --icon:36px;--gap:12px;--pad:16px;}
+  body.open .overlay{opacity:1;visibility:visible;}
+  body.open .sheet{transform:translateY(0);}
+  .sh-head{padding:20px 20px 0;}
+  .sh-top{display:flex;align-items:center;justify-content:space-between;}
+  .sh-top .sp{width:44px;}
+  .sh-top img{height:28px;}
+  .sh-close{width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;cursor:pointer;font-size:22px;color:#5B5866;
+      background:radial-gradient(circle,#F2F1F4 15.5px,transparent 16px);}
+  .sh-sub{text-align:center;font-size:17px;font-weight:600;line-height:1.35;color:#143CD2;padding:7px 0 18px;border-bottom:1px solid #ece8f3;text-wrap:balance;}
+  .sh-body{overflow-y:auto;padding:0 20px 20px;}
+  .vfbi{display:flex;flex-direction:column;gap:24px;padding-top:20px;}
+  .grp{display:flex;flex-direction:column;gap:10px;}
+  .grp h3{font-size:15px;font-weight:600;color:#4B2E6E;}
+  .box{list-style:none;padding:var(--pad);border:1px solid #ECE6F4;border-radius:16px;}
 
-  /* coupon code, ticket style */
-  .ticket{position:relative;margin:30px auto 0;max-width:340px;text-align:center;}
-  .ticket .tab{display:inline-block;background:var(--kblue-soft);color:var(--kblue);font-size:14px;font-weight:700;
-      padding:5px 22px 7px;border-radius:10px 10px 0 0;letter-spacing:.2px;}
-  .ticket .box{background:var(--kblue);color:#fff;border-radius:14px;padding:20px 16px 18px;
-      clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);}
-  .ticket .code{font-size:40px;font-weight:800;letter-spacing:.5px;line-height:1.1;}
-  .ticket .copy{margin-top:14px;background:#fff;color:var(--kblue);border:0;border-radius:999px;font:inherit;
-      font-size:14px;font-weight:700;padding:9px 22px;cursor:pointer;}
+  /* coupon code ticket */
+  .ticket{text-align:center;}
+  .ticket .tab{display:inline-block;background:#E8EDFC;color:#143CD2;font-size:13px;font-weight:600;padding:4px 20px 6px;border-radius:10px 10px 0 0;}
+  .ticket .code{background:#143CD2;color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);}
+  .ticket .code b{font-size:30px;font-weight:700;letter-spacing:.3px;line-height:1.1;padding-left:6px;}
+  .ticket .copy{flex:none;background:#fff;color:#143CD2;border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:600;padding:8px 16px;cursor:pointer;}
   .ticket .copy.done{background:#FFD23F;color:#1a1a1a;}
-  .ticket .cond{font-size:14px;color:var(--text2);margin-top:14px;}
-  .ticket .cond b{color:var(--text);}
 
-  /* steps */
-  .steps{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);}
-  .steps h2{font-size:19px;font-weight:800;margin-bottom:18px;text-align:center;}
-  .steps ol{list-style:none;}
-  .steps li{display:flex;align-items:center;gap:14px;padding:13px 0;}
-  .steps li + li{border-top:1px dashed var(--line);}
-  .steps .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--kblue);color:#fff;font-weight:700;font-size:15px;
-      display:flex;align-items:center;justify-content:center;}
-  .steps .t{font-size:16px;}
-  .steps .t b{color:var(--kblue);}
+  .details{padding-top:4px;padding-bottom:4px;}
+  .details li{display:flex;align-items:center;gap:var(--gap);padding:12px 0;}
+  .details li+li{border-top:1px solid #F0ECF5;}
+  .ic{flex:none;width:var(--icon);height:var(--icon);border-radius:50%;background:#F3EEF9;color:#4B2E6E;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .details .ben .ic{background:#4B2E6E;color:#fff;}
+  .kv{display:flex;flex-direction:column;gap:1px;}
+  .kv .l{font-size:12px;font-weight:500;color:#6B6478;}
+  .kv .v{font-size:14px;font-weight:600;line-height:1.4;}
+  .details .ben .v{color:#4B2E6E;}
 
-  /* terms */
-  .terms{margin-top:26px;background:#f6f6f6;border-radius:12px;padding:16px 18px;}
-  .terms h3{font-size:13px;font-weight:700;color:var(--text2);margin-bottom:6px;}
-  .terms ul{list-style:none;}
-  .terms li{font-size:13px;color:var(--text2);padding-left:12px;position:relative;line-height:1.75;}
-  .terms li::before{content:"\2022";position:absolute;left:0;color:#aaa;}
+  .steps li{position:relative;display:grid;grid-template-columns:var(--icon) minmax(0,1fr);column-gap:var(--gap);}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--icon)/2 - 1px);top:32px;bottom:4px;width:2px;background:#E2DAEE;}
+  .steps .num{justify-self:center;width:28px;height:28px;border-radius:50%;background:#4B2E6E;color:#fff;font-size:13px;font-weight:600;line-height:28px;text-align:center;}
+  .steps p{padding:3px 0 18px;font-size:14px;line-height:1.5;}
+  .steps li:last-child p{padding-bottom:0;}
+  .steps .lbl{display:block;margin-bottom:1px;font-size:12px;font-weight:600;color:#4B2E6E;}
+  .chip{padding:1px 6px;border-radius:6px;background:#EEF1FD;color:#143CD2;font-weight:600;white-space:nowrap;}
 
-  /* CTA */
-  .cta{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0));padding:18px 20px 22px;}
-  .cta a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:440px;margin:0 auto;background:var(--kblue);color:#fff;
-      text-decoration:none;font-size:17px;font-weight:700;padding:16px 18px;border-radius:12px;box-shadow:0 6px 16px rgba(20,60,210,.28);}
-  .cta a .arr{font-size:20px;line-height:1;}
-  .cta .fine{text-align:center;font-size:11px;color:var(--meta);margin-top:8px;}
+  .musts{display:flex;flex-direction:column;gap:10px;border-color:#ECE9F0;background:#FAFAFB;}
+  .musts li{display:grid;grid-template-columns:var(--icon) minmax(0,1fr);column-gap:var(--gap);font-size:13px;line-height:1.5;color:#3A3742;}
+  .musts .ic{justify-self:center;width:28px;height:28px;background:#F0EBF7;font-size:12px;}
+  .musts li>span:last-child{padding-top:4px;}
+
+  .sh-foot{padding:12px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid #EFEDF2;background:#fff;}
+  .cta{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;background:#4B2E6E;color:#fff;font-size:16px;font-weight:600;text-decoration:none;}
+
+  @media (max-width:370px){
+    .ticket .code{padding:12px 22px 12px 12px;}
+    .ticket .code b{font-size:24px;padding-left:2px;}
+    .ticket .copy{font-size:12px;padding:7px 12px;}
+  }
+  @media (min-width:768px){
+    .sheet{left:50%;right:auto;bottom:50%;width:540px;transform:translate(-50%,150%);border-radius:24px;--icon:40px;--gap:14px;--pad:20px;}
+    body.open .sheet{transform:translate(-50%,50%);}
+  }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="brandbar">
-    <img class="kr" src="assets/kride/kride-logo-blue.svg" alt="k.ride">
-    <span class="x">&times;</span>
-    <img class="gl" src="assets/kride/goodlugg-logo-horizontal.png" alt="Goodlugg">
-  </div>
 
-  <div class="hero">
-    <h1>Airport Ride Coupon<span class="off">5% OFF</span></h1>
-    <p>Exclusive for Goodlugg customers</p>
-  </div>
-
-  <div class="ticket">
-    <div class="tab">discount code</div>
-    <div class="box">
-      <div class="code" id="code">Goodlugg</div>
-      <button class="copy" id="copybtn" type="button" onclick="copyCode()">Copy code</button>
-    </div>
-    <div class="cond">Up to <b>&#8361;4,000 off</b> rides of &#8361;50,000+</div>
-  </div>
-
-  <div class="steps">
-    <h2>How to Use in the k.ride App</h2>
-    <ol>
-      <li><span class="n">1</span><span class="t">Enter code <b>Goodlugg</b> and tap <b>Register</b></span></li>
-      <li><span class="n">2</span><span class="t">Tap <b>Apply Coupon</b></span></li>
-      <li><span class="n">3</span><span class="t">Get <b>5% off</b> your airport ride</span></li>
-    </ol>
-  </div>
-
-  <div class="terms">
-    <h3>Coupon Terms</h3>
-    <ul>
-      <li>k.ride Airport Transfer bookings</li>
-      <li>Minimum fare &#8361;50,000, maximum discount &#8361;4,000</li>
-      <li>Valid until Mar 31, 2027</li>
-    </ul>
-  </div>
+<!-- Goodlugg main page (simplified) -->
+<div class="gl-top"><img src="assets/kride/goodlugg-logo-horizontal.png" alt="Goodlugg"><span class="menu"><i class="fa fa-bars"></i></span></div>
+<a class="roll" onclick="openSheet()"><img src="assets/kride/kride-rolling-mobile.png" alt="k.ride Airport Ride Coupon 5% OFF"><span class="dots">1 / 4</span></a>
+<div class="svc"><div class="t">Our Services</div>
+  <div class="grid"><div>Door2Door Delivery</div><div>Korea Luggage Delivery</div><div>Baggage Free</div><div>Luggage Storage</div></div></div>
+<a class="adbn" onclick="openSheet()"><img src="assets/kride/kride-ad-mobile.png" alt="k.ride ad banner"></a>
+<div class="ev-head"><div class="t">Goodlugg <b>Events</b></div><div class="s">Promotions running now</div></div>
+<div class="partner-events">
+  <div class="partner-event-banner"><a href="https://www.goodlugg.com/event/welcome-coupon" target="_blank" rel="noopener">
+    <div class="logo-wrapper" style="background:#512772"><img src="https://emc-resources.s3.amazonaws.com/main-event-banner/0c917540de5e4d90a27bab8c58e54455.png" style="width:105px" alt=""></div>
+    <div class="text-wrapper"><div><div class="title">Welcome Offer: 10% OFF</div><span class="content">your 1st booking,
+<span style="color:#512772;font-weight:700">on any Korea services</span>
+Up to ₩50,000 off
+~ Dec 31, 2026</span></div><div class="link" style="color:#512772">Get code <i class="fa fa-chevron-right" style="margin-left:7px"></i></div></div></a></div>
+  <div class="partner-event-banner"><a onclick="openSheet()">
+    <div class="logo-wrapper" style="background:#143CD2"><img src="assets/kride/kride-logo-white.png" style="width:84px" alt=""></div>
+    <div class="text-wrapper"><div><div class="title">Airport Ride 5% OFF</div><span class="content">with k.ride,
+<span style="color:#143CD2;font-weight:700">Korea's No.1 taxi app</span>
+Up to ₩4,000 off
+~ Mar 31, 2027</span></div><div class="link" style="color:#143CD2">Get code <i class="fa fa-chevron-right" style="margin-left:7px"></i></div></div></a></div>
 </div>
 
-<div class="cta">
-  <a href="https://service.kride.kakaomobility.com/jtcsxe" target="_blank" rel="noopener">Book k.ride with 5% Off <span class="arr">&rarr;</span></a>
-  <div class="fine">Opens the k.ride app or sign-up page</div>
+<!-- k.ride promo sheet (opens on banner tap, or on ?promo=kride) -->
+<div class="overlay" onclick="closeSheet()"></div>
+<div class="sheet" role="dialog" aria-label="k.ride Airport Ride 5% OFF">
+  <div class="sh-head">
+    <div class="sh-top"><span class="sp"></span><img src="assets/kride/kride-logo-blue.svg" alt="k.ride"><button class="sh-close" onclick="closeSheet()" aria-label="Close">&times;</button></div>
+    <div class="sh-sub">5% off your airport ride<br>with k.ride</div>
+  </div>
+  <div class="sh-body">
+    <div class="vfbi">
+      <div class="grp">
+        <h3>Your Coupon Code</h3>
+        <div class="ticket">
+          <div class="tab">discount code</div>
+          <div class="code"><b>Goodlugg</b><button class="copy" id="copybtn" type="button" onclick="copyCode()">Copy code</button></div>
+        </div>
+      </div>
+      <div class="grp">
+        <h3>Promotion Details</h3>
+        <ul class="box details">
+          <li><span class="ic"><i class="fa fa-calendar-o"></i></span><span class="kv"><span class="l">Period:</span><span class="v">Until 2027&#8209;03&#8209;31 (KST)</span></span></li>
+          <li class="ben"><span class="ic"><i class="fa fa-gift"></i></span><span class="kv"><span class="l">Benefit:</span><span class="v">5% off, up to ₩4,000</span></span></li>
+          <li><span class="ic"><i class="fa fa-krw"></i></span><span class="kv"><span class="l">Minimum fare:</span><span class="v">₩50,000 or more</span></span></li>
+          <li><span class="ic"><i class="fa fa-car"></i></span><span class="kv"><span class="l">Applies to:</span><span class="v">k.ride &ldquo;Airport Transfer&rdquo;</span></span></li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>How to Use</h3>
+        <ol class="box steps">
+          <li><span class="num">1</span><p><span class="lbl">Step 1</span>In the k.ride app, enter <strong>Goodlugg</strong> and tap <span class="chip">Register</span></p></li>
+          <li><span class="num">2</span><p><span class="lbl">Step 2</span>Tap <span class="chip">Apply Coupon</span></p></li>
+          <li><span class="num">3</span><p><span class="lbl">Step 3</span><strong>5% comes off</strong> your fare</p></li>
+        </ol>
+      </div>
+      <div class="grp">
+        <h3>Must-Knows</h3>
+        <ul class="box musts">
+          <li><span class="ic"><i class="fa fa-check"></i></span><span>Use the code in the k.ride app, not at Goodlugg checkout</span></li>
+          <li><span class="ic"><i class="fa fa-check"></i></span><span>New to k.ride? Sign up first with the button below</span></li>
+          <li><span class="ic"><i class="fa fa-check"></i></span><span>k.ride Airport Transfer bookings only</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sh-foot"><a class="cta" href="https://service.kride.kakaomobility.com/jtcsxe" target="_blank" rel="noopener">Book k.ride with 5% Off <i class="fa fa-angle-right" style="font-size:20px"></i></a></div>
 </div>
 
 <script>
+function openSheet(){document.body.classList.add('open');return false;}
+function closeSheet(){document.body.classList.remove('open');}
+if(/[?&](promo=kride|open=1)/.test(location.search)) document.body.classList.add('open');
 function copyCode(){
-  var text='Goodlugg', b=document.getElementById('copybtn');
+  var t='Goodlugg',b=document.getElementById('copybtn');
   var done=function(){b.textContent='Copied!';b.classList.add('done');setTimeout(function(){b.textContent='Copy code';b.classList.remove('done');},1600);};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text);done();});}
-  else{fallback(text);done();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fb(t);done();});}else{fb(t);done();}
 }
-function fallback(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
+function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
 </script>
 </body>
 </html>
