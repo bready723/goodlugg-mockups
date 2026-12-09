@@ -22,6 +22,10 @@
   /* flow */
   .flow{display:flex;gap:10px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;}
   .step{flex:0 0 340px;scroll-snap-align:center;}
+  .plink{margin-top:10px;background:#fff;border:1px solid #E5E1EC;border-radius:12px;padding:10px 12px;font-size:12px;}
+  .plink .k{font-weight:700;color:var(--purple);margin-bottom:4px;}
+  .plink code{display:block;font-size:11.5px;margin-bottom:6px;color:#222;}
+  .plink a{font-weight:700;color:var(--purple);text-decoration:none;}
   .step .lbl{font-size:14px;font-weight:700;margin-bottom:8px;}
   .step .lbl .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-size:13px;
       align-items:center;justify-content:center;margin-right:6px;}
@@ -126,6 +130,11 @@
     <div class="step" id="s2">
       <div class="lbl"><span class="n">2</span>k.ride popup (Visa format)<span class="tag">NEW</span></div>
       <div class="phone"><div class="screen"><iframe src="kride-coupon-page.html?promo=kride" title="k.ride popup"></iframe></div></div>
+      <div class="plink">
+        <div class="k">Popup link (proposed, for all banners)</div>
+        <code>https://www.goodlugg.com/<wbr>?language=en&amp;promo=kride</code>
+        <a href="kride-coupon-page.html?promo=kride" target="_blank" rel="noopener">Open popup mockup &rarr;</a>
+      </div>
     </div>
     <div class="arrow">&rarr;</div>
     <div class="step" id="s3">
@@ -158,7 +167,7 @@ Up to ₩4,000 off
 ~ Mar 31, 2027</code></td></tr>
       <tr><td>Highlight color</td><td><code>#143CD2</code></td></tr>
       <tr><td>Link text / color / bold</td><td><code>Get code</code> / <code>#143CD2</code> / Y</td></tr>
-      <tr><td>Link (PC and mobile)</td><td><code>https://www.goodlugg.com/?language=en&amp;promo=kride</code> (proposed: opens the popup, like <code>promo=visa</code>)</td></tr>
+      <tr><td>Link (PC and mobile)</td><td><code>https://www.goodlugg.com/<wbr>?language=en&amp;promo=kride</code> (proposed: opens the popup, like <code>promo=visa</code>)</td></tr>
       <tr><td>Languages</td><td><code>en,ja,zh_CN,zh_TW</code> (same as Welcome)</td></tr>
     </table>
   </div>
