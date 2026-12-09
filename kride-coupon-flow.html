@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k.ride 5% Coupon: Banner Flow and Placements</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+  @font-face{font-family:'Pretendard';font-weight:400;src:url('fonts/Pretendard-Regular.otf') format('opentype');}
+  @font-face{font-family:'Pretendard';font-weight:700;src:url('fonts/Pretendard-Bold.otf') format('opentype');}
+  @font-face{font-family:'Pretendard';font-weight:800;src:url('fonts/Pretendard-ExtraBold.otf') format('opentype');}
+  :root{--kblue:#143CD2;--purple:#512a72;--text:#252424;--text2:#666;--meta:#888;--line:#e3e3e3;--bg:#f3f3f5;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{font-family:'Pretendard',-apple-system,sans-serif;color:var(--text);background:var(--bg);line-height:1.5;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;}
+  h1{font-size:26px;font-weight:800;}
+  h2{font-size:20px;font-weight:800;margin:44px 0 6px;}
+  .lead{font-size:14px;color:var(--text2);margin-bottom:18px;}
+  .lead b{color:var(--text);}
+
+  /* flow */
+  .flow{display:flex;gap:10px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;}
+  .step{flex:0 0 340px;scroll-snap-align:center;}
+  .step .lbl{font-size:14px;font-weight:700;margin-bottom:8px;}
+  .step .lbl .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-size:13px;
+      align-items:center;justify-content:center;margin-right:6px;}
+  .arrow{flex:0 0 auto;align-self:center;font-size:28px;color:#aaa;padding-top:40px;}
+  .phone{width:340px;height:720px;border-radius:34px;background:#111;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);}
+  .screen{width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fff;position:relative;}
+  .screen.scroll{overflow-y:auto;}
+  .screen iframe{border:0;width:100%;height:100%;display:block;}
+
+  /* simplified Goodlugg mobile main */
+  .gl-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eee;}
+  .gl-top img{height:22px;}
+  .gl-top .menu{font-size:20px;color:#555;}
+  .roll{position:relative;cursor:pointer;display:block;}
+  .roll img{width:100%;display:block;}
+  .roll .dots{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;border-radius:10px;padding:2px 8px;}
+  .tapme{outline:3px solid #FFD23F;outline-offset:-3px;animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{outline-color:#FFD23F}50%{outline-color:rgba(255,210,63,.25)}}
+  .svc{padding:16px;}
+  .svc .t{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .svc .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .svc .grid div{background:#f2eef6;border-radius:10px;padding:14px 10px;font-size:12px;font-weight:700;color:var(--purple);}
+  .adbn{display:block;padding:0 16px;cursor:pointer;}
+  .adbn img{width:100%;display:block;border-radius:6px;}
+  .ev-head{padding:20px 16px 4px;}
+  .ev-head .t{font-size:18px;} .ev-head .t b{font-weight:800;}
+  .ev-head .s{font-size:12px;color:#999;}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#e0362c;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;}
+
+  /* live Goodlugg event card CSS (copied from web/static/css/main.css) */
+  .partner-events{-ms-overflow-style:none;scrollbar-width:none;overflow-x:scroll;overflow-y:hidden;white-space:nowrap;padding:12px 20px 14px 0;}
+  .partner-events::-webkit-scrollbar{display:none;}
+  .partner-event-banner{display:inline-block;vertical-align:top;width:160px;background-color:white;border-radius:8px;margin-left:20px;box-shadow:0px 4px 4px rgba(0,0,0,.25);white-space:normal;font-family:'Pretendard',sans-serif;}
+  .partner-event-banner:not(:first-child){margin-left:12px;}
+  .partner-event-banner a{color:#252424;text-decoration:none;display:block;}
+  .partner-event-banner .logo-wrapper{padding:16px;display:flex;align-items:center;justify-content:center;border-top-right-radius:8px;border-top-left-radius:8px;height:70px;}
+  .partner-event-banner .text-wrapper{display:flex;justify-content:space-between;padding:14px;flex-direction:column;gap:6px;width:100%;}
+  .partner-event-banner .title{font-size:11px;font-weight:700;margin-bottom:4px;white-space:nowrap;}
+  .partner-event-banner .content{font-size:10px;font-weight:400;white-space:break-spaces;word-break:keep-all;line-height:17.38px;}
+
+  /* k.ride link screen */
+  .kr-screen{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:#f7f8fc;}
+  .kr-screen img{width:150px;margin-bottom:22px;}
+  .kr-screen p{font-size:14px;color:var(--text2);margin-bottom:6px;}
+  .kr-screen code{font-size:12px;background:#fff;border:1px solid #dde;border-radius:8px;padding:8px 10px;margin:10px 0 18px;word-break:break-all;}
+  .kr-screen a{background:var(--kblue);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px;}
+
+  /* placements */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;}
+  .pc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;}
+  .pc .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;}
+  .pc .id{font-size:12px;font-weight:800;color:#fff;background:var(--kblue);border-radius:6px;padding:1px 7px;}
+  .pc .nm{font-size:15px;font-weight:700;}
+  .pc .meta{font-size:12px;color:var(--meta);margin-bottom:12px;}
+  .pc .meta b{color:var(--text2);font-weight:700;}
+  .ctx{background:#f1f1f1;border-radius:10px;padding:12px;}
+  .ctx .sk{background:#dcdcdc;border-radius:5px;height:10px;margin:6px 0;}
+  .ctx .sk.w60{width:60%;} .ctx .sk.w40{width:40%;} .ctx .sk.big{height:34px;}
+  .ctx .hl{font-size:12px;font-weight:700;color:#555;margin-bottom:6px;}
+  .ctx img{width:100%;display:block;border-radius:6px;margin:8px 0;box-shadow:0 0 0 2px #FFD23F;}
+  .ctx.mob{max-width:260px;margin:0 auto;background:#fff;border:1px solid #ddd;}
+  .note{background:#fff7df;border:1px solid #f1dc9a;border-radius:10px;padding:12px 14px;font-size:13px;color:#5b4a12;margin-top:16px;}
+
+  /* admin table */
+  .adm{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .adm .preview{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 0 4px;width:360px;max-width:100%;}
+  .adm .preview .cap{font-size:12px;color:var(--meta);padding:0 16px;}
+  table{border-collapse:collapse;background:#fff;font-size:13px;flex:1 1 420px;min-width:0;width:100%;table-layout:fixed;}
+  th:first-child,td:first-child{width:34%;}
+  td{overflow-wrap:anywhere;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle;}
+  th{background:#f4f4f4;font-weight:700;white-space:nowrap;}
+  td code{font-family:Menlo,monospace;font-size:12px;background:#f6f6f6;padding:1px 4px;border-radius:4px;white-space:pre-wrap;}
+
+  @media (max-width:700px){
+    .wrap{padding:20px 14px 50px;}
+    h1{font-size:21px;} h2{font-size:18px;margin-top:36px;}
+    .flow{margin:0 -14px;padding:0 14px 10px;}
+    .step{flex:0 0 calc(100vw - 28px);}
+    .phone{width:100%;max-width:360px;height:700px;margin:0 auto;}
+    .arrow{display:none;}
+    .grid{grid-template-columns:1fr;}
+    .swipe{display:block !important;}
+  }
+  .swipe{display:none;font-size:12px;color:var(--meta);margin:-8px 0 10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>k.ride Airport Ride Coupon 5% OFF</h1>
+
+  <h2>1. Customer Flow</h2>
+  <p class="lead">Every banner and the event card open the <b>Goodlugg coupon page</b>. The button there opens <b>k.ride</b>. Tap the yellow-outlined spots to try it.</p>
+  <div class="swipe">Swipe sideways for the next screen &rarr;</div>
+
+  <div class="flow" id="flow">
+    <div class="step" id="s1">
+      <div class="lbl"><span class="n">1</span>Goodlugg main page</div>
+      <div class="phone"><div class="screen scroll">
+        <div class="gl-top"><img src="assets/kride/goodlugg-logo-horizontal.png" alt="Goodlugg"><span class="menu"><i class="fa fa-bars"></i></span></div>
+        <a class="roll tapme" href="kride-coupon-page.html" onclick="return go(event)">
+          <img src="assets/kride/kride-rolling-mobile.png" alt="k.ride rolling banner">
+          <span class="dots">1 / 4</span>
+        </a>
+        <div class="svc">
+          <div class="t">Our Services</div>
+          <div class="grid"><div>Door2Door Delivery</div><div>Korea Luggage Delivery</div><div>Baggage Free</div><div>Luggage Storage</div></div>
+        </div>
+        <a class="adbn tapme" href="kride-coupon-page.html" onclick="return go(event)"><img src="assets/kride/kride-ad-mobile.png" alt="k.ride ad banner"></a>
+        <div class="ev-head"><div class="t">Goodlugg <b>Events</b></div><div class="s">Promotions running now</div></div>
+        <div class="partner-events" id="ev1"></div>
+        <div style="height:30px"></div>
+      </div></div>
+    </div>
+    <div class="arrow">&rarr;</div>
+    <div class="step" id="s2">
+      <div class="lbl"><span class="n">2</span>Coupon page (new)<span class="tag">NEW</span></div>
+      <div class="phone"><div class="screen"><iframe src="kride-coupon-page.html" title="coupon page"></iframe></div></div>
+    </div>
+    <div class="arrow">&rarr;</div>
+    <div class="step" id="s3">
+      <div class="lbl"><span class="n">3</span>k.ride app or sign-up</div>
+      <div class="phone"><div class="screen"><div class="kr-screen">
+        <img src="assets/kride/kride-logo-blue.svg" alt="k.ride">
+        <p>The button opens Kakao's link:</p>
+        <code>service.kride.kakaomobility.com/jtcsxe</code>
+        <a href="https://service.kride.kakaomobility.com/jtcsxe" target="_blank" rel="noopener">Open k.ride &rarr;</a>
+      </div></div></div>
+    </div>
+  </div>
+
+  <h2>2. Event Card: Admin Fill-in</h2>
+  <p class="lead">Rendered with the live card CSS and width rule, next to the cards running now. Main Event Banners menu in admin.</p>
+  <div class="adm">
+    <div class="preview">
+      <div class="cap">Mobile, as it will show</div>
+      <div class="partner-events" id="ev2"></div>
+    </div>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Header image</td><td><code>assets/kride/kride-logo-white.png</code> (white k.ride logo)</td></tr>
+      <tr><td>Header width</td><td><code>84px</code></td></tr>
+      <tr><td>Header background</td><td><code>#143CD2</code></td></tr>
+      <tr><td>Title</td><td><code>Airport Ride 5% OFF</code></td></tr>
+      <tr><td>Content</td><td><code>with k.ride,
+**Korea's No.1 taxi app**
+Up to ₩4,000 off
+~ Mar 31, 2027</code></td></tr>
+      <tr><td>Highlight color</td><td><code>#143CD2</code></td></tr>
+      <tr><td>Link text / color / bold</td><td><code>Get code</code> / <code>#143CD2</code> / Y</td></tr>
+      <tr><td>Link (PC and mobile)</td><td><code>https://www.goodlugg.com/event/kride</code> (proposed)</td></tr>
+      <tr><td>Languages</td><td><code>en,ja,zh_CN,zh_TW</code> (same as Welcome)</td></tr>
+    </table>
+  </div>
+
+  <h2>3. All Banner Placements</h2>
+  <p class="lead">Kakao's 8 files (2x), each in its spot. <b>All link to the coupon page.</b></p>
+  <div class="grid">
+    <div class="pc"><div class="hd"><span class="id">1-1</span><span class="nm">Main rolling banner, mobile</span></div>
+      <div class="meta"><b>kride-rolling-mobile.png</b> 750 &times; 364</div>
+      <div class="ctx mob"><div class="hl">Main page top</div><img src="assets/kride/kride-rolling-mobile.png" alt=""><div class="sk"></div><div class="sk w60"></div></div></div>
+    <div class="pc"><div class="hd"><span class="id">1-2</span><span class="nm">Main rolling banner, PC</span></div>
+      <div class="meta"><b>kride-rolling-pc.png</b> 1620 &times; 414</div>
+      <div class="ctx"><div class="sk w40"></div><img src="assets/kride/kride-rolling-pc.png" alt=""><div class="sk big"></div></div></div>
+    <div class="pc"><div class="hd"><span class="id">2-1</span><span class="nm">Main ad banner, mobile</span></div>
+      <div class="meta"><b>kride-ad-mobile.png</b> 702 &times; 200</div>
+      <div class="ctx mob"><div class="hl">Below services</div><div class="sk big"></div><img src="assets/kride/kride-ad-mobile.png" alt=""><div class="sk w60"></div></div></div>
+    <div class="pc"><div class="hd"><span class="id">2-2</span><span class="nm">Main ad banner, PC</span></div>
+      <div class="meta"><b>kride-ad-pc.png</b> 1620 &times; 200</div>
+      <div class="ctx"><div class="sk big"></div><img src="assets/kride/kride-ad-pc.png" alt=""><div class="sk w60"></div></div></div>
+    <div class="pc"><div class="hd"><span class="id">3-1</span><span class="nm">Booking complete page, mobile</span></div>
+      <div class="meta"><b>kride-booking-complete.png</b> 720 &times; 180</div>
+      <div class="ctx mob"><div class="hl">Booking Confirmed</div><div class="sk"></div><div class="sk w60"></div><img src="assets/kride/kride-booking-complete.png" alt=""><div class="sk big"></div></div></div>
+    <div class="pc"><div class="hd"><span class="id">3-2</span><span class="nm">Booking confirmation email, PC</span></div>
+      <div class="meta"><b>kride-email.png</b> 1200 &times; 400 &nbsp;Link must be the full URL</div>
+      <div class="ctx"><div class="hl">Your booking is confirmed</div><div class="sk"></div><div class="sk w60"></div><img src="assets/kride/kride-email.png" alt=""><div class="sk w40"></div></div></div>
+    <div class="pc"><div class="hd"><span class="id">3-3</span><span class="nm">Tracking link page, mobile</span></div>
+      <div class="meta"><b>kride-tracking-link.png</b> 720 &times; 180</div>
+      <div class="ctx mob"><div class="hl">Track your luggage</div><div class="sk big"></div><img src="assets/kride/kride-tracking-link.png" alt=""><div class="sk w60"></div></div></div>
+    <div class="pc"><div class="hd"><span class="id">3-4</span><span class="nm">Live driver tracking, mobile</span></div>
+      <div class="meta"><b>kride-driver-tracking.png</b> 720 &times; 180</div>
+      <div class="ctx mob"><div class="hl">Driver on the way</div><div class="sk big"></div><div class="sk big"></div><img src="assets/kride/kride-driver-tracking.png" alt=""></div></div>
+  </div>
+  <div class="note">No welcome popup file was sent by Kakao, so the popup is not included. Event card has no Kakao image; it is filled in through admin (section 2).</div>
+</div>
+
+<script>
+var CARDS = [
+  {bg:'#512772', img:'https://emc-resources.s3.amazonaws.com/main-event-banner/0c917540de5e4d90a27bab8c58e54455.png', w:'105px',
+   title:'Welcome Offer: 10% OFF', hl:'#512772',
+   content:'your 1st booking,\n**on any Korea services**\nUp to ₩50,000 off\n~ Dec 31, 2026', link:'Get code', lc:'#512772', lb:true, href:'https://www.goodlugg.com/event/welcome-coupon'},
+  {bg:'#143CD2', img:'assets/kride/kride-logo-white.png', w:'84px',
+   title:'Airport Ride 5% OFF', hl:'#143CD2',
+   content:"with k.ride,\n**Korea's No.1 taxi app**\nUp to ₩4,000 off\n~ Mar 31, 2027", link:'Get code', lc:'#143CD2', lb:true, href:'kride-coupon-page.html', kride:true},
+  {bg:'#1c33c3', img:'https://emc-resources.s3.amazonaws.com/main-event-banner/9cd75dbebc6b4d76af3714a14b9e077c.png', w:'100px',
+   title:'1 Bag Delivered Free', hl:'#512772',
+   content:'Korea Luggage Delivery\nwith any Visa card \nApplied at checkout\n~ Feb 28, 2027', link:'Book Now', lc:'', lb:false, href:'https://www.goodlugg.com/luggage-delivery/korea?language=en&promo=visa'}
+];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(c,plain){
+  var html = esc(c.content).replace(/\*\*([^*\n]+)\*\*/g,'<span style="color:'+c.hl+';font-weight:700;">$1</span>');
+  var ls = 'text-align:right;font-size:11px;font-weight:'+(c.lb?700:400)+';'+(c.lc?'color:'+c.lc+';':'');
+  return '<div class="partner-event-banner'+(c.kride&&!plain?' tapme':'')+'"><a href="'+c.href+'"'+(c.kride?' onclick="return go(event)"':' target="_blank" rel="noopener"')+'>'+
+    '<div class="logo-wrapper" style="background-color:'+c.bg+'"><img alt="" src="'+c.img+'" style="width:'+c.w+'"></div>'+
+    '<div class="text-wrapper"><div><div class="title">'+esc(c.title)+'</div><div><span class="content">'+html+'</span></div></div>'+
+    '<div style="'+ls+'"><span>'+c.link+'</span><i class="fa fa-chevron-right" style="margin-left:7px;"></i></div></div></a></div>';
+}
+document.getElementById('ev1').innerHTML=CARDS.map(function(c){return render(c,false);}).join('');
+document.getElementById('ev2').innerHTML=CARDS.map(function(c){return render(c,true);}).join('');
+/* live width/height equalising rule (copied from goodlugg.com main page) */
+function fit(card){var t=card.querySelector('.title');card.style.width='160px';var need=Math.ceil(t.scrollWidth)+28;card.style.width=Math.max(160,Math.min(360,need))+'px';}
+function layout(){document.querySelectorAll('.partner-events').forEach(function(c){
+  var b=[].slice.call(c.querySelectorAll('.partner-event-banner'));if(!b.length)return;
+  b.forEach(fit);var mw=0;b.forEach(function(x){mw=Math.max(mw,x.offsetWidth);});b.forEach(function(x){x.style.width=mw+'px';x.style.height='auto';});
+  var mh=0;b.forEach(function(x){mh=Math.max(mh,x.offsetHeight);});
+  b.forEach(function(x){x.style.height=mh+'px';var tw=x.querySelector('.text-wrapper'),lw=x.querySelector('.logo-wrapper');tw.style.height=(mh-lw.offsetHeight)+'px';});
+});}
+window.addEventListener('load',layout);
+function go(e){
+  e.preventDefault();
+  var s2=document.getElementById('s2'), f=document.getElementById('flow');
+  f.scrollTo({left:s2.offsetLeft-f.offsetLeft-(window.innerWidth<=700?14:0),behavior:'smooth'});
+  if(window.innerWidth>700) s2.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var fr=s2.querySelector('iframe');fr.src='kride-coupon-page.html';
+  s2.querySelector('.phone').animate([{boxShadow:'0 0 0 6px #FFD23F'},{boxShadow:'0 10px 30px rgba(0,0,0,.18)'}],{duration:1200});
+  return false;
+}
+</script>
+</body>
+</html>

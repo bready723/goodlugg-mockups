@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k.ride Airport Ride Coupon 5% OFF | Goodlugg</title>
+<style>
+  @font-face{font-family:'Pretendard';font-weight:400;src:url('fonts/Pretendard-Regular.otf') format('opentype');}
+  @font-face{font-family:'Pretendard';font-weight:500;src:url('fonts/Pretendard-Medium.otf') format('opentype');}
+  @font-face{font-family:'Pretendard';font-weight:700;src:url('fonts/Pretendard-Bold.otf') format('opentype');}
+  @font-face{font-family:'Pretendard';font-weight:800;src:url('fonts/Pretendard-ExtraBold.otf') format('opentype');}
+  :root{--kblue:#143CD2;--kblue-soft:#E8EDFC;--kred:#FF1E3C;--purple:#512a72;--text:#252424;--text2:#666;--meta:#888;--line:#e6e6e6;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{font-family:'Pretendard',-apple-system,sans-serif;color:var(--text);background:#fff;line-height:1.5;}
+  .page{max-width:480px;margin:0 auto;padding:0 20px 120px;}
+
+  /* logos */
+  .brandbar{display:flex;align-items:center;justify-content:center;gap:14px;padding:26px 0 6px;}
+  .brandbar .kr{height:24px;}
+  .brandbar .x{font-size:18px;color:#999;font-weight:400;}
+  .brandbar .gl{height:26px;}
+
+  /* title */
+  .hero{text-align:center;padding:26px 0 8px;}
+  .hero h1{font-size:28px;font-weight:800;line-height:1.2;letter-spacing:-.3px;}
+  .hero h1 .off{display:block;font-size:44px;color:var(--kblue);margin-top:4px;}
+  .hero p{font-size:15px;color:var(--text2);margin-top:10px;}
+
+  /* coupon code, ticket style */
+  .ticket{position:relative;margin:30px auto 0;max-width:340px;text-align:center;}
+  .ticket .tab{display:inline-block;background:var(--kblue-soft);color:var(--kblue);font-size:14px;font-weight:700;
+      padding:5px 22px 7px;border-radius:10px 10px 0 0;letter-spacing:.2px;}
+  .ticket .box{background:var(--kblue);color:#fff;border-radius:14px;padding:20px 16px 18px;
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);}
+  .ticket .code{font-size:40px;font-weight:800;letter-spacing:.5px;line-height:1.1;}
+  .ticket .copy{margin-top:14px;background:#fff;color:var(--kblue);border:0;border-radius:999px;font:inherit;
+      font-size:14px;font-weight:700;padding:9px 22px;cursor:pointer;}
+  .ticket .copy.done{background:#FFD23F;color:#1a1a1a;}
+  .ticket .cond{font-size:14px;color:var(--text2);margin-top:14px;}
+  .ticket .cond b{color:var(--text);}
+
+  /* steps */
+  .steps{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);}
+  .steps h2{font-size:19px;font-weight:800;margin-bottom:18px;text-align:center;}
+  .steps ol{list-style:none;}
+  .steps li{display:flex;align-items:center;gap:14px;padding:13px 0;}
+  .steps li + li{border-top:1px dashed var(--line);}
+  .steps .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--kblue);color:#fff;font-weight:700;font-size:15px;
+      display:flex;align-items:center;justify-content:center;}
+  .steps .t{font-size:16px;}
+  .steps .t b{color:var(--kblue);}
+
+  /* terms */
+  .terms{margin-top:26px;background:#f6f6f6;border-radius:12px;padding:16px 18px;}
+  .terms h3{font-size:13px;font-weight:700;color:var(--text2);margin-bottom:6px;}
+  .terms ul{list-style:none;}
+  .terms li{font-size:13px;color:var(--text2);padding-left:12px;position:relative;line-height:1.75;}
+  .terms li::before{content:"\2022";position:absolute;left:0;color:#aaa;}
+
+  /* CTA */
+  .cta{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0));padding:18px 20px 22px;}
+  .cta a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:440px;margin:0 auto;background:var(--kblue);color:#fff;
+      text-decoration:none;font-size:17px;font-weight:700;padding:16px 18px;border-radius:12px;box-shadow:0 6px 16px rgba(20,60,210,.28);}
+  .cta a .arr{font-size:20px;line-height:1;}
+  .cta .fine{text-align:center;font-size:11px;color:var(--meta);margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brandbar">
+    <img class="kr" src="assets/kride/kride-logo-blue.svg" alt="k.ride">
+    <span class="x">&times;</span>
+    <img class="gl" src="assets/kride/goodlugg-logo-horizontal.png" alt="Goodlugg">
+  </div>
+
+  <div class="hero">
+    <h1>Airport Ride Coupon<span class="off">5% OFF</span></h1>
+    <p>Exclusive for Goodlugg customers</p>
+  </div>
+
+  <div class="ticket">
+    <div class="tab">discount code</div>
+    <div class="box">
+      <div class="code" id="code">Goodlugg</div>
+      <button class="copy" id="copybtn" type="button" onclick="copyCode()">Copy code</button>
+    </div>
+    <div class="cond">Up to <b>&#8361;4,000 off</b> rides of &#8361;50,000+</div>
+  </div>
+
+  <div class="steps">
+    <h2>How to Use in the k.ride App</h2>
+    <ol>
+      <li><span class="n">1</span><span class="t">Enter code <b>Goodlugg</b> and tap <b>Register</b></span></li>
+      <li><span class="n">2</span><span class="t">Tap <b>Apply Coupon</b></span></li>
+      <li><span class="n">3</span><span class="t">Get <b>5% off</b> your airport ride</span></li>
+    </ol>
+  </div>
+
+  <div class="terms">
+    <h3>Coupon Terms</h3>
+    <ul>
+      <li>k.ride Airport Transfer bookings</li>
+      <li>Minimum fare &#8361;50,000, maximum discount &#8361;4,000</li>
+      <li>Valid until Mar 31, 2027</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cta">
+  <a href="https://service.kride.kakaomobility.com/jtcsxe" target="_blank" rel="noopener">Book k.ride with 5% Off <span class="arr">&rarr;</span></a>
+  <div class="fine">Opens the k.ride app or sign-up page</div>
+</div>
+
+<script>
+function copyCode(){
+  var text='Goodlugg', b=document.getElementById('copybtn');
+  var done=function(){b.textContent='Copied!';b.classList.add('done');setTimeout(function(){b.textContent='Copy code';b.classList.remove('done');},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text);done();});}
+  else{fallback(text);done();}
+}
+function fallback(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
+</script>
+</body>
+</html>
