@@ -258,7 +258,7 @@ const CID={hotel:[0],bnb:[2,4,5],meet:[1,4]};
 const jos=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'};
 const KOH='참고로, 이 숙소를 이용한 기존 고객들은 아래 내용을 호스트에게 미리 확인해야 했습니다.';const ENH='For reference, previous guests at this property needed to check the following with their host in advance.';
 const KOHH='참고로, 이 호텔을 이용한 기존 고객들은 아래 내용을 미리 확인해야 했습니다.';const ENHH='For reference, previous guests at this hotel needed to check the following in advance.';
-const T4=t=>t=='hotel'?'고객 확인사항':'고객이 호스트에게 확인할 것';
+const T4=t=>'고객 확인사항';
 const sentKo=(ci,t)=>{const it=[...ci].sort().map(i=>CI[i]);return it.length?(t=='hotel'?KOHH:KOH)+'\n'+it.map(x=>'• '+x).join('\n'):''};
 const sentEn=(ci,t)=>{const it=[...ci].sort().map(i=>CIE[i]);return it.length?(t=='hotel'?ENHH:ENH)+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
 const bl=t=>esc(t).split('\n').map(l=>`<div class="${l.startsWith('• ')?'bi':''}">${l}</div>`).join('');
@@ -278,7 +278,7 @@ function rows(){return [
 function list(sel){
  return `<div class="main"><div class="tabs"><span class="on">개별 배송</span><span>합배송<span class="cnt">0</span></span><span>짐 보관소<span class="cnt">7</span></span></div>
  <div class="card"><div class="bar"><span style="font-size:17px;color:#555">12 results</span><span class="pill p-del">배송 12</span><span class="pill p-st">보관 3</span>
- <span class="chk" style="margin-left:24px"><i></i>확인 필요만</span><span class="chk"><i></i>장소 메모 있는 건만 <span class="new">NEW</span></span></div>
+ <span class="chk" style="margin-left:24px"><i></i>확인 필요만</span><span class="chk"><i></i>장소 메모 있는 건만</span></div>
  <table><tr><th>#</th><th>예약번호</th><th>루트</th><th>짐</th><th>1단계</th><th>2단계</th><th>3단계</th><th>출발</th><th>도착</th></tr>
  ${rows().map(r=>`<tr class="${r.no==sel?'sel':''}"><td>${r.n}</td><td><span class="svc ${r.svc=='D2D'?'d2d':''}">${r.svc}</span><div class="bno">${r.no}</div><span class="none">NONE</span></td><td>${r.r}</td><td>${r.q}</td>
  ${[0,1,2].map(i=>{const s=r.s[i];if(!s)return '<td style="color:#ccc;text-align:center">-</td>';return `<td><div class="seg ${s[0]=='보관'?'st':''}"><b>${s[0]=='보관'?'▣':'🚚'} ${s[0]}</b>${s[1]}${(s[3]||[]).map(m=>`<br><span class="memo-b">${m}</span>`).join('')}<div class="ft"><span>대기</span><span class="${s[2]=='카카오T'?'k':''}">${s[2]}</span></div></div></td>`}).join('')}
@@ -290,11 +290,11 @@ function summary(key,sd){
  if(!has(p)) return `<div class="pm empty" onclick="openM('${key}','${sd}',true)">💬 ${lab} 전달사항 <span style="color:#aaa">등록된 장소 안내 없음</span><span class="ed">+ 추가</span></div>`;
  const v=x=>x?esc(x):'<span class="em">없음</span>';
  const c=(p.ci||[]).map(i=>CI[i]).join(', ')+(p.cust?((p.ci||[]).length?', ':'')+p.cust:'');
- return `<div class="pm" onclick="openM('${key}','${sd}',false)"><div class="ph">💬 ${lab} 전달사항 ${p.newFor==B().no?'<span class="new" title="이번 예약에서 처음 등록된 장소 메모. 이 장소가 다시 예약되면 안 보임">NEW</span>':''}${tyChip(p)}<span class="ed">열기 ›</span></div>
+ return `<div class="pm" onclick="openM('${key}','${sd}',false)"><div class="ph">💬 ${lab} 전달사항 ${p.memoAt&&p.memoAt.slice(0,10)==nowKst().slice(0,10)?'<span class="new" title="오늘 새로 추가되거나 바뀐 장소 메모. 다음 날부터는 안 보임">NEW</span>':''}${tyChip(p)}<span class="ed">열기 ›</span></div>
  <div class="r"><span>상세주소<span class="kk">기사</span></span><span>${v(p.detail)}</span></div>
  <div class="r"><span>기사 전달사항<span class="kk">기사</span></span><span>${v(k)}</span></div>
  <div class="r"><span>숙소 특이사항</span><span style="white-space:pre-line">${v(p.internal)}</span></div>
- <div class="r"><span>${p.type=='hotel'?'고객 확인사항':'고객이 호스트에게 확인'}</span><span>${v(c)}</span></div></div>`;
+ <div class="r"><span>고객 확인사항</span><span>${v(c)}</span></div></div>`;
 }
 const fullAddr=(p,d)=>`${p.addr}, ${p.name}${d?` (${d})`:''}`;
 function drawerT(){
@@ -363,7 +363,7 @@ function modalEdit(){
  <div class="note">상세주소는 이 장소가 출발지일 때와 도착지일 때 모두 카카오T 주문에 붙습니다. 기사 전달사항은 ${lab}일 때만 붙습니다. 다음 주문부터 반영되고, 이미 보낸 주문은 바뀌지 않습니다.</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><button class="btn b0 ml" onclick="cur=has(P[ctx.place])?'v':'t';render()">취소</button><button class="btn b1" onclick="saveDraft('v')">저장</button></div></div>`;
 }
-function saveDraft(next){const k=draft.key||ctx.place;const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(!was&&has(P[k]))P[k].newFor=B().no;const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
+function saveDraft(next){const k=draft.key||ctx.place;const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(has(P[k]))P[k].memoAt=nowKst();const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
 function drawerH(){
  return `<div class="dim"></div><div class="drawer"><div class="dh"><span class="svc">KD</span><span class="no">69RNT7RDLM</span><a>예약내역 ↗</a><a>고객 트래킹 ↗</a><span class="x">✕</span></div>
  <div class="db"><div class="sh">☰ 배송 단계</div>
@@ -391,8 +391,8 @@ function kdPage(){
  const tabs=[['all','전체',all.length],['hotel','호텔',cnt('hotel')],['bnb','에어비앤비(데스크)',cnt('bnb')],['meet','1:1',cnt('meet')],['none','미분류',cnt('')]];
  let h=`<div class="main">${back?`<div class="back" onclick="go('${back}')">← 트래킹 ${B().no} 로 돌아가기</div>`:''}<div class="kdh"><h2>[KD] Locations</h2><button class="btn b1 ml" style="padding:7px 14px;font-size:14px">+ 새 장소</button></div>
  <div class="card"><div class="ktabs">${tabs.map(t=>`<span class="${kdf==t[0]?'on':''}" onclick="kdf='${t[0]}';render()">${t[1]}<b>${t[2]}</b></span>`).join('')}</div>
- <div class="srch"><input type="text" placeholder="이름 / 주소 / 별칭 검색 (입력하면 자동 검색)"><span class="chk"><i></i>검토 필요만</span><span class="chk"><i></i>장소 메모 있는 것만 <span class="new">NEW</span></span><span class="chk"><i></i>이름 없음만 <span class="new">NEW</span></span></div>
- <table style="min-width:0"><tr><th>NAME (KO)</th><th>유형 <span class="new">NEW</span></th><th>ADDRESS (KO)</th><th>CITY</th><th>SOURCE</th><th>UPDATED</th><th></th></tr>
+ <div class="srch"><input type="text" placeholder="이름 / 주소 / 별칭 검색 (입력하면 자동 검색)"><span class="chk"><i></i>검토 필요만</span><span class="chk"><i></i>장소 메모 있는 것만</span><span class="chk"><i></i>이름 없음만</span></div>
+ <table style="min-width:0"><tr><th>NAME (KO)</th><th>유형</th><th>ADDRESS (KO)</th><th>CITY</th><th>SOURCE</th><th>UPDATED</th><th></th></tr>
  ${order.map(k=>{const p=P[k];return `<tr class="${draft&&draft.key==k&&kdOpen?'sel':''}"><td><b style="font-weight:600">${p.name}</b>${nameOnly(p)?' <span class="nmt">이름 없음</span>':''}${p.gname?`<div class="gn">구글 이름: ${p.gname}</div>`:''}${nameOnly(p)&&p.cname?`<div class="gn">고객 입력 건물명: <b>${p.cname}</b> <a onclick="useName('${k}')">이름으로 사용</a></div>`:''}${has(p)?'<br><span class="memo-b">장소 메모 있음</span>':''}</td>
  <td>${p.type?`<span class="tyb ${p.type}">${TY[p.type]}</span>${p.bld?`<div class="gn">${p.bld}</div>`:''}`:(p.sug?`<div class="sug">추천: ${TY[p.sug[0]]}<small>${p.sug[1]}</small><a onclick="confirmT('${k}')">확정</a></div>`:'<span class="gn">미분류</span>')}</td>
  <td>${p.addr}</td><td>${p.city}</td><td><span class="src ${p.ns=='KAKAO'?'k':''} ${p.ns=='CUSTOMER'?'c':''}">N:${p.ns}</span><br><span class="src">A:${p.as}</span></td><td class="mono">${p.updated}</td><td><div class="act"><span>검토완료</span><span onclick="${p.pid?`draft=mkDraft('${k}');kdOpen=true;render()`:''}">편집</span><span>이력</span><span class="del">삭제</span></div></td></tr>`}).join('')}
@@ -402,7 +402,7 @@ function kdPage(){
  return h+`<div class="mdim"></div><div class="modal" style="width:900px;top:24px"><div class="mh" style="font-size:18px;font-weight:500">장소 편집<span class="x" onclick="kdOpen=false;render()">✕</span></div><div class="mb">
  <div class="fl">NAME (KO) <span style="color:#d33">*</span><span class="src ${p.ns=='CUSTOMER'?'c':''}">이름:${p.ns}</span>${p.ns=='CUSTOMER'?'<span class="nmt" style="background:#fdecec;color:#c92a2a">검토필요</span>':''}</div><input type="text" value="${esc(p.name)}" oninput="setD('name',this)">
  ${p.gname?`<div class="help">구글 원래 이름: ${p.gname} (주소만 나와서 고객 입력 건물명으로 교체)</div>`:''}${nameOnly(p)&&p.cname?`<div class="help">구글 이름이 주소뿐입니다. 고객 입력 건물명: <b>${p.cname}</b> <a class="cpy" style="margin-left:6px" onclick="draft.gname=draft.name;draft.name=draft.cname;draft.alias=[draft.cname,draft.alias].filter(Boolean).join(', ');draft.ns='CUSTOMER';delete draft.cname;render()">이름으로 사용</a></div>`:''}
- <div class="fl">별칭 <span class="new">NEW</span><small>예약 화면 장소 검색과 이 목록 검색에 쓰임, 쉼표로 구분</small></div><input type="text" value="${esc(p.alias)}" placeholder="예: 경희궁의아침 4단지, Gyeonghuigung Achim Complex 4" oninput="setD('alias',this)">
+ <div class="fl">별칭<small>예약 화면 장소 검색과 이 목록 검색에 쓰임, 쉼표로 구분</small></div><input type="text" value="${esc(p.alias)}" placeholder="예: 경희궁의아침 4단지, Gyeonghuigung Achim Complex 4" oninput="setD('alias',this)">
  <div class="fl">ADDRESS (KO)</div><input type="text" value="대한민국 ${esc(p.addr)}">
  <div class="fl">CITY <span style="color:#d33">*</span></div><input type="text" value="${p.city}" style="width:260px">
  <div class="f2" style="grid-template-columns:2fr 1fr 1fr;margin-top:6px"><div><div class="fl">Google Place Id</div><input type="text" class="ro" readonly value="${p.pid}"></div><div><div class="fl">LATITUDE</div><input type="text" class="ro" readonly value="${p.lat}"></div><div><div class="fl">LONGITUDE</div><input type="text" class="ro" readonly value="${p.lng}"></div></div>
@@ -477,7 +477,7 @@ function webPage(){
  <div class="rl">Place type</div><div class="rtabs">${tabs.map(x=>`<span class="${x[1]?'on':''}">${x[0]}</span>`).join('')}</div>
  <div class="sbox">🔍 ${esc(WQ[key]||'')}</div>
  <div class="res on"><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small></div>
- ${s?`<div class="hn"><span class="newx">NEW</span><div class="hn1">ⓘ ${stay?'Check with your host first':'Please check before you book'}</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
+ ${s?`<div class="hn"><div class="hn1">ⓘ ${stay?'Check with your host first':'Please check before you book'}</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
  ${fl('Detailed address','Building/unit, floor, etc.')}
  ${stay?`<div class="rf"><div class="rl">Handoff method</div>
   <label class="rr ${hand?'':'on'}"><i></i><span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></span></label>
@@ -486,7 +486,7 @@ function webPage(){
  <button class="pbtn">Next</button></div></div></div>
  <div class="wnote"><h4>이 화면 설명</h4>
  <p>실제 D2D 예약 화면 순서를 그대로 따랐어요 (문구는 운영 DB 의 실제 영어 문구). ${sd=='dep'?'출발지 단계라 도착지는 아직 안 보입니다.':'도착지 단계라 출발지는 위에 요약만 보입니다.'}</p>
- <p>고객이 <b>${esc(en[0])}</b> 을 고르는 순간, 장소 카드 바로 아래에 노란 안내 박스가 새로 뜹니다. <b>NEW 는 이 박스 하나뿐</b>이고, 나머지 칸은 지금도 있는 실제 입력칸입니다.</p>
+ <p>고객이 <b>${esc(en[0])}</b> 을 고르는 순간, 장소 카드 바로 아래에 노란 안내 박스가 새로 뜹니다. 나머지 칸은 지금도 있는 실제 입력칸입니다.</p>
  <p>그 아래 Detailed address, Access info 같은 칸은 원래 있던 칸이라 안내 박스와 상관없습니다. 고객은 안내를 보고 호스트에게 확인한 뒤, 알게 된 정보(동, 호수, 비밀번호 등)를 이 기존 칸에 적으면 됩니다.</p>
  ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다.</p>`:''}
  <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci,t)):'체크한 항목 없음'}</div>
