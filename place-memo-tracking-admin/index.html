@@ -112,8 +112,8 @@ tr.sel td{background:#f4f1fb}
 textarea,input[type=text]{width:100%;border:1px solid #d5d8dc;border-radius:7px;padding:9px 11px;font:inherit;font-size:14px;background:#fff;resize:vertical}
 textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .sec.kak textarea,.sec.kak input{border-color:#e9d870}
-.seg2{display:inline-flex;border:1px solid #cdbfe6;border-radius:8px;overflow:hidden}
-.seg2 span{padding:7px 16px;cursor:pointer;color:#512a72;font-size:14px}
+.seg2{display:inline-grid;grid-template-columns:repeat(3,1fr);min-width:480px;border:1px solid #cdbfe6;border-radius:8px;overflow:hidden}
+.seg2 span{padding:8px 16px;cursor:pointer;color:#512a72;font-size:14px;text-align:center}.seg2 span+span{border-left:1px solid #b9a6dc}
 .seg2 span.on{background:#512a72;color:#fff}
 .note{background:#eef4ff;border:1px solid #cfdcf7;border-radius:8px;padding:9px 12px;font-size:13px;color:#2a4a85;margin-top:4px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -201,6 +201,7 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .pbtn{width:100%;margin-top:14px;border:0;border-radius:10px;background:#512a72;color:#fff;font:inherit;font-size:16px;padding:13px}
 .wnote{width:380px;background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:18px 20px;font-size:14px;line-height:1.6}.wnote h4{margin:0 0 8px}
 .wlang{display:inline-flex;border:1px solid #cdbfe6;border-radius:8px;overflow:hidden;margin-bottom:12px}.wlang span{padding:6px 14px;cursor:pointer;color:#512a72}.wlang span.on{background:#512a72;color:#fff}
+.bi{padding-left:13px;text-indent:-13px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -247,8 +248,10 @@ const CI=['체크인 전, 체크아웃 후 짐 보관 가능 여부','호스트 
 const CIE=['whether bags can be kept before check-in or after check-out','the host\'s on-site hours and luggage handover times','the building entrance and storage room door codes','whether contactless pickup and delivery is possible','the exact luggage handover spot','any special requests, such as a photo after delivery'];
 const CID={hotel:[0],bnb:[2,4,5],meet:[1,4]};
 const jos=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'};
-const sentKo=ci=>{const it=[...ci].sort().map(i=>CI[i]);return it.length?`이 숙소를 이용한 기존 고객들은 ${it.join(', ')}${jos(it[it.length-1])} 호스트에게 확인하고 이용하셔야 합니다`:''};
-const sentEn=ci=>{const it=[...ci].sort().map(i=>CIE[i]);return it.length?`Previous guests at this property confirmed the following with their host before using our service: ${it.join('; ')}.`:''};
+const KOH='참고로, 이 숙소를 이용한 기존 고객들은 아래 내용을 호스트에게 미리 확인해야 했습니다.';const ENH='For reference, previous guests at this property needed to check the following with their host in advance.';
+const sentKo=ci=>{const it=[...ci].sort().map(i=>CI[i]);return it.length?KOH+'\n'+it.map(x=>'• '+x).join('\n'):''};
+const sentEn=ci=>{const it=[...ci].sort().map(i=>CIE[i]);return it.length?ENH+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
+const bl=t=>esc(t).split('\n').map(l=>`<div class="${l.startsWith('• ')?'bi':''}">${l}</div>`).join('');
 function toast(m){const t=document.getElementById('toast');t.innerHTML=`<div class="toast">${m}</div>`;setTimeout(()=>t.innerHTML='',2600)}
 function copy(t){try{navigator.clipboard.writeText(t)}catch(e){}}
 const side=`<div class="side"><h1>Goodlugg Admin</h1>${['goodlugg 관리자','Booking List','Service Operations','국내 배송사 연동','Ask AI','Users','Partner','Promotions','Hotel Email','Alimtalk','Notices','Reviews','Main Page','Settings'].map(m=>`<div class="m">${m}</div>`).join('')}</div>`;
@@ -303,7 +306,7 @@ function drawerT(){
 }
 function mkDraft(key){const d={...P[key],key};if(!d.type)d.type=(d.sug&&d.sug[0])||'hotel';if(!d.ci)d.ci=has(P[key])?[]:[...CID[d.type]];else d.ci=[...d.ci];return d}
 function openM(key,sd,edit){ctx={place:key,side:sd};if(edit){draft=mkDraft(key);cur='e'}else cur='v';render()}
-function sent4(ci){const s=sentKo(ci);return s?`<div class="sent"><div class="st1">웹사이트 예약 화면 문구 <span>고객이 이 장소를 고르면 표시</span></div>${esc(s)}<div class="sa"><a onclick="copy(${JSON.stringify(s).replace(/"/g,'&quot;')});toast('문구 복사됨')">문구 복사</a><a onclick="go('w')">예약 화면에서 보기 ›</a></div></div>`:`<div class="sent em">체크한 항목이 없어서 예약 화면에 문구가 뜨지 않습니다</div>`}
+function sent4(ci){const s=sentKo(ci);return s?`<div class="sent"><div class="st1">웹사이트 예약 화면 문구 <span>고객이 이 장소를 고르면 표시, 예약 화면에는 영어로 나감</span></div>${bl(s)}<div class="sa"><a onclick="copy(${JSON.stringify(s).replace(/"/g,'&quot;')});toast('문구 복사됨')">문구 복사</a><a onclick="go('w')">예약 화면에서 보기 ›</a></div></div>`:`<div class="sent em">체크한 항목이 없어서 예약 화면에 문구가 뜨지 않습니다</div>`}
 function modalView(){
  const p=P[ctx.place],lab=ctx.side=='dep'?'출발지':'도착지',k=ctx.side=='dep'?p.kPick:p.kDrop;
  const v=(x,e)=>x?`<div class="v">${esc(x)}</div>`:`<div class="v em">${e}</div>`;
@@ -322,7 +325,7 @@ function setD(f,el){draft[f]=el.value}
 function setType(t){if(!draft._ciT)draft.ci=[...CID[t]];draft.type=t;render()}
 function typeSel(){
  const s=draft.sug&&!P[draft.key].type?draft.sug:null;
- return `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="seg2">${Object.keys(TY).map(t=>`<span class="${draft.type==t?'on':''}" onclick="setType('${t}')">${TY[t]}</span>`).join('')}</div>${s?`<span class="hint">추천: ${TY[s[0]]} (${s[1]})</span>`:''}</div>
+ return `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="seg2">${Object.keys(TY).map(t=>`<span class="${draft.type==t?'on':''}" onclick="setType('${t}')">${TY[t]}</span>`).join('')}</div></div>
  ${draft.type!='hotel'?`<div class="bldr"><span>건물 유형</span>${BLD.map(x=>`<span class="${draft.bld==x?'on':''}" onclick="draft.bld='${x}';render()">${x}</span>`).join('')}<small>주소만으로는 아파트와 오피스텔이 구분되지 않음</small></div>`:''}`;
 }
 function addLine(i){const line=L3[draft.type][i];draft.internal=(draft.internal?draft.internal.replace(/\s+$/,'')+'\n':'')+line+': ';copy(line);render();toast('복사하고 3번 칸에 넣음: '+line)}
@@ -335,8 +338,7 @@ function sec34(rows3){
  <div class="sec int"><div class="h"><span class="num">4</span>고객이 호스트에게 확인할 것<span class="who">예약 화면 노출</span></div>
  <div class="cis">${CI.map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
  <div class="help" style="margin:6px 0 4px">고객이 알려준 정보로 확인된 항목만 체크. 체크한 항목이 아래 문구로 만들어져 이 장소 예약 화면에 뜹니다.</div>
- ${sent4(p.ci)}
- <div class="fl">기타 메모 <small>직원만</small></div><input type="text" value="${esc(p.cust)}" placeholder="예: 호스트가 체크인 당일 오전에만 연락 가능" oninput="setD('cust',this)"></div>`;
+ ${sent4(p.ci)}</div>`;
 }
 function modalEdit(){
  const p=draft,lab=ctx.side=='dep'?'출발지':'도착지',kf=ctx.side=='dep'?'kPick':'kDrop',ph=PH[p.type],isNew=!has(P[ctx.place]),o=kf=='kPick'?'kDrop':'kPick',ol=lab=='출발지'?'도착지':'출발지';
@@ -444,26 +446,29 @@ function orderModal(){
  return `<div class="mdim"></div><div class="modal" style="width:900px;top:24px"><div class="mh" style="font-size:18px;font-weight:500">카카오T퀵 주문 정보<span class="x" onclick="go('t')">✕</span></div><div class="mb">${tabs}${body}</div>
  <div class="mf">${otab=='edit'?'<button class="btn b0 ml" onclick="go(\'t\')">취소</button><button class="btn b1" onclick="toast(\'이번 예약 주문 정보 저장됨\');go(\'t\')">저장</button>':'<button class="btn b0 ml" onclick="go(\'t\')">취소</button>'}</div></div>`;
 }
+const EN={bot:['Hotel The Botanic Seoun Myeongdong','23-1 Eulji-ro 19-gil, Jung-gu, Seoul'],nine:['Ninetree Premier ROKAUS Hotel Seoul Yongsan','25 Hangang-daero 23-gil, Yongsan-gu, Seoul'],l7:['L7 HAEUNDAE','55 Haeun-daero 570beon-gil, Haeundae, Busan'],gyeong:['Gyeonghuigung Achim Complex 4','23 Saemunan-ro 3-gil, Jongno District, Seoul'],whee:['18-5','18-5 Jahamun-ro 5-gil, Jongno District, Seoul'],pal:['PALATIUM HAEUNDAE','18 Gunam-ro 30beon-gil, Busan']};
+const WQ={1:'Botanic',2:'Gyeonghui',3:'Jahamun-ro 5-gil 18-5'};
 function webPage(){
- const b=B();let key=b.arr,sd='arr';
- if(!(P[b.arr].ci||[]).length&&(P[b.dep].ci||[]).length){key=b.dep;sd='dep'}
- const p=P[key],ci=p.ci||[],ko=wl=='ko';
- const am=p.alias&&!p.name.includes(b.q)&&p.alias.includes(b.q);
- const T=ko?{h:sd=='dep'?'어디에서 짐을 맡기시나요?':'어디로 짐을 보내시나요?',s:'숙소, 호텔, 주소 검색',d:'동, 호수 등 상세주소',n:'다음',ttl:'숙소 이용 전 확인해 주세요'}:{h:sd=='dep'?'Where should we pick up your luggage?':'Where should we deliver your luggage?',s:'Search a stay, hotel or address',d:'Unit, floor, building details',n:'Next',ttl:'Check with your host first'};
- const s=ko?sentKo(ci):sentEn(ci);
+ const b=B();let key=b.arr,sd='arr',pre=false;
+ if(!(P[b.arr].ci||[]).length){
+  if((P[b.dep].ci||[]).length){key=b.dep;sd='dep'}
+  else{const k=!has(P[b.dep])&&P[b.dep].sug&&P[b.dep].sug[0]!='hotel'?b.dep:(!has(P[b.arr])&&P[b.arr].sug&&P[b.arr].sug[0]!='hotel'?b.arr:null);if(k){key=k;sd=k==b.dep?'dep':'arr';pre=true}}
+ }
+ const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]);
+ const en=EN[key]||[p.name,p.addr],nm=en[0];
+ const s=sentEn(ci);
  return `<div class="main wpg"><div class="wl">
  <div class="phone"><div class="pt"><b>Goodlugg</b><span>${b.svc=='D2D'?'Door to Door':'Korea Delivery'}</span></div><div class="pb">
- <div class="stp">${sd=='dep'?(ko?'1 출발지':'1 Pickup'):(ko?'2 도착지':'2 Drop-off')}</div><h3>${T.h}</h3>
- <div class="sbox">🔍 ${esc(b.q)}</div>
- <div class="res on"><div><b>${p.name}</b>${am?`<span class="amt">${ko?'별칭 일치':'Alias match'}</span>`:''}</div><small>${p.addr}</small></div>
- ${s?`<div class="hn"><div class="hn1">ⓘ ${T.ttl}</div>${esc(s)}</div>`:`<div class="hn0">${ko?'이 장소는 등록된 안내 문구가 없어서 아무것도 뜨지 않습니다':'No notice for this place'}</div>`}
- <input type="text" placeholder="${T.d}" style="margin-top:12px"><button class="pbtn">${T.n}</button></div></div></div>
- <div class="wnote"><div class="wlang"><span class="${ko?'on':''}" onclick="wl='ko';render()">한국어</span><span class="${ko?'':'on'}" onclick="wl='en';render()">English</span></div><h4>이 화면 설명</h4>
- <p>고객이 예약하면서 <b>${p.name}</b> 을 고르면, [KD] Locations 의 이 장소 <b>4 고객이 호스트에게 확인할 것</b> 에서 체크한 항목 ${ci.length}개가 문구로 만들어져 뜹니다.</p>
- <p>예시 예약 1, 2, 3 을 바꿔 보거나, 3 편집에서 체크를 바꾸고 저장하면 이 화면이 바로 바뀝니다.</p>
- ${am?`<p>검색어 "${esc(b.q)}" 는 구글 이름(${p.gname})에는 없지만 별칭에 있어서 찾아집니다.</p>`:''}
- <p class="gn">대표님 원문의 "호스트에서" 는 "호스트에게" 로 표기했습니다. 영어 문구는 해외 고객용 초안입니다.</p>
- <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 편집 ›</a></div></div>`;
+ <div class="stp">${sd=='dep'?'1 Pickup':'2 Drop-off'}</div><h3>${sd=='dep'?'Where should we pick up your luggage?':'Where should we deliver your luggage?'}</h3>
+ <div class="sbox">🔍 ${WQ[bk]}</div>
+ <div class="res on"><div><b>${esc(nm)}</b></div><small>${esc(en[1])}</small></div>
+ ${s?`<div class="hn"><div class="hn1">ⓘ Check with your host first</div>${bl(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
+ <input type="text" placeholder="Unit, floor, building details" style="margin-top:12px"><button class="pbtn">Next</button></div></div></div>
+ <div class="wnote"><h4>이 화면 설명</h4>
+ <p>고객 예약 화면은 영어로만 표시합니다. 고객이 <b>${esc(nm)}</b> 을 고르면, [KD] Locations 의 이 장소 <b>4 고객이 호스트에게 확인할 것</b> 에서 체크한 항목 ${ci.length}개가 한 줄씩 뜹니다.</p>
+ ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다. 3 편집에서 저장하면 저장한 항목으로 바뀝니다.</p>`:''}
+ <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci)):'체크한 항목 없음'}</div>
+ <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 편집 ›</a></div></div></div>`;
 }
 function render(){
  document.getElementById('steps').innerHTML=S.map(s=>`<button class="${s[0]==cur?'on':''}" onclick="go('${s[0]}')">${s[1]}</button>`).join('')+bkBar();
