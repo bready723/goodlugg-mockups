@@ -62,12 +62,13 @@
   .grp h3{font-size:15px;font-weight:600;color:#4B2E6E;}
   .box{list-style:none;padding:var(--pad);border:1px solid #ECE6F4;border-radius:16px;}
 
-  /* coupon code: CEO's InterCon 10 card style, in purple */
-  .ticket{position:relative;padding-top:14px;}
-  .ticket .code{background:#4B2E6E;color:#F2E85C;text-align:center;font-size:34px;font-weight:700;letter-spacing:.3px;line-height:1;padding:26px 16px 20px;
-      clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);}
-  .ticket .tab{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#4B2E6E;color:#F2E85C;font-size:15px;font-weight:600;
-      padding:3px 24px 4px;white-space:nowrap;z-index:2;line-height:1.3;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);}
+  /* coupon code: CEO's InterCon 10 card (Pretendard SemiBold, yellow tab with purple text) */
+  @font-face{font-family:'Pretendard';font-weight:600;src:url('fonts/Pretendard-SemiBold.otf') format('opentype');}
+  .ticket{position:relative;padding-top:13px;font-family:'Pretendard',sans-serif;}
+  .ticket .code{background:#5E3587;color:#F2E66B;text-align:center;font-size:36px;font-weight:600;letter-spacing:-.2px;line-height:1;padding:24px 16px 18px;
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);}
+  .ticket .tab{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;background:#F2E66B;color:#5E3587;font-size:16px;font-weight:600;
+      line-height:1.3;padding:2px 22px 3px;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,8px 100%);}
   .details{padding-top:4px;padding-bottom:4px;}
   .details li{display:flex;align-items:center;gap:var(--gap);padding:12px 0;}
   .details li+li{border-top:1px solid #F0ECF5;}
@@ -157,9 +158,9 @@ Up to ₩4,000 off
       <div class="grp">
         <h3>How to Use</h3>
         <ol class="box steps">
-          <li><span class="num">1</span><p><span class="lbl">Step 1</span>In the k.ride app, book an <strong>Airport Transfer</strong></p></li>
-          <li><span class="num">2</span><p><span class="lbl">Step 2</span>On the fare screen, tap <span class="chip">Coupon</span></p></li>
-          <li><span class="num">3</span><p><span class="lbl">Step 3</span>Enter <strong>Goodlugg</strong>, tap <span class="chip">Register</span>, then <span class="chip">Apply Coupon</span></p></li>
+          <li><span class="num">1</span><p><span class="lbl">Step 1</span>In the k.ride app, go to Coupons, enter <strong>Goodlugg</strong> and tap <span class="chip">Register</span></p></li>
+          <li><span class="num">2</span><p><span class="lbl">Step 2</span>Book an <strong>Airport Transfer</strong></p></li>
+          <li><span class="num">3</span><p><span class="lbl">Step 3</span>On the fare screen, tap <span class="chip">Coupon</span>, then <span class="chip">Apply Coupon</span></p></li>
           <li><span class="num">4</span><p><span class="lbl">Step 4</span><strong>5% comes off</strong> your fare. Tap <span class="chip">Book</span></p></li>
         </ol>
       </div>
