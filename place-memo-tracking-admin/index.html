@@ -356,7 +356,7 @@ function modalEdit(){
  return `<div class="mdim"></div><div class="modal"><div class="mh">${lab} 전달사항${isNew?'':' 편집'}<span class="x" onclick="go('t')">✕</span></div><div class="mb">
  <div class="pl">${p.name}${nameOnly(p)?' <span class="nmt">이름 없음</span>':''}</div><div class="pa">${p.addr}</div>
  <div class="chips"><span class="chip ok">[KD] Locations 연결됨</span>${isNew?'<span class="chip">등록된 안내 없음</span>':''}</div>
- <div class="fl">숙소 유형</div>${typeSel()}
+ <div class="fl">장소 유형</div>${typeSel()}
  <div class="sec kak" style="margin-top:14px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"></div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('${kf}',this)">${esc(p[kf])}</textarea>
  <div style="margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#666"><a class="cpy" style="margin:0" onclick="draft['${o}']=draft['${kf}'];render();toast('${ol}일 때 칸에도 복사됨 (저장해야 반영)')">${ol}일 때도 같은 문구로 복사</a>${p[o]?`<span>현재 ${ol}일 때: ${esc(p[o])}</span>`:''}</div></div>
@@ -409,7 +409,7 @@ function kdPage(){
  <div class="f2" style="grid-template-columns:2fr 1fr 1fr;margin-top:6px"><div><div class="fl">Google Place Id</div><input type="text" class="ro" readonly value="${p.pid}"></div><div><div class="fl">LATITUDE</div><input type="text" class="ro" readonly value="${p.lat}"></div><div><div class="fl">LONGITUDE</div><input type="text" class="ro" readonly value="${p.lng}"></div></div>
  <div class="divider"></div>
  <div class="blk">장소 전달사항 <span style="font-weight:400;font-size:12.5px;color:#888">트래킹의 출발지/도착지 전달사항 창과 같은 내용</span></div>
- <div class="fl">숙소 유형</div>${typeSel()}
+ <div class="fl">장소 유형</div>${typeSel()}
  <div class="sec kak" style="margin-top:12px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"></div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항<span class="who">카카오T 기사 전달</span></div>
  <div class="f2"><div><div class="fl" style="margin-top:2px">출발지일 때<a class="cpy" onclick="draft.kDrop=draft.kPick;render()">도착지에도 복사 →</a></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('kPick',this)">${esc(p.kPick)}</textarea></div><div><div class="fl" style="margin-top:2px">도착지일 때<a class="cpy" onclick="draft.kPick=draft.kDrop;render()">← 출발지에도 복사</a></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('kDrop',this)">${esc(p.kDrop)}</textarea></div></div></div>
