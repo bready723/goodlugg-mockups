@@ -43,8 +43,6 @@
   .roll{position:relative;cursor:pointer;display:block;}
   .roll img{width:100%;display:block;}
   .roll .dots{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;border-radius:10px;padding:2px 8px;}
-  .tapme{outline:3px solid #FFD23F;outline-offset:-3px;animation:pulse 1.6s infinite;}
-  @keyframes pulse{0%,100%{outline-color:#FFD23F}50%{outline-color:rgba(255,210,63,.25)}}
   .svc{padding:16px;}
   .svc .t{font-size:15px;font-weight:700;margin-bottom:10px;}
   .svc .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -76,6 +74,12 @@
 
   /* placements */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;}
+  .pc .hd .id{white-space:nowrap;flex:none;}
+  .grid.c2{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .grid.c4{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .cat{margin-bottom:26px;}
+  .cat .ct{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin:0 0 10px;}
+  .cat .ct .id{background:var(--kblue);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;}
   .pc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;}
   .pc .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;}
   .pc .id{font-size:12px;font-weight:800;color:#fff;background:var(--kblue);border-radius:6px;padding:1px 7px;}
@@ -86,7 +90,7 @@
   .ctx .sk{background:#dcdcdc;border-radius:5px;height:10px;margin:6px 0;}
   .ctx .sk.w60{width:60%;} .ctx .sk.w40{width:40%;} .ctx .sk.big{height:34px;}
   .ctx .hl{font-size:12px;font-weight:700;color:#555;margin-bottom:6px;}
-  .ctx img{width:100%;display:block;border-radius:6px;margin:8px 0;box-shadow:0 0 0 2px #FFD23F;}
+  .ctx img{width:100%;display:block;border-radius:6px;margin:8px 0;}
   .ctx.mob{max-width:260px;margin:0 auto;background:#fff;border:1px solid #ddd;}
   .note{background:#fff7df;border:1px solid #f1dc9a;border-radius:10px;padding:12px 14px;font-size:13px;color:#5b4a12;margin-top:16px;}
 
@@ -108,7 +112,7 @@
     .step{flex:0 0 calc(100vw - 28px);}
     .phone{margin:0 auto;}
     .arrow{display:none;}
-    .grid{grid-template-columns:1fr;}
+    .grid,.grid.c2,.grid.c4{grid-template-columns:1fr;}
     .swipe{display:block !important;}
   }
   .swipe{display:none;font-size:12px;color:var(--meta);margin:-8px 0 10px;}
@@ -175,19 +179,26 @@ Up to ₩4,000 off
 
   <h2>3. All Banner Placements</h2>
   <p class="lead">Kakao's 8 files (2x), each in its spot. <b>All open the k.ride popup.</b></p>
-  <div class="grid">
+  <div class="cat"><div class="ct"><span class="id">1</span>Main rolling banner</div>
+  <div class="grid c2">
     <div class="pc"><div class="hd"><span class="id">1-1</span><span class="nm">Main rolling banner, mobile</span></div>
       <div class="meta"><b>kride-rolling-mobile.png</b> 750 &times; 364</div>
       <div class="ctx mob"><div class="hl">Main page top</div><img src="assets/kride/kride-rolling-mobile.png" alt=""><div class="sk"></div><div class="sk w60"></div></div></div>
     <div class="pc"><div class="hd"><span class="id">1-2</span><span class="nm">Main rolling banner, PC</span></div>
       <div class="meta"><b>kride-rolling-pc.png</b> 1620 &times; 414</div>
       <div class="ctx"><div class="sk w40"></div><img src="assets/kride/kride-rolling-pc.png" alt=""><div class="sk big"></div></div></div>
+  </div></div>
+  <div class="cat"><div class="ct"><span class="id">2</span>Main ad banner</div>
+  <div class="grid c2">
     <div class="pc"><div class="hd"><span class="id">2-1</span><span class="nm">Main ad banner, mobile</span></div>
       <div class="meta"><b>kride-ad-mobile.png</b> 702 &times; 200</div>
       <div class="ctx mob"><div class="hl">Below services</div><div class="sk big"></div><img src="assets/kride/kride-ad-mobile.png" alt=""><div class="sk w60"></div></div></div>
     <div class="pc"><div class="hd"><span class="id">2-2</span><span class="nm">Main ad banner, PC</span></div>
       <div class="meta"><b>kride-ad-pc.png</b> 1620 &times; 200</div>
       <div class="ctx"><div class="sk big"></div><img src="assets/kride/kride-ad-pc.png" alt=""><div class="sk w60"></div></div></div>
+  </div></div>
+  <div class="cat"><div class="ct"><span class="id">3</span>After booking: confirmation, email, tracking</div>
+  <div class="grid c4">
     <div class="pc"><div class="hd"><span class="id">3-1</span><span class="nm">Booking complete page, mobile</span></div>
       <div class="meta"><b>kride-booking-complete.png</b> 720 &times; 180</div>
       <div class="ctx mob"><div class="hl">Booking Confirmed</div><div class="sk"></div><div class="sk w60"></div><img src="assets/kride/kride-booking-complete.png" alt=""><div class="sk big"></div></div></div>
@@ -200,7 +211,7 @@ Up to ₩4,000 off
     <div class="pc"><div class="hd"><span class="id">3-4</span><span class="nm">Live driver tracking, mobile</span></div>
       <div class="meta"><b>kride-driver-tracking.png</b> 720 &times; 180</div>
       <div class="ctx mob"><div class="hl">Driver on the way</div><div class="sk big"></div><div class="sk big"></div><img src="assets/kride/kride-driver-tracking.png" alt=""></div></div>
-  </div>
+  </div></div>
   <div class="note">No welcome popup file was sent by Kakao, so the popup is not included. Event card has no Kakao image; it is filled in through admin (section 2).</div>
 </div>
 
@@ -241,7 +252,7 @@ function go(e){
   f.scrollTo({left:s2.offsetLeft-f.offsetLeft-(window.innerWidth<=700?14:0),behavior:'smooth'});
   if(window.innerWidth>700) s2.scrollIntoView({behavior:'smooth',block:'nearest'});
   var fr=s2.querySelector('iframe');fr.src='kride-coupon-page.html';
-  s2.querySelector('.phone').animate([{boxShadow:'0 0 0 6px #FFD23F'},{boxShadow:'0 10px 30px rgba(0,0,0,.18)'}],{duration:1200});
+  s2.querySelector('.phone').animate([{boxShadow:'0 0 0 6px rgba(75,46,110,.35)'},{boxShadow:'0 10px 30px rgba(0,0,0,.18)'}],{duration:1200});
   return false;
 }
 </script>
