@@ -64,11 +64,15 @@
 
   /* coupon code: CEO's InterCon 10 card (Pretendard SemiBold, yellow tab with purple text) */
   @font-face{font-family:'Pretendard';font-weight:600;src:url('fonts/Pretendard-SemiBold.otf') format('opentype');}
-  .ticket{position:relative;padding-top:13px;max-width:270px;margin:0 auto;width:100%;font-family:'Pretendard',sans-serif;}
-  .ticket .code{background:#5E3587;color:#F2E66B;text-align:center;font-size:30px;font-weight:600;letter-spacing:-.2px;line-height:1;padding:24px 16px 18px;
-      clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);}
-  .ticket .tab{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;background:#F2E66B;color:#5E3587;font-size:15px;font-weight:600;
-      line-height:1.3;padding:2px 22px 3px;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,8px 100%);}
+  .ticket{position:relative;padding-top:25px;max-width:270px;margin:0 auto;width:100%;font-family:'Pretendard',sans-serif;}
+  .ticket .code{background:#4B2E6E;padding:2px;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);}
+  .ticket .code span{display:block;background:#fff;color:#4B2E6E;text-align:center;font-size:30px;font-weight:600;letter-spacing:-.2px;line-height:1;padding:16px 16px 16px;
+      clip-path:polygon(0 0,100% 0,100% calc(100% - 17px),calc(100% - 17px) 100%,0 100%);}
+  .ticket .tab{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;height:28px;}
+  .ticket .tab b{position:absolute;inset:0;background:#4B2E6E;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,8px 100%);}
+  .ticket .tab span{position:relative;display:block;margin:2px 2px 0;height:26px;background:#fff;color:#4B2E6E;font-size:15px;font-weight:600;line-height:26px;padding:0 22px;white-space:nowrap;
+      clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,7px 100%);}
+  .ticket .tab::after{content:"";position:absolute;left:9px;right:9px;bottom:-1px;height:5px;background:#fff;}
   .details{padding-top:4px;padding-bottom:4px;}
   .details li{display:flex;align-items:center;gap:var(--gap);padding:12px 0;}
   .details li+li{border-top:1px solid #F0ECF5;}
@@ -100,6 +104,7 @@
     .sh-top .logos .kr{height:17px;}
     .sh-top .logos .gl{height:23px;top:3px;}
   }
+  .steps .ln{display:block;white-space:nowrap;}
   .steps .ar{color:#4B2E6E;font-weight:700;font-size:1.1em;margin:0 2px;}
   @media (min-width:768px){
     .sheet{left:50%;right:auto;bottom:50%;width:540px;transform:translate(-50%,150%);border-radius:24px;--icon:40px;--gap:14px;--pad:20px;}
@@ -143,8 +148,8 @@ Up to ₩4,000 off
       <div class="grp">
         <h3>Your Coupon Code</h3>
         <div class="ticket">
-          <div class="tab">discount code</div>
-          <div class="code">Goodlugg</div>
+          <div class="tab"><b></b><span>discount code</span></div>
+          <div class="code"><span>Goodlugg</span></div>
         </div>
       </div>
       <div class="grp">
@@ -159,10 +164,10 @@ Up to ₩4,000 off
       <div class="grp">
         <h3>How to Use</h3>
         <ol class="box steps">
-          <li><span class="num">1</span><p><span class="lbl">Step 1</span>In the k.ride app <span class="ar">&rarr;</span> Coupons, enter <strong>Goodlugg</strong> and tap <span class="chip">Register</span></p></li>
-          <li><span class="num">2</span><p><span class="lbl">Step 2</span>Book an <strong>Airport Transfer</strong></p></li>
-          <li><span class="num">3</span><p><span class="lbl">Step 3</span>On the fare screen, tap <span class="chip">Coupon</span> <span class="ar">&rarr;</span> <span class="chip">Apply Coupon</span></p></li>
-          <li><span class="num">4</span><p><span class="lbl">Step 4</span>Get <strong>5% off</strong> your fare and tap <span class="chip">Book</span></p></li>
+          <li><span class="num">1</span><p><span class="lbl">Step 1</span><span class="ln">k.ride app <span class="ar">&rarr;</span> Coupons</span><span class="ln"><span class="ar">&rarr;</span> enter <strong>Goodlugg</strong></span><span class="ln"><span class="ar">&rarr;</span> tap <span class="chip">Register</span></span></p></li>
+          <li><span class="num">2</span><p><span class="lbl">Step 2</span><span class="ln">Book an <strong>Airport Transfer</strong></span></p></li>
+          <li><span class="num">3</span><p><span class="lbl">Step 3</span><span class="ln">On the fare screen</span><span class="ln"><span class="ar">&rarr;</span> tap <span class="chip">Coupon</span> and apply</span></p></li>
+          <li><span class="num">4</span><p><span class="lbl">Step 4</span><span class="ln"><strong>5% off</strong> applied</span></p></li>
         </ol>
       </div>
       <div class="grp">
@@ -175,7 +180,7 @@ Up to ₩4,000 off
       </div>
     </div>
   </div>
-  <div class="sh-foot"><a class="cta" href="https://service.kride.kakaomobility.com/jtcsxe" target="_blank" rel="noopener">Book k.ride with 5% Off <i class="fa fa-angle-right" style="font-size:20px"></i></a></div>
+  <div class="sh-foot"><a class="cta" href="https://service.kride.kakaomobility.com/jtcsxe" target="_blank" rel="noopener">Book k.ride <i class="fa fa-angle-right" style="font-size:20px"></i></a></div>
 </div>
 
 <script>
