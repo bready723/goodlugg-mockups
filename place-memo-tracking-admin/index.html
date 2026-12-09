@@ -258,9 +258,10 @@ const CID={hotel:[0],bnb:[2,4,5],meet:[1,4]};
 const jos=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'};
 const KOH='참고로, 이 숙소를 이용한 기존 고객들은 아래 내용을 호스트에게 미리 확인해야 했습니다.';const ENH='For reference, previous guests at this property needed to check the following with their host in advance.';
 const KOHH='참고로, 이 호텔을 이용한 기존 고객들은 아래 내용을 미리 확인해야 했습니다.';const ENHH='For reference, previous guests at this hotel needed to check the following in advance.';
+const KOL='참고로, 이 장소를 이용한 기존 고객들은 아래 내용을 미리 확인했습니다.';const ENL='For this location, previous customers checked the following in advance.';
 const T4=t=>'고객 확인사항';
-const sentKo=(ci,t)=>{const it=[...ci].sort().map(i=>CI[i]);return it.length?(t=='hotel'?KOHH:KOH)+'\n'+it.map(x=>'• '+x).join('\n'):''};
-const sentEn=(ci,t)=>{const it=[...ci].sort().map(i=>CIE[i]);return it.length?(t=='hotel'?ENHH:ENH)+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
+const sentKo=(ci,t)=>{const it=[...ci].sort().map(i=>CI[i]);return it.length?KOL+'\n'+it.map(x=>'• '+x).join('\n'):''};
+const sentEn=(ci,t)=>{const it=[...ci].sort().map(i=>CIE[i]);return it.length?ENL+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
 const bl=t=>esc(t).split('\n').map(l=>`<div class="${l.startsWith('• ')?'bi':''}">${l}</div>`).join('');
 function toast(m){const t=document.getElementById('toast');t.innerHTML=`<div class="toast">${m}</div>`;setTimeout(()=>t.innerHTML='',2600)}
 function copy(t){try{navigator.clipboard.writeText(t)}catch(e){}}
@@ -477,7 +478,7 @@ function webPage(){
  <div class="rl">Place type</div><div class="rtabs">${tabs.map(x=>`<span class="${x[1]?'on':''}">${x[0]}</span>`).join('')}</div>
  <div class="sbox">🔍 ${esc(WQ[key]||'')}</div>
  <div class="res on"><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small></div>
- ${s?`<div class="hn"><div class="hn1">ⓘ ${stay?'Check with your host first':'Please check before you book'}</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
+ ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
  ${fl('Detailed address','Building/unit, floor, etc.')}
  ${stay?`<div class="rf"><div class="rl">Handoff method</div>
   <label class="rr ${hand?'':'on'}"><i></i><span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></span></label>
