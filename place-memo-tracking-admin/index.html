@@ -230,7 +230,7 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 <div class="app" id="app"></div>
 <div id="toast"></div>
 <script>
-const S=[['t','1 트래킹 상세'],['v','2 장소 전달사항 보기'],['e','3 편집'],['h','4 거점 구간'],['k','5 [KD] Locations'],['o','6 카카오T 주문 정보'],['w','7 고객 예약 화면']];
+const S=[['t','1 트래킹 상세'],['v','2 장소 전달사항 보기'],['e','3 수정'],['h','4 거점 구간'],['k','5 [KD] Locations'],['o','6 카카오T 주문 정보'],['w','7 고객 예약 화면']];
 const P={
  bot:{id:8,name:'호텔 더 보타닉 세운 명동',addr:'서울특별시 중구 을지로19길 23-1',city:'서울',pid:'ChIJxWzJhrSjfDURdg6TMKgNJ_o',lat:'37.5675203',lng:'126.9942974',ns:'GOOGLE',as:'GOOGLE',type:'hotel',detail:'호텔로비 A동 2층',kPick:'',kDrop:'',internal:'건물이 2개라, A동 2층에 로비 있다고 안내',cust:'',ci:[0],updated:'2025-09-25 17:05:03'},
  nine:{id:140,name:'나인트리 프리미어 로카우스 호텔 서울 용산',addr:'서울특별시 용산구 한강대로23길 25',city:'서울',pid:'ChIJycrBzfujfDURpyWnvaJkfLQ',lat:'37.527685',lng:'126.9643726',ns:'GOOGLE',as:'GOOGLE',type:'',sug:['hotel','KD 예약 장소 유형 hotel'],detail:'',kPick:'',kDrop:'',internal:'',cust:'',updated:'2025-11-26 02:25:46'},
@@ -354,8 +354,8 @@ function modalView(){
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div>${v(k,'등록된 문구 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">3</span>내부 메모<span class="who">직원 공유</span></div>${v(p.internal,'등록된 메모 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>${ci.length?`<div class="v">${ci.map(i=>'✓ '+CIL(p.type)[i]).join('\n')}</div>`:''}${p.cust?v(p.cust):''}${ci.length?sent4(ci,p.type,p):(p.cust?'':v('','등록된 항목 없음'))}</div>
- <div class="prev">카카오T 주문 상세주소 → (이번 예약 상세주소), <b>${esc(p.detail)||'(없음)'}</b>${k?`<br>카카오T 주문 전달사항 → (이번 예약 전달사항) 다음 줄에 <b>${esc(k)}</b>`:''}</div>
- </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft=mkDraft(ctx.place);cur='e';render()">편집</button></div></div>`;
+ <div class="prev">카카오T 주문 상세주소 → <b>${esc(p.detail)||'(없음)'}</b>, (이번 예약 상세주소)${k?`<br>카카오T 주문 전달사항 → <b>${esc(k)}</b> 다음 줄에 (이번 예약 전달사항)`:''}</div>
+ </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft=mkDraft(ctx.place);cur='e';render()">수정</button></div></div>`;
 }
 function setD(f,el){draft[f]=el.value}
 function setType(t){if(!draft._ciT||(t=='hotel')!=(draft.type=='hotel')){draft.ci=[...CID[t]];delete draft._ciT}draft.type=t;render()}
@@ -379,7 +379,7 @@ function sec34(rows3){
 }
 function modalEdit(){
  const p=draft,lab=ctx.side=='dep'?'출발지':'도착지',kf=ctx.side=='dep'?'kPick':'kDrop',ph=PH[p.type],isNew=!has(P[ctx.place]),o=kf=='kPick'?'kDrop':'kPick',ol=lab=='출발지'?'도착지':'출발지';
- return `<div class="mdim"></div><div class="modal"><div class="mh">${lab} 전달사항${isNew?'':' 편집'}<span class="x" onclick="go('t')">✕</span></div><div class="mb">
+ return `<div class="mdim"></div><div class="modal"><div class="mh">${lab} 전달사항${isNew?'':' 수정'}<span class="x" onclick="go('t')">✕</span></div><div class="mb">
  <div class="pl">${p.name}${nameOnly(p)?' <span class="nmt">이름 없음</span>':''}</div><div class="pa">${p.addr}</div>
  <div class="chips"><span class="chip ok">[KD] Locations 연결됨</span>${isNew?'<span class="chip">등록된 안내 없음</span>':''}</div>
  <div class="fl">장소 유형</div>${typeSel()}
@@ -433,11 +433,11 @@ function kdPage(){
  <table style="min-width:0"><tr><th>NAME (KO)</th><th>유형</th><th>ADDRESS (KO)</th><th>CITY</th><th>SOURCE</th><th>UPDATED</th><th></th></tr>
  ${order.map(k=>{const p=P[k];return `<tr class="${draft&&draft.key==k&&kdOpen?'sel':''}"><td><b style="font-weight:600">${p.name}</b>${nameOnly(p)?' <span class="nmt">이름 없음</span>':''}${p.gname?`<div class="gn">구글 이름: ${p.gname}</div>`:''}${nameOnly(p)&&p.cname?`<div class="gn">고객 입력 건물명: <b>${p.cname}</b> <a onclick="useName('${k}')">이름으로 사용</a></div>`:''}${has(p)?'<br><span class="memo-b">장소 메모 있음</span>':''}</td>
  <td>${p.type?`<span class="tyb ${p.type}">${TY[p.type]}</span>${p.bld?`<div class="gn">${p.bld}</div>`:''}`:(p.sug?`<div class="sug">추천: ${TY[p.sug[0]]}<small>${p.sug[1]}</small><a onclick="confirmT('${k}')">확정</a></div>`:'<span class="gn">미분류</span>')}</td>
- <td>${p.addr}</td><td>${p.city}</td><td><span class="src ${p.ns=='KAKAO'?'k':''} ${p.ns=='CUSTOMER'?'c':''}">N:${p.ns}</span><br><span class="src">A:${p.as}</span></td><td class="mono">${p.updated}</td><td><div class="act"><span>검토완료</span><span onclick="${p.pid?`draft=mkDraft('${k}');kdOpen=true;render()`:''}">편집</span><span>이력</span><span class="del">삭제</span></div></td></tr>`}).join('')}
+ <td>${p.addr}</td><td>${p.city}</td><td><span class="src ${p.ns=='KAKAO'?'k':''} ${p.ns=='CUSTOMER'?'c':''}">N:${p.ns}</span><br><span class="src">A:${p.as}</span></td><td class="mono">${p.updated}</td><td><div class="act"><span>검토완료</span><span onclick="${p.pid?`draft=mkDraft('${k}');kdOpen=true;render()`:''}">수정</span><span>이력</span><span class="del">삭제</span></div></td></tr>`}).join('')}
  </table><div class="kfoot">유형 추천 근거: 과거 예약에 저장된 인계 방식과 장소 유형. 운영 DB 기준 D2D BOOKED 출발지: DESK+HOTEL 214건, DESK+STAY 48건, MEET+STAY 218건. 이 값으로 기존 장소 유형을 한 번에 추천하고, 직원이 확정만 누르면 됩니다.</div></div></div>`;
  if(!kdOpen||!draft) return h;
  const p=draft,ph=PH[p.type];
- return h+`<div class="mdim"></div><div class="modal" style="width:900px;top:24px"><div class="mh" style="font-size:18px;font-weight:500">장소 편집<span class="x" onclick="kdOpen=false;render()">✕</span></div><div class="mb">
+ return h+`<div class="mdim"></div><div class="modal" style="width:900px;top:24px"><div class="mh" style="font-size:18px;font-weight:500">장소 수정<span class="x" onclick="kdOpen=false;render()">✕</span></div><div class="mb">
  <div class="fl">NAME (KO) <span style="color:#d33">*</span><span class="src ${p.ns=='CUSTOMER'?'c':''}">이름:${p.ns}</span>${p.ns=='CUSTOMER'?'<span class="nmt" style="background:#fdecec;color:#c92a2a">검토필요</span>':''}</div><input type="text" value="${esc(p.name)}" oninput="setD('name',this)">
  ${p.gname?`<div class="help">구글 원래 이름: ${p.gname} (주소만 나와서 고객 입력 건물명으로 교체)</div>`:''}${nameOnly(p)&&p.cname?`<div class="help">구글 이름이 주소뿐입니다. 고객 입력 건물명: <b>${p.cname}</b> <a class="cpy" style="margin-left:6px" onclick="draft.gname=draft.name;draft.name=draft.cname;draft.alias=[draft.cname,draft.alias].filter(Boolean).join(', ');draft.ns='CUSTOMER';delete draft.cname;render()">이름으로 사용</a></div>`:''}
  <div class="fl">별칭<small>쉼표로 구분. 이 목록 검색에 쓰임. 🚨 예약 화면 검색에 쓰려면 신규 개발 필요 (지금 예약 화면 검색은 구글만 봄)</small></div><input type="text" value="${esc(p.alias)}" placeholder="예: 경희궁의아침 4단지, Gyeonghuigung Achim Complex 4" oninput="setD('alias',this)">
@@ -468,7 +468,7 @@ const fillT=t=>esc(t).replace(/\{hotelReservationName\}|\{stayReservationName\}/
 function join(add,base,sep){add=esc(add);return add?`<span class="pl8">${add}</span>${base?sep+base:''}`:base}
 function orderModal(){
  const b=B(),n=P[b.dep],o=P[b.arr],sp=baseSeg(n,'dep'),sa=baseSeg(o,'arr');
- const tabs=`<div class="otabs"><span class="${otab=='edit'?'on':''}" onclick="otab='edit';render()">편집</span><span class="${otab=='prev'?'on':''}" onclick="otab='prev';render()">최종 미리보기</span></div>`;
+ const tabs=`<div class="otabs"><span class="${otab=='edit'?'on':''}" onclick="otab='edit';render()">수정</span><span class="${otab=='prev'?'on':''}" onclick="otab='prev';render()">최종 미리보기</span></div>`;
  let body;
  if(otab=='edit'){
   const sec=(cls,title,key,sd,seg)=>`<div class="osec"><div class="tt ${cls}">${title}</div>${autoBox(key,sd)}
@@ -531,7 +531,7 @@ function webPage(){
  <p>노란 안내 아래 칸은 실제 예약 화면에 있는 칸 그대로입니다. 바뀌는 건 두 가지뿐: ① 기존 필수 동의 체크박스 끝에 보라색 한 줄 "I have also checked the items above." (안내가 뜰 때만) ② 호텔에만 선택 입력칸 "What did you confirm with the hotel?" (<b>추가</b> 표시). 에어비앤비는 호수는 Detailed address, 비밀번호는 Access info, 인계 장소는 Storage spot 등 기존 칸에 적고, 이 값이 트래킹의 "고객 확인" 칸으로 넘어갑니다.</p>
  ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다.</p>`:''}
  <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci,t,pre?null:p)):'체크한 항목 없음'}</div>
- <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 편집 ›</a></div></div></div>`;
+ <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 수정 ›</a></div></div></div>`;
 }
 function render(){
  document.getElementById('steps').innerHTML=S.map(s=>`<button class="${s[0]==cur?'on':''}" onclick="go('${s[0]}')">${s[1]}</button>`).join('')+bkBar();
