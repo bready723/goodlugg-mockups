@@ -273,14 +273,6 @@
         margin-bottom: 4px;
         cursor: pointer;
       }
-      .pair {
-        display: flex;
-        gap: 6px;
-      }
-      .pair select {
-        flex: 1;
-        min-width: 0;
-      }
       .pick input {
         width: 16px;
         height: 16px;
@@ -1731,36 +1723,26 @@
                       <div class="fld">
                         <label class="pick"
                           ><input type="checkbox" id="c-time" />차량시간</label
-                        ><input type="hidden" id="f-time" />
-                        <div class="pair">
-                          <select
-                            class="inp"
-                            id="s-th"
-                            aria-label="시"
-                          ></select>
-                          <select
-                            class="inp"
-                            id="s-tm"
-                            aria-label="분"
-                          ></select>
-                        </div>
+                        ><input
+                          type="text"
+                          class="inp"
+                          id="f-time"
+                          maxlength="16"
+                          placeholder="13:50 차량"
+                          aria-label="차량시간"
+                        />
                       </div>
                       <div class="fld">
                         <label class="pick"
                           ><input type="checkbox" id="c-date" />날짜</label
-                        ><input type="hidden" id="f-date" />
-                        <div class="pair">
-                          <select
-                            class="inp"
-                            id="s-dm"
-                            aria-label="월"
-                          ></select>
-                          <select
-                            class="inp"
-                            id="s-dd"
-                            aria-label="일"
-                          ></select>
-                        </div>
+                        ><input
+                          type="text"
+                          class="inp"
+                          id="f-date"
+                          maxlength="16"
+                          placeholder="12월8일"
+                          aria-label="날짜"
+                        />
                       </div>
                       <div class="fld">
                         <label class="pick"
@@ -2267,7 +2249,6 @@
         })
           .map(function (k) {
             var v = String(state[k]).trim();
-            if (k === "time") return v + " 차량";
             return k === "name" ? v.toUpperCase() : v;
           })
           .join(" / ");
@@ -2920,41 +2901,7 @@
         });
       });
 
-      function fillSel(id, unit, from, to, pad) {
-        var h = '<option value="">' + unit + "</option>";
-        for (var n = from; n <= to; n++) {
-          var v = pad ? ("0" + n).slice(-2) : String(n);
-          h += '<option value="' + v + '">' + v + unit + "</option>";
-        }
-        $(id).innerHTML = h;
-      }
-      fillSel("s-th", "시", 0, 23, true);
-      fillSel("s-tm", "분", 0, 59, true);
-      fillSel("s-dm", "월", 1, 12, false);
-      fillSel("s-dd", "일", 1, 31, false);
-      function bindPair(a, b, target, join) {
-        [a, b].forEach(function (id) {
-          $(id).addEventListener("change", function () {
-            var x = $(a).value;
-            var y = $(b).value;
-            $(target).value = x && y ? join(x, y) : "";
-            $(target).dispatchEvent(new Event("input"));
-          });
-        });
-      }
-      bindPair("s-th", "s-tm", "f-time", function (x, y) {
-        return x + ":" + y;
-      });
-      bindPair("s-dm", "s-dd", "f-date", function (x, y) {
-        return x + "월" + y + "일";
-      });
       function loadFields() {
-        var tp = /^(\d\d):(\d\d)$/.exec(state.time) || ["", "", ""];
-        $("s-th").value = tp[1];
-        $("s-tm").value = tp[2];
-        var dp = /^(\d+)월(\d+)일$/.exec(state.date) || ["", "", ""];
-        $("s-dm").value = dp[1];
-        $("s-dd").value = dp[2];
         FIELDS.forEach(function (f) {
           $(f[0]).value = state[f[1]];
           $("c-" + f[1]).checked = !!state.show[f[1]];
