@@ -96,9 +96,9 @@
     SETS['pl-' + code] = [['Now', 'No Visa section today', `pl_${code}_now`, null], ...PLACE.map(([t, c]) => [t, c, `pl_${code}_${t}`, PL_WRAP[t] || 1])];
   });
   const NOMS = {
-    main: [['Now', 'One bag delivered free with your Visa card (no hotel line)'], ...MAIN],
-    kd: [['Now', 'Visa cards issued outside Korea'], ...MAIN, ['G', 'Applies to hotels only, not Airbnbs']],
-    pl: [['Now', 'No Visa section today'], ...PLACE],
+    main: [...MAIN],
+    kd: [...MAIN, ['G', 'Applies to hotels only, not Airbnbs']],
+    pl: [...PLACE],
   };
   document.querySelectorAll('.noms').forEach(ul => {
     NOMS[ul.dataset.noms].forEach(([k, c]) => {
