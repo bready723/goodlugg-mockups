@@ -2249,6 +2249,14 @@
         })
           .map(function (k) {
             var v = String(state[k]).trim();
+            if (k === "time") return /차량/.test(v) ? v : v + " 차량";
+            if (k === "date") {
+              var dm =
+                /^(?:\d{2,4}[-/.]\s*)?(\d{1,2})\s*[-/.월]\s*(\d{1,2})\s*일?$/.exec(
+                  v,
+                ) || /^(\d{2})(\d{2})$/.exec(v);
+              return dm ? Number(dm[1]) + "월" + Number(dm[2]) + "일" : v;
+            }
             return k === "name" ? v.toUpperCase() : v;
           })
           .join(" / ");
