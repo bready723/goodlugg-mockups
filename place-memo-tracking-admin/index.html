@@ -421,11 +421,11 @@ function kakaoPrev(){
  const p=draft,sd=ctx.side,b=B(),k=sd=='dep'?p.kPick:p.kDrop,seg=baseSeg(p,sd),isB=b[sd]==ctx.place,cd=isB&&b.cd?b.cd[sd]:'';
  const fill=t=>esc(t).replace(/\{detailAddress\}/g,cd?esc(cd):'(고객 입력 상세주소)').replace(/\{hotelReservationName\}|\{stayReservationName\}/g,'(예약자 이름)').replace(/\{hotelCheckinDate\}/g,b.date).replace(/\{pickupNote\}/g,'(고객 요청사항)').replace(/\n/g,'<br>');
  const pl=x=>x?`<span class="pl8">${esc(x)}</span>`:'';
- const det=[pl(p.detail),fill(seg.detail)].filter(Boolean).join(', ');
- const note=[pl(k),fill(seg.note)].filter(Boolean).join('<br>');
+ const det=[fill(seg.detail),pl(p.detail)].filter(Boolean).join(', ');
+ const note=[fill(seg.note),pl(k)].filter(Boolean).join('<br>');
  return `<div class="kprev"><div class="kh">카카오T 기사에게 이렇게 전달돼요 <span>${sd=='dep'?'출발지':'도착지'}, 예약 ${b.no}</span></div>
  <div class="kr"><span>상세주소</span><span>${det}</span></div><div class="kr"><span>유의 사항</span><span>${note}</span></div>
- <div class="kf"><span class="pl8">보라색</span> = 이 장소 메모 (모든 예약에 붙음), 검정 = 이번 예약 내용. 순서는 운영 코드 기준: 장소 메모가 앞에 붙음</div></div>`;
+ <div class="kf"><span class="pl8">보라색</span> = 이 장소 메모 (모든 예약에 붙음), 검정 = 이번 예약 내용. 순서: 이번 예약 내용 다음 줄에 장소 메모가 붙음</div></div>`;
 }
 function saveDraft(next){const k=draft.key||ctx.place;const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(has(P[k]))P[k].memoAt=nowKst();const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
 function drawerH(){
@@ -487,21 +487,21 @@ function baseSeg(p,sd){
 function autoBox(key,sd){
  const p=P[key],k=sd=='dep'?p.kPick:p.kDrop,lab=sd=='dep'?'출발지':'도착지';
  if(!p.detail&&!k) return `<div class="auto"><div class="ah">💬 장소 전달사항 (${p.name}) <a onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">+ 추가</a></div><span style="color:#8a7aa8">자동으로 붙는 내용 없음</span></div>`;
- return `<div class="auto"><div class="ah">💬 장소 전달사항에서 자동으로 앞에 붙음 <a onclick="ctx={place:'${key}',side:'${sd}'};cur='v';render()">${lab} 전달사항에서 수정 ›</a></div>
+ return `<div class="auto"><div class="ah">💬 장소 전달사항에서 자동으로 뒤에 붙음 <a onclick="ctx={place:'${key}',side:'${sd}'};cur='v';render()">${lab} 전달사항에서 수정 ›</a></div>
  <div class="ar"><span>상세주소</span><span>${esc(p.detail)||'<span style="color:#aaa">없음</span>'}</span></div><div class="ar"><span>전달사항</span><span>${esc(k)||'<span style="color:#aaa">없음</span>'}</span></div></div>`;
 }
 const fillT=t=>esc(t).replace(/\{hotelReservationName\}|\{stayReservationName\}/g,'(예약자 이름)').replace(/\{hotelCheckinDate\}/g,B().date).replace(/\{detailAddress\}/g,'(고객 입력 상세주소)').replace(/\{pickupNote\}/g,'(고객 요청사항)').replace(/\n/g,'<br>');
-function join(add,base,sep){add=esc(add);return add?`<span class="pl8">${add}</span>${base?sep+base:''}`:base}
+function join(add,base,sep){add=esc(add);return add?`${base?base+sep:''}<span class="pl8">${add}</span>`:base}
 function orderModal(){
  const b=B(),n=P[b.dep],o=P[b.arr],sp=baseSeg(n,'dep'),sa=baseSeg(o,'arr');
  const tabs=`<div class="otabs"><span class="${otab=='edit'?'on':''}" onclick="otab='edit';render()">수정</span><span class="${otab=='prev'?'on':''}" onclick="otab='prev';render()">최종 미리보기</span></div>`;
  let body;
  if(otab=='edit'){
-  const sec=(cls,title,key,sd,seg)=>`<div class="osec"><div class="tt ${cls}">${title}</div>${autoBox(key,sd)}
+  const sec=(cls,title,key,sd,seg)=>`<div class="osec"><div class="tt ${cls}">${title}</div>
   <div class="fl">상세주소 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.detail)}</textarea>
   <div class="f2"><div><div class="fl">이름</div><input type="text" value="굿럭"></div><div><div class="fl">연락처</div><input type="text" value="${MASK}"></div></div>
-  <div class="fl">전달사항 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.note)}</textarea></div>`;
-  body=`<div class="vinfo">{}는 변수로, 주문할 때 실제 데이터로 대체됩니다. 보라색 칸은 [KD] Locations 장소 전달사항이며 주문할 때 아래 내용 앞에 자동으로 붙습니다.</div>
+  <div class="fl">전달사항 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.note)}</textarea><div style="margin-top:10px">${autoBox(key,sd)}</div></div>`;
+  body=`<div class="vinfo">{}는 변수로, 주문할 때 실제 데이터로 대체됩니다. 보라색 칸은 [KD] Locations 장소 전달사항이며 주문할 때 아래 내용 뒤에 자동으로 붙습니다.</div>
   ${sec('p','픽업',b.dep,'dep',sp)}${sec('d','도착',b.arr,'arr',sa)}`;
  }else{
   body=`<table class="ptab"><tr><td>주문 타입</td><td>QUICK</td></tr><tr><td>차량</td><td>승용차</td></tr>
