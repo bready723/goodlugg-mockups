@@ -63,9 +63,9 @@
   // Place pages: the blocks between the intro and the price section are cut (dashed line), the hero is cropped.
   const MAIN = [['A', 'Applies to hotels only'], ['B', 'Hotels with a front desk only'],
                 ['C', 'Valid for hotel stays only'], ['D', 'Hotels only, no other accommodation']];
-  const PLACE = [['P1', 'Hotels only, on selected routes (no Door2Door)'], ['P2', 'Hotels only, on selected routes. Not Door2Door'],
-                 ['P3', 'Selected hotel routes only. Excludes Door2Door'], ['P4', 'Hotel routes only, not for Door2Door'],
-                 ['P5', 'Hotels only, on Korea Luggage Delivery routes'], ['P6', 'Hotels only, selected routes. Door2Door excluded']];
+  const PLACE = [['P1', 'Hotels only, on selected routes'], ['P2', 'Selected hotel routes only'],
+                 ['P3', 'Hotel routes only'], ['P4', 'Hotels only, on Korea Luggage Delivery routes']];
+  const PL_WRAP = { P4: 2 };  // measured on the live pages at 393px
   const PLACES = [['hyundai-seoul', 'The Hyundai Seoul'], ['westin-seoul-parnas', 'The Westin Seoul Parnas'],
                   ['ninetree-myeongdong-1', 'Nine Tree by Parnas Seoul Myeongdong I'], ['ninetree-myeongdong-2', 'Nine Tree by Parnas Seoul Myeongdong II'],
                   ['ninetree-insadong', 'Nine Tree by Parnas Seoul Insadong'], ['incheon-cruise', 'Incheon Port Cruise Terminal']];
@@ -80,7 +80,7 @@
   const places = document.getElementById('places');
   PLACES.forEach(([code, name]) => {
     places.insertAdjacentHTML('beforeend', `<p class="sub">${name}</p><div class="row" data-set="pl-${code}"></div>`);
-    SETS['pl-' + code] = [['Now', 'No Visa section today', `pl_${code}_now`, null], ...PLACE.map(([t, c]) => [t, c, `pl_${code}_${t}`, 2])];
+    SETS['pl-' + code] = [['Now', 'No Visa section today', `pl_${code}_now`, null], ...PLACE.map(([t, c]) => [t, c, `pl_${code}_${t}`, PL_WRAP[t] || 1])];
   });
   document.querySelectorAll('.row').forEach(row => {
     SETS[row.dataset.set].forEach(([tag, copy, img, lines]) => {
