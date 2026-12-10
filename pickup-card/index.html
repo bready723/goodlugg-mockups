@@ -2549,7 +2549,7 @@
         });
         var memoH = mlines.length ? 22 + mlines.length * 44 : 0;
         var y1 = has1 ? 44 + 72 : 0;
-        var y2 = L2 ? (has1 ? y1 + 74 : 44 + 52) : 0;
+        var y2 = L2 ? (has1 ? y1 + 80 : 44 + 52) : 0;
         var textEnd = Math.max(y1, y2, 20);
         var memoY = textEnd + 28;
         var bandH = memoH ? memoY + memoH + 30 : textEnd + 40;
@@ -2591,14 +2591,14 @@
         c.textBaseline = "alphabetic";
         if (has1) {
           var sz = 78;
-          c.font = "800 78px " + FONT;
-          var qw = L1.q ? c.measureText(L1.q).width + 50 : 0;
+          c.font = "800 68px " + FONT;
+          var qw = L1.q ? c.measureText(L1.q).width + 44 : 0;
           if (L1.q) {
             c.fillStyle = YEL;
-            rr(c, W - 48 - qw, y1 - 76, qw, 100, 20);
+            rr(c, W - 48 - qw, y1 - 78, qw, 88, 18);
             c.fill();
             c.fillStyle = PURPLE;
-            c.fillText(L1.q, W - 48 - qw + 25, y1);
+            c.fillText(L1.q, W - 48 - qw + 22, y1 - 10);
           }
           var maxW = W - 96 - (qw ? qw + 30 : 0);
           var m;
