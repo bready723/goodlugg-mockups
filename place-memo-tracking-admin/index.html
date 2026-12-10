@@ -245,7 +245,7 @@ const P={
  shr:{id:1009,name:'더 쉐어 서울, Apartment THE SHARE Myeongdong',addr:'서울특별시 중구 충무로 24',city:'서울',ns:'GOOGLE',as:'GOOGLE',type:'',updated:'2026-09-30 10:49:06'}
 };
 const BK={
- 1:{lab:'호텔',svc:'KD',no:'1H95OPK2A8',date:'2026-12-09',dep:'nine',arr:'bot',depD:'한강로3가',arrD:'입정동',q:'보타닉',cd:{dep:'',arr:''},cc:{arr:{ok:1,f:[['확인한 내용 (고객 입력)','Front desk confirmed they can keep bags before check-in, until 6pm']]}}},
+ 1:{lab:'호텔',svc:'KD',no:'1H95OPK2A8',date:'2026-12-09',dep:'nine',arr:'bot',depD:'한강로3가',arrD:'입정동',q:'보타닉',cd:{dep:'',arr:''},cc:{arr:{ok:1,f:[['확인한 내용 (고객 입력)','Front desk is on 2F of Building A, not the main building']]}}},
  2:{lab:'에어비앤비(데스크)',svc:'D2D',no:'7215X5AJAW',date:'2026-12-05',dep:'l7',arr:'gyeong',depD:'중동',arrD:'내수동',q:'경희궁',cd:{dep:'',arr:'9**호'},cc:{arr:{ok:1,f:[['Detailed address','9**호'],['Storage spot','In front of the unit door'],['Access info','입력됨 (비밀번호라 가림)']]}}},
  3:{lab:'1:1',svc:'D2D',no:'X1FR267COS',date:'2026-12-10',dep:'whee',arr:'pal',depD:'체부동',arrD:'중동',q:'자하문로5길 18-5',cd:{dep:'',arr:''},cc:{}}
 };
@@ -267,15 +267,18 @@ const L3={
 L3.meet=[...L3.bnb,'만남 장소 랜드마크','고객 연락 방법'];
 const CI=['체크인 전, 체크아웃 후 짐 보관 가능 여부','호스트 상주 시간 및 짐 인계 가능 시간','공동현관 및 보관실 비밀번호','비대면 픽업, 배송 가능 여부','정확한 짐 인계 장소','배송 후 사진 공유 등 별도 요청사항'];
 const CIE=['whether bags can be kept before check-in or after check-out','the host\'s on-site hours and luggage handover times','the building entrance and storage room door codes','whether contactless pickup and delivery is possible','the exact luggage handover spot','any special requests, such as a photo after delivery'];
-const CID={hotel:[0],bnb:[2,4,5],meet:[1,4]};
+const CIH=['로비 및 프런트의 정확한 위치와 층수','짐 보관실 위치','프런트 운영시간','건물 출입구 및 접근 방법','차량 진입 가능 여부 및 주차 위치','짐 보관 관련 정책'];
+const CIHE=['the exact location and floor of the lobby and front desk','where the luggage storage room is','the front desk opening hours','the building entrance and how to get in','whether vehicles can enter, and where to park','the hotel\'s luggage storage policy'];
+const CIL=t=>t=='hotel'?CIH:CI,CIEL=t=>t=='hotel'?CIHE:CIE;
+const CID={hotel:[0,5],bnb:[2,4,5],meet:[1,4]};
 const jos=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'};
 const KOH='참고로, 이 숙소를 이용한 기존 고객들은 아래 내용을 호스트에게 미리 확인해야 했습니다.';const ENH='For reference, previous guests at this property needed to check the following with their host in advance.';
 const KOHH='참고로, 이 호텔을 이용한 기존 고객들은 아래 내용을 미리 확인해야 했습니다.';const ENHH='For reference, previous guests at this hotel needed to check the following in advance.';
 const KOL='참고로, 이 장소를 이용한 기존 고객들은 아래 내용을 미리 확인했습니다.';const ENL='For this location, previous customers checked the following in advance.';
 const T4=t=>'고객 확인사항';
 const xl=v=>(v||'').split('\n').map(z=>z.trim()).filter(Boolean);
-const sentKo=(ci,t,x)=>{const it=[...ci].sort().map(i=>CI[i]).concat(xl(x&&x.cxKo));return it.length?KOL+'\n'+it.map(x=>'• '+x).join('\n'):''};
-const sentEn=(ci,t,x)=>{const it=[...ci].sort().map(i=>CIE[i]).concat(xl(x&&x.cxEn));return it.length?ENL+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
+const sentKo=(ci,t,x)=>{const it=[...ci].sort().map(i=>CIL(t)[i]).concat(xl(x&&x.cxKo));return it.length?KOL+'\n'+it.map(x=>'• '+x).join('\n'):''};
+const sentEn=(ci,t,x)=>{const it=[...ci].sort().map(i=>CIEL(t)[i]).concat(xl(x&&x.cxEn));return it.length?ENL+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
 const bl=t=>esc(t).split('\n').map(l=>`<div class="${l.startsWith('• ')?'bi':''}">${l}</div>`).join('');
 function toast(m){const t=document.getElementById('toast');t.innerHTML=`<div class="toast">${m}</div>`;setTimeout(()=>t.innerHTML='',2600)}
 function copy(t){try{navigator.clipboard.writeText(t)}catch(e){}}
@@ -304,7 +307,7 @@ function summary(key,sd){
  const p=P[key],lab=sd=='dep'?'출발지':'도착지',k=sd=='dep'?p.kPick:p.kDrop;
  if(!has(p)) return `<div class="pm empty" onclick="openM('${key}','${sd}',true)">💬 ${lab} 전달사항 <span style="color:#aaa">등록된 장소 안내 없음</span><span class="ed">+ 추가</span></div>`;
  const v=x=>x?esc(x):'<span class="em">없음</span>';
- const c=(p.ci||[]).map(i=>CI[i]).join(', ')+(p.cust?((p.ci||[]).length?', ':'')+p.cust:'');
+ const c=(p.ci||[]).map(i=>CIL(p.type)[i]).join(', ')+(p.cust?((p.ci||[]).length?', ':'')+p.cust:'');
  return `<div class="pm" onclick="openM('${key}','${sd}',false)"><div class="ph">💬 ${lab} 전달사항 ${p.memoAt&&p.memoAt.slice(0,10)==nowKst().slice(0,10)?'<span class="new" title="오늘 새로 추가되거나 바뀐 장소 메모. 다음 날부터는 안 보임">NEW</span>':''}${tyChip(p)}<span class="ed">열기 ›</span></div>
  <div class="r"><span>상세주소<span class="kk">기사</span></span><span>${v(p.detail)}</span></div>
  <div class="r"><span>기사 전달사항<span class="kk">기사</span></span><span>${v(k)}</span></div>
@@ -350,12 +353,12 @@ function modalView(){
  <div class="sec kak"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div>${v(p.detail,'등록된 상세주소 없음')}</div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div>${v(k,'등록된 문구 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div>${v(p.internal,'등록된 메모 없음')}</div>
- <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>${ci.length?`<div class="v">${ci.map(i=>'✓ '+CI[i]).join('\n')}</div>`:''}${p.cust?v(p.cust):''}${ci.length?sent4(ci,p.type,p):(p.cust?'':v('','등록된 항목 없음'))}</div>
+ <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>${ci.length?`<div class="v">${ci.map(i=>'✓ '+CIL(p.type)[i]).join('\n')}</div>`:''}${p.cust?v(p.cust):''}${ci.length?sent4(ci,p.type,p):(p.cust?'':v('','등록된 항목 없음'))}</div>
  <div class="prev">카카오T 주문 상세주소 → (이번 예약 상세주소), <b>${esc(p.detail)||'(없음)'}</b>${k?`<br>카카오T 주문 전달사항 → (이번 예약 전달사항) 다음 줄에 <b>${esc(k)}</b>`:''}</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft=mkDraft(ctx.place);cur='e';render()">편집</button></div></div>`;
 }
 function setD(f,el){draft[f]=el.value}
-function setType(t){if(!draft._ciT)draft.ci=[...CID[t]];draft.type=t;render()}
+function setType(t){if(!draft._ciT||(t=='hotel')!=(draft.type=='hotel')){draft.ci=[...CID[t]];delete draft._ciT}draft.type=t;render()}
 function typeSel(){
  const s=draft.sug&&!P[draft.key].type?draft.sug:null;
  return `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="seg2">${Object.keys(TY).map(t=>`<span class="${draft.type==t?'on':''}" onclick="setType('${t}')">${TY[t]}</span>`).join('')}</div></div>
@@ -369,7 +372,7 @@ function sec34(rows3){
  return `<div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div><textarea rows="${rows3}" placeholder="아래 항목을 눌러 넣고, 콜론 뒤에 내용을 적으세요" oninput="setD('internal',this)">${esc(p.internal)}</textarea>
  <div class="lns"><span class="lt">${TY[p.type]} 기본 항목</span>${L3[p.type].map((l,i)=>`<span class="ln ${(p.internal||'').includes(l)?'used':''}" onclick="addLine(${i})">${l}</span>`).join('')}<a class="cpy" style="margin-left:0" onclick="addAll()">전체 넣기</a></div></div>
  <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>
- <div class="cis">${CI.map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
+ <div class="cis">${CIL(p.type).map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
  <div class="cx"><div class="cxl">직접 입력 <small>목록에 없는 내용, 한 줄에 한 항목</small></div><div class="cxg"><textarea rows="2" placeholder="예: 공동현관 인터폰으로 관리실 호출 필요" onchange="setD('cxKo',this);render()">${esc(p.cxKo||'')}</textarea><textarea rows="2" placeholder="English (shown on booking page), e.g. Call the management office via the lobby intercom" onchange="setD('cxEn',this);render()">${esc(p.cxEn||'')}</textarea></div></div>
  <div class="help" style="margin:6px 0 4px">고객이 알려준 정보로 확인된 항목만 체크하거나 직접 입력. 예약 화면에는 영어 칸 내용이 나갑니다.</div>
  ${sent4(p.ci,p.type,p)}</div>`;
@@ -516,7 +519,7 @@ function webPage(){
  ${p.alias?`<div class="rlist"><div class="res on sv"><span class="svt">Goodlugg saved place</span><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small><div class="svm">Matched: ${esc((p.alias.split(',').map(x=>x.trim()).find(x=>x.toLowerCase().includes((WQ[key]||'').toLowerCase()))||''))}</div><label class="svc2"><i></i>Yes, this is my place</label></div>
  <div class="res gg"><div><b>📍 ${esc(p.gname||p.name)}</b> <span class="ggt">Google</span></div><small>${esc(en[1])}</small></div></div>`:`<div class="res on"><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small></div>`}
  ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
- ${stay?fl('Detailed address'+(sd=='arr'?' *':''),'Building/unit, floor, etc.',0,cdv):`${agr((sd=='dep'?'This hotel has a staffed front desk that accepts luggage drop-offs.':'This hotel has a staffed front desk that can store luggage.')+'<br>This is not an unmanned/locker-style hotel.')}${s?fl('What did you confirm with the hotel? (optional)','e.g. Front desk keeps bags until 6pm',1,ccv('확인한 내용 (고객 입력)'),1):''}`}
+ ${stay?fl('Detailed address'+(sd=='arr'?' *':''),'Building/unit, floor, etc.',0,cdv):`${agr((sd=='dep'?'This hotel has a staffed front desk that accepts luggage drop-offs.':'This hotel has a staffed front desk that can store luggage.')+'<br>This is not an unmanned/locker-style hotel.')}${s?fl('What did you confirm with the hotel? (optional)','e.g. Front desk is on 2F of Building A',1,ccv('확인한 내용 (고객 입력)'),1):''}`}
  ${stay?`<div class="rf"><div class="rl">Handoff method</div>
   <label class="rr ${hand?'':'on'}"><i></i><span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></span></label>
   <label class="rr ${hand?'on':''}"><i></i><span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></span></label></div>
