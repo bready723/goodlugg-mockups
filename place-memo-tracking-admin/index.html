@@ -330,7 +330,7 @@ function list(sel){
 const tyChip=p=>p.type?`<span class="tyb ${p.type}">${TY[p.type]}${p.bld?`, ${p.bld}`:''}</span>`:'';
 function summary(key,sd){
  const p=P[key],lab=sd=='dep'?'출발지':'도착지',k=sd=='dep'?p.kPick:p.kDrop;
- if(!has(p)) return `<div class="pm empty" onclick="openM('${key}','${sd}',true)">💬 ${lab} 전달사항 <span style="color:#aaa">등록된 장소 안내 없음</span><span class="ed">+ 추가</span></div>`;
+ if(!has(p)) return `<div class="pm empty" onclick="openM('${key}','${sd}',true)">💬 ${lab} 전달사항 <span style="color:#aaa">등록된 장소 안내 없음</span><span class="ed">+ 추가</span></div>${ccRow(key,sd,p)}`;
  const v=x=>x?esc(x):'<span class="em">없음</span>';
  const c=(p.ci||[]).map(i=>CIL(p.type)[i]).join(', ')+(p.cust?((p.ci||[]).length?', ':'')+p.cust:'');
  return `<div class="pm" onclick="openM('${key}','${sd}',false)"><div class="ph">💬 ${lab} 전달사항 ${p.memoAt&&p.memoAt.slice(0,10)==nowKst().slice(0,10)?'<span class="new" title="오늘 새로 추가되거나 바뀐 장소 메모. 다음 날부터는 안 보임">NEW</span>':''}${tyChip(p)}<span class="ed">열기 ›</span></div>
@@ -340,11 +340,12 @@ function summary(key,sd){
  <div class="r"><span>고객 확인사항</span><span>${v([c].concat(xl(p.cxKo)).filter(Boolean).join(', '))}</span></div>${ccRow(key,sd,p)}</div>`;
 }
 function ccRow(key,sd,p){
- if(!((p.ci||[]).length||p.cxKo||p.cxEn))return '';const b=B(),cc=b[sd]==key&&b.cc&&b.cc[sd];
+ const b=B(),cc=b[sd]==key&&b.cc&&b.cc[sd];
+ if(!cc&&!((p.ci||[]).length||p.cxKo||p.cxEn))return '';
  if(!cc)return `<div class="cc em">고객 확인 (이번 예약): 기록 없음</div>`;
  const t=cc.f.map(x=>`<div><span>${esc(x[0])}</span> ${esc(x[1])}</div>`).join('');
  const add=cc.f.filter(x=>!/address|Access/.test(x[0])).map(x=>x[1]).join(', ').replace(/'/g,'');
- return `<div class="cc"><div class="cch">✓ 고객 확인 (이번 예약만)<a onclick="event.stopPropagation();addCC('${key}','${b.no}',this.dataset.t)" data-t="${esc(add)}">장소 메모에 추가</a></div>${t}</div>`;
+ return `<div class="cc"><div class="cch">✓ 고객 확인 (이번 예약만)${add?'':'<span style="display:none">'}<a onclick="event.stopPropagation();addCC('${key}','${b.no}',this.dataset.t)" data-t="${esc(add)}">장소 메모에 추가</a>${add?'':'</span>'}</div>${t}</div>`;
 }
 function setCC(sd,k,v){const b=B();b.cc=b.cc||{};const c=b.cc[sd]=b.cc[sd]||{ok:1,f:[]};const i=c.f.findIndex(x=>x[0]==k);v=v.trim();if(i>=0){if(v)c.f[i][1]=v;else c.f.splice(i,1)}else if(v)c.f.push([k,v]);if(!c.f.length)delete b.cc[sd]}
 function addCC(key,no,t){const p=P[key];p.internal=(p.internal?p.internal+'\n':'')+'고객 확인 ('+no+'): '+t;p.memoAt=nowKst();toast('3 내부 메모에 추가됨 (호수, 비밀번호는 제외)');render()}
