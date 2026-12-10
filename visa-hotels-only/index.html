@@ -5,99 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visa 1 Bag Free: Hotels Only Copy</title>
 <style>
-  @font-face { font-family: Pretendard; font-weight: 400; src: url(../fonts/Pretendard-Regular.otf); }
   @font-face { font-family: Pretendard; font-weight: 500; src: url(../fonts/Pretendard-Medium.otf); }
-  @font-face { font-family: Pretendard; font-weight: 600; src: url(../fonts/Pretendard-SemiBold.otf); }
   @font-face { font-family: Pretendard; font-weight: 700; src: url(../fonts/Pretendard-Bold.otf); }
   @font-face { font-family: Pretendard; font-weight: 800; src: url(../fonts/Pretendard-ExtraBold.otf); }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { margin: 0; font-family: Pretendard, -apple-system, sans-serif; background: #f1ecf7; color: #121212; }
-  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 60px; }
-  h1 { margin: 0 0 24px; font-size: 26px; font-weight: 800; color: #512a72; }
-  h2.sec { margin: 36px 0 14px; font-size: 19px; font-weight: 800; color: #512a72; }
-  .opt { margin: 0 0 26px; }
-  .opt-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; }
-  .opt-tag { flex: none; display: inline-block; min-width: 30px; padding: 3px 9px; border-radius: 999px; background: #512a72; color: #fff; font-size: 14px; font-weight: 800; text-align: center; }
-  .opt-tag.now { background: #8a8494; }
-  .opt-copy { font-size: 17px; font-weight: 700; }
-  .swipe { display: none; margin-left: auto; flex: none; font-size: 12px; font-weight: 600; color: #8a8494; }
-  .opt-copy small { font-weight: 500; color: #6b6577; font-size: 14px; }
-  .row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-  .cell { flex: none; scroll-snap-align: start; }
-  .cell-label { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #6b6577; }
-  /* phone screen: content is laid out at a true 393px viewport (plus 5px bezel), then zoomed to fit */
-  .phone { width: 403px; border: 5px solid #1d1b22; border-radius: 26px; overflow: hidden; background: #fff; }
-  .phone-inner { width: 393px; }
-  .wrapflag { display: none; margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #DC2626; }
-  .wrapflag.on { display: block; }
-  .fitok { display: none; margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #2f7d32; }
-  .fitok.on { display: block; }
-
-  /* ── Visa popup header (visa-free-bag-info.css, phone) ── */
-  .vs { padding: 14px 20px 16px; background: #fff; }
-  .vs-top { display: flex; align-items: center; justify-content: center; position: relative; height: 32px; }
-  .vs-top img { height: 23px; display: block; }
-  .vs-close { position: absolute; right: -6px; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #F2F1F4; display: flex; align-items: center; justify-content: center; color: #333; font-size: 16px; }
-  .vs-sub { margin: 0; padding: 7px 0 0; font-size: 15px; font-weight: 600; line-height: 1.5; text-align: center; color: #1434CB; text-wrap: balance; }
-  .vs-hotel { display: flex; justify-content: center; margin: 8px 0 0; }
-  .vs-hotel span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #FDECEC; color: #B91C1C; font-size: 14px; font-weight: 700; line-height: 1.35; white-space: normal; text-align: center; }
-  .vs-hotel svg { flex: none; }
-  .vs-line { height: 1px; background: #ece8f3; margin: 16px -20px 0; }
-  .vs-body { padding: 16px 0 0; }
-  .vs-h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #4B2E6E; }
-  .vs-box { border: 1px solid #ECE6F4; border-radius: 16px; padding: 4px 16px; }
-  .vs-li { display: flex; gap: 12px; align-items: center; padding: 12px 0; }
-  .vs-li + .vs-li { border-top: 1px solid #F1EDF6; }
-  .vs-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #F3F0F8; color: #4B2E6E; display: flex; align-items: center; justify-content: center; }
-  .vs-ic.on { background: #4B2E6E; color: #fff; }
-  .vs-k { display: block; font-size: 12px; color: #6b6577; }
-  .vs-v { display: block; font-size: 14px; font-weight: 600; }
-  .vs-v.b { color: #4B2E6E; }
-
-  /* ── KD route card bottom (koreaDelivery/index.html, phone) ── */
-  .rc { padding: 0 6px 14px; background: #f7f6fb; }
-  .rc-card { background: #fff; border: 1px solid #d9d2e6; border-top: 0; border-radius: 0 0 14px 14px; padding: 0 12px 14px; }
-  .rc-prices { border: 1px solid #e6e1ee; border-radius: 12px; overflow: hidden; }
-  .rc-p { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; }
-  .rc-p + .rc-p { border-top: 1px solid #eeeaf3; }
-  .rc-p b { display: block; font-size: 16px; font-weight: 700; }
-  .rc-p small { display: block; font-size: 12px; color: #8a8494; margin-top: 2px; }
-  .rc-p small.ex { color: #D9480F; }
-  .rc-p .amt { font-size: 16px; font-weight: 800; }
-  .new { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #FDEBE1; color: #D9480F; font-size: 11px; font-weight: 700; vertical-align: 2px; }
-  .gl-route-visa { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; padding: 12px 2px 0; border-top: 1px solid #ece8f3; }
-  .gl-route-visa img { height: 23px; flex: none; display: block; }
-  .gl-route-visa-text { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; line-height: 1.35; }
-  .gl-route-visa-benefit { font-size: 13px; font-weight: 700; color: #1A1F71; }
-  .gl-route-visa-target { font-size: 12px; font-weight: 400; color: #5B6070; }
-  .gl-route-visa-target.hot { color: #B91C1C; font-weight: 600; }
-  .gl-route-visa-more { flex: none; width: 20px; display: flex; justify-content: center; }
-
-  /* ── Place page price card (d2d/qrLanding.html) ── */
-  .qs { padding: 4px 0 18px; background: #fff; }
-  .qs-card { margin: 16px 16px 0; padding: 18px 16px; border-radius: 12px; background: #f7f8fc; }
-  .qs-card-title { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0 0 14px; }
-  .qs-price-list { display: grid; gap: 12px; }
-  .qs-price-label { font-size: 15px; font-weight: 600; margin: 0; }
-  .qs-price-row { margin: 0; font-size: 15px; line-height: 1.5; color: #555; }
-  .qs-price-row b { font-size: 20px; font-weight: 800; color: #512a72; letter-spacing: -0.01em; }
-  .qs-price-note { font-size: 13px; color: #555; white-space: nowrap; }
-  .qs .gl-route-visa { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e4e1ea; }
-  .qs .gl-route-visa-benefit { font-size: 15px; }
-  .qs .gl-route-visa-target { font-size: 13px; }
-  .qs-visa-hotel { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 7px 10px; border-radius: 8px; background: #FDECEC; color: #B91C1C; font-size: 13px; font-weight: 700; line-height: 1.35; }
-  .qs-visa-hotel svg { flex: none; }
-  .qs-next { margin: 22px 16px 0; font-size: 20px; font-weight: 700; color: #bbb; }
-
+  .wrap { padding: 28px 0 60px; }
+  h1, .sec, .sub { padding: 0 24px; }
+  h1 { margin: 0 0 8px; font-size: 26px; font-weight: 800; color: #512a72; }
+  .sec { margin: 40px 0 6px; font-size: 21px; font-weight: 800; color: #512a72; }
+  .sub { margin: 18px 0 10px; font-size: 15px; font-weight: 700; color: #3a3346; }
+  .row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 10px; scroll-padding: 0 24px; }
+  .cell { flex: none; width: 300px; scroll-snap-align: start; }
+  .head { display: flex; align-items: flex-start; gap: 8px; min-height: 46px; margin: 0 0 8px; }
+  .tag { flex: none; padding: 3px 9px; border-radius: 999px; background: #512a72; color: #fff; font-size: 13px; font-weight: 800; }
+  .tag.now { background: #8a8494; }
+  .copy { font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .phone { border: 5px solid #1d1b22; border-radius: 26px; overflow: hidden; background: #fff; }
+  .phone img { display: block; width: 100%; height: auto; }
+  .fit { margin: 7px 0 0; font-size: 12px; font-weight: 700; }
+  .fit.ok { color: #2f7d32; }
+  .fit.no { color: #DC2626; }
   @media (max-width: 700px) {
-    .wrap { padding: 20px 14px 48px; }
+    .wrap { padding-top: 20px; }
+    h1, .sec, .sub { padding: 0 16px; }
     h1 { font-size: 21px; }
-    h2.sec { font-size: 17px; margin-top: 28px; }
-    .opt-copy { font-size: 15px; }
-    .row { gap: 12px; }
-    .swipe { display: inline; }
-    .opt-head { flex-wrap: wrap; }
+    .sec { font-size: 18px; margin-top: 32px; }
+    .row { gap: 12px; padding: 4px 16px 10px; scroll-padding: 0 16px; }
+    .cell { width: calc(100vw - 56px); max-width: 340px; }
   }
 </style>
 </head>
@@ -105,131 +41,62 @@
 <div class="wrap">
   <h1>Visa 1 Bag Free: Hotels Only Copy</h1>
 
-  <h2 class="sec">1. Visa popup + KD route card</h2>
-  <div id="main-opts"></div>
+  <h2 class="sec">1. Visa promo popup</h2>
+  <p class="sub">Blue line, same as the first line</p>
+  <div class="row" data-set="pop-blue"></div>
+  <p class="sub">Red pill</p>
+  <div class="row" data-set="pop-pill"></div>
 
-  <h2 class="sec">2. Place page, under Price (The Hyundai example)</h2>
-  <div id="place-opts"></div>
+  <h2 class="sec">2. KD page, route card</h2>
+  <div class="row" data-set="kd"></div>
+
+  <h2 class="sec">3. Place page (The Hyundai Seoul), under Price</h2>
+  <div class="row" data-set="pl"></div>
 </div>
 
-<template id="t-popup">
-  <div class="vs">
-    <div class="vs-top"><img src="visa-brandmark-blue.png" alt="Visa"><span class="vs-close">✕</span></div>
-    <p class="vs-sub">One bag delivered free with your Visa card</p>
-    <div class="vs-hotel" data-slot="hotel"><span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="10" height="12.5" rx="1"/><path d="M6 5h1M9 5h1M6 8h1M9 8h1M7 14.5v-3h2v3"/></svg><em class="measure" style="font-style:normal" data-slot="copy"></em></span></div>
-    <div class="vs-line"></div>
-    <div class="vs-body">
-      <h3 class="vs-h3">Promotion Details</h3>
-      <div class="vs-box">
-        <div class="vs-li"><span class="vs-ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="13" height="12" rx="2"/><path d="M2.5 7.5h13M6 2v3M12 2v3"/></svg></span><span><span class="vs-k">Period:</span><span class="vs-v">2026‑11‑01 to 2027‑02‑28 (KST)</span></span></div>
-        <div class="vs-li"><span class="vs-ic on"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="13" height="8.5" rx="1.5"/><path d="M1.75 4.5h14.5V7H1.75zM9 4.5v11M9 4.5C7.5 1.5 4.5 2.5 6 4.5M9 4.5c1.5-3 4.5-2 3 0"/></svg></span><span><span class="vs-k">Benefit:</span><span class="vs-v b">1 bag delivered free</span></span></div>
-      </div>
-    </div>
-  </div>
-</template>
-
-<template id="t-route">
-  <div class="rc"><div class="rc-card">
-    <div class="rc-prices">
-      <div class="rc-p"><span><b>Golf bag</b><small>Protective cover required</small></span><span class="amt">₩35,200</span></div>
-      <div class="rc-p"><span><b>Ski Bag<span class="new">NEW</span></b><small class="ex">Visa 1 Bag Free does not apply.</small></span><span class="amt">₩35,200</span></div>
-    </div>
-    <div class="gl-route-visa">
-      <img src="visa-brandmark-blue.png" alt="Visa">
-      <span class="gl-route-visa-text">
-        <span class="gl-route-visa-benefit">One bag delivered free</span>
-        <span class="gl-route-visa-target measure" data-slot="copy"></span>
-      </span>
-      <span class="gl-route-visa-more"><svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M1.5 1.5 9 9l-7.5 7.5" stroke="#1434CB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </div>
-  </div></div>
-</template>
-
-<template id="t-place">
-  <div class="qs">
-    <section class="qs-card">
-      <h2 class="qs-card-title">Price</h2>
-      <div class="qs-price-list">
-        <div><p class="qs-price-label">Shopping bag</p><p class="qs-price-row"><b>₩16,900</b> per bag</p></div>
-        <div><p class="qs-price-label">Suitcase</p><p class="qs-price-row">from <b>₩24,500</b> per bag <span class="qs-price-note">(varies by route)</span></p></div>
-      </div>
-      <div class="gl-route-visa">
-        <img src="visa-brandmark-blue.png" alt="Visa">
-        <span class="gl-route-visa-text">
-          <span class="gl-route-visa-benefit">One bag delivered free</span>
-          <span class="gl-route-visa-target">Visa cards issued outside Korea</span>
-        </span>
-        <span class="gl-route-visa-more"><svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M1.5 1.5 9 9l-7.5 7.5" stroke="#1434CB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-      <p class="qs-visa-hotel"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="10" height="12.5" rx="1"/><path d="M6 5h1M9 5h1M6 8h1M9 8h1M7 14.5v-3h2v3"/></svg><span class="measure" data-slot="copy"></span></p>
-    </section>
-    <p class="qs-next">How It Works</p>
-  </div>
-</template>
-
 <script>
-  const MAIN = [
-    { tag: 'Now', copy: null, route: 'Visa cards issued outside Korea' },
-    { tag: 'A', copy: 'Applies to hotels only' },
-    { tag: 'B', copy: 'Hotels with a front desk only' },
-    { tag: 'C', copy: 'Valid for hotel stays only' },
-    { tag: 'D', copy: 'Hotels only, no other accommodation' },
-  ];
-  const PLACE = [
-    { tag: 'P1', copy: 'Hotels only, on selected routes (no Door2Door)' },
-    { tag: 'P2', copy: 'Hotels only, on selected routes. Not Door2Door' },
-    { tag: 'P3', copy: 'Selected hotel routes only. Excludes Door2Door' },
-    { tag: 'P4', copy: 'Hotel routes only, not for Door2Door' },
-    { tag: 'P5', copy: 'Hotels only, on Korea Luggage Delivery routes' },
-    { tag: 'P6', copy: 'Hotels only, selected routes. Door2Door excluded' },
-  ];
-
-  function frame(tplId, label, copy, hideHotel) {
-    const cell = document.createElement('div'); cell.className = 'cell';
-    cell.innerHTML = `<p class="cell-label">${label}</p><div class="phone"><div class="phone-inner"></div></div><p class="wrapflag">Wraps to 2 lines at phone width</p><p class="fitok">Fits on 1 line</p>`;
-    const inner = cell.querySelector('.phone-inner');
-    inner.appendChild(document.getElementById(tplId).content.cloneNode(true));
-    const slot = inner.querySelector('[data-slot="copy"]');
-    if (slot) slot.textContent = copy || '';
-    if (hideHotel) { const h = inner.querySelector('[data-slot="hotel"]'); if (h) h.remove(); }
-    return cell;
-  }
-
-  function optBlock(o, cells) {
-    const d = document.createElement('div'); d.className = 'opt';
-    d.innerHTML = `<div class="opt-head"><span class="opt-tag${o.tag === 'Now' ? ' now' : ''}">${o.tag}</span><span class="opt-copy">${o.copy || '<small>Live today</small>'}</span></div><div class="row"></div>`;
-    const row = d.querySelector('.row'); cells.forEach(c => row.appendChild(c));
-    if (cells.length > 1) d.querySelector('.opt-head').insertAdjacentHTML('beforeend', '<span class="swipe">Swipe for route card →</span>');
-    return d;
-  }
-
-  const mainHost = document.getElementById('main-opts');
-  MAIN.forEach(o => {
-    const cells = [
-      frame('t-popup', 'Visa popup header', o.copy, !o.copy),
-      frame('t-route', 'KD route card', o.copy || o.route),
-    ];
-    mainHost.appendChild(optBlock(o, cells));
-  });
-  const placeHost = document.getElementById('place-opts');
-  PLACE.forEach(o => placeHost.appendChild(optBlock(o, [frame('t-place', 'The Hyundai page, Price card', o.copy)])));
-
-  // Shrink each 393px phone to the screen on small devices, then flag lines that wrap.
-  function fit() {
-    const avail = Math.min(403, document.documentElement.clientWidth - 28);
-    const z = avail / 403;
-    document.querySelectorAll('.phone').forEach(p => { p.style.zoom = z < 1 ? z : ''; });
-  }
-  function flag() {
-    document.querySelectorAll('.cell').forEach(c => {
-      const m = c.querySelector('.measure'); if (!m || !m.textContent.trim()) return;
-      const r = document.createRange(); r.selectNodeContents(m);
-      const tops = new Set([...r.getClientRects()].map(x => Math.round(x.top)));
-      c.querySelector(tops.size > 1 ? '.wrapflag' : '.fitok').classList.add('on');
+  // Frames are screenshots of the live English pages at a 393px phone width, with only the copy changed.
+  const SETS = {
+    'pop-blue': [
+      ['Now', null, 'pop_now_now', null],
+      ['A', 'Applies to hotels only', 'pop_A_blue', 1],
+      ['B', 'Hotels with a front desk only', 'pop_B_blue', 1],
+      ['C', 'Valid for hotel stays only', 'pop_C_blue', 1],
+      ['D', 'Hotels only, no other accommodation', 'pop_D_blue', 1],
+    ],
+    'pop-pill': [
+      ['Now', null, 'pop_now_now', null],
+      ['A', 'Applies to hotels only', 'pop_A_pill', 1],
+      ['B', 'Hotels with a front desk only', 'pop_B_pill', 1],
+      ['C', 'Valid for hotel stays only', 'pop_C_pill', 1],
+      ['D', 'Hotels only, no other accommodation', 'pop_D_pill', 1],
+    ],
+    'kd': [
+      ['Now', 'Visa cards issued outside Korea', 'kd_now', null],
+      ['A', 'Applies to hotels only', 'kd_A', 1],
+      ['B', 'Hotels with a front desk only', 'kd_B', 1],
+      ['C', 'Valid for hotel stays only', 'kd_C', 1],
+      ['D', 'Hotels only, no other accommodation', 'kd_D', 2],
+      ['G', 'Applies to hotels only, not Airbnbs', 'kd_G', 1],
+    ],
+    'pl': [
+      ['Now', 'No Visa block today', 'pl_now', null],
+      ['P1', 'Hotels only, on selected routes (no Door2Door)', 'pl_P1', 2],
+      ['P2', 'Hotels only, on selected routes. Not Door2Door', 'pl_P2', 2],
+      ['P3', 'Selected hotel routes only. Excludes Door2Door', 'pl_P3', 2],
+      ['P4', 'Hotel routes only, not for Door2Door', 'pl_P4', 2],
+      ['P5', 'Hotels only, on Korea Luggage Delivery routes', 'pl_P5', 2],
+      ['P6', 'Hotels only, selected routes. Door2Door excluded', 'pl_P6', 2],
+    ],
+  };
+  document.querySelectorAll('.row').forEach(row => {
+    SETS[row.dataset.set].forEach(([tag, copy, img, lines]) => {
+      const fit = lines == null ? '' : `<p class="fit ${lines === 1 ? 'ok' : 'no'}">${lines === 1 ? 'Fits on 1 line' : 'Wraps to 2 lines'}</p>`;
+      row.insertAdjacentHTML('beforeend', `<div class="cell">
+        <div class="head"><span class="tag${tag === 'Now' ? ' now' : ''}">${tag}</span><span class="copy">${copy || 'Live today'}</span></div>
+        <div class="phone"><img src="img/${img}.jpg" alt="${tag}" loading="lazy"></div>${fit}</div>`);
     });
-  }
-  fit(); addEventListener('resize', fit);
-  document.fonts.ready.then(flag);
+  });
 </script>
 </body>
 </html>
