@@ -20,6 +20,7 @@
   .cell { flex: none; width: 300px; scroll-snap-align: start; padding: 10px; border-radius: 18px; }
   .tobe { flex: none; display: flex; gap: 16px; padding: 0 6px; border-radius: 18px; background: #f1ecf7; }
   .cell.now { background: none; }
+  .arrow { flex: none; align-self: center; display: flex; }
   .head { display: flex; align-items: flex-start; gap: 8px; min-height: 40px; margin: 0 0 8px; }
   .tag { flex: none; padding: 3px 9px; border-radius: 999px; background: #512a72; color: #fff; font-size: 13px; font-weight: 800; }
   .now .tag { background: #6f6a78; }
@@ -110,7 +111,7 @@
       const now = tag === 'Now';
       let host = row;
       if (!now) {
-        if (!group) { group = document.createElement('div'); group.className = 'tobe'; row.appendChild(group); }
+        if (!group) { row.insertAdjacentHTML('beforeend', '<div class="arrow" aria-hidden="true"><svg width="30" height="18" viewBox="0 0 30 18" fill="none"><path d="M2 9h24M19 2l7 7-7 7" stroke="#512a72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'); group = document.createElement('div'); group.className = 'tobe'; row.appendChild(group); }
         host = group;
       }
       host.insertAdjacentHTML('beforeend', `<div class="cell${now ? ' now' : ''}">
