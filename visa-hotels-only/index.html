@@ -15,14 +15,16 @@
   h1, .sec, .sub { padding: 0 24px; }
   h1 { margin: 0 0 8px; font-size: 26px; font-weight: 800; color: #512a72; }
   .sec { margin: 40px 0 6px; font-size: 21px; font-weight: 800; color: #512a72; }
-  .sub { margin: 18px 0 10px; font-size: 15px; font-weight: 700; color: #3a3346; }
-  .row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 10px; scroll-padding: 0 24px; }
-  .cell { flex: none; width: 300px; scroll-snap-align: start; }
-  .head { display: flex; align-items: flex-start; gap: 8px; min-height: 46px; margin: 0 0 8px; }
+  .sub { margin: 20px 0 10px; font-size: 15px; font-weight: 700; color: #3a3346; }
+  .row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 10px; scroll-padding: 0 24px; }
+  .cell { flex: none; width: 300px; scroll-snap-align: start; padding: 10px; border-radius: 18px; }
+  .cell.now { background: #d9d6de; }
+  .head { display: flex; align-items: flex-start; gap: 8px; min-height: 40px; margin: 0 0 8px; }
   .tag { flex: none; padding: 3px 9px; border-radius: 999px; background: #512a72; color: #fff; font-size: 13px; font-weight: 800; }
-  .tag.now { background: #8a8494; }
+  .now .tag { background: #6f6a78; }
   .copy { font-size: 14px; font-weight: 700; line-height: 1.35; }
-  .phone { border: 5px solid #1d1b22; border-radius: 26px; overflow: hidden; background: #fff; }
+  .now .copy { color: #4a4552; }
+  .phone { border: 2px solid #2a2730; border-radius: 22px; overflow: hidden; background: #fff; }
   .phone img { display: block; width: 100%; height: auto; }
   .fit { margin: 7px 0 0; font-size: 12px; font-weight: 700; }
   .fit.ok { color: #2f7d32; }
@@ -32,8 +34,8 @@
     h1, .sec, .sub { padding: 0 16px; }
     h1 { font-size: 21px; }
     .sec { font-size: 18px; margin-top: 32px; }
-    .row { gap: 12px; padding: 4px 16px 10px; scroll-padding: 0 16px; }
-    .cell { width: calc(100vw - 56px); max-width: 340px; }
+    .row { gap: 10px; padding: 4px 16px 10px; scroll-padding: 0 16px; }
+    .cell { width: calc(100vw - 48px); max-width: 340px; }
   }
 </style>
 </head>
@@ -42,58 +44,47 @@
   <h1>Visa 1 Bag Free: Hotels Only Copy</h1>
 
   <h2 class="sec">1. Visa promo popup</h2>
-  <p class="sub">Blue line, same as the first line</p>
-  <div class="row" data-set="pop-blue"></div>
-  <p class="sub">Red pill</p>
+  <p class="sub">Black line under the blue line</p>
+  <div class="row" data-set="pop-line"></div>
+  <p class="sub">Light yellow pill</p>
   <div class="row" data-set="pop-pill"></div>
 
   <h2 class="sec">2. KD page, route card</h2>
   <div class="row" data-set="kd"></div>
 
-  <h2 class="sec">3. Place page (The Hyundai Seoul), under Price</h2>
-  <div class="row" data-set="pl"></div>
+  <h2 class="sec">3. Place pages, under Price</h2>
+  <div id="places"></div>
 </div>
 
 <script>
-  // Frames are screenshots of the live English pages at a 393px phone width, with only the copy changed.
+  // Frames are screenshots of the live English pages on a 393 x 852 phone, with only the copy changed.
+  // Place pages: the blocks between the intro and the price section are cut (dashed line), the hero is cropped.
+  const MAIN = [['A', 'Applies to hotels only'], ['B', 'Hotels with a front desk only'],
+                ['C', 'Valid for hotel stays only'], ['D', 'Hotels only, no other accommodation']];
+  const PLACE = [['P1', 'Hotels only, on selected routes (no Door2Door)'], ['P2', 'Hotels only, on selected routes. Not Door2Door'],
+                 ['P3', 'Selected hotel routes only. Excludes Door2Door'], ['P4', 'Hotel routes only, not for Door2Door'],
+                 ['P5', 'Hotels only, on Korea Luggage Delivery routes'], ['P6', 'Hotels only, selected routes. Door2Door excluded']];
+  const PLACES = [['hyundai-seoul', 'The Hyundai Seoul'], ['westin-seoul-parnas', 'The Westin Seoul Parnas'],
+                  ['ninetree-myeongdong-1', 'Nine Tree by Parnas Seoul Myeongdong I'], ['ninetree-myeongdong-2', 'Nine Tree by Parnas Seoul Myeongdong II'],
+                  ['ninetree-insadong', 'Nine Tree by Parnas Seoul Insadong'], ['incheon-cruise', 'Incheon Port Cruise Terminal']];
+  const KD_WRAP = { D: 2 };  // measured on the live page at 393px
   const SETS = {
-    'pop-blue': [
-      ['Now', null, 'pop_now_now', null],
-      ['A', 'Applies to hotels only', 'pop_A_blue', 1],
-      ['B', 'Hotels with a front desk only', 'pop_B_blue', 1],
-      ['C', 'Valid for hotel stays only', 'pop_C_blue', 1],
-      ['D', 'Hotels only, no other accommodation', 'pop_D_blue', 1],
-    ],
-    'pop-pill': [
-      ['Now', null, 'pop_now_now', null],
-      ['A', 'Applies to hotels only', 'pop_A_pill', 1],
-      ['B', 'Hotels with a front desk only', 'pop_B_pill', 1],
-      ['C', 'Valid for hotel stays only', 'pop_C_pill', 1],
-      ['D', 'Hotels only, no other accommodation', 'pop_D_pill', 1],
-    ],
-    'kd': [
-      ['Now', 'Visa cards issued outside Korea', 'kd_now', null],
-      ['A', 'Applies to hotels only', 'kd_A', 1],
-      ['B', 'Hotels with a front desk only', 'kd_B', 1],
-      ['C', 'Valid for hotel stays only', 'kd_C', 1],
-      ['D', 'Hotels only, no other accommodation', 'kd_D', 2],
-      ['G', 'Applies to hotels only, not Airbnbs', 'kd_G', 1],
-    ],
-    'pl': [
-      ['Now', 'No Visa block today', 'pl_now', null],
-      ['P1', 'Hotels only, on selected routes (no Door2Door)', 'pl_P1', 2],
-      ['P2', 'Hotels only, on selected routes. Not Door2Door', 'pl_P2', 2],
-      ['P3', 'Selected hotel routes only. Excludes Door2Door', 'pl_P3', 2],
-      ['P4', 'Hotel routes only, not for Door2Door', 'pl_P4', 2],
-      ['P5', 'Hotels only, on Korea Luggage Delivery routes', 'pl_P5', 2],
-      ['P6', 'Hotels only, selected routes. Door2Door excluded', 'pl_P6', 2],
-    ],
+    'pop-line': [['Now', 'Live today', 'pop_now_now', null], ...MAIN.map(([t, c]) => [t, c, `pop_${t}_line`, 1])],
+    'pop-pill': [['Now', 'Live today', 'pop_now_now', null], ...MAIN.map(([t, c]) => [t, c, `pop_${t}_pill`, 1])],
+    'kd': [['Now', 'Visa cards issued outside Korea', 'kd_now', null], ...MAIN.map(([t, c]) => [t, c, `kd_${t}`, KD_WRAP[t] || 1]),
+           ['G', 'Applies to hotels only, not Airbnbs', 'kd_G', 1]],
   };
+  const places = document.getElementById('places');
+  PLACES.forEach(([code, name]) => {
+    places.insertAdjacentHTML('beforeend', `<p class="sub">${name}</p><div class="row" data-set="pl-${code}"></div>`);
+    SETS['pl-' + code] = [['Now', 'No Visa section today', `pl_${code}_now`, null], ...PLACE.map(([t, c]) => [t, c, `pl_${code}_${t}`, 2])];
+  });
   document.querySelectorAll('.row').forEach(row => {
     SETS[row.dataset.set].forEach(([tag, copy, img, lines]) => {
+      const now = tag === 'Now';
       const fit = lines == null ? '' : `<p class="fit ${lines === 1 ? 'ok' : 'no'}">${lines === 1 ? 'Fits on 1 line' : 'Wraps to 2 lines'}</p>`;
-      row.insertAdjacentHTML('beforeend', `<div class="cell">
-        <div class="head"><span class="tag${tag === 'Now' ? ' now' : ''}">${tag}</span><span class="copy">${copy || 'Live today'}</span></div>
+      row.insertAdjacentHTML('beforeend', `<div class="cell${now ? ' now' : ''}">
+        <div class="head"><span class="tag">${tag}</span><span class="copy">${copy}</span></div>
         <div class="phone"><img src="img/${img}.jpg" alt="${tag}" loading="lazy"></div>${fit}</div>`);
     });
   });
