@@ -46,6 +46,8 @@
   <h2 class="sec">1. Visa promo popup</h2>
   <p class="sub">Black line under the blue line</p>
   <div class="row" data-set="pop-line"></div>
+  <p class="sub">Black line with *</p>
+  <div class="row" data-set="pop-star"></div>
   <p class="sub">Light yellow pill</p>
   <div class="row" data-set="pop-pill"></div>
 
@@ -70,6 +72,7 @@
   const KD_WRAP = { D: 2 };  // measured on the live page at 393px
   const SETS = {
     'pop-line': [['Now', 'Live today', 'pop_now_now', null], ...MAIN.map(([t, c]) => [t, c, `pop_${t}_line`, 1])],
+    'pop-star': [['Now', 'Live today', 'pop_now_now', null], ...MAIN.map(([t, c]) => [t, '* ' + c, `pop_${t}_star`, 1])],
     'pop-pill': [['Now', 'Live today', 'pop_now_now', null], ...MAIN.map(([t, c]) => [t, c, `pop_${t}_pill`, 1])],
     'kd': [['Now', 'Visa cards issued outside Korea', 'kd_now', null], ...MAIN.map(([t, c]) => [t, c, `kd_${t}`, KD_WRAP[t] || 1]),
            ['G', 'Applies to hotels only, not Airbnbs', 'kd_G', 1]],
