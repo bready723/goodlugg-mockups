@@ -53,7 +53,7 @@
 <div class="wrap">
   <h1>Visa 1 Bag Free: Hotels Only Copy</h1>
 
-  <h2 class="sec">1. Visa promo popup</h2>
+  <h2 class="sec">1. Visa Popup</h2>
   <ul class="noms" data-noms="main"></ul>
   <p class="sub">Blue Line</p>
   <div class="row" data-set="pop-line"></div>
@@ -62,11 +62,11 @@
   <p class="sub">Black Line with *</p>
   <div class="row" data-set="pop-star"></div>
 
-  <h2 class="sec">2. KD page, route card</h2>
+  <h2 class="sec">2. KD Route Card</h2>
   <ul class="noms" data-noms="kd"></ul>
   <div class="row" data-set="kd"></div>
 
-  <h2 class="sec">3. Place pages, under Price</h2>
+  <h2 class="sec">3. Place Pages</h2>
   <ul class="noms" data-noms="pl"></ul>
   <div id="places"></div>
 </div>
@@ -86,8 +86,7 @@
     'pop-line': [['Now', 'Live today', 'pop_now_now', null], ...MAIN.map(([t, c]) => [t, c, `pop_${t}_line`, 1])],
     'pop-star': [['Now', 'Live today', 'pop_now_now', null], ...MAIN.map(([t, c]) => [t, '* ' + c, `pop_${t}_star`, 1])],
     'pop-pill': [['Now', 'Live today', 'pop_now_now', null], ...MAIN.map(([t, c]) => [t, c, `pop_${t}_pill`, 1])],
-    'kd': [['Now', 'Visa cards issued outside Korea', 'kd_now', null], ...MAIN.map(([t, c]) => [t, c, `kd_${t}`, KD_WRAP[t] || 1]),
-           ['G', 'Applies to hotels only, not Airbnbs', 'kd_G', 1]],
+    'kd': [['Now', 'Visa cards issued outside Korea', 'kd_now', null], ...MAIN.map(([t, c]) => [t, c, `kd_${t}`, KD_WRAP[t] || 1])],
   };
   const places = document.getElementById('places');
   PLACES.forEach(([code, name]) => {
@@ -96,7 +95,7 @@
   });
   const NOMS = {
     main: [...MAIN],
-    kd: [...MAIN, ['G', 'Applies to hotels only, not Airbnbs']],
+    kd: [...MAIN],
     pl: [...PLACE],
   };
   document.querySelectorAll('.noms').forEach(ul => {
