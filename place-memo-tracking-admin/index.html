@@ -346,6 +346,7 @@ function ccRow(key,sd,p){
  const add=cc.f.filter(x=>!/address|Access/.test(x[0])).map(x=>x[1]).join(', ').replace(/'/g,'');
  return `<div class="cc"><div class="cch">✓ 고객 확인 (이번 예약만)<a onclick="event.stopPropagation();addCC('${key}','${b.no}',this.dataset.t)" data-t="${esc(add)}">장소 메모에 추가</a></div>${t}</div>`;
 }
+function setCC(sd,k,v){const b=B();b.cc=b.cc||{};const c=b.cc[sd]=b.cc[sd]||{ok:1,f:[]};const i=c.f.findIndex(x=>x[0]==k);v=v.trim();if(i>=0){if(v)c.f[i][1]=v;else c.f.splice(i,1)}else if(v)c.f.push([k,v]);if(!c.f.length)delete b.cc[sd]}
 function addCC(key,no,t){const p=P[key];p.internal=(p.internal?p.internal+'\n':'')+'고객 확인 ('+no+'): '+t;p.memoAt=nowKst();toast('3 내부 메모에 추가됨 (호수, 비밀번호는 제외)');render()}
 const fullAddr=(p,d)=>`${p.addr}, ${p.name}${d?` (${d})`:''}`;
 function drawerT(){
@@ -530,7 +531,7 @@ function webPage(){
  }
  const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]),en=EN[key]||[p.name,p.addr],s=sentEn(ci,t,pre?null:p),stay=t!='hotel',hand=t=='meet';
  const cc=b[sd]==key&&b.cc&&b.cc[sd],ccv=n=>{const x=cc&&cc.f.find(y=>y[0]==n);return x&&!/가림/.test(x[1])?x[1]:''};
- const fl=(l,ph,big,val,nw,note)=>`<div class="bf${nw?' nwf':''}"><div class="bl">${l}${nw?' <span class="nwt">추가</span>':''}</div>${big?`<textarea rows="3" placeholder="${ph}">${esc(val||'')}</textarea>`:`<input type="text" placeholder="${ph}" value="${esc(val||'')}">`}${note?`<div class="bred">${note}</div>`:''}</div>`;
+ const fl=(l,ph,big,val,nw,note,k)=>{const oi=k?` oninput="setCC('${sd}','${k}',this.value)"`:'';return `<div class="bf${nw?' nwf':''}"><div class="bl">${l}${nw?' <span class="nwt">추가</span>':''}</div>${big?`<textarea rows="3" placeholder="${ph}"${oi}>${esc(val||'')}</textarea>`:`<input type="text" placeholder="${ph}" value="${esc(val||'')}"${oi}>`}${note?`<div class="bred">${note}</div>`:''}</div>`};
  const ck=(txt,on,nw)=>`<label class="bck${nw?' nw':''}${on?' on':''}"><i></i><span>${txt} <em>*</em>${nw?' <span class="nwt">추가</span>':''}</span></label>`;
  const ok=!!cc,q=WQ[key]||'',sheetTitle=stay?'Airbnb':'Hotel';
  const sheet=`<div class="phone"><div class="bhd"><b>Good<em>lugg</em></b></div><div class="bdim"><div class="bsheet">
@@ -546,12 +547,12 @@ function webPage(){
   <div class="bsel"><div class="bsl">SELECTED LOCATION</div><div class="bsrow"><span>📍</span><div><b>${esc(p.alias?en[0]:(stay?(p.gname||en[0]):en[0]))}</b><small>${esc(en[1])}</small></div><a>Change</a></div>
    ${stay?'':`<div class="bsx">${sd=='dep'?'Drop off your bags at the hotel front desk.':'Your bags will be waiting at the hotel front desk.'}</div><span class="bbadge">Hotel guests only</span>`}</div>
   ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:''}
-  ${stay?`${fl('Detailed address'+(sd=='arr'?' <em>*</em>':''),'Building/unit, floor, etc.',0,ccv('Detailed address'))}
+  ${stay?`${fl('Detailed address'+(sd=='arr'?' <em>*</em>':''),'Building/unit, floor, etc.',0,ccv('Detailed address'),0,0,'Detailed address')}
    <div class="bf"><div class="bl">Handoff method <em>*</em></div><div class="bho"><div class="${hand?'':'on'}"><span>🏠</span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></div><div class="${hand?'on':''}"><span>🤝</span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></div></div></div>
    ${hand?`<div class="bf"><div class="bl">Meet location</div><div class="bmeet"><b>Building main entrance / gate</b><small>Main door or security gate of your building</small></div></div>${s?ck('I have checked the items above.',ok,1):''}`:
    `<div class="bf"><div class="bl">Airbnb exterior photo</div><div class="bfile"><span>Attach file</span><small>No file selected</small></div></div>
    ${fl('Access info','Door code, etc.',0,cc&&cc.f.some(y=>y[0]=='Access info')?'••••':'')}
-   ${fl(sd=='dep'?'Drop-off spot':'Storage spot','e.g. in front of the door, left of entrance, near reception, with',0,ccv('Storage spot'),0,'*You can update access info and luggage location later if anything changes on check-in day.')}
+   ${fl(sd=='dep'?'Drop-off spot':'Storage spot','e.g. in front of the door, left of entrance, near reception, with',0,ccv('Storage spot'),0,'*You can update access info and luggage location later if anything changes on check-in day.','Storage spot')}
    ${fl('Host contact','e.g. host phone number')}
    ${ck(sd=='dep'?'I have confirmed the drop-off spot with my host in advance.':'The host has agreed to receive the luggage for me in advance.',ok)}
    ${ck("If no elevator, I'll leave the luggage on the ground floor.",ok)}
@@ -560,8 +561,8 @@ function webPage(){
   :`${ck(sd=='dep'?'This hotel has a staffed front desk that accepts luggage drop-offs.':'This hotel has a staffed front desk that can store luggage.',ok)}
    ${ck('This is not an unmanned/locker-style hotel.',ok)}
    ${s?ck('I have checked the items above.',ok,1):''}
-   ${s?fl('What did you confirm with the hotel? (optional)','e.g. Front desk is on 2F of Building A',1,ccv('확인한 내용 (고객 입력)'),1):''}`}
-  <button class="bnext">Next</button></div></div>`;
+   ${s?fl('What did you confirm with the hotel? (optional)','e.g. Front desk is on 2F of Building A',1,ccv('확인한 내용 (고객 입력)'),1,0,'확인한 내용 (고객 입력)'):''}`}
+  <button class="bnext" onclick="go('t');window.scrollTo(0,0);toast('예약 완료로 가정: 1 트래킹 상세에 고객 입력 반영')">Next</button></div></div>`;
  return `<div class="main wpg"><div class="wl">
  <div class="wcol"><div class="wcap">① 장소 검색 창</div>${sheet}</div>
  <div class="wcol"><div class="wcap">② 장소 선택 후 예약 화면</div>${page}</div>
