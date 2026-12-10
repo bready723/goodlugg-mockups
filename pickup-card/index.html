@@ -3052,7 +3052,7 @@
         var total = Number(state.qty) || 0;
         extra = extraSet ? Math.min(extra, total) : total;
         $("d-extra").style.display = total ? "flex" : "none";
-        $("d-extra-t").textContent = "총 짐 개수";
+        $("d-extra-t").textContent = "실제 총 짐 개수";
         $("d-extra-n").textContent = extra + "개";
         $("d-done").disabled = !(total && extra >= total);
       }
