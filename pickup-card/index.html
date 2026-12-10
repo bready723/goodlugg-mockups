@@ -1777,7 +1777,7 @@
                       저장
                     </button>
                     <button type="button" class="btn" id="b-down">
-                      이미지 내려받기
+                      다운로드
                     </button>
                     <button type="button" class="btn" id="b-copy">
                       이미지 복사
@@ -2944,7 +2944,7 @@
           a.href = URL.createObjectURL(b);
           a.download = fileName();
           a.click();
-          toast("이미지 내려받기: " + fileName());
+          toast("다운로드: " + fileName());
         }, "image/png");
       });
       $("b-copy").addEventListener("click", function () {
@@ -2959,11 +2959,11 @@
               toast("이미지 복사 완료: 메신저에 붙여넣기");
             },
             function () {
-              toast("복사 불가한 브라우저: 내려받기 사용");
+              toast("복사 불가한 브라우저: 다운로드 사용");
             },
           );
         } catch (e) {
-          toast("복사 불가한 브라우저: 내려받기 사용");
+          toast("복사 불가한 브라우저: 다운로드 사용");
         }
       });
 
@@ -3350,7 +3350,7 @@
               c.ver +
               '</span></div><div class="cb"><img id="cb-img" src="' +
               c.img +
-              '" alt="저장된 픽업카드" /><div class="cb-a"><button type="button" class="btn" id="cb-edit">수정</button><button type="button" class="btn" id="cb-down">이미지 내려받기</button><button type="button" class="btn" id="cb-copy">이미지 복사</button></div></div></div>'
+              '" alt="저장된 픽업카드" /><div class="cb-a"><button type="button" class="btn" id="cb-edit">수정</button><button type="button" class="btn" id="cb-down">다운로드</button><button type="button" class="btn" id="cb-copy">이미지 복사</button></div></div></div>'
             : "") +
           "</div></div>" +
           '<div class="sec-t"><i class="bi bi-list-ol"></i>배송 단계</div><div class="seg-add">+ 세그먼트 추가</div>' +
