@@ -411,7 +411,7 @@ function modalEdit(){
  <div class="fl">장소 유형</div>${typeSel()}
  <div class="sec kak" style="margin-top:14px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"><div class="help" style="margin-top:5px">🚨 호수, 비밀번호처럼 예약마다 바뀌는 정보는 넣지 마세요. 고객이 예약 때 적은 상세주소(호수)는 카카오T 주문에서 이 뒤에 자동으로 붙습니다.</div></div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('${kf}',this)">${esc(p[kf])}</textarea>
- <div style="margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#666"><a class="cpy" style="margin:0" onclick="draft['${o}']=draft['${kf}'];render();toast('${ol}일 때 칸에도 복사됨 (저장해야 반영)')">${ol}일 때도 같은 문구로 복사</a>${p[o]?`<span>현재 ${ol}일 때: ${esc(p[o])}</span>`:''}</div></div>
+ <div style="margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#666"><a class="cpy" style="margin:0" onclick="draft['${o}']=draft['${kf}'];render();toast('${ol}일 때 칸에도 복사됨 (저장해야 반영)')">${ol}에도 복사</a>${p[o]?`<span>현재 ${ol}일 때: ${esc(p[o])}</span>`:''}</div></div>
  ${kakaoPrev()}
  ${sec34(p.internal?4:3)}
  <div class="note">상세주소는 이 장소가 출발지일 때와 도착지일 때 모두 카카오T 주문에 붙습니다. 기사 전달사항은 ${lab}일 때만 붙습니다. 다음 주문부터 반영되고, 이미 보낸 주문은 바뀌지 않습니다.</div>
