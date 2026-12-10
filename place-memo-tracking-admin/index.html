@@ -311,7 +311,7 @@ function summary(key,sd){
  return `<div class="pm" onclick="openM('${key}','${sd}',false)"><div class="ph">💬 ${lab} 전달사항 ${p.memoAt&&p.memoAt.slice(0,10)==nowKst().slice(0,10)?'<span class="new" title="오늘 새로 추가되거나 바뀐 장소 메모. 다음 날부터는 안 보임">NEW</span>':''}${tyChip(p)}<span class="ed">열기 ›</span></div>
  <div class="r"><span>상세주소<span class="kk">기사</span></span><span>${v(p.detail)}</span></div>
  <div class="r"><span>기사 전달사항<span class="kk">기사</span></span><span>${v(k)}</span></div>
- <div class="r"><span>숙소 특이사항</span><span style="white-space:pre-line">${v(p.internal)}</span></div>
+ <div class="r"><span>특이사항</span><span style="white-space:pre-line">${v(p.internal)}</span></div>
  <div class="r"><span>고객 확인사항</span><span>${v([c].concat(xl(p.cxKo)).filter(Boolean).join(', '))}</span></div>${ccRow(key,sd,p)}</div>`;
 }
 function ccRow(key,sd,p){
@@ -321,7 +321,7 @@ function ccRow(key,sd,p){
  const add=cc.f.filter(x=>!/address|Access/.test(x[0])).map(x=>x[1]).join(', ').replace(/'/g,'');
  return `<div class="cc"><div class="cch">✓ 고객 확인 (이번 예약만)<a onclick="event.stopPropagation();addCC('${key}','${b.no}',this.dataset.t)" data-t="${esc(add)}">장소 메모에 추가</a></div>${t}</div>`;
 }
-function addCC(key,no,t){const p=P[key];p.internal=(p.internal?p.internal+'\n':'')+'고객 확인 ('+no+'): '+t;p.memoAt=nowKst();toast('3 숙소 특이사항에 추가됨 (호수, 비밀번호는 제외)');render()}
+function addCC(key,no,t){const p=P[key];p.internal=(p.internal?p.internal+'\n':'')+'고객 확인 ('+no+'): '+t;p.memoAt=nowKst();toast('3 특이사항에 추가됨 (호수, 비밀번호는 제외)');render()}
 const fullAddr=(p,d)=>`${p.addr}, ${p.name}${d?` (${d})`:''}`;
 function drawerT(){
  const b=B(),d=P[b.dep],a=P[b.arr];
@@ -352,7 +352,7 @@ function modalView(){
  <div class="chips"><span class="chip ok">[KD] Locations 연결됨</span>${p.type?`<span class="chip ty">${TY[p.type]}</span>`:''}${p.bld?`<span class="chip ty">건물: ${p.bld}</span>`:''}</div>
  <div class="sec kak"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div>${v(p.detail,'등록된 상세주소 없음')}</div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div>${v(k,'등록된 문구 없음')}</div>
- <div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div>${v(p.internal,'등록된 메모 없음')}</div>
+ <div class="sec int"><div class="h"><span class="num">3</span>특이사항 (내부 운영용)<span class="who">직원 공유</span></div>${v(p.internal,'등록된 메모 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>${ci.length?`<div class="v">${ci.map(i=>'✓ '+CIL(p.type)[i]).join('\n')}</div>`:''}${p.cust?v(p.cust):''}${ci.length?sent4(ci,p.type,p):(p.cust?'':v('','등록된 항목 없음'))}</div>
  <div class="prev">카카오T 주문 상세주소 → (이번 예약 상세주소), <b>${esc(p.detail)||'(없음)'}</b>${k?`<br>카카오T 주문 전달사항 → (이번 예약 전달사항) 다음 줄에 <b>${esc(k)}</b>`:''}</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft=mkDraft(ctx.place);cur='e';render()">편집</button></div></div>`;
@@ -369,7 +369,7 @@ function addAll(){const ex=draft.internal||'';const add=L3[draft.type].filter(l=
 function togCI(i){draft._ciT=1;const a=draft.ci;const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);render()}
 function sec34(rows3){
  const p=draft;
- return `<div class="sec int"><div class="h"><span class="num">3</span>숙소 특이사항 (내부 운영용)<span class="who">직원 공유</span></div><textarea rows="${rows3}" placeholder="아래 항목을 눌러 넣고, 콜론 뒤에 내용을 적으세요" oninput="setD('internal',this)">${esc(p.internal)}</textarea>
+ return `<div class="sec int"><div class="h"><span class="num">3</span>특이사항 (내부 운영용)<span class="who">직원 공유</span></div><textarea rows="${rows3}" placeholder="아래 항목을 눌러 넣고, 콜론 뒤에 내용을 적으세요" oninput="setD('internal',this)">${esc(p.internal)}</textarea>
  <div class="lns"><span class="lt">${TY[p.type]} 기본 항목</span>${L3[p.type].map((l,i)=>`<span class="ln ${(p.internal||'').includes(l)?'used':''}" onclick="addLine(${i})">${l}</span>`).join('')}<a class="cpy" style="margin-left:0" onclick="addAll()">전체 넣기</a></div></div>
  <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>
  <div class="cis">${CIL(p.type).map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
