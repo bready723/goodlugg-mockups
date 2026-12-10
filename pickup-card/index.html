@@ -1780,7 +1780,7 @@
                   <div class="panel">
                     <h2>
                       픽업 메모
-                      <span class="hint">최대 3줄, 줄당 20자</span>
+                      <span class="hint">최대 6개, 개당 20자</span>
                     </h2>
                     <div id="memos"></div>
                     <div class="chip-cap">보관 / 짐 특징</div>
@@ -2788,11 +2788,23 @@
           });
           d.querySelector("button").addEventListener("click", function () {
             state.memos.splice(i, 1);
-            state.memos.push("");
+            if (state.memos.length < 3) state.memos.push("");
             buildMemos();
             sync();
           });
         });
+        if (state.memos.length < 6) {
+          var add = document.createElement("button");
+          add.type = "button";
+          add.className = "chip";
+          add.id = "m-add";
+          add.textContent = "+ 메모 추가";
+          add.addEventListener("click", function () {
+            state.memos.push("");
+            buildMemos();
+          });
+          box.appendChild(add);
+        }
         var chips = $("chips");
         chips.innerHTML = "";
         PRESETS.forEach(function (t) {
@@ -2806,7 +2818,10 @@
             var k = state.memos.findIndex(function (m) {
               return !m.trim();
             });
-            if (k < 0) return toast("메모는 3줄까지");
+            if (k < 0) {
+              if (state.memos.length >= 6) return toast("메모는 6개까지");
+              k = state.memos.length;
+            }
             state.memos[k] = t;
             buildMemos();
             sync();
