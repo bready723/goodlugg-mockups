@@ -525,12 +525,7 @@ function webPage(){
   <label class="rr ${hand?'on':''}"><i></i><span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></span></label></div>
   ${hand?`${s?agr('I will meet the driver at the meet location.'):''}<div class="rf"><div class="rl">Meet location</div><label class="rr on"><i></i><span><b>Building main entrance / gate</b><small>Main door or security gate of your building</small></span></label></div>`:`${fl(sd=='dep'?'Drop-off spot':'Storage spot','e.g. in front of the door, left of entrance, near reception, with security desk',0,ccv('Storage spot'))}${fl('Access info','Door code, etc.',0,cc&&ccv('Access info')===''&&cc.f.some(y=>y[0]=='Access info')?'••••':'')}${fl('Host contact','e.g. host phone number')}${agr(sd=='dep'?'I have confirmed the drop-off spot with my host in advance.':'The host has agreed to receive the luggage for me in advance.')}`}`:''}
  <button class="pbtn">Next</button></div></div></div>
- <div class="wnote"><h4>이 화면 설명</h4>
- <p>실제 D2D 예약 화면 순서를 그대로 따랐어요 (문구는 운영 DB 의 실제 영어 문구). ${sd=='dep'?'출발지 단계라 도착지는 아직 안 보입니다.':'도착지 단계라 출발지는 위에 요약만 보입니다.'}</p>
- <p>${p.alias?`<b>🔍 검색 결과 맨 위 "Goodlugg saved place" 줄은 신규 개발 제안입니다.</b> 고객이 "${esc(WQ[key])}" 만 쳐도 별칭으로 우리 저장 장소를 먼저 보여 줍니다. 아래 회색 줄이 지금 구글이 주는 결과 (이름이 "${esc(p.gname||p.name)}" 뿐). 같은 구글 장소 ID 라 어느 줄을 골라도 장소 메모는 똑같이 붙습니다. 저장 장소 줄에는 "Yes, this is my place" 체크박스가 있어, 고객이 체크해야 선택이 확정되고 아래 안내와 입력칸이 열립니다. 체크 여부는 어드민에 "고객이 저장 장소 확인"으로 남겨, 이름이 틀린 별칭을 찾는 데 씁니다.</p><p>`:''}고객이 <b>${esc(en[0])}</b> 을 고르는 순간, 장소 카드 바로 아래에 노란 안내 박스가 새로 뜹니다. 나머지 칸은 지금도 있는 실제 입력칸입니다.</p>
- <p>노란 안내 아래 칸은 실제 예약 화면에 있는 칸 그대로입니다. 바뀌는 건 두 가지뿐: ① 기존 필수 동의 체크박스 끝에 보라색 한 줄 "I have also checked the items above." (안내가 뜰 때만) ② 호텔에만 선택 입력칸 "What did you confirm with the hotel?" (<b>추가</b> 표시). 에어비앤비는 호수는 Detailed address, 비밀번호는 Access info, 인계 장소는 Storage spot 등 기존 칸에 적고, 이 값이 트래킹의 "고객 확인" 칸으로 넘어갑니다.</p>
- ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다.</p>`:''}
- <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci,t,pre?null:p)):'체크한 항목 없음'}</div>
+ <div class="wnote"><p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci,t,pre?null:p)):'체크한 항목 없음'}</div>
  <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 수정 ›</a></div></div></div>`;
 }
 function render(){
