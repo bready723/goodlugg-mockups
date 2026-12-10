@@ -383,7 +383,7 @@ function modalView(){
  <div class="prev">카카오T 주문 상세주소 → <b>${esc(p.detail)||'(없음)'}</b>, (이번 예약 상세주소)${k?`<br>카카오T 주문 전달사항 → <b>${esc(k)}</b> 다음 줄에 (이번 예약 전달사항)`:''}</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft=mkDraft(ctx.place);cur='e';render()">수정</button></div></div>`;
 }
-function setD(f,el){draft[f]=el.value}
+function setD(f,el){draft[f]=el.value;const k=document.querySelector('.kprev');if(k&&/^(detail|kPick|kDrop)$/.test(f))k.outerHTML=kakaoPrev()}
 function setType(t){if(!draft._ciT||(t=='hotel')!=(draft.type=='hotel')){draft.ci=[...CID[t]];delete draft._ciT}draft.type=t;render()}
 function typeSel(){
  const s=draft.sug&&!P[draft.key].type?draft.sug:null;
