@@ -18,7 +18,11 @@
   .sub { margin: 30px 0 12px; font-size: 22px; font-weight: 800; color: #121212; }
   .row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 10px; scroll-padding: 0 24px; }
   .cell { flex: none; width: 300px; scroll-snap-align: start; padding: 10px; border-radius: 18px; }
-  .tobe { flex: none; display: flex; gap: 16px; padding: 0 6px; border-radius: 18px; background: #f1ecf7; }
+  .asis { flex: none; }
+  .tobe { flex: none; padding: 0 6px; border-radius: 18px; background: #f1ecf7; }
+  .tobe-cells { display: flex; gap: 16px; }
+  .stage { padding: 12px 10px 0; font-size: 22px; font-weight: 800; color: #6f6a78; }
+  .tobe .stage { color: #512a72; }
   .cell.now { background: none; }
   .arrow { flex: none; align-self: center; display: flex; }
   .head { display: flex; align-items: flex-start; gap: 8px; min-height: 40px; margin: 0 0 8px; }
@@ -46,7 +50,9 @@
     h1 { font-size: 21px; }
     .sec { font-size: 18px; margin-top: 32px; }
     .row { gap: 10px; padding: 4px 16px 10px; scroll-padding: 0 16px; }
-    .tobe { gap: 10px; padding: 0 4px; }
+    .tobe { padding: 0 4px; }
+    .tobe-cells { gap: 10px; }
+    .stage { font-size: 19px; }
     .cell { width: calc(100vw - 48px); max-width: 340px; }
   }
 </style>
@@ -106,18 +112,23 @@
       ul.insertAdjacentHTML('beforeend', `<li class="${now ? 'now' : ''}"><span class="k${now ? ' now' : ''}">${k}</span><span>${c}</span></li>`);
     });
   });
+  const ARROW = '<div class="arrow" aria-hidden="true"><svg width="30" height="18" viewBox="0 0 30 18" fill="none"><path d="M2 9h24M19 2l7 7-7 7" stroke="#512a72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+  const cellHTML = (tag, copy, img, now) => `<div class="cell${now ? ' now' : ''}">
+        <div class="head">${now ? '' : `<span class="tag">${tag}</span>`}<span class="copy">${copy}</span></div>
+        <div class="phone"><img src="img/${img}.jpg" alt="${now ? 'As-Is' : tag}" loading="lazy"></div></div>`;
   document.querySelectorAll('.row').forEach(row => {
-    let group = null;
+    let cells = null;
     SETS[row.dataset.set].forEach(([tag, copy, img]) => {
       const now = tag === 'Now';
-      let host = row;
-      if (!now) {
-        if (!group) { row.insertAdjacentHTML('beforeend', '<div class="arrow" aria-hidden="true"><svg width="30" height="18" viewBox="0 0 30 18" fill="none"><path d="M2 9h24M19 2l7 7-7 7" stroke="#512a72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'); group = document.createElement('div'); group.className = 'tobe'; row.appendChild(group); }
-        host = group;
+      if (now) {
+        row.insertAdjacentHTML('beforeend', `<div class="asis"><div class="stage">As-Is</div>${cellHTML(tag, copy, img, true)}</div>`);
+        return;
       }
-      host.insertAdjacentHTML('beforeend', `<div class="cell${now ? ' now' : ''}">
-        <div class="head"><span class="tag">${tag}</span><span class="copy">${copy}</span></div>
-        <div class="phone"><img src="img/${img}.jpg" alt="${tag}" loading="lazy"></div></div>`);
+      if (!cells) {
+        row.insertAdjacentHTML('beforeend', ARROW + '<div class="tobe"><div class="stage">To-Be</div><div class="tobe-cells"></div></div>');
+        cells = row.lastElementChild.querySelector('.tobe-cells');
+      }
+      cells.insertAdjacentHTML('beforeend', cellHTML(tag, copy, img, false));
     });
   });
 </script>
