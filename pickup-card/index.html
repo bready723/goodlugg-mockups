@@ -1724,10 +1724,9 @@
                         <label class="pick"
                           ><input type="checkbox" id="c-time" />차량시간</label
                         ><input
-                          type="text"
+                          type="time"
                           class="inp"
                           id="f-time"
-                          maxlength="12"
                           aria-label="차량시간"
                         />
                       </div>
@@ -1735,10 +1734,9 @@
                         <label class="pick"
                           ><input type="checkbox" id="c-date" />날짜</label
                         ><input
-                          type="text"
+                          type="date"
                           class="inp"
                           id="f-date"
-                          maxlength="20"
                           aria-label="날짜"
                         />
                       </div>
@@ -2247,6 +2245,13 @@
         })
           .map(function (k) {
             var v = String(state[k]).trim();
+            if (k === "time") return v + " 차량";
+            if (k === "date") {
+              var dp = v.split("-");
+              return dp.length === 3
+                ? Number(dp[1]) + "월" + Number(dp[2]) + "일"
+                : v;
+            }
             return k === "name" ? v.toUpperCase() : v;
           })
           .join(" / ");
@@ -2527,12 +2532,22 @@
         var L1 = line1();
         var L2 = line2();
         var has1 = L1.a || L1.b || L1.q;
-        var memoH = memos.length ? 32 + memos.length * 50 : 0;
+        var mctx = cv.getContext("2d");
+        mctx.font = "600 34px " + FONT;
+        var mlines = [];
+        memos.forEach(function (t) {
+          var last = mlines.length - 1;
+          var tryLine = last > -1 ? mlines[last] + " / " + t.trim() : "";
+          if (last > -1 && mctx.measureText(tryLine).width <= W - 136)
+            mlines[last] = tryLine;
+          else mlines.push(t.trim());
+        });
+        var memoH = mlines.length ? 22 + mlines.length * 44 : 0;
         var y1 = has1 ? 44 + 72 : 0;
         var y2 = L2 ? (has1 ? y1 + 74 : 44 + 52) : 0;
         var textEnd = Math.max(y1, y2, 20);
-        var memoY = textEnd + 34;
-        var bandH = memoH ? memoY + memoH + 36 : textEnd + 40;
+        var memoY = textEnd + 28;
+        var bandH = memoH ? memoY + memoH + 30 : textEnd + 40;
         var mosaic = reps.length > 1;
         var hero = reps.length > 0;
         var heroH = hero ? Math.max(640, mosaicRows(reps.length) * 480) : 0;
@@ -2628,9 +2643,9 @@
           rr(c, 40, memoY, W - 80, memoH, 16);
           c.fill();
           c.fillStyle = "#3d3200";
-          memos.forEach(function (mm, i) {
-            fit(c, mm, 600, 38, W - 140);
-            c.fillText(mm, 68, memoY + 54 + i * 50);
+          mlines.forEach(function (mm, i) {
+            fit(c, mm, 600, 36, W - 136);
+            c.fillText(mm, 68, memoY + 45 + i * 44);
           });
         }
 
@@ -2979,12 +2994,7 @@
         dm.innerHTML = "";
         if (memos.length) {
           var box = document.createElement("div");
-          memos.forEach(function (t) {
-            var l = document.createElement("span");
-            l.textContent = t;
-            box.appendChild(l);
-            box.appendChild(document.createElement("br"));
-          });
+          box.textContent = memos.join(" / ");
           dm.appendChild(box);
         }
         dm.style.display = memos.length ? "block" : "none";
