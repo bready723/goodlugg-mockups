@@ -211,6 +211,7 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .hn{position:relative}.newx{position:absolute;top:-9px;right:10px;background:#512a72;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
 .hn .bi b{font-weight:700;color:#2b2200}
 .cx{margin-top:8px}.cxl{font-size:13px;font-weight:600;margin-bottom:4px}.cxl small{font-weight:400;color:#888;margin-left:6px}.cxg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cxg textarea{font-size:13.5px}
+.ragr{display:flex;gap:10px;border:1px solid #e3e6ea;border-radius:10px;padding:11px 12px;font-size:13px;line-height:1.5;margin-top:12px}.ragr i{width:16px;height:16px;border:1.5px solid #bbb;border-radius:4px;flex-shrink:0;margin-top:2px}
 </style>
 </head>
 <body>
@@ -479,10 +480,10 @@ function webPage(){
  <div class="rt">📍 ${sd=='dep'?'From':'To'}</div><div class="rs">${sd=='dep'?'Where does your delivery start?':'Where will you pick up your luggage?'}</div>
  ${sd=='arr'?`<div class="rdone"><span>From</span><b>${esc((EN[b.dep]||[P[b.dep].name])[0])}</b><a>Edit</a></div>`:''}
  <div class="rl">Place type</div><div class="rtabs">${tabs.map(x=>`<span class="${x[1]?'on':''}">${x[0]}</span>`).join('')}</div>
- <div class="sbox">🔍 ${esc(WQ[key]||'')}</div>
+ ${stay?'':'<div class="rl">Search hotel *</div>'}<div class="sbox">🔍 ${esc(WQ[key]||'')}</div>
  <div class="res on"><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small></div>
  ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
- ${fl('Detailed address','Building/unit, floor, etc.')}
+ ${stay?fl('Detailed address'+(sd=='arr'?' *':''),'Building/unit, floor, etc.'):`<label class="ragr"><i></i><span>${sd=='dep'?'This hotel has a staffed front desk that accepts luggage drop-offs.':'This hotel has a staffed front desk that can store luggage.'}<br>This is not an unmanned/locker-style hotel.</span></label>`}
  ${stay?`<div class="rf"><div class="rl">Handoff method</div>
   <label class="rr ${hand?'':'on'}"><i></i><span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></span></label>
   <label class="rr ${hand?'on':''}"><i></i><span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></span></label></div>
@@ -491,7 +492,7 @@ function webPage(){
  <div class="wnote"><h4>이 화면 설명</h4>
  <p>실제 D2D 예약 화면 순서를 그대로 따랐어요 (문구는 운영 DB 의 실제 영어 문구). ${sd=='dep'?'출발지 단계라 도착지는 아직 안 보입니다.':'도착지 단계라 출발지는 위에 요약만 보입니다.'}</p>
  <p>고객이 <b>${esc(en[0])}</b> 을 고르는 순간, 장소 카드 바로 아래에 노란 안내 박스가 새로 뜹니다. 나머지 칸은 지금도 있는 실제 입력칸입니다.</p>
- <p>그 아래 Detailed address, Access info 같은 칸은 원래 있던 칸이라 안내 박스와 상관없습니다. 고객은 안내를 보고 호스트에게 확인한 뒤, 알게 된 정보(동, 호수, 비밀번호 등)를 이 기존 칸에 적으면 됩니다.</p>
+ <p>노란 안내 박스 아래 칸은 전부 지금 실제 예약 화면에 있는 칸 그대로입니다 (호텔은 프런트 확인 체크박스, 에어비앤비는 상세주소, 전달 방식, 보관 위치 등). 안내 박스에 답하는 칸은 따로 없고, 고객이 확인한 정보는 이 기존 칸에 적습니다.</p>
  ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다.</p>`:''}
  <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci,t,pre?null:p)):'체크한 항목 없음'}</div>
  <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 편집 ›</a></div></div></div>`;
