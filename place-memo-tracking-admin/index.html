@@ -274,7 +274,7 @@ const BK={
  2:{lab:'에어비앤비(데스크)',svc:'D2D',no:'7215X5AJAW',date:'2026-12-05',dep:'l7',arr:'gyeong',depD:'중동',arrD:'내수동',q:'경희궁',cd:{dep:'',arr:'9**호'},cc:{arr:{ok:1,f:[['Detailed address','9**호'],['Storage spot','In front of the unit door'],['Access info','입력됨 (비밀번호라 가림)']]}}},
  3:{lab:'1:1',svc:'D2D',no:'X1FR267COS',date:'2026-12-10',dep:'whee',arr:'pal',depD:'체부동',arrD:'중동',q:'자하문로5길 18-5',cd:{dep:'',arr:''},cc:{}}
 };
-let bk=1,back=null,menuOpen=false,otab='edit',wl='ko',kdf='all';
+let wKey=null,bk=1,back=null,menuOpen=false,otab='edit',wl='ko',kdf='all';
 let cur='t',ctx={place:'bot',side:'arr'},draft=null,kdOpen=true;
 const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const nowKst=()=>{const d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,19).replace('T',' ')};
@@ -427,6 +427,7 @@ function kakaoPrev(){
  <div class="kr"><span>상세주소</span><span>${det}</span></div><div class="kr"><span>유의 사항</span><span>${note}</span></div>
  <div class="kf"><span class="pl8">보라색</span> = 이 장소 메모 (모든 예약에 붙음), 검정 = 이번 예약 내용. 순서: 이번 예약 내용 다음 줄에 장소 메모가 붙음</div></div>`;
 }
+function kdToW(){const k=draft.key||ctx.place,i=[1,2,3].find(n=>BK[n].dep==k||BK[n].arr==k);if(!i){toast('예시 예약 1, 2, 3 에 있는 장소만 예약 화면을 미리볼 수 있어요');return}saveDraft('k');kdOpen=false;bk=i;wKey=k;go('w')}
 function saveDraft(next){const k=draft.key||ctx.place;const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(has(P[k]))P[k].memoAt=nowKst();const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
 function drawerH(){
  return `<div class="dim"></div><div class="drawer"><div class="dh"><span class="svc">KD</span><span class="no">69RNT7RDLM</span><a>예약내역 ↗</a><a>고객 트래킹 ↗</a><span class="x">✕</span></div>
@@ -466,7 +467,7 @@ function kdPage(){
  return h+`<div class="mdim"></div><div class="modal" style="width:900px;top:24px"><div class="mh" style="font-size:18px;font-weight:500">장소 수정<span class="x" onclick="kdOpen=false;render()">✕</span></div><div class="mb">
  <div class="fl">NAME (KO) <span style="color:#d33">*</span><span class="src ${p.ns=='CUSTOMER'?'c':''}">이름:${p.ns}</span>${p.ns=='CUSTOMER'?'<span class="nmt" style="background:#fdecec;color:#c92a2a">검토필요</span>':''}</div><input type="text" value="${esc(p.name)}" oninput="setD('name',this)">
  ${p.gname?`<div class="help">구글 원래 이름: ${p.gname} (주소만 나와서 고객 입력 건물명으로 교체)</div>`:''}${nameOnly(p)&&p.cname?`<div class="help">구글 이름이 주소뿐입니다. 고객 입력 건물명: <b>${p.cname}</b> <a class="cpy" style="margin-left:6px" onclick="draft.gname=draft.name;draft.name=draft.cname;draft.alias=[draft.cname,draft.alias].filter(Boolean).join(', ');draft.ns='CUSTOMER';delete draft.cname;render()">이름으로 사용</a></div>`:''}
- <div class="fl">별칭<small>쉼표로 구분. 이 목록 검색에 쓰임. 🚨 예약 화면 검색에 쓰려면 신규 개발 필요 (지금 예약 화면 검색은 구글만 봄)</small></div><input type="text" value="${esc(p.alias)}" placeholder="예: 경희궁의아침 4단지, Gyeonghuigung Achim Complex 4" oninput="setD('alias',this)">
+ <div class="fl">별칭<small>쉼표로 구분. 이 목록 검색에 쓰임. 🚨 예약 화면 검색에 쓰려면 신규 개발 필요 (지금 예약 화면 검색은 구글만 봄)</small><a class="cpy" onclick="kdToW()">예약 화면 검색에서 보기 ›</a></div><input type="text" value="${esc(p.alias)}" placeholder="예: 경희궁의아침 4단지, Gyeonghuigung Achim Complex 4" oninput="setD('alias',this)">
  <div class="fl">ADDRESS (KO)</div><input type="text" value="대한민국 ${esc(p.addr)}">
  <div class="fl">CITY <span style="color:#d33">*</span></div><input type="text" value="${p.city}" style="width:260px">
  <div class="f2" style="grid-template-columns:2fr 1fr 1fr;margin-top:6px"><div><div class="fl">Google Place Id</div><input type="text" class="ro" readonly value="${p.pid}"></div><div><div class="fl">LATITUDE</div><input type="text" class="ro" readonly value="${p.lat}"></div><div><div class="fl">LONGITUDE</div><input type="text" class="ro" readonly value="${p.lng}"></div></div>
@@ -529,22 +530,24 @@ function webPage(){
   if((P[b.dep].ci||[]).length){key=b.dep;sd='dep'}
   else{const k=!has(P[b.dep])&&P[b.dep].sug&&P[b.dep].sug[0]!='hotel'?b.dep:(!has(P[b.arr])&&P[b.arr].sug&&P[b.arr].sug[0]!='hotel'?b.arr:b.dep);key=k;sd=k==b.dep?'dep':'arr';pre=!has(P[k])}
  }
+ if(wKey&&(b.dep==wKey||b.arr==wKey)){key=wKey;sd=b.dep==wKey?'dep':'arr';pre=!has(P[key])}
  const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]),en=EN[key]||[p.name,p.addr],s=sentEn(ci,t,pre?null:p),stay=t!='hotel',hand=t=='meet';
  const cc=b[sd]==key&&b.cc&&b.cc[sd],ccv=n=>{const x=cc&&cc.f.find(y=>y[0]==n);return x&&!/가림/.test(x[1])?x[1]:''};
  const fl=(l,ph,big,val,nw,note,k)=>{const oi=k?` oninput="setCC('${sd}','${k}',this.value)"`:'';return `<div class="bf${nw?' nwf':''}"><div class="bl">${l}${nw?' <span class="nwt">추가</span>':''}</div>${big?`<textarea rows="3" placeholder="${ph}"${oi}>${esc(val||'')}</textarea>`:`<input type="text" placeholder="${ph}" value="${esc(val||'')}"${oi}>`}${note?`<div class="bred">${note}</div>`:''}</div>`};
  const ck=(txt,on,nw)=>`<label class="bck${nw?' nw':''}${on?' on':''}"><i></i><span>${txt} <em>*</em>${nw?' <span class="nwt">추가</span>':''}</span></label>`;
- const ok=!!cc,q=WQ[key]||'',sheetTitle=stay?'Airbnb':'Hotel';
+ const al=(p.alias||'').split(',').map(x=>x.trim()).filter(Boolean),ale=al.filter(x=>/^[\x20-\x7e]+$/.test(x)),q0=WQ[key]||'',q=!al.length||al.some(x=>x.toLowerCase().includes(q0.toLowerCase()))?q0:(ale[0]||al[0]).split(' ')[0],svn=ale[0]||en[0];
+ const ok=!!cc,sheetTitle=stay?'Airbnb':'Hotel';
  const sheet=`<div class="phone"><div class="bhd"><b>Good<em>lugg</em></b></div><div class="bdim"><div class="bsheet">
   <div class="bsh"><span>←</span><b>${sheetTitle}</b><span>×</span></div>
   <div class="bsin">${esc(q)}</div>
-  ${p.alias?`<div class="bsr sv"><span class="svt">Goodlugg saved place</span><b>${esc(en[0])}</b><small>${esc(en[1])}</small><div class="svm">Matched: ${esc((p.alias.split(',').map(x=>x.trim()).find(x=>x.toLowerCase().includes(q.toLowerCase()))||''))}</div><label class="svc2"><i></i>Yes, this is my place</label></div>
+  ${p.alias?`<div class="bsr sv"><span class="svt">Goodlugg saved place</span><b>${esc(svn)}</b><small>${esc(en[1])}</small><div class="svm">Matched: ${esc(al.find(x=>x.toLowerCase().includes(q.toLowerCase()))||'')}</div><label class="svc2"><i></i>Yes, this is my place</label></div>
   <div class="bsr"><b>${esc(p.gname||p.name)}</b><small>${esc(en[1])}</small></div>`:`<div class="bsr"><b>${esc(en[0])}</b><small>${esc(en[1])}</small></div>`}
   <div class="bsr cant"><small>Can't see your place?</small><a>Search for "${esc(q)}"</a></div>
  </div></div></div>`;
  const page=`<div class="phone"><div class="bhd"><b>Good<em>lugg</em></b></div><div class="bpg">
   <div class="bprog">${[1,2,3,4,5].map(i=>`<i class="${(sd=='dep'?1:2)>=i?'on':''}"></i>`).join('')}</div>
   <div class="btt">${sd=='dep'?'From':'To'}</div><div class="bsub">${sd=='dep'?'Where does your delivery start?':'Where will you pick up your luggage?'}</div>
-  <div class="bsel"><div class="bsl">SELECTED LOCATION</div><div class="bsrow"><span>📍</span><div><b>${esc(p.alias?en[0]:(stay?(p.gname||en[0]):en[0]))}</b><small>${esc(en[1])}</small></div><a>Change</a></div>
+  <div class="bsel"><div class="bsl">SELECTED LOCATION</div><div class="bsrow"><span>📍</span><div><b>${esc(p.alias?svn:(stay?(p.gname||en[0]):en[0]))}</b><small>${esc(en[1])}</small></div><a>Change</a></div>
    ${stay?'':`<div class="bsx">${sd=='dep'?'Drop off your bags at the hotel front desk.':'Your bags will be waiting at the hotel front desk.'}</div><span class="bbadge">Hotel guests only</span>`}</div>
   ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:''}
   ${stay?`${fl('Detailed address'+(sd=='arr'?' <em>*</em>':''),'Building/unit, floor, etc.',0,ccv('Detailed address'),0,0,'Detailed address')}
