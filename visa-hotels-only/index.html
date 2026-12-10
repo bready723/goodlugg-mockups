@@ -17,7 +17,8 @@
   .sec { margin: 40px 0 6px; font-size: 21px; font-weight: 800; color: #512a72; }
   .sub { margin: 20px 0 10px; font-size: 15px; font-weight: 700; color: #3a3346; }
   .row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 10px; scroll-padding: 0 24px; }
-  .cell { flex: none; width: 300px; scroll-snap-align: start; padding: 10px; border-radius: 18px; background: #f1ecf7; }
+  .cell { flex: none; width: 300px; scroll-snap-align: start; padding: 10px; border-radius: 18px; }
+  .tobe { flex: none; display: flex; gap: 16px; padding: 0 6px; border-radius: 18px; background: #f1ecf7; }
   .cell.now { background: #d9d6de; }
   .head { display: flex; align-items: flex-start; gap: 8px; min-height: 40px; margin: 0 0 8px; }
   .tag { flex: none; padding: 3px 9px; border-radius: 999px; background: #512a72; color: #fff; font-size: 13px; font-weight: 800; }
@@ -43,6 +44,7 @@
     h1 { font-size: 21px; }
     .sec { font-size: 18px; margin-top: 32px; }
     .row { gap: 10px; padding: 4px 16px 10px; scroll-padding: 0 16px; }
+    .tobe { gap: 10px; padding: 0 4px; }
     .cell { width: calc(100vw - 48px); max-width: 340px; }
   }
 </style>
@@ -53,12 +55,12 @@
 
   <h2 class="sec">1. Visa promo popup</h2>
   <ul class="noms" data-noms="main"></ul>
-  <p class="sub">Black line with *, 14px like the pill</p>
-  <div class="row" data-set="pop-star"></div>
-  <p class="sub">Thin blue line, 14px like the pill</p>
+  <p class="sub">Thin blue line, same size as the blue line above</p>
   <div class="row" data-set="pop-line"></div>
   <p class="sub">Light yellow pill</p>
   <div class="row" data-set="pop-pill"></div>
+  <p class="sub">Black line with *, 14px like the pill</p>
+  <div class="row" data-set="pop-star"></div>
 
   <h2 class="sec">2. KD page, route card</h2>
   <ul class="noms" data-noms="kd"></ul>
@@ -107,12 +109,17 @@
     });
   });
   document.querySelectorAll('.row').forEach(row => {
-    SETS[row.dataset.set].forEach(([tag, copy, img, lines]) => {
+    let group = null;
+    SETS[row.dataset.set].forEach(([tag, copy, img]) => {
       const now = tag === 'Now';
-      const fit = lines == null ? '' : `<p class="fit ${lines === 1 ? 'ok' : 'no'}">${lines === 1 ? 'Fits on 1 line' : 'Wraps to 2 lines'}</p>`;
-      row.insertAdjacentHTML('beforeend', `<div class="cell${now ? ' now' : ''}">
+      let host = row;
+      if (!now) {
+        if (!group) { group = document.createElement('div'); group.className = 'tobe'; row.appendChild(group); }
+        host = group;
+      }
+      host.insertAdjacentHTML('beforeend', `<div class="cell${now ? ' now' : ''}">
         <div class="head"><span class="tag">${tag}</span><span class="copy">${copy}</span></div>
-        <div class="phone"><img src="img/${img}.jpg" alt="${tag}" loading="lazy"></div>${fit}</div>`);
+        <div class="phone"><img src="img/${img}.jpg" alt="${tag}" loading="lazy"></div></div>`);
     });
   });
 </script>
