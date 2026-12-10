@@ -1914,7 +1914,7 @@
           no: no.slice(-4),
           hotel: hotel,
           qty: qty,
-          date: date,
+          date: "",
           from: "",
           to: "",
           car: "",
@@ -2475,13 +2475,13 @@
             drawPhoto(c, tx, ty, cw, ch, p);
             if (!s || p.all) return;
             var num = numOf(p);
-            c.font = "800 " + 30 * s + "px " + FONT;
-            var nw = c.measureText(num).width + 32 * s;
+            c.font = "800 " + 22 * s + "px " + FONT;
+            var nw = c.measureText(num).width + 20 * s;
             c.fillStyle = YEL;
-            rr(c, tx + cw - nw - 12 * s, ty + 12 * s, nw, 50 * s, 25 * s);
+            rr(c, tx + cw - nw - 6 * s, ty + 6 * s, nw, 34 * s, 17 * s);
             c.fill();
             c.fillStyle = NAVY;
-            c.fillText(num, tx + cw - nw + 4 * s, ty + 48 * s);
+            c.fillText(num, tx + cw - nw + 4 * s, ty + 31 * s);
           });
         }
       }
@@ -2638,13 +2638,13 @@
         if (hero) {
           drawMosaic(c, P, y, W - P * 2, heroH, reps, 1);
           var tag = repTag(reps);
-          c.font = "700 32px " + FONT;
-          var tw = c.measureText(tag).width + 44;
+          c.font = "700 22px " + FONT;
+          var tw = c.measureText(tag).width + 24;
           c.fillStyle = "rgba(20,35,63,0.86)";
-          rr(c, P + 20, y + 20, tw, 58, 29);
+          rr(c, P + 6, y + 6, tw, 34, 17);
           c.fill();
           c.fillStyle = "#fff";
-          c.fillText(tag, P + 42, y + 61);
+          c.fillText(tag, P + 18, y + 31);
           y += heroH + 30;
         }
 
@@ -2663,13 +2663,13 @@
           }
           if (!p.all) {
             var num = numOf(p);
-            c.font = "800 30px " + FONT;
-            var nw = c.measureText(num).width + 32;
+            c.font = "800 22px " + FONT;
+            var nw = c.measureText(num).width + 20;
             c.fillStyle = YEL;
-            rr(c, gx + 12, gy + 12, nw, 50, 25);
+            rr(c, gx + 6, gy + 6, nw, 34, 17);
             c.fill();
             c.fillStyle = NAVY;
-            c.fillText(num, gx + 28, gy + 48);
+            c.fillText(num, gx + 16, gy + 31);
           }
           c.strokeStyle = "#dee2e6";
           c.lineWidth = 2;
