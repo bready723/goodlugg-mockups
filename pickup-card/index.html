@@ -1919,11 +1919,11 @@
             from: false,
             to: false,
             qty: true,
-            name: true,
-            no: true,
+            name: false,
+            no: false,
             car: false,
             time: false,
-            date: true,
+            date: false,
             etc: false,
           },
           memos: memos,
@@ -1972,7 +1972,7 @@
             "Nine Tree Premier Hotel Myeongdong 2",
             6,
             D8,
-            ["프론트 데스크 보관", "골프백 포함"],
+            [],
             [
               ph(["black", "red", "silver", "golf", "box", "pack"]),
               ph(["black"]),
@@ -2027,7 +2027,7 @@
             "MIZO Hotel",
             2,
             D8,
-            ["프론트 데스크 보관"],
+            [],
             [ph(["navy"]), ph(["green"])],
           ),
         },
@@ -2081,7 +2081,7 @@
             "L7 MYEONGDONG by LOTTE",
             5,
             D8,
-            ["벨데스크 보관"],
+            [],
             [ph(["gray", "yellow", "white", "orange", "pink"])],
           ),
         },
@@ -2121,7 +2121,7 @@
             "Hotel Anteroom Seoul",
             2,
             D8,
-            ["프론트 데스크 보관"],
+            [],
             [ph(["pink", "bpack"]), ph(["pink"]), ph(["bpack"])],
           ),
         },
@@ -2226,10 +2226,6 @@
         b.card.from = b.dep.short;
         b.card.to = b.arr.short;
       });
-      BOOKINGS[4].card.from = "도심";
-      BOOKINGS[4].card.to = "T2";
-      BOOKINGS[4].card.show.from = true;
-      BOOKINGS[4].card.show.to = true;
       var INFO = ["name", "no", "car", "time", "date", "etc"];
       var PURPLE = "#512a72";
       function line1() {
@@ -2570,6 +2566,16 @@
         c.textBaseline = "alphabetic";
         if (has1) {
           var sz = 78;
+          c.font = "800 78px " + FONT;
+          var qw = L1.q ? c.measureText(L1.q).width + 50 : 0;
+          if (L1.q) {
+            c.fillStyle = YEL;
+            rr(c, W - 48 - qw, y1 - 76, qw, 100, 20);
+            c.fill();
+            c.fillStyle = PURPLE;
+            c.fillText(L1.q, W - 48 - qw + 25, y1);
+          }
+          var maxW = W - 96 - (qw ? qw + 30 : 0);
           var m;
           do {
             c.font = "800 " + sz + "px " + FONT;
@@ -2577,12 +2583,10 @@
               a: L1.a ? c.measureText(L1.a).width : 0,
               b: L1.b ? c.measureText(L1.b).width : 0,
               ar: L1.a && L1.b ? sz * 1.0 : 0,
-              sl: (L1.a || L1.b) && L1.q ? sz * 0.9 : 0,
-              q: L1.q ? c.measureText(L1.q).width + sz * 0.64 : 0,
             };
-            m.t = m.a + m.b + m.ar + m.sl + m.q;
+            m.t = m.a + m.b + m.ar;
             sz -= 2;
-          } while (m.t > W - 96 && sz > 30);
+          } while (m.t > maxW && sz > 30);
           sz += 2;
           var x = 48;
           c.fillStyle = "#fff";
@@ -2607,24 +2611,7 @@
             c.stroke();
             x += m.ar;
           }
-          if (L1.b) {
-            c.fillText(L1.b, x, y1);
-            x += m.b;
-          }
-          if (m.sl) {
-            c.fillStyle = "#cdb9de";
-            c.textAlign = "center";
-            c.fillText("/", x + m.sl / 2, y1);
-            c.textAlign = "left";
-            x += m.sl;
-          }
-          if (L1.q) {
-            c.fillStyle = YEL;
-            rr(c, x, y1 - sz * 0.97, m.q, sz * 1.28, sz * 0.26);
-            c.fill();
-            c.fillStyle = PURPLE;
-            c.fillText(L1.q, x + sz * 0.32, y1);
-          }
+          if (L1.b) c.fillText(L1.b, x, y1);
         }
         if (L2) {
           c.fillStyle = "#e9def3";
