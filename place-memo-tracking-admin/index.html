@@ -212,6 +212,14 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .hn .bi b{font-weight:700;color:#2b2200}
 .cx{margin-top:8px}.cxl{font-size:13px;font-weight:600;margin-bottom:4px}.cxl small{font-weight:400;color:#888;margin-left:6px}.cxg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cxg textarea{font-size:13.5px}
 .ragr{display:flex;gap:10px;border:1px solid #e3e6ea;border-radius:10px;padding:11px 12px;font-size:13px;line-height:1.5;margin-top:12px}.ragr i{width:16px;height:16px;border:1.5px solid #bbb;border-radius:4px;flex-shrink:0;margin-top:2px}
+.kprev{background:#f6f7f9;border:1px solid #e3e6ea;border-radius:10px;padding:10px 12px;margin:10px 0 12px;font-size:13px}
+.kprev .kh{font-weight:700;margin-bottom:6px}.kprev .kh span{font-weight:400;color:#888;margin-left:6px;font-size:12px}
+.kprev .kr{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:3px 0;line-height:1.5}.kprev .kr>span:first-child{color:#777}
+.kprev .kf{color:#888;font-size:11.5px;margin-top:6px}
+.cc{margin-top:8px;background:#f1f8f2;border:1px solid #cfe6d3;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.55}.cc.em{background:#fafafa;border-color:#eee;color:#999}
+.cc .cch{font-weight:700;color:#2c7a3c;display:flex;margin-bottom:2px}.cc .cch a{margin-left:auto;color:#2f6fdb;font-weight:500;cursor:pointer}.cc span{color:#777}
+.ragr.on i{background:#512a72;border-color:#512a72}.agx{font-weight:700;color:#512a72}
+.nwf textarea{border-color:#c9b8e6}.nwt{background:#efe9f8;color:#512a72;font-size:10.5px;padding:1px 6px;border-radius:4px;font-weight:600}
 </style>
 </head>
 <body>
@@ -221,10 +229,10 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 <script>
 const S=[['t','1 트래킹 상세'],['v','2 장소 전달사항 보기'],['e','3 편집'],['h','4 거점 구간'],['k','5 [KD] Locations'],['o','6 카카오T 주문 정보'],['w','7 고객 예약 화면']];
 const P={
- bot:{id:8,name:'호텔 더 보타닉 세운 명동',addr:'서울특별시 중구 을지로19길 23-1',city:'서울',pid:'ChIJxWzJhrSjfDURdg6TMKgNJ_o',lat:'37.5675203',lng:'126.9942974',ns:'GOOGLE',as:'GOOGLE',type:'hotel',detail:'호텔로비 A동 2층',kPick:'',kDrop:'',internal:'건물이 2개라, A동 2층에 로비 있다고 안내',cust:'',ci:[],updated:'2025-09-25 17:05:03'},
+ bot:{id:8,name:'호텔 더 보타닉 세운 명동',addr:'서울특별시 중구 을지로19길 23-1',city:'서울',pid:'ChIJxWzJhrSjfDURdg6TMKgNJ_o',lat:'37.5675203',lng:'126.9942974',ns:'GOOGLE',as:'GOOGLE',type:'hotel',detail:'호텔로비 A동 2층',kPick:'',kDrop:'',internal:'건물이 2개라, A동 2층에 로비 있다고 안내',cust:'',ci:[0],updated:'2025-09-25 17:05:03'},
  nine:{id:140,name:'나인트리 프리미어 로카우스 호텔 서울 용산',addr:'서울특별시 용산구 한강대로23길 25',city:'서울',pid:'ChIJycrBzfujfDURpyWnvaJkfLQ',lat:'37.527685',lng:'126.9643726',ns:'GOOGLE',as:'GOOGLE',type:'',sug:['hotel','KD 예약 장소 유형 hotel'],detail:'',kPick:'',kDrop:'',internal:'',cust:'',updated:'2025-11-26 02:25:46'},
  l7:{id:77,name:'L7 해운대 바이 롯데',addr:'부산광역시 해운대구 해운대로570번길 55',city:'부산',pid:'ChIJ9aauJVyNaDURR3I4t3IN2UA',lat:'35.1600959',lng:'129.1600932',ns:'GOOGLE',as:'GOOGLE',type:'',sug:['hotel','D2D 예약 인계 방식 DESK, 장소 유형 HOTEL'],detail:'',kPick:'',kDrop:'',internal:'',cust:'',updated:'2025-10-21 10:06:52'},
- gyeong:{id:1566,name:'경희궁의아침 4단지',gname:'23',ns:'CUSTOMER',alias:'경희궁의아침 4단지, Gyeonghuigung Achim Complex 4, Building Nuri House',addr:'서울특별시 종로구 새문안로3길 23',city:'서울',pid:'ChIJe3Bbl5OifDURaQfd89fp788',lat:'37.5726204',lng:'126.9722454',as:'GOOGLE',type:'bnb',bld:'오피스텔',detail:'경희궁의아침 4단지 9**호',kPick:'',kDrop:'아파트 아님, 오피스텔 건물. 오피스텔 출입구로 진입 후 9**호 문앞 배송, 배송완료 후 사진 공유',internal:'구글 장소명이 "23"으로만 나옴. 실제 건물은 경희궁의아침 4단지 (오피스텔)\n고객은 보관 위치를 "Entrance"로 적었지만 실제 인계는 호실 문앞',cust:'',ci:[2,4,5],updated:'2026-12-06 14:52:00'},
+ gyeong:{id:1566,name:'경희궁의아침 4단지',gname:'23',ns:'CUSTOMER',alias:'경희궁의아침 4단지, Gyeonghuigung Achim Complex 4, Building Nuri House',addr:'서울특별시 종로구 새문안로3길 23',city:'서울',pid:'ChIJe3Bbl5OifDURaQfd89fp788',lat:'37.5726204',lng:'126.9722454',as:'GOOGLE',type:'bnb',bld:'오피스텔',detail:'경희궁의아침 4단지 (오피스텔)',kPick:'',kDrop:'아파트 아님, 오피스텔 건물. 오피스텔 출입구로 진입 후 고객 호실 문앞 배송, 배송완료 후 사진 공유',internal:'구글 장소명이 "23"으로만 나옴. 실제 건물은 경희궁의아침 4단지 (오피스텔)\n고객은 보관 위치를 "Entrance"로 적었지만 실제 인계는 호실 문앞',cust:'',ci:[2,4,5],updated:'2026-12-06 14:52:00'},
  whee:{id:1586,name:'18-5',addr:'서울특별시 종로구 자하문로5길 18-5',city:'서울',pid:'ChIJb_AT-5WifDURSVNwOq0Rydc',lat:'37.577873',lng:'126.9706878',ns:'GOOGLE',as:'GOOGLE',type:'',sug:['meet','D2D 예약 인계 방식 MEET, 장소 유형 STAY'],cname:'Whee',detail:'',kPick:'',kDrop:'',internal:'',cust:'',updated:'2026-12-07 20:15:55'},
  pal:{id:571,name:'팔라티움 해운대 바이 소노펠리체',addr:'부산광역시 구남로30번길 18',city:'부산',pid:'ChIJl77Uzl2NaDURf7eMD54C8jw',lat:'35.1611078',lng:'129.1595392',ns:'KAKAO',as:'GOOGLE',type:'',sug:['hotel','D2D 예약 장소 유형 HOTEL'],detail:'',kPick:'',kDrop:'',internal:'',cust:'',updated:'2026-06-25 07:46:10'},
  gunam:{id:1591,name:'6, Gunam-ro 21beon-gil',addr:'부산광역시 해운대구 구남로21번길 6',city:'부산',pid:'ChIJ7WlqNgCNaDURE96rS7LmsDo',lat:'35.1622763',lng:'129.1607992',ns:'GOOGLE',as:'GOOGLE',type:'',sug:['bnb','D2D 예약 장소 유형 STAY'],cname:'El Bond Stay',detail:'',kPick:'',kDrop:'',internal:'',cust:'',updated:'2026-12-09 01:43:14'},
@@ -234,9 +242,9 @@ const P={
  shr:{id:1009,name:'더 쉐어 서울, Apartment THE SHARE Myeongdong',addr:'서울특별시 중구 충무로 24',city:'서울',ns:'GOOGLE',as:'GOOGLE',type:'',updated:'2026-09-30 10:49:06'}
 };
 const BK={
- 1:{lab:'호텔',svc:'KD',no:'1H95OPK2A8',date:'2026-12-09',dep:'nine',arr:'bot',depD:'한강로3가',arrD:'입정동',q:'보타닉'},
- 2:{lab:'에어비앤비(데스크)',svc:'D2D',no:'7215X5AJAW',date:'2026-12-05',dep:'l7',arr:'gyeong',depD:'중동',arrD:'내수동',q:'경희궁'},
- 3:{lab:'1:1',svc:'D2D',no:'X1FR267COS',date:'2026-12-10',dep:'whee',arr:'pal',depD:'체부동',arrD:'중동',q:'자하문로5길 18-5'}
+ 1:{lab:'호텔',svc:'KD',no:'1H95OPK2A8',date:'2026-12-09',dep:'nine',arr:'bot',depD:'한강로3가',arrD:'입정동',q:'보타닉',cd:{dep:'',arr:''},cc:{arr:{ok:1,f:[['확인한 내용 (고객 입력)','Front desk confirmed they can keep bags before check-in, until 6pm']]}}},
+ 2:{lab:'에어비앤비(데스크)',svc:'D2D',no:'7215X5AJAW',date:'2026-12-05',dep:'l7',arr:'gyeong',depD:'중동',arrD:'내수동',q:'경희궁',cd:{dep:'',arr:'9**호'},cc:{arr:{ok:1,f:[['Detailed address','9**호'],['Storage spot','In front of the unit door'],['Access info','입력됨 (비밀번호라 가림)']]}}},
+ 3:{lab:'1:1',svc:'D2D',no:'X1FR267COS',date:'2026-12-10',dep:'whee',arr:'pal',depD:'체부동',arrD:'중동',q:'자하문로5길 18-5',cd:{dep:'',arr:''},cc:{}}
 };
 let bk=1,back=null,menuOpen=false,otab='edit',wl='ko',kdf='all';
 let cur='t',ctx={place:'bot',side:'arr'},draft=null,kdOpen=true;
@@ -246,7 +254,7 @@ const TY={hotel:'호텔',bnb:'에어비앤비(데스크)',meet:'1:1'};
 const BLD=['아파트','오피스텔','주택, 빌라','기타'];
 const PH={
  hotel:{d:'예: 호텔로비 A동 2층 프런트',k:'예: 건물 2개, A동 정문으로 진입 후 2층 프런트에 인계'},
- bnb:{d:'예: 경희궁의아침 4단지 9**호',k:'예: 오피스텔 출입구로 진입 후 호실 문앞 배송, 완료 후 사진 공유'},
+ bnb:{d:'예: 경희궁의아침 4단지 (오피스텔)',k:'예: 오피스텔 출입구로 진입 후 호실 문앞 배송, 완료 후 사진 공유'},
  meet:{d:'예: 1층 정문 앞, Dirt Coffee 카페 뒤',k:'예: 도착 10분 전 고객에게 연락, 정문 앞에서 직접 인계'}
 };
 const L3={
@@ -298,8 +306,16 @@ function summary(key,sd){
  <div class="r"><span>상세주소<span class="kk">기사</span></span><span>${v(p.detail)}</span></div>
  <div class="r"><span>기사 전달사항<span class="kk">기사</span></span><span>${v(k)}</span></div>
  <div class="r"><span>숙소 특이사항</span><span style="white-space:pre-line">${v(p.internal)}</span></div>
- <div class="r"><span>고객 확인사항</span><span>${v([c].concat(xl(p.cxKo)).filter(Boolean).join(', '))}</span></div></div>`;
+ <div class="r"><span>고객 확인사항</span><span>${v([c].concat(xl(p.cxKo)).filter(Boolean).join(', '))}</span></div>${ccRow(key,sd,p)}</div>`;
 }
+function ccRow(key,sd,p){
+ if(!((p.ci||[]).length||p.cxKo||p.cxEn))return '';const b=B(),cc=b[sd]==key&&b.cc&&b.cc[sd];
+ if(!cc)return `<div class="cc em">고객 확인 (이번 예약): 기록 없음</div>`;
+ const t=cc.f.map(x=>`<div><span>${esc(x[0])}</span> ${esc(x[1])}</div>`).join('');
+ const add=cc.f.filter(x=>!/address|Access/.test(x[0])).map(x=>x[1]).join(', ').replace(/'/g,'');
+ return `<div class="cc"><div class="cch">✓ 고객 확인 (이번 예약만)<a onclick="event.stopPropagation();addCC('${key}','${b.no}',this.dataset.t)" data-t="${esc(add)}">장소 메모에 추가</a></div>${t}</div>`;
+}
+function addCC(key,no,t){const p=P[key];p.internal=(p.internal?p.internal+'\n':'')+'고객 확인 ('+no+'): '+t;p.memoAt=nowKst();toast('3 숙소 특이사항에 추가됨 (호수, 비밀번호는 제외)');render()}
 const fullAddr=(p,d)=>`${p.addr}, ${p.name}${d?` (${d})`:''}`;
 function drawerT(){
  const b=B(),d=P[b.dep],a=P[b.arr];
@@ -320,7 +336,7 @@ function drawerT(){
 }
 function mkDraft(key){const d={...P[key],key};if(!d.type)d.type=(d.sug&&d.sug[0])||'hotel';if(!d.ci)d.ci=has(P[key])?[]:[...CID[d.type]];else d.ci=[...d.ci];return d}
 function openM(key,sd,edit){ctx={place:key,side:sd};if(edit){draft=mkDraft(key);cur='e'}else cur='v';render()}
-function sent4(ci,t,x){const s=sentKo(ci,t,x);return s?`<div class="sent"><div class="st1">웹사이트 예약 화면 문구 <span>고객이 이 장소를 고르면 표시, 예약 화면에는 영어로 나감</span></div>${bl(s)}<div class="sa"><a onclick="copy(${JSON.stringify(s).replace(/"/g,'&quot;')});toast('문구 복사됨')">문구 복사</a><a onclick="go('w')">예약 화면에서 보기 ›</a></div></div>`:`<div class="sent em">체크한 항목이 없어서 예약 화면에 문구가 뜨지 않습니다</div>`}
+function sent4(ci,t,x){const s=sentKo(ci,t,x);return s?`<div class="sent"><div class="st1">웹사이트 예약 화면 문구 <span>고객이 이 장소를 고르면 표시, 예약 화면에는 영어로 나감</span></div>${bl(s)}<div class="sa"><a onclick="go('w')">예약 화면에서 보기 ›</a></div></div>`:`<div class="sent em">체크한 항목이 없어서 예약 화면에 문구가 뜨지 않습니다</div>`}
 function modalView(){
  const p=P[ctx.place],lab=ctx.side=='dep'?'출발지':'도착지',k=ctx.side=='dep'?p.kPick:p.kDrop;
  const v=(x,e)=>x?`<div class="v">${esc(x)}</div>`:`<div class="v em">${e}</div>`;
@@ -361,12 +377,23 @@ function modalEdit(){
  <div class="pl">${p.name}${nameOnly(p)?' <span class="nmt">이름 없음</span>':''}</div><div class="pa">${p.addr}</div>
  <div class="chips"><span class="chip ok">[KD] Locations 연결됨</span>${isNew?'<span class="chip">등록된 안내 없음</span>':''}</div>
  <div class="fl">장소 유형</div>${typeSel()}
- <div class="sec kak" style="margin-top:14px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"></div>
+ <div class="sec kak" style="margin-top:14px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"><div class="help" style="margin-top:5px">🚨 호수, 비밀번호처럼 예약마다 바뀌는 정보는 넣지 마세요. 고객이 예약 때 적은 상세주소(호수)는 카카오T 주문에서 이 뒤에 자동으로 붙습니다.</div></div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('${kf}',this)">${esc(p[kf])}</textarea>
  <div style="margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#666"><a class="cpy" style="margin:0" onclick="draft['${o}']=draft['${kf}'];render();toast('${ol}일 때 칸에도 복사됨 (저장해야 반영)')">${ol}일 때도 같은 문구로 복사</a>${p[o]?`<span>현재 ${ol}일 때: ${esc(p[o])}</span>`:''}</div></div>
+ ${kakaoPrev()}
  ${sec34(p.internal?4:3)}
  <div class="note">상세주소는 이 장소가 출발지일 때와 도착지일 때 모두 카카오T 주문에 붙습니다. 기사 전달사항은 ${lab}일 때만 붙습니다. 다음 주문부터 반영되고, 이미 보낸 주문은 바뀌지 않습니다.</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><button class="btn b0 ml" onclick="cur=has(P[ctx.place])?'v':'t';render()">취소</button><button class="btn b1" onclick="saveDraft('v')">저장</button></div></div>`;
+}
+function kakaoPrev(){
+ const p=draft,sd=ctx.side,b=B(),k=sd=='dep'?p.kPick:p.kDrop,seg=baseSeg(p,sd),isB=b[sd]==ctx.place,cd=isB&&b.cd?b.cd[sd]:'';
+ const fill=t=>esc(t).replace(/\{detailAddress\}/g,cd?esc(cd):'(고객 입력 상세주소)').replace(/\{hotelReservationName\}|\{stayReservationName\}/g,'(예약자 이름)').replace(/\{hotelCheckinDate\}/g,b.date).replace(/\{pickupNote\}/g,'(고객 요청사항)').replace(/\n/g,'<br>');
+ const pl=x=>x?`<span class="pl8">${esc(x)}</span>`:'';
+ const det=[pl(p.detail),fill(seg.detail)].filter(Boolean).join(', ');
+ const note=[pl(k),fill(seg.note)].filter(Boolean).join('<br>');
+ return `<div class="kprev"><div class="kh">카카오T 기사에게 이렇게 전달돼요 <span>${sd=='dep'?'출발지':'도착지'}, 예약 ${b.no}</span></div>
+ <div class="kr"><span>상세주소</span><span>${det}</span></div><div class="kr"><span>유의 사항</span><span>${note}</span></div>
+ <div class="kf"><span class="pl8">보라색</span> = 이 장소 메모 (모든 예약에 붙음), 검정 = 이번 예약 내용. 순서는 운영 코드 기준: 장소 메모가 앞에 붙음</div></div>`;
 }
 function saveDraft(next){const k=draft.key||ctx.place;const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(has(P[k]))P[k].memoAt=nowKst();const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
 function drawerH(){
@@ -414,7 +441,7 @@ function kdPage(){
  <div class="divider"></div>
  <div class="blk">장소 전달사항 <span style="font-weight:400;font-size:12.5px;color:#888">트래킹의 출발지/도착지 전달사항 창과 같은 내용</span></div>
  <div class="fl">장소 유형</div>${typeSel()}
- <div class="sec kak" style="margin-top:12px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"></div>
+ <div class="sec kak" style="margin-top:12px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"><div class="help" style="margin-top:5px">🚨 호수, 비밀번호처럼 예약마다 바뀌는 정보는 넣지 마세요. 고객이 예약 때 적은 상세주소(호수)는 카카오T 주문에서 이 뒤에 자동으로 붙습니다.</div></div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항<span class="who">카카오T 기사 전달</span></div>
  <div class="f2"><div><div class="fl" style="margin-top:2px">출발지일 때<a class="cpy" onclick="draft.kDrop=draft.kPick;render()">도착지에도 복사 →</a></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('kPick',this)">${esc(p.kPick)}</textarea></div><div><div class="fl" style="margin-top:2px">도착지일 때<a class="cpy" onclick="draft.kPick=draft.kDrop;render()">← 출발지에도 복사</a></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('kDrop',this)">${esc(p.kDrop)}</textarea></div></div></div>
  ${sec34(4)}
@@ -428,11 +455,11 @@ function baseSeg(p,sd){
 function autoBox(key,sd){
  const p=P[key],k=sd=='dep'?p.kPick:p.kDrop,lab=sd=='dep'?'출발지':'도착지';
  if(!p.detail&&!k) return `<div class="auto"><div class="ah">💬 장소 전달사항 (${p.name}) <a onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">+ 추가</a></div><span style="color:#8a7aa8">자동으로 붙는 내용 없음</span></div>`;
- return `<div class="auto"><div class="ah">💬 장소 전달사항에서 자동으로 뒤에 붙음 <a onclick="ctx={place:'${key}',side:'${sd}'};cur='v';render()">${lab} 전달사항에서 수정 ›</a></div>
+ return `<div class="auto"><div class="ah">💬 장소 전달사항에서 자동으로 앞에 붙음 <a onclick="ctx={place:'${key}',side:'${sd}'};cur='v';render()">${lab} 전달사항에서 수정 ›</a></div>
  <div class="ar"><span>상세주소</span><span>${esc(p.detail)||'<span style="color:#aaa">없음</span>'}</span></div><div class="ar"><span>전달사항</span><span>${esc(k)||'<span style="color:#aaa">없음</span>'}</span></div></div>`;
 }
 const fillT=t=>esc(t).replace(/\{hotelReservationName\}|\{stayReservationName\}/g,'(예약자 이름)').replace(/\{hotelCheckinDate\}/g,B().date).replace(/\{detailAddress\}/g,'(고객 입력 상세주소)').replace(/\{pickupNote\}/g,'(고객 요청사항)').replace(/\n/g,'<br>');
-function join(add,base,sep){add=esc(add);return add?`${base?base+sep:''}<span class="pl8">${add}</span>`:base}
+function join(add,base,sep){add=esc(add);return add?`<span class="pl8">${add}</span>${base?sep+base:''}`:base}
 function orderModal(){
  const b=B(),n=P[b.dep],o=P[b.arr],sp=baseSeg(n,'dep'),sa=baseSeg(o,'arr');
  const tabs=`<div class="otabs"><span class="${otab=='edit'?'on':''}" onclick="otab='edit';render()">편집</span><span class="${otab=='prev'?'on':''}" onclick="otab='prev';render()">최종 미리보기</span></div>`;
@@ -442,7 +469,7 @@ function orderModal(){
   <div class="fl">상세주소 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.detail)}</textarea>
   <div class="f2"><div><div class="fl">이름</div><input type="text" value="굿럭"></div><div><div class="fl">연락처</div><input type="text" value="${MASK}"></div></div>
   <div class="fl">전달사항 <small>이번 예약만</small></div><textarea rows="2">${esc(seg.note)}</textarea></div>`;
-  body=`<div class="vinfo">{}는 변수로, 주문할 때 실제 데이터로 대체됩니다. 보라색 칸은 [KD] Locations 장소 전달사항이며 주문할 때 아래 내용 뒤에 자동으로 붙습니다.</div>
+  body=`<div class="vinfo">{}는 변수로, 주문할 때 실제 데이터로 대체됩니다. 보라색 칸은 [KD] Locations 장소 전달사항이며 주문할 때 아래 내용 앞에 자동으로 붙습니다.</div>
   ${sec('p','픽업',b.dep,'dep',sp)}${sec('d','도착',b.arr,'arr',sa)}`;
  }else{
   body=`<table class="ptab"><tr><td>주문 타입</td><td>QUICK</td></tr><tr><td>차량</td><td>승용차</td></tr>
@@ -472,7 +499,9 @@ function webPage(){
  }
  const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]),en=EN[key]||[p.name,p.addr],s=sentEn(ci,t,pre?null:p),stay=t!='hotel';
  const tabs=[['Airport',0],['Hotel',!stay],['Airbnb',stay],['KTX Station',0],['Cruise Terminal',0],['Other',0]];
- const fl=(l,ph,big)=>`<div class="rf"><div class="rl">${l}</div>${big?`<textarea rows="2" placeholder="${ph}"></textarea>`:`<input type="text" placeholder="${ph}">`}</div>`;
+ const cc=b[sd]==key&&b.cc&&b.cc[sd],ccv=n=>{const x=cc&&cc.f.find(y=>y[0]==n);return x&&!/가림/.test(x[1])?x[1]:''},cdv=ccv('Detailed address');
+ const fl=(l,ph,big,val,nw)=>`<div class="rf${nw?' nwf':''}"><div class="rl">${l}${nw?' <span class="nwt">추가</span>':''}</div>${big?`<textarea rows="2" placeholder="${ph}">${esc(val||'')}</textarea>`:`<input type="text" placeholder="${ph}" value="${esc(val||'')}">`}</div>`;
+ const agr=t=>`<label class="ragr ${cc?'on':''}"><i></i><span>${t}${s?`<b class="agx"><br>I have also checked the items above.</b>`:''}</span></label>`;
  const hand=t=='meet'?1:0;
  return `<div class="main wpg"><div class="wl">
  <div class="phone"><div class="pt"><b>Good<em style="font-style:normal;color:#c7c22e">lugg</em></b><span>${b.svc=='D2D'?'Door2Door':'Korea Delivery'}</span></div><div class="pb">
@@ -483,16 +512,16 @@ function webPage(){
  ${stay?'':'<div class="rl">Search hotel *</div>'}<div class="sbox">🔍 ${esc(WQ[key]||'')}</div>
  <div class="res on"><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small></div>
  ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
- ${stay?fl('Detailed address'+(sd=='arr'?' *':''),'Building/unit, floor, etc.'):`<label class="ragr"><i></i><span>${sd=='dep'?'This hotel has a staffed front desk that accepts luggage drop-offs.':'This hotel has a staffed front desk that can store luggage.'}<br>This is not an unmanned/locker-style hotel.</span></label>`}
+ ${stay?fl('Detailed address'+(sd=='arr'?' *':''),'Building/unit, floor, etc.',0,cdv):`${agr((sd=='dep'?'This hotel has a staffed front desk that accepts luggage drop-offs.':'This hotel has a staffed front desk that can store luggage.')+'<br>This is not an unmanned/locker-style hotel.')}${s?fl('What did you confirm with the hotel? (optional)','e.g. Front desk keeps bags until 6pm',1,ccv('확인한 내용 (고객 입력)'),1):''}`}
  ${stay?`<div class="rf"><div class="rl">Handoff method</div>
   <label class="rr ${hand?'':'on'}"><i></i><span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></span></label>
   <label class="rr ${hand?'on':''}"><i></i><span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></span></label></div>
-  ${hand?`<div class="rf"><div class="rl">Meet location</div><label class="rr on"><i></i><span><b>Building main entrance / gate</b><small>Main door or security gate of your building</small></span></label></div>`:`${fl(sd=='dep'?'Drop-off spot':'Storage spot','e.g. in front of the door, left of entrance, near reception, with security desk')}${fl('Access info','Door code, etc.')}${fl('Host contact','e.g. host phone number')}`}`:''}
+  ${hand?`${s?agr('I will meet the driver at the meet location.'):''}<div class="rf"><div class="rl">Meet location</div><label class="rr on"><i></i><span><b>Building main entrance / gate</b><small>Main door or security gate of your building</small></span></label></div>`:`${fl(sd=='dep'?'Drop-off spot':'Storage spot','e.g. in front of the door, left of entrance, near reception, with security desk',0,ccv('Storage spot'))}${fl('Access info','Door code, etc.',0,cc&&ccv('Access info')===''&&cc.f.some(y=>y[0]=='Access info')?'••••':'')}${fl('Host contact','e.g. host phone number')}${agr(sd=='dep'?'I have confirmed the drop-off spot with my host in advance.':'The host has agreed to receive the luggage for me in advance.')}`}`:''}
  <button class="pbtn">Next</button></div></div></div>
  <div class="wnote"><h4>이 화면 설명</h4>
  <p>실제 D2D 예약 화면 순서를 그대로 따랐어요 (문구는 운영 DB 의 실제 영어 문구). ${sd=='dep'?'출발지 단계라 도착지는 아직 안 보입니다.':'도착지 단계라 출발지는 위에 요약만 보입니다.'}</p>
  <p>고객이 <b>${esc(en[0])}</b> 을 고르는 순간, 장소 카드 바로 아래에 노란 안내 박스가 새로 뜹니다. 나머지 칸은 지금도 있는 실제 입력칸입니다.</p>
- <p>노란 안내 박스 아래 칸은 전부 지금 실제 예약 화면에 있는 칸 그대로입니다 (호텔은 프런트 확인 체크박스, 에어비앤비는 상세주소, 전달 방식, 보관 위치 등). 안내 박스에 답하는 칸은 따로 없고, 고객이 확인한 정보는 이 기존 칸에 적습니다.</p>
+ <p>노란 안내 아래 칸은 실제 예약 화면에 있는 칸 그대로입니다. 바뀌는 건 두 가지뿐: ① 기존 필수 동의 체크박스 끝에 보라색 한 줄 "I have also checked the items above." (안내가 뜰 때만) ② 호텔에만 선택 입력칸 "What did you confirm with the hotel?" (<b>추가</b> 표시). 에어비앤비는 호수는 Detailed address, 비밀번호는 Access info, 인계 장소는 Storage spot 등 기존 칸에 적고, 이 값이 트래킹의 "고객 확인" 칸으로 넘어갑니다.</p>
  ${pre?`<p>🚨 이 장소는 아직 메모가 저장되지 않아서, ${TY[t]} 기본 체크 항목으로 미리 보여 주는 화면입니다.</p>`:''}
  <p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci,t,pre?null:p)):'체크한 항목 없음'}</div>
  <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 편집 ›</a></div></div></div>`;
