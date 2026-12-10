@@ -291,9 +291,9 @@ const L3={
 };
 L3.meet=[...L3.bnb,'만남 장소 랜드마크','고객 연락 방법'];
 const CI=['체크인 전, 체크아웃 후 짐 보관 가능 여부','호스트 상주 시간 및 짐 인계 가능 시간','공동현관 및 보관실 비밀번호','비대면 픽업, 배송 가능 여부','정확한 짐 인계 장소','배송 후 사진 공유 등 별도 요청사항'];
-const CIE=['whether bags can be kept before check-in or after check-out','the host\'s on-site hours and luggage handover times','the building entrance and storage room door codes','whether contactless pickup and delivery is possible','the exact luggage handover spot','any special requests, such as a photo after delivery'];
+const CIE=['bag storage before/after the stay','host on-site and handover times','entrance and storage door codes','contactless pickup/delivery','exact luggage handover spot','special requests (e.g. photo)'];
 const CIH=['프런트의 정확한 위치와 층수','짐 보관실 위치','프런트 운영시간','건물 출입구 및 접근 방법','차량 진입 가능 여부 및 주차 위치','짐 보관 관련 정책'];
-const CIHE=['the exact location and floor of the front desk','where the luggage storage room is','the front desk opening hours','the building entrance and how to get in','whether vehicles can enter, and where to park','the hotel\'s luggage storage policy'];
+const CIHE=['exact front desk location/floor','luggage storage room location','front desk hours','building entrance and access','vehicle access and parking','hotel luggage storage policy'];
 const CIL=t=>t=='hotel'?CIH:CI,CIEL=t=>t=='hotel'?CIHE:CIE;
 const CID={hotel:[0,5],bnb:[2,4,5],meet:[1,4]};
 const jos=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'};
