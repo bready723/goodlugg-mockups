@@ -223,6 +223,31 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .rlist .res{margin-bottom:6px}.res.sv{position:relative;padding-top:22px}.svt{position:absolute;top:6px;left:12px;font-size:10.5px;font-weight:700;color:#512a72;background:#efe9f8;padding:1px 7px;border-radius:4px}.svm{font-size:11.5px;color:#7a5aa8;margin-top:3px}
 .res.gg{background:#fff;border:1px solid #e3e6ea;color:#555}.ggt{font-size:10.5px;color:#888;border:1px solid #ddd;border-radius:4px;padding:0 5px;font-weight:500}
 .svc2{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed #d8cdee;font-size:13px;font-weight:700;color:#512a72}.svc2 i{width:16px;height:16px;border-radius:4px;background:#512a72;flex-shrink:0;position:relative}.svc2 i:after{content:"✓";color:#fff;font-size:12px;position:absolute;left:3px;top:-1px;font-style:normal}
+.wl{flex-wrap:wrap}.wcol{display:flex;flex-direction:column;gap:8px}.wcap{font-size:13px;font-weight:700;color:#555}
+.wpg .phone{font-family:Poppins,Pretendard,sans-serif;min-height:760px;position:relative}
+.bhd{text-align:center;padding:14px 0 10px;font-size:22px}.bhd b{color:#512a72;font-weight:700}.bhd em{font-style:normal;color:#c7c22e}
+.bdim{background:rgba(0,0,0,.45);min-height:700px;padding:90px 14px 0}
+.bsheet{background:#fff;border-radius:14px;padding:14px;min-height:420px}
+.bsh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.bsh span{width:26px;height:26px;border-radius:50%;background:#f1f1f3;display:flex;align-items:center;justify-content:center;font-size:13px;color:#666}.bsh b{font-size:15px}
+.bsin{border:1px solid #cfc6e0;border-radius:8px;padding:10px 12px;font-size:13.5px;margin-bottom:6px}
+.bsr{border-bottom:1px solid #f0f0f0;padding:9px 6px;font-size:13px}.bsr b{display:block;font-weight:600}.bsr small{display:block;color:#888;font-size:11.5px;margin-top:2px}
+.bsr.sv{position:relative;border:1.5px solid #512a72;border-radius:10px;background:#faf8fe;padding:24px 10px 10px;margin:4px 0}
+.bsr.cant a{color:#512a72;font-weight:600;font-size:12.5px}
+.bpg{padding:4px 20px 24px}.bprog{display:flex;gap:4px;margin-bottom:16px}.bprog i{flex:1;height:3px;background:#e5e5e5;border-radius:2px}.bprog i.on{background:#512a72}
+.btt{font-size:20px;font-weight:700}.bsub{font-size:12.5px;color:#777;margin:2px 0 14px}
+.bsel{border:1.5px solid #6B7EE3;border-radius:10px;background:#f7f8fd;padding:12px 14px;margin-bottom:12px}.bsl{font-size:10.5px;font-weight:700;color:#6B7EE3;letter-spacing:.3px;margin-bottom:4px}
+.bsrow{display:flex;gap:8px;align-items:flex-start}.bsrow b{display:block;font-size:14px}.bsrow small{display:block;font-size:12px;color:#666;margin-top:3px}.bsrow>div{flex:1}.bsrow a{background:#6B7EE3;color:#fff;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:6px}
+.bsx{font-size:12.5px;margin:10px 0 6px}.bbadge{display:inline-block;background:#fff5d6;border:1px solid #f0d98a;color:#7a5c00;font-size:11px;font-weight:600;padding:2px 8px;border-radius:5px}
+.bf{margin:12px 0}.bl{font-size:13px;font-weight:600;margin-bottom:6px}.bl em,.bck em{color:#e5484d;font-style:normal}
+.bf input,.bf textarea{width:100%;box-sizing:border-box;border:1px solid #e3e3e3;border-radius:8px;padding:10px 12px;font-size:13px;font-family:inherit}
+.bred{color:#e5484d;font-size:11.5px;margin-top:5px}
+.bho{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bho div{border:1px solid #e3e3e3;border-radius:10px;padding:10px 8px;text-align:center;background:#fafafa}.bho div.on{border-color:#512a72;background:#faf8fe}.bho span{display:block;font-size:18px}.bho b{display:block;font-size:12.5px;margin:4px 0}.bho small{font-size:11px;color:#888}
+.bmeet{border:1px solid #512a72;border-radius:10px;padding:10px 12px;background:#faf8fe;font-size:13px}.bmeet small{display:block;color:#888;font-size:11.5px}
+.bfile{display:flex;align-items:center;gap:10px}.bfile span{flex:1;border:1px solid #512a72;color:#512a72;border-radius:8px;text-align:center;padding:9px;font-weight:600;font-size:13px}.bfile small{color:#888;font-size:12px}
+.bck{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;margin:10px 0;line-height:1.45}.bck i{width:15px;height:15px;border:1.5px solid #bbb;border-radius:3px;flex-shrink:0;margin-top:1px}.bck.on i{background:#512a72;border-color:#512a72}
+.bck.nw span{color:#512a72;font-weight:700}
+.bnext{width:100%;background:#512a72;color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:600;margin-top:16px}
+.wpg .hn{margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -503,28 +528,43 @@ function webPage(){
   if((P[b.dep].ci||[]).length){key=b.dep;sd='dep'}
   else{const k=!has(P[b.dep])&&P[b.dep].sug&&P[b.dep].sug[0]!='hotel'?b.dep:(!has(P[b.arr])&&P[b.arr].sug&&P[b.arr].sug[0]!='hotel'?b.arr:b.dep);key=k;sd=k==b.dep?'dep':'arr';pre=!has(P[k])}
  }
- const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]),en=EN[key]||[p.name,p.addr],s=sentEn(ci,t,pre?null:p),stay=t!='hotel';
- const tabs=[['Airport',0],['Hotel',!stay],['Airbnb',stay],['KTX Station',0],['Cruise Terminal',0],['Other',0]];
- const cc=b[sd]==key&&b.cc&&b.cc[sd],ccv=n=>{const x=cc&&cc.f.find(y=>y[0]==n);return x&&!/가림/.test(x[1])?x[1]:''},cdv=ccv('Detailed address');
- const fl=(l,ph,big,val,nw)=>`<div class="rf${nw?' nwf':''}"><div class="rl">${l}${nw?' <span class="nwt">추가</span>':''}</div>${big?`<textarea rows="2" placeholder="${ph}">${esc(val||'')}</textarea>`:`<input type="text" placeholder="${ph}" value="${esc(val||'')}">`}</div>`;
- const agr=t=>`<label class="ragr ${cc?'on':''}"><i></i><span>${t}${s?`<b class="agx"><br>I have also checked the items above.</b>`:''}</span></label>`;
- const hand=t=='meet'?1:0;
+ const p=P[key],t=p.type||(p.sug&&p.sug[0])||'hotel',ci=pre?CID[t]:(p.ci||[]),en=EN[key]||[p.name,p.addr],s=sentEn(ci,t,pre?null:p),stay=t!='hotel',hand=t=='meet';
+ const cc=b[sd]==key&&b.cc&&b.cc[sd],ccv=n=>{const x=cc&&cc.f.find(y=>y[0]==n);return x&&!/가림/.test(x[1])?x[1]:''};
+ const fl=(l,ph,big,val,nw,note)=>`<div class="bf${nw?' nwf':''}"><div class="bl">${l}${nw?' <span class="nwt">추가</span>':''}</div>${big?`<textarea rows="3" placeholder="${ph}">${esc(val||'')}</textarea>`:`<input type="text" placeholder="${ph}" value="${esc(val||'')}">`}${note?`<div class="bred">${note}</div>`:''}</div>`;
+ const ck=(txt,on,nw)=>`<label class="bck${nw?' nw':''}${on?' on':''}"><i></i><span>${txt} <em>*</em>${nw?' <span class="nwt">추가</span>':''}</span></label>`;
+ const ok=!!cc,q=WQ[key]||'',sheetTitle=stay?'Airbnb':'Hotel';
+ const sheet=`<div class="phone"><div class="bhd"><b>Good<em>lugg</em></b></div><div class="bdim"><div class="bsheet">
+  <div class="bsh"><span>←</span><b>${sheetTitle}</b><span>×</span></div>
+  <div class="bsin">${esc(q)}</div>
+  ${p.alias?`<div class="bsr sv"><span class="svt">Goodlugg saved place</span><b>${esc(en[0])}</b><small>${esc(en[1])}</small><div class="svm">Matched: ${esc((p.alias.split(',').map(x=>x.trim()).find(x=>x.toLowerCase().includes(q.toLowerCase()))||''))}</div><label class="svc2"><i></i>Yes, this is my place</label></div>
+  <div class="bsr"><b>${esc(p.gname||p.name)}</b><small>${esc(en[1])}</small></div>`:`<div class="bsr"><b>${esc(en[0])}</b><small>${esc(en[1])}</small></div>`}
+  <div class="bsr cant"><small>Can't see your place?</small><a>Search for "${esc(q)}"</a></div>
+ </div></div></div>`;
+ const page=`<div class="phone"><div class="bhd"><b>Good<em>lugg</em></b></div><div class="bpg">
+  <div class="bprog">${[1,2,3,4,5].map(i=>`<i class="${(sd=='dep'?1:2)>=i?'on':''}"></i>`).join('')}</div>
+  <div class="btt">${sd=='dep'?'From':'To'}</div><div class="bsub">${sd=='dep'?'Where does your delivery start?':'Where will you pick up your luggage?'}</div>
+  <div class="bsel"><div class="bsl">SELECTED LOCATION</div><div class="bsrow"><span>📍</span><div><b>${esc(p.alias?en[0]:(stay?(p.gname||en[0]):en[0]))}</b><small>${esc(en[1])}</small></div><a>Change</a></div>
+   ${stay?'':`<div class="bsx">${sd=='dep'?'Drop off your bags at the hotel front desk.':'Your bags will be waiting at the hotel front desk.'}</div><span class="bbadge">Hotel guests only</span>`}</div>
+  ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:''}
+  ${stay?`${fl('Detailed address'+(sd=='arr'?' <em>*</em>':''),'Building/unit, floor, etc.',0,ccv('Detailed address'))}
+   <div class="bf"><div class="bl">Handoff method <em>*</em></div><div class="bho"><div class="${hand?'':'on'}"><span>🏠</span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></div><div class="${hand?'on':''}"><span>🤝</span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></div></div></div>
+   ${hand?`<div class="bf"><div class="bl">Meet location</div><div class="bmeet"><b>Building main entrance / gate</b><small>Main door or security gate of your building</small></div></div>${s?ck('I have checked the items above.',ok,1):''}`:
+   `<div class="bf"><div class="bl">Airbnb exterior photo</div><div class="bfile"><span>Attach file</span><small>No file selected</small></div></div>
+   ${fl('Access info','Door code, etc.',0,cc&&cc.f.some(y=>y[0]=='Access info')?'••••':'')}
+   ${fl(sd=='dep'?'Drop-off spot':'Storage spot','e.g. in front of the door, left of entrance, near reception, with',0,ccv('Storage spot'),0,'*You can update access info and luggage location later if anything changes on check-in day.')}
+   ${fl('Host contact','e.g. host phone number')}
+   ${ck(sd=='dep'?'I have confirmed the drop-off spot with my host in advance.':'The host has agreed to receive the luggage for me in advance.',ok)}
+   ${ck("If no elevator, I'll leave the luggage on the ground floor.",ok)}
+   ${s?ck('I have checked the items above.',ok,1):''}
+   ${fl('Additional notes','',1)}`}`
+  :`${ck(sd=='dep'?'This hotel has a staffed front desk that accepts luggage drop-offs.':'This hotel has a staffed front desk that can store luggage.',ok)}
+   ${ck('This is not an unmanned/locker-style hotel.',ok)}
+   ${s?ck('I have checked the items above.',ok,1):''}
+   ${s?fl('What did you confirm with the hotel? (optional)','e.g. Front desk is on 2F of Building A',1,ccv('확인한 내용 (고객 입력)'),1):''}`}
+  <button class="bnext">Next</button></div></div>`;
  return `<div class="main wpg"><div class="wl">
- <div class="phone"><div class="pt"><b>Good<em style="font-style:normal;color:#c7c22e">lugg</em></b><span>${b.svc=='D2D'?'Door2Door':'Korea Delivery'}</span></div><div class="pb">
- <div class="rsteps">${[1,2,3,4].map(i=>`<i class="${(sd=='dep'?1:2)==i?'on':''}">${i}</i>`).join('')}</div>
- <div class="rt">📍 ${sd=='dep'?'From':'To'}</div><div class="rs">${sd=='dep'?'Where does your delivery start?':'Where will you pick up your luggage?'}</div>
- ${sd=='arr'?`<div class="rdone"><span>From</span><b>${esc((EN[b.dep]||[P[b.dep].name])[0])}</b><a>Edit</a></div>`:''}
- <div class="rl">Place type</div><div class="rtabs">${tabs.map(x=>`<span class="${x[1]?'on':''}">${x[0]}</span>`).join('')}</div>
- ${stay?'':'<div class="rl">Search hotel *</div>'}<div class="sbox">🔍 ${esc(WQ[key]||'')}</div>
- ${p.alias?`<div class="rlist"><div class="res on sv"><span class="svt">Goodlugg saved place</span><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small><div class="svm">Matched: ${esc((p.alias.split(',').map(x=>x.trim()).find(x=>x.toLowerCase().includes((WQ[key]||'').toLowerCase()))||''))}</div><label class="svc2"><i></i>Yes, this is my place</label></div>
- <div class="res gg"><div><b>📍 ${esc(p.gname||p.name)}</b> <span class="ggt">Google</span></div><small>${esc(en[1])}</small></div></div>`:`<div class="res on"><div><b>📍 ${esc(en[0])}</b></div><small>${esc(en[1])}</small></div>`}
- ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:`<div class="hn0">No notice for this place</div>`}
- ${stay?fl('Detailed address'+(sd=='arr'?' *':''),'Building/unit, floor, etc.',0,cdv):`${agr((sd=='dep'?'This hotel has a staffed front desk that accepts luggage drop-offs.':'This hotel has a staffed front desk that can store luggage.')+'<br>This is not an unmanned/locker-style hotel.')}${s?fl('What did you confirm with the hotel? (optional)','e.g. Front desk is on 2F of Building A',1,ccv('확인한 내용 (고객 입력)'),1):''}`}
- ${stay?`<div class="rf"><div class="rl">Handoff method</div>
-  <label class="rr ${hand?'':'on'}"><i></i><span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></span></label>
-  <label class="rr ${hand?'on':''}"><i></i><span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></span></label></div>
-  ${hand?`${s?agr('I will meet the driver at the meet location.'):''}<div class="rf"><div class="rl">Meet location</div><label class="rr on"><i></i><span><b>Building main entrance / gate</b><small>Main door or security gate of your building</small></span></label></div>`:`${fl(sd=='dep'?'Drop-off spot':'Storage spot','e.g. in front of the door, left of entrance, near reception, with security desk',0,ccv('Storage spot'))}${fl('Access info','Door code, etc.',0,cc&&ccv('Access info')===''&&cc.f.some(y=>y[0]=='Access info')?'••••':'')}${fl('Host contact','e.g. host phone number')}${agr(sd=='dep'?'I have confirmed the drop-off spot with my host in advance.':'The host has agreed to receive the luggage for me in advance.')}`}`:''}
- <button class="pbtn">Next</button></div></div></div>
+ <div class="wcol"><div class="wcap">① 장소 검색 창</div>${sheet}</div>
+ <div class="wcol"><div class="wcap">② 장소 선택 후 예약 화면</div>${page}</div>
  <div class="wnote"><p>관리자 화면 문구 (한국어)</p><div class="sent" style="margin:0 0 12px">${s?bl(sentKo(ci,t,pre?null:p)):'체크한 항목 없음'}</div>
  <a class="cpy" style="margin-left:0" onclick="ctx={place:'${key}',side:'${sd}'};draft=mkDraft('${key}');cur='e';render()">이 장소 4번 항목 수정 ›</a></div></div></div>`;
 }
