@@ -396,7 +396,7 @@ function togCI(i){draft._ciT=1;const a=draft.ci;const j=a.indexOf(i);j<0?a.push(
 function sec34(rows3){
  const p=draft;
  return `<div class="sec int"><div class="h"><span class="num">3</span>내부 메모<span class="who">직원 공유</span></div><textarea rows="${rows3}" placeholder="아래 항목을 눌러 넣고, 콜론 뒤에 내용을 적으세요" oninput="setD('internal',this)">${esc(p.internal)}</textarea>
- <div class="lns"><span class="lt">${TY[p.type]} 기본 항목</span>${L3[p.type].map((l,i)=>`<span class="ln ${(p.internal||'').includes(l)?'used':''}" onclick="addLine(${i})">${l}</span>`).join('')}<a class="cpy" style="margin-left:0" onclick="addAll()">전체 넣기</a></div></div>
+ <div class="lns">${L3[p.type].map((l,i)=>`<span class="ln ${(p.internal||'').includes(l)?'used':''}" onclick="addLine(${i})">${l}</span>`).join('')}<a class="cpy" style="margin-left:0" onclick="addAll()">전체 넣기</a></div></div>
  <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>
  <div class="cis">${CIL(p.type).map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
  <div class="cx"><div class="cxl">직접 입력 <small>목록에 없는 내용, 한 줄에 한 항목</small></div><div class="cxg"><textarea rows="2" placeholder="예: 공동현관 인터폰으로 관리실 호출 필요" onchange="setD('cxKo',this);render()">${esc(p.cxKo||'')}</textarea><textarea rows="2" placeholder="English (shown on booking page), e.g. Call the management office via the lobby intercom" onchange="setD('cxEn',this);render()">${esc(p.cxEn||'')}</textarea></div></div>
