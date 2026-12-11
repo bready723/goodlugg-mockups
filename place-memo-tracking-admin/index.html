@@ -219,6 +219,7 @@ textarea::placeholder,input::placeholder{color:#a3a8ae;line-height:1.55}
 .gk{background:#f3f1f8;border:1px solid #d9d1e8;border-radius:10px;padding:12px 13px;margin:0 0 12px;font-size:14px;line-height:1.55;color:#2d2540}.gk1{font-weight:700;margin-bottom:4px;color:#512a72}.gkf{margin-top:6px;font-size:12px;color:#8a7a3a}.gkw{margin-top:4px;font-size:12.5px;color:#d13b3b}
 .gkk{background:#f6f3fb;border-color:#ddd2ee}.gkk .st1{color:#512a72}.gkd{margin-top:4px;font-size:12px;color:#7a7090}
 .bnote{background:#F0F3FE;border:1.5px solid #6B7EE3;border-radius:10px;padding:12px 13px;margin:14px 0}.bnl{font-size:14px;font-weight:700;color:#2b3a8f;display:flex;align-items:center;gap:6px}.rec{background:#6B7EE3;color:#fff;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:4px}.bnh{font-size:12.5px;color:#55608f;margin:3px 0 8px}.bnote textarea{width:100%;box-sizing:border-box;border:1px solid #c5cdf3;border-radius:8px;padding:9px 10px;font:inherit;font-size:14px;background:#fff;resize:vertical}
+.mdb{font-size:11.5px;font-weight:600;background:#512a72;color:#fff;padding:2px 8px;border-radius:5px;margin-left:8px}.mdb.ck{background:#fff3c4;color:#7a5c00}
 .md4{display:flex;align-items:center;gap:0;margin:2px 0 10px;flex-wrap:wrap}.md4 span{border:1px solid #d6d9de;padding:6px 14px;font-size:13px;cursor:pointer;background:#fff;color:#555}.md4 span:first-child{border-radius:7px 0 0 7px}.md4 span:nth-child(2){border-radius:0 7px 7px 0;border-left:0}.md4 span.on{background:#512a72;border-color:#512a72;color:#fff;font-weight:600}.md4 small{margin-left:10px;color:#888;font-size:12px}
 .cfl{margin:10px 0 4px}.cfr{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:8px 10px;margin-top:6px}.cft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}.cft b{font-weight:600;margin-right:auto}.seg3{display:inline-flex;border:1px solid #d6d9de;border-radius:7px;overflow:hidden}.seg3 span{padding:4px 10px;font-size:12.5px;cursor:pointer;color:#666;background:#fff}.seg3 span.on{background:#fff8e1;color:#7a5c00;font-weight:600}.seg3 span.on.g{background:#512a72;color:#fff}.stl{background:#eee;color:#777;font-size:11px;padding:2px 6px;border-radius:4px}.cfr .cxg{margin-top:6px}.cfr input{width:100%;box-sizing:border-box;border:1px solid #d6d9de;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px}.cfs{font-size:11.5px;color:#999;margin-top:3px}
 .pkr{border:1px solid #e3e6ea;border-radius:8px;padding:9px 11px;margin-top:6px;cursor:pointer;font-size:14px}.pkr:hover{border-color:#512a72;background:#faf8fe}.pkr small{color:#888;margin-left:6px}
@@ -306,14 +307,14 @@ const jos=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28
 const KOH='참고로, 이 숙소를 이용한 기존 고객들은 아래 내용을 호스트에게 미리 확인해야 했습니다.';const ENH='For reference, previous guests at this property needed to check the following with their host in advance.';
 const KOHH='참고로, 이 호텔을 이용한 기존 고객들은 아래 내용을 미리 확인해야 했습니다.';const ENHH='For reference, previous guests at this hotel needed to check the following in advance.';
 const KOL='참고로, 이 장소를 이용한 기존 고객들은 아래 내용을 미리 확인했습니다.';const ENL='For this location, previous customers checked the following in advance.';
-const T4=t=>'고객 확인사항';
+const T4=p=>isInfo(p)?'굿럭 안내 <span class="mdb">예약 화면 Good to know</span>':'고객 확인사항 <span class="mdb ck">고객에게 확인 요청</span>';
 const xl=v=>(v||'').split('\n').map(z=>z.trim()).filter(Boolean);
 const isInfo=x=>!!(x&&x.mode=='info');const isCF=(x,i)=>!!(isInfo(x)&&x.cf&&x.cf[i]);
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const ym=a=>a?MON[+a.slice(5,7)-1]+' '+a.slice(0,4):'';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const ym=a=>{a=a||nowKst().slice(0,7);return MON[+a.slice(5,7)-1]+' '+a.slice(0,4)};
 const stale=a=>{if(!a)return false;const n=nowKst();return (+n.slice(0,4)*12+ +n.slice(5,7))-(+a.slice(0,4)*12+ +a.slice(5,7))>=6};
 const lastAt=(ci,x)=>ci.filter(i=>isCF(x,i)).map(i=>x.cf[i].at||'').sort().pop()||'';
-const infoKo=(ci,t,x)=>{const it=[...ci].sort().filter(i=>isCF(x,i)&&x.cf[i].ko).map(i=>CIL(t)[i]+': '+x.cf[i].ko);return it.length?'굿럭이 확인한 정보\n'+it.map(z=>'• '+z).join('\n'):''};
-const infoEn=(ci,t,x)=>{const it=[...ci].sort().filter(i=>isCF(x,i)&&(x.cf[i].en||x.cf[i].ko)).map(i=>{const l=CIEL(t)[i];return [l[0].toUpperCase()+l.slice(1),x.cf[i].en||x.cf[i].ko]});return it};
+const infoKo=(ci,t,x)=>{const it=[...ci].sort().filter(i=>isCF(x,i)&&x.cf[i].ko).map(i=>CIL(t)[i]+': '+x.cf[i].ko).concat(isInfo(x)?xl(x.cxKo):[]);return it.length?'굿럭이 확인한 정보\n'+it.map(z=>'• '+z).join('\n'):''};
+const infoEn=(ci,t,x)=>{const it=[...ci].sort().filter(i=>isCF(x,i)&&(x.cf[i].en||x.cf[i].ko)).map(i=>{const l=CIEL(t)[i];return [l[0].toUpperCase()+l.slice(1),x.cf[i].en||x.cf[i].ko]});return it.concat(isInfo(x)?(xl(x.cxEn).length?xl(x.cxEn):xl(x.cxKo)).map(z=>['',z]):[])};
 const sentKo=(ci,t,x)=>{if(isInfo(x))return '';const it=[...ci].sort().map(i=>CIL(t)[i]).concat(xl(x&&x.cxKo));return it.length?KOL+'\n'+it.map(x=>'• '+x).join('\n'):''};
 const sentEn=(ci,t,x)=>{if(isInfo(x))return '';const it=[...ci].sort().map(i=>CIEL(t)[i]).concat(xl(x&&x.cxEn));return it.length?ENL+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
 const bl=t=>esc(t).split('\n').map(l=>`<div class="${l.startsWith('• ')?'bi':''}">${l}</div>`).join('');
@@ -349,15 +350,15 @@ function summary(key,sd){
  <div class="r"><span>상세주소<span class="kk">기사</span></span><span>${v(p.detail)}</span></div>
  <div class="r"><span>기사 전달사항<span class="kk">기사</span></span><span>${v(k)}</span></div>
  <div class="r"><span>내부 메모</span><span style="white-space:pre-line">${v(p.internal)}</span></div>
- <div class="r"><span>고객 확인사항</span><span>${v([c].concat(xl(p.cxKo)).filter(Boolean).join(', '))}</span></div>${ccRow(key,sd,p)}</div>`;
+ <div class="r"><span>${isInfo(p)?'굿럭 안내':'고객 확인사항'}</span><span>${v((isInfo(p)?(p.ci||[]).filter(i=>isCF(p,i)).map(i=>CIL(p.type)[i]+' '+p.cf[i].ko):(p.ci||[]).map(i=>CIL(p.type)[i])).concat(xl(p.cxKo)).join(', '))}</span></div>${ccRow(key,sd,p)}</div>`;
 }
-function ccRow(key,sd,p){
+function ccRow(key,sd,p,btn){
  const b=B(),cc=b[sd]==key&&b.cc&&b.cc[sd];
  if(!cc&&!((p.ci||[]).length||p.cxKo||p.cxEn))return '';
  if(!cc)return `<div class="cc em">고객 확인 (이번 예약): 기록 없음</div>`;
  const t=cc.f.map(x=>`<div><span>${esc(x[0])}</span> ${esc(x[1])}</div>`).join('');
  const add=cc.f.filter(x=>!/address|Access/.test(x[0])).map(x=>x[1]).join(', ').replace(/'/g,'');
- return `<div class="cc"><div class="cch">✓ 고객 확인 (이번 예약만)${add?'':'<span style="display:none">'}<a onclick="event.stopPropagation();addCC('${key}','${b.no}',this.dataset.t)" data-t="${esc(add)}">장소 메모에 추가</a><a style="margin-left:12px" onclick="event.stopPropagation();pk={key:'${key}',sd:'${sd}'};render()">굿럭 안내로 등록</a>${add?'':'</span>'}</div>${t}</div>`;
+ return `<div class="cc"><div class="cch">✓ 고객 확인 (이번 예약만)${add&&btn?'':'<span style="display:none">'}<a onclick="event.stopPropagation();addCC('${key}','${b.no}',this.dataset.t)" data-t="${esc(add)}">장소 메모에 추가</a><a style="margin-left:12px" onclick="event.stopPropagation();pk={key:'${key}',sd:'${sd}'};render()">굿럭 안내로 등록</a>${add&&btn?'':'</span>'}</div>${t}</div>`;
 }
 function setCC(sd,k,v){const b=B();b.cc=b.cc||{};const c=b.cc[sd]=b.cc[sd]||{ok:1,f:[]};const i=c.f.findIndex(x=>x[0]==k);v=v.trim();if(i>=0){if(v)c.f[i][1]=v;else c.f.splice(i,1)}else if(v)c.f.push([k,v]);if(!c.f.length)delete b.cc[sd]}
 let pk=null;
@@ -396,8 +397,8 @@ function modalView(){
  <div class="sec kak"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div>${v(p.detail,'등록된 상세주소 없음')}</div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div>${v(k,'등록된 문구 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">3</span>내부 메모<span class="who">직원 공유</span></div>${v(p.internal,'등록된 메모 없음')}</div>
- <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>${ci.length?`<div class="v">${ci.map(i=>isCF(p,i)?'✓ '+CIL(p.type)[i]+': '+p.cf[i].ko:'✓ '+CIL(p.type)[i]).join('\n')}</div>`:''}${p.cust?v(p.cust):''}${ci.length?sent4(ci,p.type,p):(p.cust?'':v('','등록된 항목 없음'))}</div>
- ${(()=>{const r=ccRow(ctx.place,ctx.side,p);return r&&!r.includes('cc em')?`<div class="sec ccs"><div class="h">이번 예약 고객 입력 <span class="who">${B().no}, 이 예약에만 해당</span></div>${r}</div>`:''})()}
+ <div class="sec int"><div class="h"><span class="num">4</span>${T4(p)}<span class="who">예약 화면 노출</span></div>${(()=>{const L=isInfo(p)?ci.filter(i=>isCF(p,i)).map(i=>'✓ '+CIL(p.type)[i]+': '+p.cf[i].ko).concat(xl(p.cxKo).map(x=>'✓ '+x)):ci.map(i=>'✓ '+CIL(p.type)[i]).concat(xl(p.cxKo).map(x=>'✓ '+x));return L.length?`<div class="v">${esc(L.join('\n'))}</div>`:''})()}${p.cust?v(p.cust):''}${ci.length?sent4(ci,p.type,p):(p.cust?'':v('','등록된 항목 없음'))}</div>
+ ${(()=>{const r=ccRow(ctx.place,ctx.side,p,1);return r&&!r.includes('cc em')?`<div class="sec ccs"><div class="h">이번 예약 고객 입력 <span class="who">${B().no}, 이 예약에만 해당</span></div>${r}</div>`:''})()}
  <div class="prev">카카오T 주문 상세주소 → <b>${esc(p.detail)||'(없음)'}</b>, (이번 예약 상세주소)${k?`<br>카카오T 주문 전달사항 → <b>${esc(k)}</b> 다음 줄에 (이번 예약 전달사항)`:''}</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft=mkDraft(ctx.place);cur='e';render()">수정</button></div></div>`;
 }
@@ -418,7 +419,7 @@ function sec34(rows3){
  const p=draft;
  return `<div class="sec int"><div class="h"><span class="num">3</span>내부 메모<span class="who">직원 공유</span></div><textarea rows="${rows3}" placeholder="아래 항목을 눌러 넣고, 콜론 뒤에 내용을 적으세요" oninput="setD('internal',this)">${esc(p.internal)}</textarea>
  <div class="lns">${L3[p.type].map((l,i)=>`<span class="ln ${(p.internal||'').includes(l)?'used':''}" onclick="addLine(${i})">${l}</span>`).join('')}<a class="cpy" style="margin-left:0" onclick="addAll()">전체 넣기</a></div></div>
- <div class="sec int"><div class="h"><span class="num">4</span>${T4(p.type)}<span class="who">예약 화면 노출</span></div>
+ <div class="sec int"><div class="h"><span class="num">4</span>${T4(p)}<span class="who">예약 화면 노출</span></div>
  <div class="md4"><span class="${isInfo(p)?'':'on'}" onclick="setMode('check')">고객에게 확인 요청</span><span class="${isInfo(p)?'on':''}" onclick="setMode('info')">굿럭이 안내</span><small>${isInfo(p)?'우리가 아는 정보를 예약 화면에 알려줌. 고객 체크 없음':'고객이 예약 전에 호스트에게 확인하고 체크'}</small></div>
  <div class="cis">${CIL(p.type).map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
  ${cfRows(p)}
@@ -572,7 +573,7 @@ function webPage(){
   <div class="btt">${sd=='dep'?'From':'To'}</div><div class="bsub">${sd=='dep'?'Where does your delivery start?':'Where will you pick up your luggage?'}</div>
   <div class="bsel"><div class="bsl">SELECTED LOCATION</div><div class="bsrow"><span>📍</span><div><b>${esc(p.alias?svn:(stay?(p.gname||en[0]):en[0]))}</b><small>${esc(en[1])}</small></div><a>Change</a></div>
    ${stay?'':`<div class="bsx">${sd=='dep'?'Drop off your bags at the hotel front desk.':'Your bags will be waiting at the hotel front desk.'}</div><span class="bbadge">Hotel guests only</span>`}</div>
-  ${gi.length?`<div class="hn"><div class="hn1">ⓘ Good to know</div>${gi.map(x=>`<div class="bi">• ${esc(x[0])}: <b>${esc(x[1])}</b></div>`).join('')}<div class="gkf">Confirmed by Goodlugg from past deliveries, ${ym(lastAt(ci,p))}</div></div>`:''}
+  ${gi.length?`<div class="hn"><div class="hn1">ⓘ Good to know</div>${gi.map(x=>`<div class="bi">• ${x[0]?esc(x[0])+': ':''}<b>${esc(x[1])}</b></div>`).join('')}<div class="gkf">Confirmed by Goodlugg from past deliveries, ${ym(lastAt(ci,p))}</div></div>`:''}
   ${s?`<div class="hn"><div class="hn1">ⓘ Please check before you book</div>${blB(s)}</div>`:''}
   ${stay?`${fl('Detailed address'+(sd=='arr'?' <em>*</em>':''),'Building/unit, floor, etc.',0,ccv('Detailed address'),0,0,'Detailed address')}
    <div class="bf"><div class="bl">Handoff method <em>*</em></div><div class="bho"><div class="${hand?'':'on'}"><span>🏠</span><b>Leave at the Airbnb (Contactless method)</b><small>Drop off with the host or at an on-site storage spot</small></div><div class="${hand?'on':''}"><span>🤝</span><b>Meet the driver in person (In-person method)</b><small>Hand luggage directly to the driver</small></div></div></div>
