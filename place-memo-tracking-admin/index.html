@@ -352,6 +352,8 @@ function summary(key,sd){
  <div class="r"><span>내부 메모</span><span style="white-space:pre-line">${v(p.internal)}</span></div>
  <div class="r"><span>${isInfo(p)?'굿럭 안내':'고객 확인사항'}</span><span>${v((isInfo(p)?(p.ci||[]).filter(i=>isCF(p,i)).map(i=>CIL(p.type)[i]+' '+p.cf[i].ko):(p.ci||[]).map(i=>CIL(p.type)[i])).concat(xl(p.cxKo)).join(', '))}</span></div>${ccRow(key,sd,p)}</div>`;
 }
+function ccTxt(){if(cur!='e'||!ctx)return '';const b=B(),cc=b[ctx.side]==ctx.place&&b.cc&&b.cc[ctx.side];return cc?cc.f.filter(x=>!/address|Access/.test(x[0])).map(x=>x[1]).join(', '):''}
+function useCC(where,i){const t=ccTxt();if(!t)return;if(where=='m'){draft.internal=(draft.internal?draft.internal.replace(/\s+$/,'')+'\n':'')+'고객 확인 ('+B().no+'): '+t;toast('3 내부 메모에 넣음 (저장해야 반영)')}else{draft.cf=draft.cf||{};draft.cf[i]={ko:t,en:t,at:nowKst().slice(0,7),src:B().no};toast('안내 내용에 넣음. 한국어는 다듬어 주세요 (저장해야 반영)')}render()}
 function ccRow(key,sd,p,btn){
  const b=B(),cc=b[sd]==key&&b.cc&&b.cc[sd];
  if(!cc&&!((p.ci||[]).length||p.cxKo||p.cxEn))return '';
@@ -398,7 +400,7 @@ function modalView(){
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div>${v(k,'등록된 문구 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">3</span>내부 메모<span class="who">직원 공유</span></div>${v(p.internal,'등록된 메모 없음')}</div>
  <div class="sec int"><div class="h"><span class="num">4</span>${T4(p)}<span class="who">예약 화면 노출</span></div>${(()=>{const L=isInfo(p)?ci.filter(i=>isCF(p,i)).map(i=>'✓ '+CIL(p.type)[i]+': '+p.cf[i].ko).concat(xl(p.cxKo).map(x=>'✓ '+x)):ci.map(i=>'✓ '+CIL(p.type)[i]).concat(xl(p.cxKo).map(x=>'✓ '+x));return L.length?`<div class="v">${esc(L.join('\n'))}</div>`:''})()}${p.cust?v(p.cust):''}${ci.length?sent4(ci,p.type,p):(p.cust?'':v('','등록된 항목 없음'))}</div>
- ${(()=>{const r=ccRow(ctx.place,ctx.side,p,1);return r&&!r.includes('cc em')?`<div class="sec ccs"><div class="h">이번 예약 고객 입력 <span class="who">${B().no}, 이 예약에만 해당</span></div>${r}</div>`:''})()}
+ ${(()=>{const r=ccRow(ctx.place,ctx.side,p,0);return r&&!r.includes('cc em')?`<div class="sec ccs"><div class="h">이번 예약 고객 입력 <span class="who">${B().no}, 이 예약에만 해당</span></div>${r}</div>`:''})()}
  <div class="prev">카카오T 주문 상세주소 → <b>${esc(p.detail)||'(없음)'}</b>, (이번 예약 상세주소)${k?`<br>카카오T 주문 전달사항 → <b>${esc(k)}</b> 다음 줄에 (이번 예약 전달사항)`:''}</div>
  </div><div class="mf"><a onclick="toKd()">장소 관리 ↗</a><span class="meta">최근 수정 ${p.updated}</span><button class="btn b1 ml" onclick="draft=mkDraft(ctx.place);cur='e';render()">수정</button></div></div>`;
 }
@@ -414,11 +416,11 @@ function addAll(){const ex=draft.internal||'';const add=L3[draft.type].filter(l=
 function togCI(i){draft._ciT=1;const a=draft.ci;const j=a.indexOf(i);if(j<0)a.push(i);else{a.splice(j,1);if(draft.cf)delete draft.cf[i]}render()}
 function setMode(m){draft.mode=m;draft.cf=draft.cf||{};render()}
 function setCF(i,f,el){draft.cf=draft.cf||{};draft.cf[i]=draft.cf[i]||{ko:'',en:''};draft.cf[i][f]=el.value.trim();draft.cf[i].at=nowKst().slice(0,7);draft.cf[i].src='직원'}
-function cfRows(p){if(!isInfo(p))return '';const ci=[...(p.ci||[])].sort();if(!ci.length)return '';return `<div class="cfl"><div class="cxl">항목별 안내 내용 <small>내용을 적은 항목만 예약 화면에 나감</small></div>${ci.map(i=>{const c=(p.cf||{})[i]||{};return `<div class="cfr"><div class="cft"><b>${CIL(p.type)[i]}</b>${c.at&&stale(c.at)?'<span class="stl">재확인 필요</span>':''}</div><div class="cxg"><input value="${esc(c.ko||'')}" placeholder="한국어, 예: 1층 관리실 옆 보관실" onchange="setCF(${i},'ko',this);render()"><input value="${esc(c.en||'')}" placeholder="English, e.g. Storage room next to the 1F office" onchange="setCF(${i},'en',this);render()"></div>${c.at?`<div class="cfs">확인 ${c.at}, 출처 ${esc(c.src||'')}</div>`:''}</div>`}).join('')}</div>`}
+function cfRows(p){if(!isInfo(p))return '';const ci=[...(p.ci||[])].sort();if(!ci.length)return '';return `<div class="cfl"><div class="cxl">항목별 안내 내용 <small>내용을 적은 항목만 예약 화면에 나감</small></div>${ci.map(i=>{const c=(p.cf||{})[i]||{};return `<div class="cfr"><div class="cft"><b>${CIL(p.type)[i]}</b>${c.at&&stale(c.at)?'<span class="stl">재확인 필요</span>':''}${ccTxt()?`<a class="cpy" onclick="useCC('i',${i})">고객 입력 넣기</a>`:''}</div><div class="cxg"><input value="${esc(c.ko||'')}" placeholder="한국어, 예: 1층 관리실 옆 보관실" onchange="setCF(${i},'ko',this);render()"><input value="${esc(c.en||'')}" placeholder="English, e.g. Storage room next to the 1F office" onchange="setCF(${i},'en',this);render()"></div>${c.at?`<div class="cfs">확인 ${c.at}, 출처 ${esc(c.src||'')}</div>`:''}</div>`}).join('')}</div>`}
 function sec34(rows3){
  const p=draft;
  return `<div class="sec int"><div class="h"><span class="num">3</span>내부 메모<span class="who">직원 공유</span></div><textarea rows="${rows3}" placeholder="아래 항목을 눌러 넣고, 콜론 뒤에 내용을 적으세요" oninput="setD('internal',this)">${esc(p.internal)}</textarea>
- <div class="lns">${L3[p.type].map((l,i)=>`<span class="ln ${(p.internal||'').includes(l)?'used':''}" onclick="addLine(${i})">${l}</span>`).join('')}<a class="cpy" style="margin-left:0" onclick="addAll()">전체 넣기</a></div></div>
+ <div class="lns">${L3[p.type].map((l,i)=>`<span class="ln ${(p.internal||'').includes(l)?'used':''}" onclick="addLine(${i})">${l}</span>`).join('')}<a class="cpy" style="margin-left:0" onclick="addAll()">전체 넣기</a>${ccTxt()?'<a class="cpy" onclick="useCC(\'m\')">고객 입력 넣기</a>':''}</div></div>
  <div class="sec int"><div class="h"><span class="num">4</span>${T4(p)}<span class="who">예약 화면 노출</span></div>
  <div class="md4"><span class="${isInfo(p)?'':'on'}" onclick="setMode('check')">고객에게 확인 요청</span><span class="${isInfo(p)?'on':''}" onclick="setMode('info')">굿럭이 안내</span><small>${isInfo(p)?'우리가 아는 정보를 예약 화면에 알려줌. 고객 체크 없음':'고객이 예약 전에 호스트에게 확인하고 체크'}</small></div>
  <div class="cis">${CIL(p.type).map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
@@ -432,6 +434,7 @@ function modalEdit(){
  return `<div class="mdim"></div><div class="modal"><div class="mh">${lab} 전달사항${isNew?'':' 수정'}<span class="x" onclick="go('t')">✕</span></div><div class="mb">
  <div class="pl">${p.name}${nameOnly(p)?' <span class="nmt">이름 없음</span>':''}</div><div class="pa">${p.addr}</div>
  <div class="chips"><span class="chip ok">[KD] Locations 연결됨</span>${isNew?'<span class="chip">등록된 안내 없음</span>':''}</div>
+ ${(()=>{const r=ccRow(ctx.place,ctx.side,P[ctx.place],0);return r&&!r.includes('cc em')?`<div class="sec ccs" style="margin-top:12px"><div class="h">이번 예약 고객 입력 <span class="who">${B().no}, 참고용</span></div>${r}<div class="help" style="margin-top:6px">3번 내부 메모나 4번 굿럭 안내에서 "고객 입력 넣기"를 누르면 이 내용이 들어갑니다</div></div>`:''})()}
  <div class="fl">장소 유형</div>${typeSel()}
  <div class="sec kak" style="margin-top:14px"><div class="h"><span class="num">1</span>상세주소 <span class="both">출발지, 도착지 공통</span><span class="who">카카오T 기사 전달</span></div><input type="text" value="${esc(p.detail)}" placeholder="${ph.d}" oninput="setD('detail',this)"><div class="help" style="margin-top:5px">🚨 호수, 비밀번호처럼 예약마다 바뀌는 정보는 넣지 마세요. 고객이 예약 때 적은 상세주소(호수)는 카카오T 주문에서 이 뒤에 자동으로 붙습니다.</div></div>
  <div class="sec kak"><div class="h"><span class="num">2</span>기사 전달사항 (${lab}일 때)<span class="who">카카오T 기사 전달</span></div><textarea rows="2" placeholder="${ph.k}" oninput="setD('${kf}',this)">${esc(p[kf])}</textarea>
