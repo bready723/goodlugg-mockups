@@ -419,7 +419,7 @@ function typeSel(){
 function addLine(i){const line=L3[draft.type][i];draft.internal=(draft.internal?draft.internal.replace(/\s+$/,'')+'\n':'')+line+': ';copy(line);render();toast('복사하고 3번 칸에 넣음: '+line)}
 function addAll(){const ex=draft.internal||'';const add=L3[draft.type].filter(l=>!ex.includes(l)).map(l=>l+': ');draft.internal=(ex?ex.replace(/\s+$/,'')+'\n':'')+add.join('\n');copy(L3[draft.type].join('\n'));render();toast('전체 항목을 넣고 복사함')}
 function togCI(i){draft._ciT=1;const a=draft.ci;const j=a.indexOf(i);if(j<0)a.push(i);else{a.splice(j,1);if(draft.cf)delete draft.cf[i]}render()}
-function modeSet(m){const o=draft.mode||'check';if(o!=m){draft.cxS=draft.cxS||{};draft.cxS[o]=[draft.cxKo||'',draft.cxEn||''];const n=draft.cxS[m]||['',''];draft.cxKo=n[0];draft.cxEn=n[1]}if(m=='check'&&!draft.mode&&!draft.ci.length&&!draft._ciT)draft.ci=[...CID[draft.type]];draft.mode=m}
+function modeSet(m){const o=draft.mode||'check';if(o!=m){draft.cxS=draft.cxS||{};draft.cxS[o]=[draft.cxKo||'',draft.cxEn||''];if(m=='info'){draft.cxS.check=['',''];draft.ci=[];draft._ciT=1}const n=draft.cxS[m]||['',''];draft.cxKo=n[0];draft.cxEn=n[1]}if(m=='check'&&!draft.mode&&!draft.ci.length&&!draft._ciT)draft.ci=[...CID[draft.type]];draft.mode=m}
 function setMode(m){modeSet(m);render()}
 const TRD=[['해당호수 문앞','In front of the unit door'],['호실 문앞','In front of the unit door'],['인터폰 호출','Call via the lobby intercom'],['1층 관리실 옆 보관실','Storage room next to the 1F management office'],['호스트가 오후 6시까지 짐을 맡아줍니다','The host keeps bags until 6 pm'],['프런트는 A동 2층','Front desk is on 2F of Building A']];
 const TR=l=>{if(!/[가-힣]/.test(l))return l;const d=TRD.find(x=>l.includes(x[0]));return d?d[1]:l};
@@ -468,7 +468,7 @@ function kakaoPrev(){
  <div class="kf"><span class="pl8">보라색</span> = 이 장소 메모 (모든 예약에 붙음), 검정 = 이번 예약 내용. 순서: 이번 예약 내용 다음 줄에 장소 메모가 붙음</div></div>`;
 }
 function kdToW(){const k=draft.key||ctx.place,i=[1,2,3].find(n=>BK[n].dep==k||BK[n].arr==k);if(!i){toast('예시 예약 1, 2, 3 에 있는 장소만 예약 화면을 미리볼 수 있어요');return}saveDraft('k');kdOpen=false;bk=i;wKey=k;go('w')}
-function saveDraft(next){const k=draft.key||ctx.place;const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(has(P[k]))P[k].memoAt=nowKst();const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
+function saveDraft(next){const k=draft.key||ctx.place;if(draft.cxS){draft.cxS=isInfo(draft)?{}:{info:draft.cxS.info}}const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(has(P[k]))P[k].memoAt=nowKst();const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
 function drawerH(){
  return `<div class="dim"></div><div class="drawer"><div class="dh"><span class="svc">KD</span><span class="no">69RNT7RDLM</span><a>예약내역 ↗</a><a>고객 트래킹 ↗</a><span class="x">✕</span></div>
  <div class="db"><div class="sh">☰ 배송 단계</div>
