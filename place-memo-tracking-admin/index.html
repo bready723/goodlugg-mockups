@@ -314,15 +314,15 @@ const isInfo=x=>!!(x&&x.mode=='info');const isCF=(x,i)=>false;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const ym=a=>{a=a||nowKst().slice(0,7);return MON[+a.slice(5,7)-1]+' '+a.slice(0,4)};
 const stale=a=>{if(!a)return false;const n=nowKst();return (+n.slice(0,4)*12+ +n.slice(5,7))-(+a.slice(0,4)*12+ +a.slice(5,7))>=6};
 const lastAt=(ci,x)=>ci.filter(i=>isCF(x,i)).map(i=>x.cf[i].at||'').sort().pop()||'';
-const infoKo=(ci,t,x)=>{const it=[...ci].sort().filter(i=>isCF(x,i)&&x.cf[i].ko).map(i=>CIL(t)[i]+': '+x.cf[i].ko).concat(isInfo(x)?xl(x.cxKo):[]);return it.length?'굿럭이 확인한 정보\n'+it.map(z=>'• '+z).join('\n'):''};
-const infoEn=(ci,t,x)=>{const it=[...ci].sort().filter(i=>isCF(x,i)&&(x.cf[i].en||x.cf[i].ko)).map(i=>{const l=CIEL(t)[i];return [l[0].toUpperCase()+l.slice(1),x.cf[i].en||x.cf[i].ko]});return it.concat(isInfo(x)?(xl(x.cxEn).length?xl(x.cxEn):xl(x.cxKo)).map(z=>['',z]):[])};
+const infoKo=(ci,t,x)=>{const it=[...ci].sort().filter(i=>isCF(x,i)&&x.cf[i].ko).map(i=>CIL(t)[i]+': '+x.cf[i].ko).concat(isInfo(x)?(x.gcc||[]).concat(xl(x.cxKo)):[]);return it.length?'굿럭이 확인한 정보\n'+it.map(z=>'• '+z).join('\n'):''};
+const infoEn=(ci,t,x)=>{const it=[...ci].sort().filter(i=>isCF(x,i)&&(x.cf[i].en||x.cf[i].ko)).map(i=>{const l=CIEL(t)[i];return [l[0].toUpperCase()+l.slice(1),x.cf[i].en||x.cf[i].ko]});return it.concat(isInfo(x)?(x.gcc||[]).concat(xl(x.cxEn).length?xl(x.cxEn):xl(x.cxKo)).map(z=>['',z]):[])};
 const sentKo=(ci,t,x)=>{if(isInfo(x))return '';const it=[...ci].sort().map(i=>CIL(t)[i]).concat(xl(x&&x.cxKo));return it.length?KOL+'\n'+it.map(x=>'• '+x).join('\n'):''};
 const sentEn=(ci,t,x)=>{if(isInfo(x))return '';const it=[...ci].sort().map(i=>CIEL(t)[i]).concat(xl(x&&x.cxEn));return it.length?ENL+'\n'+it.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n'):''};
 const bl=t=>esc(t).split('\n').map(l=>`<div class="${l.startsWith('• ')?'bi':''}">${l}</div>`).join('');
 function toast(m){const t=document.getElementById('toast');t.innerHTML=`<div class="toast">${m}</div>`;setTimeout(()=>t.innerHTML='',2600)}
 function copy(t){try{navigator.clipboard.writeText(t)}catch(e){}}
 const side=`<div class="side"><h1>Goodlugg Admin</h1>${['goodlugg 관리자','Booking List','Service Operations','국내 배송사 연동','Ask AI','Users','Partner','Promotions','Hotel Email','Alimtalk','Notices','Reviews','Main Page','Settings'].map(m=>`<div class="m">${m}</div>`).join('')}</div>`;
-const has=p=>!!(p.detail||p.kPick||p.kDrop||p.internal||p.cust||(p.ci&&p.ci.length)||p.cxKo||p.cxEn);
+const has=p=>!!(p.detail||p.kPick||p.kDrop||p.internal||p.cust||(p.ci&&p.ci.length)||p.cxKo||p.cxEn||(p.gcc&&p.gcc.length));
 const nameOnly=p=>/^[0-9]/.test(p.name);
 const B=()=>BK[bk];
 function bkBar(){return `<div class="bksw"><span class="bkl">예시 예약</span>${[1,2,3].map(i=>`<span class="${bk==i?'on':''}" onclick="bk=${i};go(cur=='w'||cur=='o'||cur=='t'?cur:'t')">${i} ${BK[i].lab}<small>${BK[i].svc} ${BK[i].no}</small></span>`).join('')}</div>`}
@@ -355,10 +355,12 @@ function summary(key,sd){
 }
 let ccPick=false;
 function ccLines(){const b=B(),cc=ctx&&b[ctx.side]==ctx.place&&b.cc&&b.cc[ctx.side];return cc?cc.f.filter(x=>!/address|Access/.test(x[0])).map(x=>/[가-힣]/.test(x[0])?x[1]:x[0]+': '+x[1]):[]}
-function ccHas(t){return isInfo(draft)&&xl(draft.cxEn).includes(t)}
-function togCC(n){const t=ccLines()[n];if(ccHas(t)){draft.cxEn=xl(draft.cxEn).filter(z=>z!=t).join('\n');draft.cxKo=xl(draft.cxKo).filter(z=>z!=t).join('\n');toast('굿럭 안내에서 뺌 (저장해야 반영)')}else{modeSet('info');draft.cxEn=xl(draft.cxEn).filter(z=>z!=t).concat(t).join('\n');draft.cxKo=xl(draft.cxKo).filter(z=>z!=t).concat(t).join('\n');toast('4번 굿럭 안내에 넣음. 한국어 칸은 다듬어 주세요 (저장해야 반영)')}render()}
+function ccHas(t){return isInfo(draft)&&(draft.gcc||[]).includes(t)}
+function gccAll(){const L=ccLines();return L.concat((draft.gcc||[]).filter(t=>!L.includes(t)))}
+function togCC(n){const t=gccAll()[n];if(ccHas(t)){draft.gcc=draft.gcc.filter(z=>z!=t);toast('굿럭 안내에서 뺌 (저장해야 반영)')}else{modeSet('info');draft.gcc=(draft.gcc||[]).concat(t);toast('굿럭 안내에 넣음 (저장해야 반영)')}render()}
 function ccMemo(){const add=ccLines().map(t=>'고객 확인 ('+B().no+'): '+t).filter(t=>!(draft.internal||'').includes(t));if(!add.length){toast('이미 내부 메모에 있어요');return}draft.internal=(draft.internal?draft.internal.replace(/\s+$/,'')+'\n':'')+add.join('\n');toast('3번 내부 메모에 넣음 (저장해야 반영)');render()}
-function ccBox(){const L=ccLines();if(!L.length)return '';return `<div class="ccb"><button class="btn ${ccPick?'b1':'b0'}" onclick="ccPick=!ccPick;if(ccPick)modeSet('info');render()">굿럭 안내로 등록</button><button class="btn b0" onclick="ccMemo()">내부 메모에 넣기</button></div>${ccPick?`<div class="help" style="margin:8px 0 6px">다음 고객에게 알려줄 줄을 체크하세요. 체크한 줄은 바로 아래 4번 안내 내용에 들어가고, 예약 화면 Good to know 에 나갑니다</div><div class="cis" style="grid-template-columns:1fr">${L.map((t,n)=>`<label class="${ccHas(t)?'on':''}" onclick="togCC(${n})"><i></i>${esc(t)}</label>`).join('')}</div>`:''}`}
+function ccBox(){const L=ccLines();if(!L.length)return '';return `<div class="ccb"><button class="btn ${isInfo(draft)?'b1':'b0'}" onclick="modeSet('info');render()">굿럭 안내로 등록</button><button class="btn b0" onclick="ccMemo()">내부 메모에 넣기</button></div>`}
+function gccBox(){const L=gccAll();if(!L.length)return '';return `<div class="cx"><div class="cxl">고객 입력에서 고르기 <small>체크한 줄은 그대로 예약 화면 Good to know 에 나갑니다</small></div><div class="cis" style="grid-template-columns:1fr">${L.map((t,n)=>`<label class="${ccHas(t)?'on':''}" onclick="togCC(${n})"><i></i>${esc(t)}</label>`).join('')}</div></div>`}
 function ccRow(key,sd,p,btn){
  const b=B(),cc=b[sd]==key&&b.cc&&b.cc[sd];
  if(!cc&&!((p.ci||[]).length||p.cxKo||p.cxEn))return '';
@@ -391,7 +393,7 @@ function drawerT(){
  <div class="row2"><span>⚠ 파손</span><span>✎</span></div>
  <div class="ev">◷ 이벤트 기록 (2)</div></div></div></div></div>`;
 }
-function mkDraft(key){const d={...P[key],key};if(!d.type)d.type=(d.sug&&d.sug[0])||'hotel';d.ci=[...(d.ci||[])];d.cf=JSON.parse(JSON.stringify(P[key].cf||{}));return d}
+function mkDraft(key){const d={...P[key],key};if(!d.type)d.type=(d.sug&&d.sug[0])||'hotel';d.ci=[...(d.ci||[])];d.gcc=[...(d.gcc||[])];d.cf=JSON.parse(JSON.stringify(P[key].cf||{}));return d}
 function openM(key,sd,edit){ccPick=false;ctx={place:key,side:sd};draft=mkDraft(key);cur='e';render()}
 function sent4(ci,t,x){if(isInfo(x)){const f=infoKo(ci,t,x);return f?`<div class="sent"><div class="st1">웹사이트 예약 화면 문구 <span>Good to know 로 나감, 고객 확인 체크 없음</span></div>${bl(f.split('\n').slice(1).join('\n'))}<div class="gkd">Based on previous Goodlugg deliveries here, ${ym(lastAt(ci,x))}</div>${ci.some(i=>isCF(x,i)&&x.cf[i].ko&&!x.cf[i].en)?'<div class="gkw">영어 칸이 비어 있는 항목은 예약 화면에 한국어 그대로 나갑니다. 영어로 채워 주세요</div>':''}<div class="sa"><a onclick="toW()">예약 화면에서 보기 ›</a></div></div>`:`<div class="sent em">내용을 적은 항목이 없어서 예약 화면에 안내가 뜨지 않습니다</div>`}const s=sentKo(ci,t,x);return s?`<div class="sent"><div class="st1">웹사이트 예약 화면 문구 <span>고객이 이 장소를 고르면 표시, 예약 화면에는 영어로 나감</span></div>${bl(s)}<div class="sa"><a onclick="toW()">예약 화면에서 보기 ›</a></div></div>`:`<div class="sent em">체크한 항목이 없어서 예약 화면에 문구가 뜨지 않습니다</div>`}
 function modalView(){
@@ -419,7 +421,7 @@ function typeSel(){
 function addLine(i){const line=L3[draft.type][i];draft.internal=(draft.internal?draft.internal.replace(/\s+$/,'')+'\n':'')+line+': ';copy(line);render();toast('복사하고 3번 칸에 넣음: '+line)}
 function addAll(){const ex=draft.internal||'';const add=L3[draft.type].filter(l=>!ex.includes(l)).map(l=>l+': ');draft.internal=(ex?ex.replace(/\s+$/,'')+'\n':'')+add.join('\n');copy(L3[draft.type].join('\n'));render();toast('전체 항목을 넣고 복사함')}
 function togCI(i){draft._ciT=1;const a=draft.ci;const j=a.indexOf(i);if(j<0)a.push(i);else{a.splice(j,1);if(draft.cf)delete draft.cf[i]}render()}
-function modeSet(m){const o=draft.mode||'check';if(o!=m){draft.cxKo='';draft.cxEn='';draft.ci=[];draft._ciT=1;ccPick=ccPick&&m=='info'}if(m=='check'&&!draft.mode&&!draft.ci.length&&!draft._ciT)draft.ci=[...CID[draft.type]];draft.mode=m}
+function modeSet(m){const o=draft.mode||'check';if(o!=m){draft.cxKo='';draft.cxEn='';draft.gcc=[];draft.ci=[];draft._ciT=1;ccPick=ccPick&&m=='info'}if(m=='check'&&!draft.mode&&!draft.ci.length&&!draft._ciT)draft.ci=[...CID[draft.type]];draft.mode=m}
 function setMode(m){modeSet(m);render()}
 const TRD=[['해당호수 문앞','In front of the unit door'],['호실 문앞','In front of the unit door'],['인터폰 호출','Call via the lobby intercom'],['1층 관리실 옆 보관실','Storage room next to the 1F management office'],['호스트가 오후 6시까지 짐을 맡아줍니다','The host keeps bags until 6 pm'],['프런트는 A동 2층','Front desk is on 2F of Building A']];
 const TR=l=>{if(!/[가-힣]/.test(l))return l;const d=TRD.find(x=>l.includes(x[0]));return d?d[1]:l};
@@ -427,7 +429,7 @@ const TRC={};let trBusy=0;
 async function trLine(l){if(TRC[l])return TRC[l];try{const r=await fetch('https://api.mymemory.translated.net/get?langpair=ko|en&q='+encodeURIComponent(l));const j=await r.json();const t=j&&j.responseStatus==200&&j.responseData&&j.responseData.translatedText;if(t&&!/[가-힣]/.test(t)&&!/MYMEMORY WARNING/i.test(t)){TRC[l]=t;return t}}catch(e){}return l}
 async function setGK(el){const d=draft,ko=xl(el.value);d.cxKo=el.value;const first=ko.map(l=>TRC[l]||TR(l));d.cxEn=first.join('\n');const todo=first.some(l=>/[가-힣]/.test(l));if(todo)trBusy++;render();if(!todo)return;const out=await Promise.all(first.map((l,i)=>/[가-힣]/.test(l)?trLine(ko[i]):l));trBusy--;if(draft!==d||d.cxKo!==el.value)return;d.cxEn=out.join('\n');render()}
 function toW(){const k=ctx&&ctx.place;if(cur=='e'&&draft)saveDraft('t');if(k)wKey=k;go('w')}
-const noMode=p=>!p.mode&&!(p.ci||[]).length&&!xl(p.cxKo).length&&!xl(p.cxEn).length;
+const noMode=p=>!p.mode&&!(p.ci||[]).length&&!xl(p.cxKo).length&&!xl(p.cxEn).length&&!(p.gcc||[]).length;
 function setCF(i,f,el){draft.cf=draft.cf||{};draft.cf[i]=draft.cf[i]||{ko:'',en:''};draft.cf[i][f]=el.value.trim();draft.cf[i].at=nowKst().slice(0,7);draft.cf[i].src='직원'}
 function cfRows(p){if(!isInfo(p))return '';const ci=[...(p.ci||[])].sort();if(!ci.length)return '';return `<div class="cfl"><div class="cxl">항목별 안내 내용 <small>내용을 적은 항목만 예약 화면에 나감</small></div>${ci.map(i=>{const c=(p.cf||{})[i]||{};return `<div class="cfr"><div class="cft"><b>${CIL(p.type)[i]}</b>${c.at&&stale(c.at)?'<span class="stl">재확인 필요</span>':''}</div><div class="cxg"><input value="${esc(c.ko||'')}" placeholder="한국어, 예: 1층 관리실 옆 보관실" onchange="setCF(${i},'ko',this);render()"><input value="${esc(c.en||'')}" placeholder="English, e.g. Storage room next to the 1F office" onchange="setCF(${i},'en',this);render()"></div>${c.at?`<div class="cfs">확인 ${c.at}, 출처 ${esc(c.src||'')}</div>`:''}</div>`}).join('')}</div>`}
 function ccEdit(){return (()=>{const r=ccRow(ctx.place,ctx.side,P[ctx.place],0);return r&&!r.includes('cc em')?`<div class="sec ccs"><div class="h">이번 예약 고객 입력 <span class="who">${B().no}, 이 예약에만 해당</span></div>${r}${ccBox()}</div>`:''})()}
@@ -438,7 +440,7 @@ function sec34(rows3){
  ${cur=='e'?ccEdit():''}
  <div class="sec int"><div class="h"><span class="num">4</span>${T4(p)}<span class="who">예약 화면 노출</span></div>
  <div class="md4"><span class="${isInfo(p)||noMode(p)?'':'on'}" onclick="setMode('check')">고객에게 확인 요청</span><span class="${isInfo(p)?'on':''}" onclick="setMode('info')">굿럭이 안내</span><small>${noMode(p)?'둘 중 하나를 고르세요. 고르기 전에는 예약 화면에 아무것도 나가지 않습니다':isInfo(p)?'우리가 아는 정보를 예약 화면에 알려줌. 고객 체크 없음':'고객이 예약 전에 호스트에게 확인하고 체크'}</small></div>
- ${noMode(p)?'':isInfo(p)?`<div class="cx"><div class="cxl">안내 내용 <small>자유롭게 적으세요, 한 줄에 한 항목. 영어는 자동 번역되고 직접 고칠 수 있어요. 목업은 공개 번역 서비스를 쓰니 이름, 전화번호, 비밀번호는 적지 마세요</small></div><div class="cxg"><textarea rows="3" placeholder="예: 1층 관리실 옆 보관실" onchange="setGK(this)">${esc(p.cxKo||'')}</textarea><textarea rows="3" placeholder="English (자동 번역, 예약 화면에 나감)" onchange="setD('cxEn',this);render()">${esc(p.cxEn||'')}</textarea></div></div>${trBusy?'<div class="help" style="margin-top:6px">영어로 번역 중…</div>':xl(p.cxEn).some(l=>/[가-힣]/.test(l))?'<div class="gkw">자동 번역에 실패한 줄이 있습니다. 영어 칸에 직접 적어 주세요</div>':''}
+ ${noMode(p)?'':isInfo(p)?`${gccBox()}<div class="cx"><div class="cxl">직접 입력 <small>자유롭게 적으세요, 한 줄에 한 항목. 영어는 자동 번역되고 직접 고칠 수 있어요. 목업은 공개 번역 서비스를 쓰니 이름, 전화번호, 비밀번호는 적지 마세요</small></div><div class="cxg"><textarea rows="3" placeholder="예: 1층 관리실 옆 보관실" onchange="setGK(this)">${esc(p.cxKo||'')}</textarea><textarea rows="3" placeholder="English (자동 번역, 예약 화면에 나감)" onchange="setD('cxEn',this);render()">${esc(p.cxEn||'')}</textarea></div></div>${trBusy?'<div class="help" style="margin-top:6px">영어로 번역 중…</div>':xl(p.cxEn).some(l=>/[가-힣]/.test(l))?'<div class="gkw">자동 번역에 실패한 줄이 있습니다. 영어 칸에 직접 적어 주세요</div>':''}
  <div class="help" style="margin:6px 0 4px">한 장소에는 둘 중 하나만 나갑니다. 예약 화면에는 영어 내용이 나갑니다.</div>`:`<div class="cis">${CIL(p.type).map((c,i)=>`<label class="${p.ci.includes(i)?'on':''}" onclick="togCI(${i})"><i></i>${c}</label>`).join('')}</div>
  <div class="cx"><div class="cxl">직접 입력 <small>목록에 없는 내용, 한 줄에 한 항목</small></div><div class="cxg"><textarea rows="2" placeholder="예: 공동현관 인터폰으로 관리실 호출 필요" onchange="setD('cxKo',this);render()">${esc(p.cxKo||'')}</textarea><textarea rows="2" placeholder="English (shown on booking page), e.g. Call the management office via the lobby intercom" onchange="setD('cxEn',this);render()">${esc(p.cxEn||'')}</textarea></div></div>
  <div class="help" style="margin:6px 0 4px">한 장소에는 둘 중 하나만 나갑니다. 예약 화면에는 영어 내용이 나갑니다.</div>`}
