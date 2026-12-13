@@ -347,7 +347,7 @@ function summary(key,sd){
  if(!has(p)) return `<div class="pm empty" onclick="openM('${key}','${sd}',true)">💬 ${lab} 전달사항 <span style="color:#aaa">등록된 장소 안내 없음</span><span class="ed">+ 추가</span></div>${ccRow(key,sd,p)}`;
  const v=x=>x?esc(x):'<span class="em">없음</span>';
  const c=(isInfo(p)?'굿럭 안내: ':'')+(p.ci||[]).map(i=>isCF(p,i)?CIL(p.type)[i]+' '+p.cf[i].ko:CIL(p.type)[i]).join(', ')+(p.cust?((p.ci||[]).length?', ':'')+p.cust:'');
- return `<div class="pm" onclick="openM('${key}','${sd}',false)"><div class="ph">💬 ${lab} 전달사항 ${p.memoAt&&p.memoAt.slice(0,10)==nowKst().slice(0,10)?'<span class="new" title="오늘 새로 추가되거나 바뀐 장소 메모. 다음 날부터는 안 보임">NEW</span>':''}${tyChip(p)}<span class="ed">열기 ›</span></div>
+ return `<div class="pm" onclick="openM('${key}','${sd}',false)"><div class="ph">💬 ${lab} 전달사항 ${p.memoAt&&p.memoAt.slice(0,10)==nowKst().slice(0,10)?'<span class="new" title="오늘 처음 추가된 장소 메모. 다음 날부터는 안 보임">NEW</span>':''}${tyChip(p)}<span class="ed">열기 ›</span></div>
  <div class="r"><span>상세주소<span class="kk">기사</span></span><span>${v(p.detail)}</span></div>
  <div class="r"><span>기사 전달사항<span class="kk">기사</span></span><span>${v(k)}</span></div>
  <div class="r"><span>내부 메모</span><span style="white-space:pre-line">${v(p.internal)}</span></div>
@@ -472,7 +472,7 @@ function kakaoPrev(){
  <div class="kf"><span class="pl8">보라색</span> = 이 장소 메모 (모든 예약에 붙음), 검정 = 이번 예약 내용. 순서: 이번 예약 내용 다음 줄에 장소 메모가 붙음</div></div>`;
 }
 function kdToW(){const k=draft.key||ctx.place,i=[1,2,3].find(n=>BK[n].dep==k||BK[n].arr==k);if(!i){toast('예시 예약 1, 2, 3 에 있는 장소만 예약 화면을 미리볼 수 있어요');return}saveDraft('k');kdOpen=false;bk=i;wKey=k;go('w')}
-function saveDraft(next){const k=draft.key||ctx.place;const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(has(P[k]))P[k].memoAt=nowKst();const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
+function saveDraft(next){const k=draft.key||ctx.place;const was=has(P[k]);const d={...draft};delete d._ciT;delete d.key;P[k]=Object.assign(P[k],d,{updated:nowKst()});if(has(P[k])&&!was)P[k].memoAt=nowKst();const n=P[k].name;draft=null;toast(`저장됨: [KD] Locations 의 ${n} 에 반영`);cur=next;render()}
 function drawerH(){
  return `<div class="dim"></div><div class="drawer"><div class="dh"><span class="svc">KD</span><span class="no">69RNT7RDLM</span><a>예약내역 ↗</a><a>고객 트래킹 ↗</a><span class="x">✕</span></div>
  <div class="db"><div class="sh">☰ 배송 단계</div>
