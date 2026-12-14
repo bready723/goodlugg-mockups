@@ -170,7 +170,8 @@
         text-align: center;
         text-wrap: balance;
       }
-      body.p-arrived .eta {
+      body.p-arrived .eta-arr,
+      body.p-pickup .eta-pick {
         display: block;
       }
       body.p-top .eta-top {
@@ -213,20 +214,22 @@ so that the written info is clearly visible.</p>
             <p class="label">Pick-Up</p>
             <p class="title">Driver picked up your luggage</p>
             <p class="text">We send you an email upon picking up your luggage</p>
+            <p class="eta eta-pick" data-eta></p>
           </li>
           <li class="proc_order_3">
             <p class="label">Arrived</p>
             <p class="title">Luggage Arrived</p>
             <p class="text">We send you an email<br />upon delivery completion.</p>
-            <p class="eta" data-eta></p>
+            <p class="eta eta-arr" data-eta></p>
           </li>
         </ul>
       </div>
     </div>
     <script>
       const COPY = {
-        A: "* Your luggage arrives between 18:00 and 22:00 depending on the delivery route",
-        B: "* Luggage will arrive between 18:00 and 22:00 in route order",
+        A: "* Arrives 18:00 to 22:00 in route order",
+        B: "* Your luggage arrives between 18:00 and 22:00 depending on the delivery route",
+        C: "* Luggage will arrive between 18:00 and 22:00 in route order",
       };
       const q = new URLSearchParams(location.search);
       const v = q.get("v");
