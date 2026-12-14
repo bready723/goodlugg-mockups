@@ -62,30 +62,11 @@
   .lnk { display: block; margin-top: 9px; font-size: 12px; font-weight: 700; color: #7a5c96; text-align: center; }
 
   /* admin frame */
-  .admin { border: 2px solid #2a2730; border-radius: 16px; overflow: hidden; background: #fff; font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; }
-  .abar { display: flex; align-items: center; gap: 8px; padding: 11px 12px; border-bottom: 1px solid #e3e6ee; background: #f7f8fb; font-size: 13px; }
-  .svc { padding: 2px 8px; border-radius: 6px; background: #e4ecff; color: #2f5fd0; font-size: 11px; font-weight: 700; }
-  .abar b { font-size: 14px; }
-  .abar .r { margin-left: auto; color: #5c6373; font-size: 12px; }
-  .seg { margin: 12px; padding: 12px; border: 1px solid #ecd9b8; border-radius: 10px; background: #fbf0dc; }
-  .seg.done { border-color: #d9dde6; background: #f1f2f5; }
-  .seg h4 { margin: 0; font-size: 14px; }
-  .seg p { margin: 3px 0 0; font-size: 12.5px; color: #5c6373; }
-  .srow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .bdg { padding: 3px 8px; border-radius: 6px; background: #e3e6ee; color: #2a2f3a; font-size: 12px; font-weight: 700; }
-  .bdg.ok { background: #d9f2dd; color: #1f7a33; }
-  .bdg.self { background: #512a72; color: #fff; }
-  .bdg.wait { background: #fff1c9; color: #8a6200; }
-  .chk { display: flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 13.5px; font-weight: 700; }
-  .box { width: 18px; height: 18px; border: 2px solid #9aa1b1; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; }
-  .box.on { border-color: #2f5fd0; background: #2f5fd0; }
-  .abtn { display: block; width: 100%; margin-top: 12px; padding: 11px; border: 0; border-radius: 8px; background: #2f5fd0; color: #fff; font: inherit; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; }
-  .abtn.ghost { border: 1px solid #b9c0cf; background: #fff; color: #5c6373; }
-  .kv { display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; font-size: 13px; }
-  .kv span { color: #5c6373; }
-  .kv b { font-weight: 700; }
-  .after { margin: 14px 0 8px; font-family: Pretendard, sans-serif; font-size: 13px; font-weight: 800; color: #6f6a78; }
-  .aph { width: 46px; height: 46px; border: 1px solid #d9dde6; border-radius: 6px; background: #f0eaf5; }
+  .cell.wide { width: 640px; }
+  .shot { display: block; border: 2px solid #2a2730; border-radius: 12px; overflow: hidden; }
+  .shot img, .zoom { display: block; width: 100%; height: auto; }
+  .zoom { margin-top: 8px; border: 2px solid #2a2730; border-radius: 12px; }
+  .ds b { font-weight: 800; color: #512a72; }
 
   /* benchmark */
   .bm { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; padding: 4px 24px; }
@@ -101,7 +82,7 @@
     h1 { font-size: 21px; }
     .sec { font-size: 18px; margin-top: 32px; }
     .row { flex-direction: column; gap: 14px; overflow: visible; padding: 4px 16px 14px; }
-    .cell { width: 100%; scroll-margin-top: 12px; }
+    .cell, .cell.wide { width: 100%; scroll-margin-top: 12px; }
     .arrow { transform: rotate(90deg); }
     .bm { padding: 4px 16px; }
   }
@@ -122,61 +103,57 @@
 </div>
 
 <script>
-  // Sample booking only. Tracking frames follow the live KD tracking page (kdTrackingProgress.html); admin frames follow the tracking drawer storage step.
-  const BK = '7KD2M4X9Q1', BAGS = 2, PLACE = 'Incheon Airport T1', T = '12/12 15:10';
+  // Admin frames are full screens of admin.html (the live admin tracking mockup with the new controls); tap a frame to open it. Tracking frames follow the live tracking page.
+  const BK = 'Q6CDAZ267J', BAGS = 3, PLACE = 'Incheon Airport T1', T = '11/07 16:05';
   const ARROW = '<div class="arrow" aria-hidden="true"><svg width="26" height="18" viewBox="0 0 30 18" fill="none"><path d="M2 9h24M19 2l7 7-7 7" stroke="#512a72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
-  const PHOTO = (cls) => `<svg class="${cls}" viewBox="0 0 92 92" role="img" aria-label="Sample bag photo"><rect x="14" y="30" width="30" height="46" rx="5" fill="#512a72"/><rect x="22" y="20" width="14" height="12" rx="3" fill="none" stroke="#512a72" stroke-width="3"/><rect x="50" y="40" width="28" height="36" rx="5" fill="#c7c22e"/><rect x="57" y="31" width="14" height="11" rx="3" fill="none" stroke="#c7c22e" stroke-width="3"/><path d="M20 40v28M28 40v28M36 40v28" stroke="#fff" stroke-width="1.6" opacity=".5"/></svg>`;
+  const PHOTO = (cls) => `<svg class="${cls}" viewBox="0 0 92 92" role="img" aria-label="Sample bag photo"><rect x="8" y="30" width="26" height="46" rx="5" fill="#512a72"/><rect x="14" y="20" width="14" height="12" rx="3" fill="none" stroke="#512a72" stroke-width="3"/><rect x="38" y="40" width="24" height="36" rx="5" fill="#c7c22e"/><rect x="43" y="31" width="14" height="11" rx="3" fill="none" stroke="#c7c22e" stroke-width="3"/><rect x="66" y="46" width="20" height="30" rx="5" fill="#906bab"/><rect x="70" y="38" width="12" height="10" rx="3" fill="none" stroke="#906bab" stroke-width="3"/></svg>`;
 
   const step = (cls, mark, label, time, body) => `<div class="st ${cls}"><div class="ci">${mark}</div><div class="bd">
       <div class="hd"><span class="lb">${label}</span>${time ? `<span class="tm">${time}</span>` : ''}</div>${body || ''}</div></div>`;
 
   const phone = (arrived, extra) => `<div class="phone">
     <div class="bk"><small>Booking Number</small><b>${BK}</b></div>
-    <div class="pts"><div class="pt"><small>From</small><b>2026-12-12</b><span>Hotel, Myeongdong, Seoul</span></div><i>→</i>
-      <div class="pt"><small>To</small><b>2026-12-12</b><span>${PLACE}</span></div></div>
+    <div class="pts"><div class="pt"><small>From</small><b>2026-11-07</b><span>Accommodation, Jongno-gu, Seoul</span></div><i>→</i>
+      <div class="pt"><small>To</small><b>2026-11-07</b><span>${PLACE}</span></div></div>
     <div class="tl">
       ${step('', '✓', 'Booking Confirmation', '')}
-      ${step('', '✓', 'Photo Uploaded', '12/12 09:52')}
-      ${step('', '✓', 'Driver Met', '12/12 09:54')}
-      ${step(extra ? (extra.includes('st todo') ? 'next' : '') : '', '✓', 'Bag Arrived', '12/12 12:52', arrived)}
+      ${step('', '✓', 'Photo Uploaded', '11/07 08:52')}
+      ${step('', '✓', 'Driver Met', '11/07 09:04')}
+      ${step(extra && extra.includes('st todo') ? 'next' : '', '✓', 'Bag Arrived', '11/07 15:02', arrived)}
       ${extra || ''}
     </div></div>`;
 
-  const admin = (inner) => `<div class="admin"><div class="abar"><span class="svc">KD</span><b>${BK}</b><span class="r">짐 ${BAGS}개</span></div>${inner}</div>`;
-  const seg = (done, inner) => `<div class="seg${done ? ' done' : ''}"><h4>4단계 보관</h4><p>인천공항 터미널 1 / 12-12 ~ 12-12</p>${inner}</div>`;
-  const cell = (id, kind, cap, html) => `<div class="cell" id="${id}"><div class="head"><span class="tag${kind === 'Admin' ? ' adm' : ''}">${kind}</span><span class="cap">${cap}</span></div>${html}</div>`;
+  const cell = (id, cap, html) => `<div class="cell" id="${id}"><div class="head"><span class="tag">Tracking</span><span class="cap">${cap}</span></div>${html}</div>`;
+  const acell = (id, cap, view, demo) => `<div class="cell wide" id="${id}"><div class="head"><span class="tag adm">Admin</span><span class="cap">${cap}</span></div>
+    <a class="shot" href="admin.html?view=${view}&amp;demo=${demo}" target="_blank" rel="noopener"><img src="img/${view}-${demo}.jpg" alt="${cap}" loading="lazy"></a>
+    <img class="zoom" src="img/${view}-${demo}-zoom.jpg" alt="${cap} 확대" loading="lazy"></div>`;
 
   // 1. Staff handover
   document.getElementById('flow1').innerHTML = [
-    cell('a1', 'Tracking', 'Bag Arrived', phone(
+    cell('a1', 'Bag Arrived', phone(
       `<div class="ds">Luggage delivered successfully!<br>Collect your luggage at ${PLACE}.</div><span class="ready">${BAGS} bags ready to collect</span>`)),
-    cell('a2', 'Admin', '출고 완료 클릭', admin(
-      seg(false, `<div class="srow"><span class="bdg">입고 완료</span></div><a class="abtn hl" href="#a3">출고 완료</a>`) +
-      `<div class="after" style="padding:0 12px">클릭 후</div>` +
-      seg(true, `<div class="srow"><span class="bdg ok">출고 완료</span></div><div class="kv"><span>실제 수령 시각</span><b>${T}</b></div>`))),
-    cell('a3', 'Tracking', 'Collected', phone(
+    acell('a2', '짐보관소 탭 / 인천공항 T1', 'hub', 'staff-before'),
+    acell('a3', '예약 상세', 'drawer', 'staff-before'),
+    acell('a4', '출고확인 후', 'hub', 'staff-after'),
+    cell('a5', 'Collected', phone(
       `<div class="ds">Luggage delivered successfully!<br>Collected at ${PLACE}.</div><span class="pill hl">✓ ${BAGS} bags collected<span class="dv"></span><span class="t">${T}</span></span>`))
   ].join(ARROW);
 
   // 2. Self-pickup
-  const arrivedSelf = `<div class="ds">Luggage delivered successfully!<br>Your bags are ready at ${PLACE}.</div>`;
+  const arrivedSelf = `<div class="ds">Luggage delivered successfully!<br>Your bags are ready for self-pickup at ${PLACE}.</div>`;
+  const selfDesc = `<div class="ds"><b>This booking is self-pickup.</b><br>After you take your bags, upload a photo of them as proof of collection.</div>`;
   document.getElementById('flow2').innerHTML = [
-    cell('b1', 'Admin', '셀프 픽업 체크', admin(
-      seg(false, `<div class="srow"><span class="bdg">입고 완료</span><span class="bdg wait">고객 사진 대기 중</span></div>
-        <div class="chk hl"><span class="box on">✓</span>셀프 픽업</div>
-        <a class="abtn ghost" href="#b2">출고 완료 (직접 처리)</a>`))),
-    cell('b2', 'Tracking', 'Bag Collection', phone(arrivedSelf,
-      step('todo', '5', 'Bag Collection', '', `<div class="ds">Take a photo of the bags you picked up.</div><span class="ready">${BAGS} bags</span>
-        <a class="up hl" href="#b3" style="display:block;text-decoration:none"><div class="ic">＋</div><b>Upload Photo</b><small>Tap to open camera</small></a>`))),
-    cell('b3', 'Tracking', 'Confirm', phone(arrivedSelf,
-      step('todo', '5', 'Bag Collection', '', `<div class="ds">Take a photo of the bags you picked up.</div>${PHOTO('ph')}
+    acell('b1', '셀프 픽업 체크', 'hub', 'self-wait'),
+    cell('b2', 'Self-Pickup', phone(arrivedSelf,
+      step('todo', '5', 'Self-Pickup', '', `${selfDesc}<span class="ready">${BAGS} bags</span>
+        <a class="up hl" href="#b3" style="display:block;text-decoration:none"><div class="ic">＋</div><b>Upload Bag Photo</b><small>Required to complete your pickup</small></a>`))),
+    cell('b3', 'Confirm', phone(arrivedSelf,
+      step('todo', '5', 'Self-Pickup', '', `${selfDesc}${PHOTO('ph')}
         <a class="btn hl" href="#b4">Confirm Collection</a><span class="lnk">Retake Photo</span>`))),
-    cell('b4', 'Tracking', 'Bags Collected', phone(arrivedSelf,
+    cell('b4', 'Bags Collected', phone(arrivedSelf,
       step('', '✓', 'Bags Collected', T, `<div class="ds">${BAGS} bags collected at ${PLACE}.</div>${PHOTO('ph')}<br><span class="pill hl">✓ ${BAGS} bags collected<span class="dv"></span><span class="t">${T}</span></span>`))),
-    cell('b5', 'Admin', '자동 반영', admin(
-      seg(true, `<div class="srow"><span class="bdg ok">출고 완료</span><span class="bdg self">셀프</span></div>
-        <div class="kv"><span>실제 수령 시각</span><b>${T}</b></div>
-        <div class="kv" style="align-items:center"><span>고객 사진 1장</span>${PHOTO('aph')}</div>`)))
+    acell('b5', '자동 반영', 'hub', 'self-done'),
+    acell('b6', '예약 상세', 'drawer', 'self-done')
   ].join(ARROW);
 
   // 3. Benchmark
