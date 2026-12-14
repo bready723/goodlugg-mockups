@@ -65,13 +65,10 @@
   <h2 class="sec">1. Tracking Page</h2>
   <ul class="noms">
     <li><span class="k">A</span><span>Your luggage arrives between 18:00 and 22:00 depending on the delivery route</span></li>
-    <li><span class="k">B</span><span>Delivered between 18:00 and 22:00 in route order</span></li>
-    <li><span class="k">C</span><span>Hotels are delivered one by one from 18:00 to 22:00</span></li>
+    <li><span class="k">B</span><span>Luggage will arrive between 18:00 and 22:00 in route order</span></li>
   </ul>
   <p class="sub">1) Under Arrived</p>
   <div class="row" data-set="arrived"></div>
-  <p class="sub">2) Top Notice</p>
-  <div class="row" data-set="top"></div>
 </div>
 
 <script>
@@ -82,7 +79,7 @@
   document.querySelectorAll('.row').forEach(row => {
     const set = row.dataset.set;
     row.innerHTML = `<div class="asis"><div class="stage">As-Is</div>${cell('', 'now')}</div>${ARROW}
-      <div class="tobe"><div class="stage">To-Be</div><div class="tobe-cells">${['A', 'B', 'C'].map(t => cell(t, set + '_' + t)).join('')}</div></div>`;
+      <div class="tobe"><div class="stage">To-Be</div><div class="tobe-cells">${['A', 'B'].map(t => cell(t, set + '_' + t)).join('')}</div></div>`;
   });
 </script>
 </body>
