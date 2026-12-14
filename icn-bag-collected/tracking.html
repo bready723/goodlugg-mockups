@@ -43,8 +43,8 @@
   .pill .dv { width: 1px; height: 12px; background: #b79fd0; }
   .pill .t { font-weight: 500; color: #512a72; }
   .ready { display: inline-block; margin-top: 8px; padding: 5px 11px; border: 1px solid #d8c8ea; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #512a72; }
-  .up { display: block; margin-top: 10px; padding: 16px 10px; border: 2px dashed #c4a0e0; border-radius: 12px; background: #f5edff; text-align: center; cursor: pointer; }
-  .up .ic { font-size: 24px; line-height: 1; color: #512a72; }
+  .up { display: block; width: 100%; font: inherit; margin-top: 10px; padding: 16px 10px; border: 2px dashed #c4a0e0; border-radius: 12px; background: #f5edff; text-align: center; cursor: pointer; }
+  .up .ic { display: block; font-size: 24px; line-height: 1; color: #512a72; }
   .up b { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 800; color: #512a72; }
   .up small { display: block; margin-top: 2px; font-size: 12px; color: #7a5c96; }
   .ph { display: block; width: 110px; height: 110px; margin-top: 10px; border: 2px solid #e8dff0; border-radius: 10px; background: #f0eaf5; object-fit: cover; }
@@ -61,7 +61,7 @@
 <div class="phone" id="app"></div>
 
 <script>
-  // Shares one state with admin.html through this browser's storage. Nothing is sent to a server; an uploaded photo stays on this device.
+  // Shares one state with admin.html through this browser's storage. Nothing is sent to a server; the + button adds a sample photo of 3 bags.
   const KEY = 'icnBagCollectedDemo', BK = 'Q6CDAZ267J', BAGS = 3, PLACE = 'Incheon Airport T1';
   if (new URLSearchParams(location.search).get('embed')) document.body.classList.add('embed');
   const app = document.getElementById('app');
@@ -91,8 +91,7 @@
       if (st.at) extra = step('', '✓', 'Bags Collected', '11/07 ' + st.at, `<div class="ds">${BAGS} bags collected at ${PLACE}.</div>${photo(st.photo)}<br>${pill(st.at)}`);
       else if (pending) extra = step('todo', '5', 'Self-Pickup', '', `${desc}${photo(pending)}<button type="button" class="btn" id="confirm">Confirm Collection</button><button type="button" class="lnk" id="retake">Retake Photo</button>`);
       else extra = step('todo', '5', 'Self-Pickup', '', `${desc}<span class="ready">${BAGS} bags</span>
-        <label class="up"><input type="file" id="file" accept="image/*" hidden><div class="ic">＋</div><b>Upload Bag Photo</b><small>Required to complete your pickup</small></label>
-        <button type="button" class="lnk" id="sample">Use Sample Photo</button>`);
+        <button type="button" class="up" id="sample"><span class="ic">＋</span><b>Upload Bag Photo</b><small>Required to complete your pickup</small></button>`);
     } else {
       arrived = `<div class="ds">Luggage delivered successfully!<br>Collect your luggage at ${PLACE}.</div><span class="ready">${BAGS} bags ready to collect</span>`;
     }
@@ -109,24 +108,9 @@
   }
 
   app.addEventListener('click', (e) => {
-    if (e.target.id === 'sample') { pending = 'sample'; render(); }
+    if (e.target.closest('#sample')) { pending = 'sample'; render(); }
     if (e.target.id === 'retake') { pending = null; render(); }
     if (e.target.id === 'confirm') save(Object.assign({}, load(), { at: nowHM(), by: 'self', photo: pending }));
-  });
-  app.addEventListener('change', (e) => {
-    if (e.target.id !== 'file' || !e.target.files[0]) return;
-    const img = new Image();
-    img.onload = () => {
-      const k = Math.min(1, 700 / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      pending = c.toDataURL('image/jpeg', 0.7);
-      URL.revokeObjectURL(img.src);
-      render();
-    };
-    img.onerror = () => { pending = 'sample'; render(); };
-    img.src = URL.createObjectURL(e.target.files[0]);
   });
   window.addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) render(); });
   setInterval(() => { if (localStorage.getItem(KEY) !== raw) render(); }, 1000);
