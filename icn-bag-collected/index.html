@@ -68,6 +68,10 @@
   .zoom { margin-top: 8px; border: 2px solid #2a2730; border-radius: 12px; }
   .ds b { font-weight: 800; color: #512a72; }
 
+  .live { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; padding: 4px 24px 14px; }
+  .live iframe { display: block; width: 100%; height: 760px; border: 2px solid #2a2730; border-radius: 16px; background: #fff; }
+  .reset { margin-left: auto; padding: 6px 14px; border: 1px solid #512a72; border-radius: 999px; background: #fff; color: #512a72; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+
   /* benchmark */
   .bm { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; padding: 4px 24px; }
   .bmc { padding: 14px; border: 1px solid #d8c8ea; border-radius: 14px; }
@@ -85,6 +89,8 @@
     .cell, .cell.wide { width: 100%; scroll-margin-top: 12px; }
     .arrow { transform: rotate(90deg); }
     .bm { padding: 4px 16px; }
+    .live { grid-template-columns: 1fr; padding: 4px 16px 14px; }
+    .live iframe { height: 640px; }
   }
 </style>
 </head>
@@ -92,13 +98,29 @@
 <div class="wrap">
   <h1>ICN Pickup: Bag Collected</h1>
 
-  <h2 class="sec">1. Staff Handover</h2>
+  <h2 class="sec">1. Live Demo</h2>
+  <div class="live">
+    <div class="lv">
+      <div class="head"><span class="tag adm">Admin</span><span class="cap">예약 상세</span><button type="button" class="reset" id="reset">Reset</button></div>
+      <iframe src="admin.html?view=drawer&amp;embed=1" title="Admin 예약 상세"></iframe>
+    </div>
+    <div class="lv">
+      <div class="head"><span class="tag">Tracking</span><span class="cap">Customer Page</span></div>
+      <iframe src="tracking.html" title="Customer Tracking"></iframe>
+    </div>
+  </div>
+
+  <h2 class="sec">2. Staff Handover</h2>
   <div class="row" id="flow1"></div>
 
-  <h2 class="sec">2. Self-Pickup</h2>
+  <h2 class="sec">3. Self-Pickup</h2>
   <div class="row" id="flow2"></div>
 
-  <h2 class="sec">3. Benchmark Reference</h2>
+  <h2 class="sec">4. Second Method: 짐보관소 Tab</h2>
+  <div class="row" id="flow3"></div>
+  <div class="row" id="flow4"></div>
+
+  <h2 class="sec">5. Benchmark Reference</h2>
   <div class="bm" id="bm"></div>
 </div>
 
@@ -125,25 +147,24 @@
 
   const cell = (id, cap, html) => `<div class="cell" id="${id}"><div class="head"><span class="tag">Tracking</span><span class="cap">${cap}</span></div>${html}</div>`;
   const acell = (id, cap, view, demo) => `<div class="cell wide" id="${id}"><div class="head"><span class="tag adm">Admin</span><span class="cap">${cap}</span></div>
-    <a class="shot" href="admin.html?view=${view}&amp;demo=${demo}" target="_blank" rel="noopener"><img src="img/${view}-${demo}.jpg" alt="${cap}" loading="lazy"></a>
+    <a class="shot" href="admin.html?view=${view}" target="_blank" rel="noopener"><img src="img/${view}-${demo}.jpg" alt="${cap}" loading="lazy"></a>
     <img class="zoom" src="img/${view}-${demo}-zoom.jpg" alt="${cap} 확대" loading="lazy"></div>`;
 
-  // 1. Staff handover
+  // Staff handover: booking detail is the default place to press 출고 완료
   document.getElementById('flow1').innerHTML = [
     cell('a1', 'Bag Arrived', phone(
       `<div class="ds">Luggage delivered successfully!<br>Collect your luggage at ${PLACE}.</div><span class="ready">${BAGS} bags ready to collect</span>`)),
-    acell('a2', '짐보관소 탭 / 인천공항 T1', 'hub', 'staff-before'),
-    acell('a3', '예약 상세', 'drawer', 'staff-before'),
-    acell('a4', '출고확인 후', 'hub', 'staff-after'),
-    cell('a5', 'Collected', phone(
+    acell('a2', '예약 상세 / 출고 완료 클릭', 'drawer', 'staff-before'),
+    acell('a3', '출고 완료 후', 'drawer', 'staff-after'),
+    cell('a4', 'Collected', phone(
       `<div class="ds">Luggage delivered successfully!<br>Collected at ${PLACE}.</div><span class="pill hl">✓ ${BAGS} bags collected<span class="dv"></span><span class="t">${T}</span></span>`))
   ].join(ARROW);
 
-  // 2. Self-pickup
+  // Self-pickup
   const arrivedSelf = `<div class="ds">Luggage delivered successfully!<br>Your bags are ready for self-pickup at ${PLACE}.</div>`;
   const selfDesc = `<div class="ds"><b>This booking is self-pickup.</b><br>After you take your bags, upload a photo of them as proof of collection.</div>`;
   document.getElementById('flow2').innerHTML = [
-    acell('b1', '셀프 픽업 체크', 'hub', 'self-wait'),
+    acell('b1', '예약 상세 / 셀프 픽업 체크', 'drawer', 'self-wait'),
     cell('b2', 'Self-Pickup', phone(arrivedSelf,
       step('todo', '5', 'Self-Pickup', '', `${selfDesc}<span class="ready">${BAGS} bags</span>
         <a class="up hl" href="#b3" style="display:block;text-decoration:none"><div class="ic">＋</div><b>Upload Bag Photo</b><small>Required to complete your pickup</small></a>`))),
@@ -152,9 +173,14 @@
         <a class="btn hl" href="#b4">Confirm Collection</a><span class="lnk">Retake Photo</span>`))),
     cell('b4', 'Bags Collected', phone(arrivedSelf,
       step('', '✓', 'Bags Collected', T, `<div class="ds">${BAGS} bags collected at ${PLACE}.</div>${PHOTO('ph')}<br><span class="pill hl">✓ ${BAGS} bags collected<span class="dv"></span><span class="t">${T}</span></span>`))),
-    acell('b5', '자동 반영', 'hub', 'self-done'),
-    acell('b6', '예약 상세', 'drawer', 'self-done')
+    acell('b5', '자동 반영', 'drawer', 'self-done')
   ].join(ARROW);
+
+  // Second method: the same controls on each hub row of the 짐보관소 tab
+  document.getElementById('flow3').innerHTML = [acell('c1', '인천공항 T1 / 출고확인 클릭', 'hub', 'staff-before'), acell('c2', '출고확인 후', 'hub', 'staff-after')].join(ARROW);
+  document.getElementById('flow4').innerHTML = [acell('c3', '셀프 픽업 체크', 'hub', 'self-wait'), acell('c4', '고객 사진 자동 반영', 'hub', 'self-done')].join(ARROW);
+
+  document.getElementById('reset').addEventListener('click', () => localStorage.removeItem('icnBagCollectedDemo'));
 
   // 3. Benchmark
   const BM = [

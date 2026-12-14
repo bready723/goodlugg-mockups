@@ -1546,10 +1546,11 @@
       .selfchk { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 3px 6px; font-size: 12.5px; font-weight: 600; color: #343a40; cursor: pointer; white-space: nowrap; }
       .selfchk input { width: 15px; height: 15px; accent-color: #2f5fd0; }
       .tag.self { background: #512a72; color: #fff; }
-      .cphoto { display: block; width: 44px; height: 44px; margin-top: 5px; border: 1px solid #dee2e6; border-radius: 6px; background: #f0eaf5; }
+      .cphoto { display: block; width: 44px; height: 44px; margin-top: 5px; border: 1px solid #dee2e6; border-radius: 6px; background: #f0eaf5; object-fit: cover; }
+      .dr .cphoto { width: 84px; height: 84px; }
       .dr-back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 90; }
       .dr { position: fixed; top: 0; right: 0; bottom: 0; width: 920px; max-width: 96vw; background: #fff; z-index: 91; display: flex; flex-direction: column; box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18); }
-      .dr-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #dee2e6; font-size: 18px; font-weight: 700; }
+      .dr-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 16px 20px; border-bottom: 1px solid #dee2e6; font-size: 18px; font-weight: 700; }
       .dr-head a { font-size: 13px; font-weight: 500; color: #2f5fd0; text-decoration: none; }
       .dr-head .x { margin-left: auto; font-size: 22px; color: #868e96; font-weight: 400; }
       .dr-body { padding: 16px 20px; overflow: auto; }
@@ -1566,28 +1567,67 @@
       .dr-seg .n { font-weight: 700; color: #495057; }
       .dr-seg .t { font-weight: 700; }
       .dr-seg small { display: block; margin-top: 3px; color: #495057; font-size: 12.5px; }
-      .dr-seg .act { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 190px; }
+      .dr-seg .act { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
       .dr-seg .tags { display: flex; gap: 6px; margin-top: 6px; }
-      .dr-note { margin-top: 6px; padding: 6px 9px; border: 1px solid #d8c8ea; border-radius: 6px; background: #fff; font-size: 12.5px; color: #512a72; font-weight: 600; }
+      .dr-note { margin-top: 8px; padding: 6px 9px; border: 1px solid #d8c8ea; border-radius: 6px; background: #fff; font-size: 12.5px; color: #512a72; font-weight: 600; }
+      .dr-big { padding: 9px 18px; font-size: 14px; }
+      body.embed > *:not(.dr) { display: none !important; }
+      body.embed .dr { position: static; width: 100%; max-width: none; min-height: 100vh; box-shadow: none; }
+      body.embed .dr-head .x { display: none; }
+      @media (max-width: 640px) {
+        .dr-head { padding: 12px 14px; font-size: 16px; }
+        .dr-body { padding: 12px; }
+        .dr-sec { padding: 12px; }
+        .dr-kv { grid-template-columns: 84px 1fr; }
+        .dr-dual { grid-template-columns: 1fr; }
+        .dr-seg { grid-template-columns: 46px 1fr; gap: 8px; }
+        .dr-seg .act { grid-column: 1 / -1; align-items: stretch; }
+        .dr-seg .act:empty { display: none; }
+        .dr-big { width: 100%; padding: 12px; font-size: 15px; }
+      }
     </style>
     <script>
       (function () {
         const Q = new URLSearchParams(location.search);
-        const demo = Q.get("demo") || "staff-before", view = Q.get("view") || "hub";
-        const NO = "Q6CDAZ267J", AT = "2026-11-07 16:05:00";
+        const DEMO = Q.get("demo"), view = Q.get("view") || "drawer";
+        const KEY = "icnBagCollectedDemo", NO = "Q6CDAZ267J";
+        const FIX = { "staff-before": {}, "staff-after": { at: "16:05", by: "staff" }, "self-wait": { self: true }, "self-done": { self: true, at: "16:05", by: "self", photo: "sample" } };
+        if (Q.get("embed")) document.body.classList.add("embed");
         const b = DATA.bookings.find((x) => x.no === NO);
         const [s1, s2, s3, s4] = b.segs;
         b.tracking = "ARRIVED";
         Object.assign(s1, { status: "ARRIVED", status_ko: "도착 완료", arrived: { at: "2026-11-07 09:41:00" } });
         Object.assign(s2, { status: "DISPATCHED", status_ko: "출고 완료", received: { who: "CALT", at: "2026-11-07 09:41:00" }, dispatched: { who: "CALT", at: "2026-11-07 13:50:00" } });
         Object.assign(s3, { status: "ARRIVED", status_ko: "도착 완료", arrived: { at: "2026-11-07 15:02:00" } });
-        Object.assign(s4, { status: "IN_STORAGE", status_ko: "보관중", in_time: "15:02", received: { who: "SYSTEM", at: "2026-11-07 15:02:00" } });
+        Object.assign(s4, { in_time: "15:02", received: { who: "SYSTEM", at: "2026-11-07 15:02:00" } });
         const selfMap = {};
-        if (demo.startsWith("self")) selfMap[s4.id] = true;
-        if (demo === "staff-after") Object.assign(s4, { status: "DISPATCHED", status_ko: "출고 완료", dispatched: { who: "Seoul2024", at: AT } });
-        if (demo === "self-done") Object.assign(s4, { status: "DISPATCHED", status_ko: "출고 완료", photo: true, dispatched: { who: "고객 셀프 수령", at: AT } });
-        const PHOTO = `<svg class="cphoto" viewBox="0 0 92 92" role="img" aria-label="고객 수령 사진"><rect x="8" y="30" width="26" height="46" rx="5" fill="#512a72"/><rect x="14" y="20" width="14" height="12" rx="3" fill="none" stroke="#512a72" stroke-width="3"/><rect x="38" y="40" width="24" height="36" rx="5" fill="#c7c22e"/><rect x="43" y="31" width="14" height="11" rx="3" fill="none" stroke="#c7c22e" stroke-width="3"/><rect x="66" y="46" width="20" height="30" rx="5" fill="#906bab"/><rect x="70" y="38" width="12" height="10" rx="3" fill="none" stroke="#906bab" stroke-width="3"/></svg>`;
+        const SAMPLE = `<svg class="cphoto" viewBox="0 0 92 92" role="img" aria-label="고객 수령 사진"><rect x="8" y="30" width="26" height="46" rx="5" fill="#512a72"/><rect x="14" y="20" width="14" height="12" rx="3" fill="none" stroke="#512a72" stroke-width="3"/><rect x="38" y="40" width="24" height="36" rx="5" fill="#c7c22e"/><rect x="43" y="31" width="14" height="11" rx="3" fill="none" stroke="#c7c22e" stroke-width="3"/><rect x="66" y="46" width="20" height="30" rx="5" fill="#906bab"/><rect x="70" y="38" width="12" height="10" rx="3" fill="none" stroke="#906bab" stroke-width="3"/></svg>`;
+        const photoHtml = (p) => (p && p !== "sample" ? `<img class="cphoto" src="${p}" alt="고객 수령 사진">` : SAMPLE);
         const airportLast = (s) => s.is_last && (s.hub === "ICN1" || s.hub === "ICN2");
+        const nowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+
+        let raw = null;
+        function load() {
+          if (DEMO) return FIX[DEMO] || {};
+          try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+        }
+        function save(st) {
+          if (DEMO) return;
+          try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, st, { photo: "sample" }))); }
+          apply();
+        }
+        function apply() {
+          const st = load();
+          raw = DEMO ? null : localStorage.getItem(KEY);
+          Object.assign(s4, { status: "IN_STORAGE", status_ko: "보관중", dispatched: null, photo: null });
+          selfMap[s4.id] = !!st.self;
+          delete state.confirm[s4.id + "out"];
+          if (st.at) Object.assign(s4, { status: "DISPATCHED", status_ko: "출고 완료", photo: st.by === "self" ? st.photo || "sample" : null, dispatched: { who: st.by === "self" ? "고객 셀프 수령" : "Seoul2024", at: "2026-11-07 " + st.at + ":00" } });
+          renderList();
+          renderHubs();
+          if (view === "drawer") drawer();
+          mark();
+        }
 
         const origTable = renderHubTable;
         renderHubTable = function () {
@@ -1596,7 +1636,7 @@
           $$("#hubBody tr").forEach((tr, i) => {
             const r = rows[i];
             if (!r || !airportLast(r.s)) return;
-            const s = r.s, tds = tr.children, conf = tds[8], act = tds[10];
+            const s = r.s, tds = tr.children, conf = tds[8], act = tds[10], mine = r.b.no === NO;
             const done = confState(s, "out").st === "ok";
             if (!done) {
               const btn = act.querySelector('[data-act="out"]');
@@ -1605,40 +1645,50 @@
                 if (btn) { btn.className = "btn outline sm"; btn.textContent = "출고확인 (직접)"; }
               }
               act.insertAdjacentHTML("beforeend", `<br><label class="selfchk"><input type="checkbox" data-self="${s.id}" ${selfMap[s.id] ? "checked" : ""}>셀프 픽업</label>`);
-              if (r.b.no === NO) (demo === "self-wait" ? act.querySelector(".selfchk") : btn).classList.add("hl");
+              if (mine && DEMO) (DEMO === "self-wait" ? act.querySelector(".selfchk") : btn).classList.add("hl");
             } else {
-              if (s.photo) conf.insertAdjacentHTML("beforeend", `<span class="tag self">셀프</span>${PHOTO}`);
+              if (s.photo) conf.insertAdjacentHTML("beforeend", `<span class="tag self">셀프</span>${photoHtml(s.photo)}`);
               conf.insertAdjacentHTML("beforeend", `<small>고객 트래킹: 짐 ${r.b.qty}개 수령 표시</small>`);
-              if (r.b.no === NO) conf.classList.add("hl");
+              if (mine && !DEMO) act.innerHTML = `<button type="button" class="btn ghost sm" data-act="undo" data-id="${s.id}">되돌리기</button>`;
+              if (mine && DEMO) conf.classList.add("hl");
             }
           });
-          mark();
         };
+        // 데모 예약은 어드민과 고객 트래킹이 같은 상태를 본다. 다른 행은 원래 목업 동작 그대로.
+        $("#hubBody").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-act]");
+          if (!btn || btn.dataset.id !== s4.id) return;
+          e.stopPropagation();
+          if (btn.dataset.act === "out") save(Object.assign({}, load(), { at: nowHM(), by: "staff" }));
+          if (btn.dataset.act === "undo") save({});
+        }, true);
         $("#hubBody").addEventListener("change", (e) => {
           const c = e.target.closest("[data-self]");
           if (!c) return;
+          if (c.dataset.self === s4.id) return save(Object.assign({}, load(), { self: c.checked }));
           selfMap[c.dataset.self] = c.checked;
           renderHubs();
         });
 
         function drawer() {
+          $$(".dr, .dr-back").forEach((n) => n.remove());
           const done = !!s4.dispatched, self = !!selfMap[s4.id];
-          const at = AT.slice(5, 16);
           let last;
           if (done)
             last = `<div><div class="t">보관 / 인천공항 T1</div><small>11-07 ~ 11-07 / 입고 15:02 자동</small>
               <div class="tags"><span class="tag ok">출고 완료</span>${s4.photo ? `<span class="tag self">셀프</span>` : ""}</div>
-              <div class="dr-note hl">실제 수령 시각 ${at} / ${esc(s4.dispatched.who)} / 고객 트래킹에 짐 ${b.qty}개 수령 표시</div>
-              ${s4.photo ? `<small>고객 수령 사진 1장</small>${PHOTO}` : ""}</div><div class="act"></div>`;
+              <div class="dr-note${DEMO ? " hl" : ""}">실제 수령 시각 ${s4.dispatched.at.slice(5, 16)} / ${esc(s4.dispatched.who)} / 고객 트래킹에 짐 ${b.qty}개 수령 표시</div>
+              ${s4.photo ? `<small>고객 수령 사진 1장</small>${photoHtml(s4.photo)}` : ""}</div>
+              <div class="act">${DEMO ? "" : `<button type="button" class="btn ghost sm" data-dr="undo">되돌리기</button>`}</div>`;
           else
             last = `<div><div class="t">보관 / 인천공항 T1</div><small>11-07 ~ 11-07 / 입고 15:02 자동 / 고객 찾는 시각 16:00-17:00</small>
               <div class="tags"><span class="tag amber">${self ? "고객 사진 대기 중" : "보관중"}</span></div></div>
-              <div class="act"><button type="button" class="btn ${self ? "outline" : "primary hl"} sm">${self ? "출고 완료 (직접 처리)" : "출고 완료"}</button>
-              <label class="selfchk${self ? " hl" : ""}"><input type="checkbox" ${self ? "checked" : ""}>셀프 픽업</label></div>`;
+              <div class="act"><button type="button" class="btn dr-big ${self ? "outline" : "primary"}${!self && DEMO !== "self-wait" ? " hl" : ""}" data-dr="out">${self ? "출고 완료 (직접 처리)" : "출고 완료"}</button>
+              <label class="selfchk${self && DEMO ? " hl" : ""}"><input type="checkbox" data-dr="self" ${self ? "checked" : ""}>셀프 픽업</label></div>`;
           document.body.insertAdjacentHTML(
             "beforeend",
             `<div class="dr-back"></div><aside class="dr">
-            <div class="dr-head"><span class="svc ${b.svc}">${b.svc}</span>${NO}<a href="#">예약내역 <i class="bi bi-box-arrow-up-right"></i></a><a href="index.html">고객 트래킹 <i class="bi bi-box-arrow-up-right"></i></a><span class="x">&times;</span></div>
+            <div class="dr-head"><span class="svc ${b.svc}">${b.svc}</span>${NO}<a href="#">예약내역 <i class="bi bi-box-arrow-up-right"></i></a><a href="tracking.html" target="_blank" rel="noopener">고객 트래킹 <i class="bi bi-box-arrow-up-right"></i></a><span class="x">&times;</span></div>
             <div class="dr-body">
               <div class="dr-sec"><h6 class="dr-h">고객 정보</h6>
                 <div class="dr-kv"><span>예약번호</span><b>${NO}</b><span>서비스</span><b>D2D</b><span>짐</span><b>${b.qty}개</b><span>트래킹 상태</span><b>ARRIVED</b><span>찾는 시각</span><b>11-07 16:00-17:00</b><span>항공편</span><b>${esc(b.flight)}</b></div>
@@ -1648,21 +1698,38 @@
                 <div class="dr-seg dlv"><div class="n">1단계</div><div><div class="t">배송 / ${esc(s1.from)} &rarr; ${esc(s1.to)}</div><small>11-07 / 카카오T / 09:41 도착</small><div class="tags"><span class="tag ok">도착 완료</span></div></div><div class="act"></div></div>
                 <div class="dr-seg sto"><div class="n">2단계</div><div><div class="t">보관 / 도심공항터미널</div><small>11-07 ~ 11-07 / 입고 09:41 / 출고 13:50 CALT</small><div class="tags"><span class="tag ok">출고 완료</span></div></div><div class="act"></div></div>
                 <div class="dr-seg dlv"><div class="n">3단계</div><div><div class="t">배송 / ${esc(s3.from)} &rarr; ${esc(s3.to)}</div><small>11-07 / 공항리무진 / 15:02 도착</small><div class="tags"><span class="tag ok">도착 완료</span></div></div><div class="act"></div></div>
-                <div class="dr-seg sto"><div class="n">4단계</div>${last}</div>
+                <div class="dr-seg sto" id="seg4"><div class="n">4단계</div>${last}</div>
               </div>
             </div></aside>`
           );
         }
+        document.addEventListener("click", (e) => {
+          const t = e.target.closest("[data-dr]");
+          if (!t || t.tagName === "INPUT") return;
+          if (t.dataset.dr === "out") save(Object.assign({}, load(), { at: nowHM(), by: "staff" }));
+          if (t.dataset.dr === "undo") save({});
+        });
+        document.addEventListener("change", (e) => {
+          if (e.target.matches('[data-dr="self"]')) save(Object.assign({}, load(), { self: e.target.checked }));
+        });
         function mark() {
-          const h = document.querySelector(".hl");
-          if (!h) return;
-          const r = h.getBoundingClientRect();
-          document.documentElement.dataset.hl = [r.left, r.top, r.width, r.height].map(Math.round).join(",");
+          const h = document.querySelector(".hl"), c = document.getElementById("seg4");
+          if (h) { const r = h.getBoundingClientRect(); document.documentElement.dataset.hl = [r.left, r.top, r.width, r.height].map(Math.round).join(","); }
+          if (c) { const r = c.getBoundingClientRect(); document.documentElement.dataset.card = [r.left, r.top, r.width, r.height].map(Math.round).join(","); }
         }
 
-        renderList();
-        if (view === "drawer") { showTab("list"); drawer(); mark(); }
+        if (view === "drawer") showTab("list");
         else { state.hub = "ICN1"; showTab("hub"); }
+        apply();
+        if (document.body.classList.contains("embed")) {
+          // 좁은 화면에서는 4단계 카드가 바로 보이도록 한 번만 내려 준다.
+          const c = document.getElementById("seg4"), r = c.getBoundingClientRect();
+          if (r.bottom > innerHeight) window.scrollTo(0, r.bottom + scrollY - innerHeight + 24);
+        }
+        if (!DEMO) {
+          window.addEventListener("storage", (e) => { if (e.key === KEY || e.key === null) apply(); });
+          setInterval(() => { if (localStorage.getItem(KEY) !== raw) apply(); }, 1000);
+        }
       })();
     </script>
   </body>
