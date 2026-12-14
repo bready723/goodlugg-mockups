@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tokyo tracking frame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Rules copied from web/static/css/goodlugg_style.css and tracking/trackingProgress.html (origin/master). */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 393px;
+        background: #f9f9fb;
+        font-family: "Nanum Gothic", sans-serif;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      ul {
+        list-style: none;
+      }
+      header {
+        position: relative;
+        height: 52px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      header img {
+        height: 24px;
+        width: auto;
+      }
+      header .globe,
+      header .burger {
+        position: absolute;
+        top: 16px;
+      }
+      header .globe {
+        right: 70px;
+      }
+      header .burger {
+        right: 15px;
+      }
+      .tracking_container.proc {
+        background-color: #f9f9fb;
+        text-align: center;
+        position: relative;
+        padding: 50px 0 60px;
+      }
+      .bno {
+        font-family: Poppins, sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #512772;
+        margin-bottom: 20px;
+      }
+      .tracking_proc-wrap {
+        text-align: left;
+        display: inline-block;
+        min-height: 469px;
+        position: relative;
+        width: 100%;
+        padding: 20px;
+        max-width: 600px;
+      }
+      .tracking_proc-wrap ul {
+        padding-left: 122px;
+        position: relative;
+        min-width: 175px;
+        min-height: 469px;
+        box-sizing: content-box;
+      }
+      .tracking_proc-wrap ul:before {
+        position: absolute;
+        left: 0;
+        top: 3px;
+        width: 104px;
+        height: 469px;
+        content: "";
+        background: url("m_tracking_proc0.png") no-repeat;
+        background-size: 104px 469px;
+      }
+      .tracking_proc-wrap ul li {
+        position: absolute;
+        left: 122px;
+      }
+      .tracking_proc-wrap ul li .label {
+        font-size: 18px;
+        color: #512772;
+        font-weight: 600;
+        font-family: Poppins, sans-serif;
+      }
+      .tracking_proc-wrap ul li .title {
+        font-size: 15px;
+        color: #333;
+        font-weight: 700;
+        margin-top: 5px;
+      }
+      .upload-button {
+        display: inline-block;
+        color: #fff;
+        padding: 0 10px;
+        height: 23px;
+        line-height: 23px;
+        text-align: center;
+        border-radius: 4px;
+        background-color: #512772;
+        font-weight: 700;
+        font-family: "Nanum Gothic", sans-serif;
+        font-size: 12px;
+        border: 0;
+        margin-top: 9px;
+      }
+      .tracking_proc-wrap ul li .noti {
+        font-size: 11px;
+        color: #333;
+        line-height: 13px;
+        margin-top: 6px;
+      }
+      .tracking_proc-wrap ul li .noti p {
+        margin-left: 4px;
+        text-indent: -4px;
+        white-space: pre-line;
+      }
+      .tracking_proc-wrap ul li .text {
+        font-size: 11px;
+        color: #333;
+        line-height: 13px;
+        margin-top: 7px;
+      }
+      .proc_order_2 {
+        top: 195px;
+      }
+      .proc_order_3 {
+        top: 382px;
+      }
+
+      /* New line: same size as the text it sits under */
+      .eta {
+        display: none;
+        font-size: 11px;
+        line-height: 14px;
+        font-weight: 800;
+        color: #512772;
+        margin-top: 6px;
+        max-width: 225px;
+        text-wrap: balance;
+      }
+      .eta-top {
+        display: none;
+        margin: 0 20px 6px;
+        padding: 11px 14px;
+        background: #fff;
+        border: 1px solid #d9d2e3;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 700;
+        color: #512772;
+        text-align: center;
+        text-wrap: balance;
+      }
+      body.p-arrived .eta {
+        display: block;
+      }
+      body.p-top .eta-top {
+        display: block;
+      }
+      body.p-top .bno {
+        margin-bottom: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="logo.png" alt="Goodlugg" />
+      <svg class="globe" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#222" stroke-width="1.4" aria-hidden="true">
+        <circle cx="10" cy="10" r="8" />
+        <ellipse cx="10" cy="10" rx="3.4" ry="8" />
+        <path d="M2 10h16" />
+      </svg>
+      <svg class="burger" width="20" height="20" viewBox="0 0 20 20" stroke="#222" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 5.5h16M2 10h16M2 14.5h16" />
+      </svg>
+    </header>
+    <div class="tracking_container proc">
+      <div class="bno">GL706K628</div>
+      <p class="eta-top" data-eta></p>
+      <div class="tracking_proc-wrap process_0">
+        <ul>
+          <li class="proc_order_1">
+            <p class="label">Drop-Off</p>
+            <p class="title">Upload Luggage/Tag Photos</p>
+            <button class="upload-button" type="button">Upload</button>
+            <div class="noti">
+              <p>• For accurate delivery, you must upload photos of your luggage/tag.</p>
+              <p>• Please take a closeup photo of your tag
+so that the written info is clearly visible.</p>
+              <p>• You can upload up to 10 photos.</p>
+            </div>
+          </li>
+          <li class="proc_order_2">
+            <p class="label">Pick-Up</p>
+            <p class="title">Driver picked up your luggage</p>
+            <p class="text">We send you an email upon picking up your luggage</p>
+          </li>
+          <li class="proc_order_3">
+            <p class="label">Arrived</p>
+            <p class="title">Luggage Arrived</p>
+            <p class="text">We send you an email<br />upon delivery completion.</p>
+            <p class="eta" data-eta></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <script>
+      const COPY = {
+        A: "Your luggage arrives between 18:00 and 22:00 depending on the delivery route",
+        B: "Delivered between 18:00 and 22:00 in route order",
+        C: "Hotels are delivered one by one from 18:00 to 22:00",
+      };
+      const q = new URLSearchParams(location.search);
+      const v = q.get("v");
+      if (COPY[v]) {
+        document.body.classList.add("p-" + (q.get("p") || "arrived"));
+        document.querySelectorAll("[data-eta]").forEach((el) => (el.textContent = COPY[v]));
+      }
+    </script>
+  </body>
+</html>
