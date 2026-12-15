@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nha Trang Tracking: Hotel Pickup Time Line</title>
+<style>
+  @font-face { font-family: Pretendard; font-weight: 500; src: url(../fonts/Pretendard-Medium.otf); }
+  @font-face { font-family: Pretendard; font-weight: 700; src: url(../fonts/Pretendard-Bold.otf); }
+  @font-face { font-family: Pretendard; font-weight: 800; src: url(../fonts/Pretendard-ExtraBold.otf); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; font-family: Pretendard, -apple-system, sans-serif; background: #fff; color: #121212; }
+  .wrap { padding: 28px 0 60px; }
+  h1, .sec, .sub { padding: 0 24px; }
+  h1 { margin: 0 0 8px; font-size: 26px; font-weight: 800; color: #512a72; }
+  .sec { margin: 40px 0 6px; font-size: 21px; font-weight: 800; color: #512a72; }
+  .sub { margin: 30px 0 12px; font-size: 22px; font-weight: 800; color: #121212; }
+  .row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 10px; scroll-padding: 0 24px; }
+  .cell { flex: none; width: 300px; scroll-snap-align: start; padding: 10px; border-radius: 18px; }
+  .asis { flex: none; }
+  .tobe { flex: none; padding: 0 6px; border-radius: 18px; background: #f1ecf7; }
+  .tobe-cells { display: flex; gap: 16px; }
+  .stage { padding: 12px 10px 0; font-size: 22px; font-weight: 800; color: #6f6a78; }
+  .tobe .stage { color: #512a72; }
+  .cell.now { background: none; }
+  .arrow { flex: none; align-self: center; display: flex; }
+  .head { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; }
+  .tag { flex: none; padding: 3px 9px; border-radius: 999px; background: #512a72; color: #fff; font-size: 13px; font-weight: 800; }
+  .now .tag { background: #6f6a78; }
+  .copy { font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .now .copy { color: #4a4552; }
+  .phone { border: 2px solid #2a2730; border-radius: 22px; overflow: hidden; background: #fff; }
+  .phone img { display: block; width: 100%; height: auto; }
+  .fit { margin: 7px 0 0; font-size: 12px; font-weight: 700; }
+  .fit.ok { color: #2f7d32; }
+  .fit.no { color: #DC2626; }
+  .noms { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 24px 40px; padding: 0; list-style: none; }
+  .noms li { display: flex; align-items: baseline; gap: 12px; font-size: 26px; font-weight: 800; line-height: 1.3; color: #121212; }
+  .noms .k { flex: none; min-width: 44px; padding: 2px 10px; border-radius: 999px; background: #512a72; color: #fff; font-size: 18px; text-align: center; }
+  .noms .k.now { background: #6f6a78; }
+  .noms li.now { color: #6f6a78; font-weight: 700; }
+  @media (max-width: 700px) {
+    .noms { grid-template-columns: 1fr; margin: 12px 16px 32px; gap: 8px; }
+    .noms li { font-size: 19px; gap: 10px; }
+    .noms .k { font-size: 14px; min-width: 36px; }
+    .wrap { padding-top: 20px; }
+    h1, .sec { padding: 0 16px; }
+    .sub { font-size: 19px; }
+    h1 { font-size: 21px; }
+    .sec { font-size: 18px; margin-top: 32px; }
+    .row { gap: 10px; padding: 4px 16px 10px; scroll-padding: 0 16px; }
+    .tobe { padding: 0 4px; }
+    .tobe-cells { gap: 10px; }
+    .stage { font-size: 19px; }
+    .cell { width: calc(100vw - 48px); max-width: 340px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Nha Trang Tracking: Hotel Pickup Time Line</h1>
+
+  <h2 class="sec">1. Tracking Page</h2>
+  <ul class="noms">
+    <li><span class="k">A</span><span>Hotel pickup may be done up to 2 hours before your {19:00} airport meeting time</span></li>
+    <li><span class="k">{ }</span><span>{19:00} = Pickup Time the customer selected at booking</span></li>
+  </ul>
+  <div class="row" data-set="pickup" data-tags="A"></div>
+</div>
+
+<script>
+  // Frames are the live Nha Trang hotel to airport tracking page at 393px wide; To-Be adds only the new line.
+  const ARROW = '<div class="arrow" aria-hidden="true"><svg width="30" height="18" viewBox="0 0 30 18" fill="none"><path d="M2 9h24M19 2l7 7-7 7" stroke="#512a72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+  const cell = (tag, img) => `<div class="cell${tag ? '' : ' now'}">${tag ? `<div class="head"><span class="tag">${tag}</span></div>` : ''}
+        <div class="phone"><img src="img/${img}.jpg" alt="${tag || 'As-Is'}" loading="lazy"></div></div>`;
+  document.querySelectorAll('.row').forEach(row => {
+    const set = row.dataset.set;
+    row.innerHTML = `<div class="asis"><div class="stage">As-Is</div>${cell('', 'now')}</div>${ARROW}
+      <div class="tobe"><div class="stage">To-Be</div><div class="tobe-cells">${row.dataset.tags.split(',').map(t => cell(t, set + '_' + t)).join('')}</div></div>`;
+  });
+</script>
+</body>
+</html>
