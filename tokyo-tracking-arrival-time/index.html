@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tokyo Tracking: Arrival Time Line</title>
+<title>Tracking Page: Delivery and Pickup Time Lines</title>
 <style>
   @font-face { font-family: Pretendard; font-weight: 500; src: url(../fonts/Pretendard-Medium.otf); }
   @font-face { font-family: Pretendard; font-weight: 700; src: url(../fonts/Pretendard-Bold.otf); }
@@ -60,24 +60,32 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Tokyo Tracking: Arrival Time Line (Final)</h1>
+  <h1>Tracking Page: Delivery and Pickup Time Lines</h1>
 
-  <h2 class="sec">1. Tracking Page</h2>
+  <h2 class="sec">1. Tokyo: Airport to Hotel (Final)</h2>
   <ul class="noms">
     <li><span class="k">Final</span><span>Delivered 18:00 to 22:00 depending on the route</span></li>
   </ul>
   <div class="row" data-set="arrived" data-tags="Final"></div>
+
+  <h2 class="sec">2. Nha Trang: Hotel to Airport</h2>
+  <ul class="noms">
+    <li><span class="k">A</span><span>Hotel pickup may be done up to 2 hours before your {19:00} airport meeting time</span></li>
+    <li><span class="k">{ }</span><span>{19:00} = Pickup Time the customer selected at booking</span></li>
+  </ul>
+  <div class="row" data-set="pickup" data-tags="A" data-dir="../vn-tracking-pickup-time/img"></div>
 </div>
 
 <script>
   // Frames are the Tokyo airport to hotel tracking page at 393px wide, rebuilt from the live template and CSS, with only the new line added.
   const ARROW = '<div class="arrow" aria-hidden="true"><svg width="30" height="18" viewBox="0 0 30 18" fill="none"><path d="M2 9h24M19 2l7 7-7 7" stroke="#512a72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
-  const cell = (tag, img) => `<div class="cell${tag ? '' : ' now'}">${tag ? `<div class="head"><span class="tag">${tag}</span></div>` : ''}
-        <div class="phone"><img src="img/${img}.jpg" alt="${tag || 'As-Is'}" loading="lazy"></div></div>`;
+  const cell = (tag, img, dir) => `<div class="cell${tag ? '' : ' now'}">${tag ? `<div class="head"><span class="tag">${tag}</span></div>` : ''}
+        <div class="phone"><img src="${dir}/${img}.jpg" alt="${tag || 'As-Is'}" loading="lazy"></div></div>`;
   document.querySelectorAll('.row').forEach(row => {
     const set = row.dataset.set;
-    row.innerHTML = `<div class="asis"><div class="stage">As-Is</div>${cell('', 'now')}</div>${ARROW}
-      <div class="tobe"><div class="stage">To-Be</div><div class="tobe-cells">${row.dataset.tags.split(',').map(t => cell(t, set + '_' + t)).join('')}</div></div>`;
+    const dir = row.dataset.dir || 'img';
+    row.innerHTML = `<div class="asis"><div class="stage">As-Is</div>${cell('', 'now', dir)}</div>${ARROW}
+      <div class="tobe"><div class="stage">To-Be</div><div class="tobe-cells">${row.dataset.tags.split(',').map(t => cell(t, set + '_' + t, dir)).join('')}</div></div>`;
   });
 </script>
 </body>
