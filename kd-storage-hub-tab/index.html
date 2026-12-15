@@ -781,10 +781,10 @@
         <div class="frow">
           <span class="lbl">기준</span>
           <button type="button" class="chip static">예약 일자</button>
-          <button type="button" class="chip static on">배송 일자</button>
+          <button type="button" class="chip on" data-basis="d">배송 일자</button>
           <button type="button" class="chip static">맡기는 일자</button>
           <button type="button" class="chip static">찾는 일자</button>
-          <button type="button" class="chip static">보관 일자</button>
+          <button type="button" class="chip on" data-basis="s">보관 일자</button>
           <input type="text" class="inp date" value="2026-12-16" aria-label="시작일" id="d1" />
           <span>~</span>
           <input type="text" class="inp date" value="2026-12-16" aria-label="종료일" id="d2" />
@@ -948,15 +948,14 @@
           <li><b>제로데이 경유 누락</b>: 도시간 짐은 호텔 &rarr; 제로데이(버스터미널) &rarr; 버스 &rarr; 제로데이 &rarr; 호텔로 이동. 당일 이동이면 제로데이 "보관" 단계가 없어 어느 카드에도 안 잡힘</li>
           <li><b>김포공항 바로 배송 누락</b>: 김포공항에서 출발하거나 도착하는 배송도 보관 단계가 없어 누락</li>
           <li><b>지난 날짜의 보관중 누락</b>: 지난 날짜를 조회해도 "지금" 나간 짐을 빼고 셈 &rarr; 그날 실제로 보관중이던 짐 누락 (12/13 제로데이 부산 1건)</li>
-          <li><b>정상적인 차이</b>: "개별 배송" 탭 기본 기준은 배송 일자. 보관소를 거치지 않는 예약도 포함되므로 두 탭의 총수는 원래 다름. 사진 미업로드로 자동취소된 예약은 개별 배송에는 배지와 함께 남고 보관소 탭에는 세지 않음 (12/13에 1건)</li>
+          <li><b>비교 기준 차이</b>: 트래킹 기본 기준은 "배송 일자"만이라 이동 없이 보관만 하는 짐이 빠짐. "배송 일자"와 "보관 일자"를 함께 골라야 같은 기준. 사진 미업로드 자동취소 예약은 트래킹에만 배지와 함께 남음</li>
         </ul>
         <h3>II. 현재 어드민과 v2 숫자 비교</h3>
         <div class="cmp2" id="cmp"></div>
         <h3>III. 개별 배송 탭과 예약 수 대조</h3>
         <p><b>보관소별로 보면 두 탭이 같음.</b> 트래킹 = 그날 배송 출발지, 배송 도착지, 보관 장소 중 하나라도 그 보관소인 예약 (취소 제외)</p>
         <table id="hubCheck"></table>
-        <p><b>전체 합계는 다름</b></p>
-        <p>두 탭은 세는 대상이 다름. 개별 배송 = 그날 <b>배송</b>이 있는 예약, 짐 보관소 = 그날 <b>보관소에 짐이 있는</b> 예약. 아래 예약이 차이의 전부</p>
+        <p><b>전체 예약 수</b>: 트래킹에서 "배송 일자"와 "보관 일자"를 함께 선택한 건수와 비교. 호텔 간 바로 배송과 자동취소를 빼면 같음</p>
         <table id="recTable"></table>
         <p>예약 하나가 여러 보관소를 거치면 보관소마다 한 줄. 예: 호텔 &rarr; 도심공항터미널 &rarr; 인천공항은 예약 1건, 2줄</p>
         <h3>IV. 바뀐 점</h3>
@@ -970,9 +969,9 @@
             <tr><td><b>제로데이 경유</b></td><td>안 보임</td><td>배송이 도착하거나 출발하는 터미널마다 한 줄. 입고와 출고에 각각 1건 집계, 버튼 없음</td></tr>
             <tr><td><b>담당자 없는 장소</b></td><td>안 보임</td><td>"담당자 없음"으로 표시. 숫자와 목록만, 버튼 없음</td></tr>
             <tr><td><b>0건 보관소</b></td><td>짐이 없어도 카드 표시</td><td>그날 짐이 있는 보관소만 표시. 제로데이 서울경부, 부산은 0건이어도 항상 표시</td></tr>
-            <tr><td><b>탭 옆 숫자</b></td><td>줄 수</td><td>예약 수. 개별 배송 건수와 바로 비교 가능</td></tr>
+            <tr><td><b>탭 옆 숫자</b></td><td>줄 수</td><td>예약 수. 트래킹 건수와 바로 비교 가능</td></tr>
             <tr><td><b>보관소 카드 순서</b></td><td>한 줄로 이어짐</td><td>1줄 공항, 도심공항터미널, 코엑스 / 2줄 제로데이</td></tr>
-            <tr><td><b>숫자 대조</b></td><td>없음</td><td>목록 위에 개별 배송 예약 수와 이 탭 예약 수의 차이를 한 줄로 표시</td></tr>
+            <tr><td><b>숫자 대조</b></td><td>없음</td><td>목록 위에 트래킹 예약 수(배송 일자 + 보관 일자)와 이 탭 예약 수를 한 줄로 대조</td></tr>
             <tr><td><b>화면 구조</b></td><td>숫자 카드와 보관소 카드가 같은 모양, 상태 필터 중복</td><td>1. 보관소 목록 &rarr; 2. 상태 탭 &rarr; 처리 목록. 중복 필터 삭제</td></tr>
             <tr><td><b>휴대폰</b></td><td>PC 표 그대로</td><td>예약마다 카드 한 장, 큰 버튼, 상태 탭은 스크롤해도 위에 고정</td></tr>
           </tbody>
@@ -990,7 +989,8 @@
           <li><b>제로데이 경유</b>: 예약 <code>BOOKED</code>, 지우지 않은 <code>DELIVERY</code> 구간의 도착지 또는 출발지가 <code>KD_ZERODAY_TERMINALS</code> 좌표 50m 안이고, 바로 뒤(도착) 또는 바로 앞(출발) 구간이 같은 터미널의 <code>STORAGE</code> 가 아닌 것. 날짜 = 그 배송의 <code>TARGET_DATE</code>. 도착 쪽 입고 = <code>DELIVERY_ARRIVED</code>, 출발 쪽 출고 = <code>DELIVERY_PICKED_UP</code>. 버스 구간은 기록이 없어 "기록 없음" 표시, 확인 필요와 지연에는 세지 않음</li>
           <li><b>김포공항 바로 배송</b>: 제로데이 경유와 같은 규칙, 장소 번호 6번(김포공항) 좌표 사용. 고객이 직접 맡기거나 찾는 쪽은 "기록 없음"</li>
           <li><b>지난 날짜의 보관중</b>: 다음 배송 픽업 또는 직원 출고 날짜가 조회일보다 뒤면 그날은 "보관중"으로 집계</li>
-          <li><b>검산</b>: 보관소마다 "그날 배송 출발지, 도착지, 보관 장소로 나오는 예약 수 = 보관소 탭 예약 수"가 성립해야 함. 배포 전 이 검산으로 확인</li>
+          <li><b>검산</b>: 보관소마다 "그날 배송 출발지, 도착지, 보관 장소로 나오는 예약 수 = 보관소 탭 예약 수"가 성립해야 함. 배포 전 이 검산으로 확인. 전체는 "배송 일자 + 보관 일자" 건수 - 호텔 간 바로 배송 - 자동취소 = 보관소 탭 예약 수</li>
+          <li><b>트래킹 기본 기준</b>: 이 목업은 대조를 위해 "배송 일자"와 "보관 일자"를 함께 선택한 상태로 열림. 실제 어드민의 기본값 변경 요청은 아님</li>
           <li><b>유지</b>: 기존 보관 줄의 집계, 시각, 버튼, 배송완료 알림 확인 창. DB 변경 없음</li>
           <li><b>예약번호</b>: 이 페이지는 공개 주소라 뒷자리를 가림. 실제 어드민은 지금처럼 전체 번호와 드로어 연결</li>
         </ol>
@@ -1013,7 +1013,7 @@
       const HUBS = [["ICN1", "인천공항 T1", "Seoul2024"], ["ICN2", "인천공항 T2", "Seoul2024"], ["CALT", "도심공항터미널", "CALT"], ["GMP", "김포공항", null], ["GMPC", "김포공항 화물터미널", null], ["COEX", "코엑스 러기지센터", "Seoul2024"], ["CGV", "CGV 명동", "Seoul2024"], ["ZDSEL", "제로데이 서울경부", null], ["ZDPUS", "제로데이 부산", null], ["ZD100", "제로데이 인천", null], ["ZD240", "제로데이 원주", null], ["ZDGJ", "제로데이 경주", null], ["CJPUS", "CJ택배 부산", null], ["ETC", "기타 보관 장소", null]].map(([key, name, manager]) => ({ key, name, manager }));
       const P = new URLSearchParams(location.search);
       let DATA, TODAY, NOW;
-      const state = { day: DAYS[P.get("day")] ? P.get("day") : "2026-12-16", mode: P.get("mode") === "asis" ? "asis" : "v2", tab: "hub", svc: "", trk: "", q: "", hub: "", kind: "", hubQ: "", listSort: { k: "", d: 1 }, hubSort: { k: "time", d: 1 }, confirm: {} };
+      const state = { day: DAYS[P.get("day")] ? P.get("day") : "2026-12-16", mode: P.get("mode") === "asis" ? "asis" : "v2", tab: "hub", svc: "", basis: { d: true, s: true }, trk: "", q: "", hub: "", kind: "", hubQ: "", listSort: { k: "", d: 1 }, hubSort: { k: "time", d: 1 }, confirm: {} };
       const $ = (s, r = document) => r.querySelector(s);
       const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
       const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1161,14 +1161,16 @@
         renderRecon(all);
         renderHubTable();
       }
-      /* 개별 배송(배송 일자) 예약 수와 이 탭 예약 수가 왜 다른지 */
+      /* 트래킹 목록 기준: 배송 일자, 보관 일자 (둘 다 고르면 합집합) */
+      const byDelivery = (b) => b.in_admin_list;
+      const byStorage = (b) => b.segs.some((s) => s.type === "STORAGE" && s.sd <= TODAY && TODAY <= s.ed);
+      /* 트래킹(배송 일자 + 보관 일자) 예약 수와 이 탭 예약 수 대조 */
       function recon(all) {
-        const list = DATA.bookings.filter((b) => b.in_admin_list && svcOk(b));
-        const here = new Set(all.map((r) => r.b.no)), inList = new Set(list.map((b) => b.no));
+        const list = DATA.bookings.filter((b) => (byDelivery(b) || byStorage(b)) && svcOk(b));
+        const here = new Set(all.map((r) => r.b.no)), nos = (a) => a.map((b) => b.no);
         const out = list.filter((b) => !here.has(b.no));
-        const cx = out.filter((b) => b.cancelled).length;
-        const nos = (a) => a.map((b) => b.no);
-        return { nd: nos(out.filter((b) => !b.cancelled)), nc: nos(out.filter((b) => b.cancelled)), no: [...here].filter((n) => !inList.has(n)), list: list.length, direct: out.length - cx, cx, only: [...here].filter((n) => !inList.has(n)).length, here: here.size, rows: all.length };
+        const nc = nos(out.filter((b) => b.cancelled)), nd = nos(out.filter((b) => !b.cancelled));
+        return { list: list.length, nc, nd, here: here.size, rows: all.length };
       }
       /* 검산용: 트래킹 구간에서 그날 이 보관소가 나오는 예약 (배송 출발, 배송 도착, 보관). 보관소 탭 줄과 따로 계산 */
       function trackingAt(name) {
@@ -1182,10 +1184,10 @@
         const r = recon(all);
         $("#recon").classList.toggle("hidden", !!state.hub);
         if (state.mode === "v2") {
-          $("#recon").innerHTML = `개별 배송 <b>${r.list}</b>건${r.direct ? ` - 보관소 안 거침 <b>${r.direct}</b>` : ""}${r.cx ? ` - 자동취소 <b>${r.cx}</b>` : ""}${r.only ? ` + 배송 없이 보관만 <b>${r.only}</b>` : ""} = 이 탭 예약 <b>${r.here}</b>건 (보관소별로 <b>${r.rows}</b>줄)`;
+          $("#recon").innerHTML = `트래킹(배송 일자 + 보관 일자) <b>${r.list}</b>건${r.nd.length ? ` - 호텔 간 바로 배송 <b>${r.nd.length}</b>` : ""}${r.nc.length ? ` - 자동취소 <b>${r.nc.length}</b>` : ""} = 이 탭 예약 <b>${r.here}</b>건 (보관소별로 <b>${r.rows}</b>줄)`;
         } else {
           const v = buildRows("v2"), n = (f) => v.filter(f).length;
-          $("#recon").innerHTML = `개별 배송 <b>${r.list}</b>건, 이 탭 예약 <b>${r.here}</b>건. 빠진 줄: 공항 출발 <b>${n((x) => x.src === "apt")}</b>, 제로데이 경유 <b>${n((x) => x.src === "via" && !x.gmp)}</b>, 김포공항 <b>${n((x) => x.gmp)}</b>, 담당자 없는 장소 <b>${n((x) => x.src === "sto" && !x.managed)}</b>`;
+          $("#recon").innerHTML = `트래킹(배송 일자 + 보관 일자) <b>${r.list}</b>건, 이 탭 예약 <b>${r.here}</b>건. 빠진 줄: 공항 출발 <b>${n((x) => x.src === "apt")}</b>, 제로데이 경유 <b>${n((x) => x.src === "via" && !x.gmp)}</b>, 김포공항 <b>${n((x) => x.gmp)}</b>, 담당자 없는 장소 <b>${n((x) => x.src === "sto" && !x.managed)}</b>`;
         }
       }
       const when = (c) => `${c.date && c.date !== TODAY ? slash(c.date) + " " : ""}${c.at}`;
@@ -1260,14 +1262,14 @@
         return `<div class="seg sto"><div class="ttl"><i class="bi bi-archive-fill"></i>보관</div><div class="body">${esc(hubName(s.hub))}</div><div class="date">${dd(s.sd)} ~ ${dd(s.ed)}</div><div class="foot"><span class="tag">${esc(s.status_ko)}</span></div></div>`;
       }
       function renderList() {
-        let rows = DATA.bookings.filter((b) => b.in_admin_list && svcOk(b) && (!state.trk || b.tracking === state.trk));
+        let rows = DATA.bookings.filter((b) => ((state.basis.d && byDelivery(b)) || (state.basis.s && byStorage(b))) && svcOk(b) && (!state.trk || b.tracking === state.trk));
         if (state.q) rows = rows.filter((b) => (b.no + " " + b.dep_name + " " + b.arr_name).toLowerCase().includes(state.q.toLowerCase()));
         const { k, d } = state.listSort;
         if (k) {
           const key = (b) => (k === "route" ? b.route_from + b.route_to : k === "dtm" ? b.dd + (b.dtm || "") : k === "ptm" ? b.pd + (b.ptm || "") : b[k]);
           rows = rows.slice().sort((a, b) => (key(a) > key(b) ? d : key(a) < key(b) ? -d : 0));
         }
-        $("#listN").textContent = `배송 일자 기준 ${rows.length}건`;
+        $("#listN").textContent = `${rows.length} results`;
         $("#listSto").textContent = "보관 있음 " + rows.filter((b) => b.segs.some((s) => s.type === "STORAGE")).length;
         $("#listBody").innerHTML = rows.length ? rows.map((b, i) => `<tr>
             <td class="l-n">${i + 1}</td>
@@ -1299,7 +1301,7 @@
         $("#hubCheck").innerHTML = `<thead><tr><th rowspan="2">보관소별 예약 수</th>${Object.keys(DAYS).map((d) => `<th colspan="3">${slash(d)}</th>`).join("")}</tr><tr>${Object.keys(DAYS).map(() => "<th>트래킹</th><th>v2 탭</th><th>현재 탭</th>").join("")}</tr></thead><tbody>${per.map((x) => `<tr><td>${x.h.name}</td>${x.c.map((c) => `<td class="num">${c[0]}</td><td class="num ${c[0] === c[1] ? "up" : "bad"}">${c[1]}</td><td class="num ${c[0] === c[2] ? "" : "bad"}">${c[2]}</td>`).join("")}</tr>`).join("")}</tbody>`;
         const R = Object.keys(DAYS).map((d) => { useDay(d); return { d, a: new Set(buildRows("asis").map((r) => r.b.no)).size, ...recon(buildRows("v2")) }; });
         const tr = (label, f, b, k) => `<tr><td>${b ? `<b>${label}</b>` : label}</td>${R.map((r) => `<td class="num">${b ? `<b>${f(r)}</b>` : f(r)}${k && r[k].length ? `<small>${r[k].join("<br>")}</small>` : ""}</td>`).join("")}</tr>`;
-        $("#recTable").innerHTML = `<thead><tr><th>예약 수</th>${R.map((r) => `<th>${slash(r.d)}</th>`).join("")}</tr></thead><tbody>${tr("개별 배송 탭 (배송 일자)", (r) => r.list, true)}${tr("- 보관소를 안 거치는 예약 (호텔 &rarr; 호텔 바로 배송)", (r) => r.direct, 0, "nd")}${tr("- 사진 미업로드 자동취소", (r) => r.cx, 0, "nc")}${tr("+ 그날 배송은 없고 보관만 있는 예약", (r) => r.only, 0, "no")}${tr("= 짐 보관소 탭 v2", (r) => r.here, true)}${tr("현재 어드민 짐 보관소 탭", (r) => r.a)}</tbody>`;
+        $("#recTable").innerHTML = `<thead><tr><th>예약 수</th>${R.map((r) => `<th>${slash(r.d)}</th>`).join("")}</tr></thead><tbody>${tr("트래킹 개별 배송 (배송 일자 + 보관 일자 선택)", (r) => r.list, true)}${tr("- 호텔 간 바로 배송 (보관소를 안 거침)", (r) => r.nd.length, 0, "nd")}${tr("- 사진 미업로드 자동취소", (r) => r.nc.length, 0, "nc")}${tr("= 짐 보관소 탭 v2", (r) => r.here, true)}${tr("현재 어드민 짐 보관소 탭", (r) => r.a)}</tbody>`;
         state.svc = svc;
         useDay(keep);
       }
@@ -1327,6 +1329,14 @@
       group("day", (v) => { state.day = v; state.hub = ""; state.kind = ""; renderAll(); });
       group("mode", (v) => { state.mode = v; state.hub = ""; state.kind = ""; renderAll(); });
       group("svc", (v, c) => { state.svc = v; state.hub = ""; $$("[data-svc]").forEach((x) => x.classList.toggle("on", x === c)); renderAll(); });
+      /* 기준 버튼: 실제 어드민처럼 여러 개 선택, 하나는 항상 켜 둠 */
+      group("basis", (v) => {
+        const n = { ...state.basis, [v]: !state.basis[v] };
+        if (!n.d && !n.s) return;
+        state.basis = n;
+        $$("[data-basis]").forEach((x) => x.classList.toggle("on", n[x.dataset.basis]));
+        renderList();
+      });
       group("trk", (v, c) => { state.trk = v; $$("[data-trk]").forEach((x) => x.classList.toggle("on", x === c)); renderList(); });
       $("#fsum").addEventListener("click", () => { const o = $(".main").classList.toggle("fopen"); $("#fsum").setAttribute("aria-expanded", o); });
       $("#q").addEventListener("input", (e) => { state.q = e.target.value.trim(); renderList(); });
