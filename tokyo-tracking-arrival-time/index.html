@@ -64,16 +64,16 @@
 
   <h2 class="sec">1. Tokyo: Airport to Hotel (Final)</h2>
   <ul class="noms">
-    <li><span class="k">Final</span><span>Delivered 18:00 to 22:00 depending on the route</span></li>
+    <li><span class="k">Tokyo</span><span>Delivered 18:00 to 22:00 depending on the route</span></li>
   </ul>
-  <div class="row" data-set="arrived" data-tags="Final"></div>
+  <div class="row" data-set="arrived" data-tags="Final" data-label="Tokyo"></div>
 
   <h2 class="sec">2. Nha Trang: Hotel to Airport</h2>
   <ul class="noms">
-    <li><span class="k">A</span><span>Hotel pickup may be up to 2 hours before your {21:00} airport meetup time</span></li>
+    <li><span class="k">Nha Trang</span><span>Hotel pickup may be up to 2 hours before your {21:00} airport meetup time</span></li>
     <li><span class="k">{ }</span><span>{21:00} = Pickup Time the customer selected at booking</span></li>
   </ul>
-  <div class="row" data-set="pickup" data-tags="A" data-dir="../vn-tracking-pickup-time/img"></div>
+  <div class="row" data-set="pickup" data-tags="A" data-label="Nha Trang" data-dir="../vn-tracking-pickup-time/img"></div>
 </div>
 
 <script>
@@ -85,7 +85,7 @@
     const set = row.dataset.set;
     const dir = row.dataset.dir || 'img';
     row.innerHTML = `<div class="asis"><div class="stage">As-Is</div>${cell('', 'now', dir)}</div>${ARROW}
-      <div class="tobe"><div class="stage">To-Be</div><div class="tobe-cells">${row.dataset.tags.split(',').map(t => cell(t, set + '_' + t, dir)).join('')}</div></div>`;
+      <div class="tobe"><div class="stage">To-Be</div><div class="tobe-cells">${row.dataset.tags.split(',').map(t => cell(row.dataset.label || t, set + '_' + t, dir)).join('')}</div></div>`;
   });
 </script>
 </body>
