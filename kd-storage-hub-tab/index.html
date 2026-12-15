@@ -627,6 +627,20 @@
       .dir.from { color: #0b6468; }
       .dir.to { color: #1f55c4; }
       .dir.via, .dir.stay { color: #5b6470; }
+      /* PC 목록: 글자 길이에 맞춘 열 너비, 남는 폭은 이전/다음 구간으로, 처리 버튼은 오른쪽 끝 */
+      @media (min-width: 1025px) {
+        #hubTable { table-layout: auto; }
+        #hubTable th, #hubTable td { padding-left: 8px; padding-right: 8px; }
+        #hubTable th { white-space: nowrap; }
+        #hubTable .c-kind, #hubTable .c-time, #hubTable .c-hub, #hubTable .c-no, #hubTable .c-qty, #hubTable .c-period, #hubTable .c-act { width: 1px; }
+        #hubTable .c-kind .kinds { width: 112px; }
+        #hubTable .c-time, #hubTable .c-no, #hubTable .c-time small { white-space: nowrap; }
+        #hubTable .c-from, #hubTable .c-to { width: 25%; }
+        #hubTable .c-conf { width: 16%; min-width: 150px; }
+        #hubTable th:last-child, #hubTable .c-act { text-align: right; padding-right: 16px; }
+        #hubTable .c-act .acts { display: inline-flex; flex-direction: column; align-items: stretch; gap: 6px; }
+        #hubTable .c-act .btn { white-space: nowrap; justify-content: center; }
+      }
       .cmp2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
       .cmp2 h4 { margin: 0 0 8px; font-size: 15px; }
       @media (max-width: 1340px) {
@@ -953,6 +967,7 @@
           <li><b>담당자 없는 보관 장소 누락</b>: 보관 담당자가 지정된 5곳만 집계 &rarr; 제로데이, 김포공항 화물터미널 등 누락</li>
           <li><b>제로데이 경유 누락</b>: 도시간 짐은 호텔 &rarr; 제로데이(버스터미널) &rarr; 버스 &rarr; 제로데이 &rarr; 호텔로 이동. 당일 이동이면 제로데이 "보관" 단계가 없어 어느 카드에도 안 잡힘</li>
           <li><b>김포공항 바로 배송 누락</b>: 김포공항에서 출발하거나 도착하는 배송도 보관 단계가 없어 누락</li>
+          <li><b>더현대 서울 누락</b>: 고객이 매장에 맡기고 기사가 픽업하는 예약. 보관 단계가 없어 누락 (12/12 2건)</li>
           <li><b>지난 날짜의 보관중 누락</b>: 지난 날짜를 조회해도 "지금" 나간 짐을 빼고 셈 &rarr; 그날 실제로 보관중이던 짐 누락 (12/13 제로데이 부산 1건)</li>
           <li><b>비교 기준 차이</b>: 트래킹 기본 기준은 "배송 일자"만이라 이동 없이 보관만 하는 짐이 빠짐. "배송 일자"와 "보관 일자"를 함께 골라야 같은 기준</li>
           <li><b>직원이 처리한 자동취소 예약 누락</b>: 고객이 사진을 안 올리면 시스템이 자동취소. 직원이 실제로 고객을 만나 에스코트까지 했어도 이 탭에서 빠짐 (12/12 T2 1건)</li>
@@ -976,10 +991,11 @@
             <tr><td><b>제로데이 경유</b></td><td>안 보임</td><td>배송이 도착하거나 출발하는 터미널마다 한 줄. 입고와 출고에 각각 1건 집계, 버튼 없음</td></tr>
             <tr><td><b>자동취소 예약</b></td><td>모두 제외</td><td>직원이 처리한 예약은 처리한 날짜와 보관소에 "에스코트 / 자동취소" 표시로 집계. 나머지는 제외</td></tr>
             <tr><td><b>담당자 없는 장소</b></td><td>안 보임</td><td>"담당자 없음"으로 표시. 숫자와 목록만, 버튼 없음</td></tr>
-            <tr><td><b>0건 보관소</b></td><td>짐이 없어도 카드 표시</td><td>그날 짐이 있는 보관소만 표시. 제로데이 서울경부, 부산은 0건이어도 항상 표시</td></tr>
+            <tr><td><b>0건 보관소</b></td><td>짐이 없어도 카드 표시</td><td>그날 짐이 있는 보관소만 표시. 더현대 서울, 제로데이 서울경부, 제로데이 부산은 0건이어도 항상 표시</td></tr>
             <tr><td><b>탭 옆 숫자</b></td><td>줄 수</td><td>예약 수. 트래킹 건수와 바로 비교 가능</td></tr>
-            <tr><td><b>보관소 카드 순서</b></td><td>한 줄로 이어짐</td><td>1줄 공항, 도심공항터미널, 코엑스 / 2줄 제로데이</td></tr>
-            <tr><td><b>목록의 "보관소" 열</b></td><td>보관소 이름 반복</td><td>"방향" 열. From T1 = T1 에서 출발하는 짐, To T1 = T1 에서 고객이 찾는 짐, 경유 = 배송으로 들어와 다음 배송으로 나가는 짐</td></tr>
+            <tr><td><b>보관소 카드 순서</b></td><td>한 줄로 이어짐</td><td>1줄 공항, 도심공항터미널, 코엑스 / 2줄 더현대 서울, 제로데이</td></tr>
+            <tr><td><b>목록의 "보관소" 열</b></td><td>보관소 이름 반복</td><td>"방향" 열. From T1 = T1 에서 출발하는 짐, To T1 = T1 에서 고객이 찾는 짐, 경유 = 들어와서 다음 장소로 나가는 짐. 이름은 짧게: T1, T2, 도심, GMP, Coex, 더현대, 제로 서울, 제로 부산</td></tr>
+            <tr><td><b>목록 열 너비</b></td><td>"구분" 열이 넓고 글자가 줄바꿈됨</td><td>글자 길이에 맞춘 너비, 처리 버튼은 오른쪽 끝</td></tr>
             <tr><td><b>숫자 대조</b></td><td>없음</td><td>목록 위에 트래킹 예약 수(배송 일자 + 보관 일자)와 이 탭 예약 수를 한 줄로 대조</td></tr>
             <tr><td><b>화면 구조</b></td><td>숫자 카드와 보관소 카드가 같은 모양, 상태 필터 중복</td><td>1. 보관소 목록 &rarr; 2. 상태 탭 &rarr; 처리 목록. 중복 필터 삭제</td></tr>
             <tr><td><b>휴대폰</b></td><td>PC 표 그대로</td><td>예약마다 카드 한 장, 큰 버튼, 상태 탭은 스크롤해도 위에 고정</td></tr>
@@ -1000,6 +1016,7 @@
           <li><b>김포공항 바로 배송</b>: 제로데이 경유와 같은 규칙, 장소 번호 6번(김포공항) 좌표 사용. 고객이 직접 맡기거나 찾는 쪽은 "기록 없음"</li>
           <li><b>직원이 처리한 자동취소</b>: 예약이 <code>CANCELLED</code> 이고 <code>PHOTO_UPLOAD_AUTO_CANCELLED</code> 기록이 있어도, 직원이 남긴 <code>DELIVERY_READY</code>, <code>DELIVERY_PICKED_UP</code>, <code>DELIVERY_ARRIVED</code> 기록이 있는 구간은 그 구간의 날짜와 출발 보관소에 집계 (입고 1, 출고 1). 직원 기록이 없는 다음 단계는 제외. 버튼 없음, 확인 필요와 지연에는 세지 않음</li>
           <li><b>방향</b>: 이 보관소가 예약의 첫 단계면 From, 마지막 단계면 To, 중간 단계면 경유. 바로 앞이 배송이 아니라 다른 보관소면 "이전 구간"에 그 보관소 이름 표시. 공항 출발 줄은 From, 제로데이 경유 줄은 경유</li>
+          <li><b>더현대 서울</b>: 출발지 이름이 "더현대 서울"인 배송 (예약 출발지 종류 <code>partner_store</code>). 김포공항과 같은 규칙, 출고 = <code>DELIVERY_PICKED_UP</code>. 예약에 좌표가 없어 이름 또는 매장 번호로 판정</li>
           <li><b>지난 날짜의 보관중</b>: 다음 배송 픽업 또는 직원 출고 날짜가 조회일보다 뒤면 그날은 "보관중"으로 집계</li>
           <li><b>검산</b>: 보관소마다 "그날 배송 출발지, 도착지, 보관 장소로 나오는 예약 수 = 보관소 탭 예약 수"가 성립해야 함. 배포 전 이 검산으로 확인. 전체는 "배송 일자 + 보관 일자" 건수 - 호텔 간 바로 배송 - 자동취소(그날 직원 처리 없음) = 보관소 탭 예약 수</li>
           <li><b>트래킹 기본 기준</b>: 이 목업은 대조를 위해 "배송 일자"와 "보관 일자"를 함께 선택한 상태로 열림. 실제 어드민의 기본값 변경 요청은 아님</li>
@@ -1024,7 +1041,7 @@
     </script>
     <script>
       const DAYS = JSON.parse(document.getElementById("data").textContent);
-      const HUBS = [["ICN1", "인천공항 T1", "Seoul2024"], ["ICN2", "인천공항 T2", "Seoul2024"], ["CALT", "도심공항터미널", "CALT"], ["GMP", "김포공항", null], ["GMPC", "김포공항 화물터미널", null], ["COEX", "코엑스 러기지센터", "Seoul2024"], ["CGV", "CGV 명동", "Seoul2024"], ["ZDSEL", "제로데이 서울경부", null], ["ZDPUS", "제로데이 부산", null], ["ZD100", "제로데이 인천", null], ["ZD240", "제로데이 원주", null], ["ZDGJ", "제로데이 경주", null], ["CJPUS", "CJ택배 부산", null], ["ETC", "기타 보관 장소", null]].map(([key, name, manager]) => ({ key, name, manager }));
+      const HUBS = [["ICN1", "인천공항 T1", "Seoul2024"], ["ICN2", "인천공항 T2", "Seoul2024"], ["CALT", "도심공항터미널", "CALT"], ["GMP", "김포공항", null], ["GMPC", "김포공항 화물터미널", null], ["COEX", "코엑스 러기지센터", "Seoul2024"], ["CGV", "CGV 명동", "Seoul2024"], ["HYD", "더현대 서울", null], ["ZDSEL", "제로데이 서울경부", null], ["ZDPUS", "제로데이 부산", null], ["ZD100", "제로데이 인천", null], ["ZD240", "제로데이 원주", null], ["ZDGJ", "제로데이 경주", null], ["CJPUS", "CJ택배 부산", null], ["ETC", "기타 보관 장소", null]].map(([key, name, manager]) => ({ key, name, manager }));
       const P = new URLSearchParams(location.search);
       let DATA, TODAY, NOW;
       const state = { day: DAYS[P.get("day")] ? P.get("day") : "2026-12-16", mode: P.get("mode") === "asis" ? "asis" : "v2", tab: "hub", svc: "", basis: { d: true, s: true }, trk: "", q: "", hub: "", kind: "", hubQ: "", listSort: { k: "", d: 1 }, hubSort: { k: "time", d: 1 }, confirm: {} };
@@ -1033,8 +1050,11 @@
       const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const hubOf = (k) => HUBS.find((h) => h.key === k) || { key: k, name: k, manager: null };
       const hubName = (k) => hubOf(k).name;
-      const ALWAYS = ["ZDSEL", "ZDPUS"];
-      const zdKey = (name) => (String(name || "").startsWith("제로데이") || name === "김포공항" ? (HUBS.find((h) => h.name === name) || {}).key : null);
+      /* 방향 열에 쓰는 짧은 이름 */
+      const SHORT = { ICN1: "T1", ICN2: "T2", CALT: "도심", GMP: "GMP", GMPC: "GMP 화물", COEX: "Coex", CGV: "CGV", HYD: "더현대", ZDSEL: "제로 서울" };
+      const shortHub = (k) => SHORT[k] || hubName(k).replace("제로데이 ", "제로 ");
+      const ALWAYS = ["HYD", "ZDSEL", "ZDPUS"];
+      const zdKey = (name) => (String(name || "").startsWith("제로데이") || name === "김포공항" || name === "더현대 서울" ? (HUBS.find((h) => h.name === name) || {}).key : null);
       const slash = (d) => (d ? d.slice(5).replace("-", "/") : "");
       const dd = (d) => (d ? `<span class="dt${d === TODAY ? "" : " red"}">${slash(d)}</span>` : "");
       const day = (d) => ["일", "월", "화", "수", "목", "금", "토"][new Date(d + "T00:00:00").getDay()];
@@ -1114,7 +1134,7 @@
                 const none = { st: "norec" };
                 const wish = s.kakao && s.kakao.wish;
                 const time = dir === "drop" ? (s.arrived ? s.arrived.at.slice(11) : null) : s.picked_up ? s.picked_up.at.slice(11) : wish || null;
-                const gmp = hub === "GMP";
+                const gmp = hub === "GMP" || hub === "HYD"; // 버스를 안 타는 장소: 고객이 직접 맡기거나 찾음
                 out.push({ src: "via", gmp, dir, b, s, prev: dir === "drop" ? s : null, next: dir === "pick" ? s : null, kind: "out", inT: true, ci: dir === "drop" ? ev : none, co: dir === "pick" ? ev : none, time, timeSrc: gmp && dir === "pick" && !time ? "배차 전" : dir === "drop" ? (time ? "배송 도착" : "배송 도착 전") : s.picked_up ? "배송 픽업" : time ? "카카오T 픽업 희망" : "다음 배송 미배차", hub, managed: false, sd: s.td, ed: s.td, unc: false, overdue: false, inLate: false, auto: false });
               };
               const to = zdKey(s.to), from = zdKey(s.from);
@@ -1169,7 +1189,7 @@
         const places = HUBS.filter((h) => all.some((r) => r.hub === h.key) || (state.mode === "v2" && ALWAYS.includes(h.key)));
         $("#hubSub").textContent = `보관소 ${places.length}곳, 예약 ${new Set(all.map((r) => r.b.no)).size}건`;
         /* PC: 1줄 = 공항, 도심공항, 코엑스 / 2줄 = 제로데이부터 */
-        const cut = places.findIndex((h) => h.key.startsWith("ZD")), line1 = cut < 0 ? places.length : cut;
+        const cut = places.findIndex((h) => /^(HYD|ZD)/.test(h.key)), line1 = cut < 0 ? places.length : cut;
         $("#hubs").style.setProperty("--cols", Math.max(5, line1, places.length - line1));
         const place = (k, name, sub, rows) => {
           const n = [N(rows, "in"), N(rows, "out"), N(rows, "hold")], l = N(rows, "late"), u = rows.filter((r) => r.unc && !isLate(r)).length;
@@ -1219,7 +1239,7 @@
           $("#recon").innerHTML = `트래킹(배송 일자 + 보관 일자) <b>${r.list}</b>건${r.nd.length ? ` - 호텔 간 바로 배송 <b>${r.nd.length}</b>` : ""}${r.nc.length ? ` - 자동취소(그날 직원 처리 없음) <b>${r.nc.length}</b>` : ""} = 이 탭 예약 <b>${r.here}</b>건 (보관소별로 <b>${r.rows}</b>줄)`;
         } else {
           const v = buildRows("v2"), n = (f) => v.filter(f).length;
-          $("#recon").innerHTML = `트래킹(배송 일자 + 보관 일자) <b>${r.list}</b>건, 이 탭 예약 <b>${r.here}</b>건. 빠진 줄: 공항 출발 <b>${n((x) => x.src === "apt")}</b>, 제로데이 경유 <b>${n((x) => x.src === "via" && !x.gmp)}</b>, 김포공항 <b>${n((x) => x.gmp)}</b>, 담당자 없는 장소 <b>${n((x) => x.src === "sto" && !x.managed)}</b>`;
+          $("#recon").innerHTML = `트래킹(배송 일자 + 보관 일자) <b>${r.list}</b>건, 이 탭 예약 <b>${r.here}</b>건. 빠진 줄: 공항 출발 <b>${n((x) => x.src === "apt")}</b>, 제로데이 경유 <b>${n((x) => x.src === "via" && !x.gmp)}</b>, 김포공항과 더현대 <b>${n((x) => x.gmp)}</b>, 담당자 없는 장소 <b>${n((x) => x.src === "sto" && !x.managed)}</b>`;
         }
       }
       const when = (c) => `${c.date && c.date !== TODAY ? slash(c.date) + " " : ""}${c.at}`;
@@ -1260,7 +1280,7 @@
         $("#hubBody").innerHTML = rows.length ? rows.map((r) => {
           const { b, s, prev, next, kind, co, ci } = r;
           const apt = r.src === "apt";
-          const kinds = `<div class="kinds">${kind === "out" ? `<span class="kind out">출고</span>${r.inT ? `<span class="kind both">당일 입고</span>` : ""}` : kind === "in" ? `<span class="kind in">입고</span>` : `<span class="kind hold">보관중</span>`}${r.src === "via" ? `<span class="kind apt">${r.gmp ? "바로 배송" : "제로데이 경유"}</span>` : ""}${r.esc ? `<span class="kind apt">에스코트</span><span class="tag warn">자동취소</span>` : apt ? `<span class="kind apt">공항 출발${s.drv === "공항리무진" ? " / 리무진" : s.drv ? " / " + esc(s.drv) : ""}</span>` : ""}</div>`;
+          const kinds = `<div class="kinds">${kind === "out" ? `<span class="kind out">출고</span>${r.inT ? `<span class="kind both">당일 입고</span>` : ""}` : kind === "in" ? `<span class="kind in">입고</span>` : `<span class="kind hold">보관중</span>`}${r.src === "via" ? `<span class="kind apt">${r.hub === "HYD" ? "매장 출발" : r.gmp ? "바로 배송" : "제로데이 경유"}</span>` : ""}${r.esc ? `<span class="kind apt">에스코트</span><span class="tag warn">자동취소</span>` : apt ? `<span class="kind apt">공항 출발${s.drv === "공항리무진" ? " / 리무진" : s.drv ? " / " + esc(s.drv) : ""}</span>` : ""}</div>`;
           const time = kind === "hold" ? `<div class="time none">출고 D-${dday(r.ed)}</div>` : r.time ? `<div class="time">${r.time}<small>${esc(r.timeSrc)}</small></div>` : `<div class="time none">시각 미정<small>${esc(r.timeSrc)}</small></div>`;
           const si = b.segs.indexOf(s), sto = (x) => (state.mode === "v2" && r.src === "sto" && x && x.type === "STORAGE" ? x : null), near = sto(b.segs[si - 1]), far = sto(b.segs[si + 1]);
           const from = near ? `${esc(hubName(near.hub))}<small>보관 후 이동, 배송 기록 없음</small>` : r.esc ? `공항에서 고객 만남<small>${dd(b.dd)} ${esc(b.dtm || "")}</small>` : prev ? `${esc(prev.from)}<small>${prev.arrived ? `${dd(prev.arrived.at.slice(0, 10))} ${prev.arrived.at.slice(11)} 도착` : `${dd(prev.td)} ${esc(prev.status_ko)}`}${prev.drv ? ", " + esc(prev.drv) : ""}</small>` : r.src === "via" && !r.gmp ? `제로데이 버스<small>다른 터미널에서 도착</small>` : `고객 직접 맡김<small>${dd(b.dd)} ${esc(b.dtm || "")}${apt && b.met && b.met.at.slice(0, 10) !== b.dd ? `, 실제 ${slash(b.met.at.slice(0, 10))} ${b.met.at.slice(11)} 맡김` : ""}</small>`;
@@ -1269,7 +1289,7 @@
           return `<tr class="${isLate(r) ? "risk" : doneRow ? "done" : ""}">
             <td class="c-kind">${kinds}</td>
             <td class="c-time">${time}</td>
-            <td class="c-hub">${state.mode === "asis" ? esc(hubName(r.hub)) : `<span class="${/^ICN/.test(r.hub) ? "nb" : ""}"><span class="dir ${dirOf(r)}">${DIR[dirOf(r)]}</span>${state.hub && dirOf(r) === "via" ? "" : " " + esc(hubName(r.hub).replace("인천공항 ", ""))}</span>`}</td>
+            <td class="c-hub">${state.mode === "asis" ? esc(hubName(r.hub)) : `<span class="nb"><span class="dir ${dirOf(r)}">${DIR[dirOf(r)]}</span> ${esc(shortHub(r.hub))}</span>`}</td>
             <td class="c-no"><div class="bk"><span class="svc ${b.svc}">${b.svc}</span> <span class="no bkno">${b.no}</span> <span class="mqty">짐 ${b.qty}개</span></div></td>
             <td class="c-qty nowrap">${b.qty}개</td>
             <td class="c-from"><span class="lab">이전</span><div class="place">${from}</div></td>
@@ -1330,7 +1350,7 @@
             return `<tr><td>${bold ? `<b>${name}</b>` : name}</td>${c.map(([x, y]) => `<td class="num ${x !== y ? "up" : ""}">${x !== y ? `${x} &rarr; ${y}` : x}</td>`).join("")}</tr>`;
           };
           const apt = V.filter((r) => r.src === "apt"), via = V.filter((r) => r.src === "via" && !r.gmp), gmp = V.filter((r) => r.gmp);
-          return `<div><h4>${slash(d)} (${day(d)})${DATA.snap.slice(0, 10) === d ? ` ${DATA.snap.slice(11)} 기준` : ""}</h4><table><thead><tr><th>보관소</th><th>입고</th><th>출고</th><th>보관중</th></tr></thead><tbody>${line("전체", A, V, true)}${HUBS.filter((h) => V.some((r) => r.hub === h.key)).map((h) => line(h.name, A.filter((r) => r.hub === h.key), V.filter((r) => r.hub === h.key))).join("")}</tbody></table><p>새로 잡힌 공항 출발: ${apt.map((r) => `${r.b.no} (${r.hub === "ICN1" ? "T1" : "T2"})`).join(", ") || "없음"}<br>새로 잡힌 제로데이 경유: ${via.map((r) => `${r.b.no} (${hubName(r.hub).replace("제로데이 ", "")})`).join(", ") || "없음"}<br>새로 잡힌 김포공항 바로 배송: ${gmp.map((r) => r.b.no).join(", ") || "없음"}</p></div>`;
+          return `<div><h4>${slash(d)} (${day(d)})${DATA.snap.slice(0, 10) === d ? ` ${DATA.snap.slice(11)} 기준` : ""}</h4><table><thead><tr><th>보관소</th><th>입고</th><th>출고</th><th>보관중</th></tr></thead><tbody>${line("전체", A, V, true)}${HUBS.filter((h) => V.some((r) => r.hub === h.key)).map((h) => line(h.name, A.filter((r) => r.hub === h.key), V.filter((r) => r.hub === h.key))).join("")}</tbody></table><p>새로 잡힌 공항 출발: ${apt.map((r) => `${r.b.no} (${r.hub === "ICN1" ? "T1" : "T2"})`).join(", ") || "없음"}<br>새로 잡힌 제로데이 경유: ${via.map((r) => `${r.b.no} (${hubName(r.hub).replace("제로데이 ", "")})`).join(", ") || "없음"}<br>새로 잡힌 김포공항, 더현대: ${gmp.map((r) => `${r.b.no} (${hubName(r.hub)})`).join(", ") || "없음"}</p></div>`;
         }).join("");
         const per = HUBS.map((h) => ({ h, c: Object.keys(DAYS).map((d) => { useDay(d); const of = (m) => new Set(buildRows(m).filter((r) => r.hub === h.key).map((r) => r.b.no)).size; return [trackingAt(h.name).size, of("v2"), of("asis")]; }) })).filter((x) => x.c.some((c) => c[0] || c[1]));
         $("#hubCheck").innerHTML = `<thead><tr><th rowspan="2">보관소별 예약 수</th>${Object.keys(DAYS).map((d) => `<th colspan="3">${slash(d)}</th>`).join("")}</tr><tr>${Object.keys(DAYS).map(() => "<th>트래킹</th><th>v2 탭</th><th>현재 탭</th>").join("")}</tr></thead><tbody>${per.map((x) => `<tr><td>${x.h.name}</td>${x.c.map((c) => `<td class="num">${c[0]}</td><td class="num ${c[0] === c[1] ? "up" : "bad"}">${c[1]}</td><td class="num ${c[0] === c[2] ? "" : "bad"}">${c[2]}</td>`).join("")}</tr>`).join("")}</tbody>`;
