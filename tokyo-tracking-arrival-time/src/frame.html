@@ -217,7 +217,7 @@ so that the written info is clearly visible.</p>
             <p class="eta eta-pick" data-eta></p>
           </li>
           <li class="proc_order_3">
-            <p class="label">Arrived</p>
+            <p class="label" data-arr>Arrived</p>
             <p class="title">Luggage Arrived</p>
             <p class="text">We send you an email<br />upon delivery completion.</p>
             <p class="eta eta-arr" data-eta></p>
@@ -233,6 +233,7 @@ so that the written info is clearly visible.</p>
       const v = q.get("v");
       if (COPY[v]) {
         document.body.classList.add("p-" + (q.get("p") || "arrived"));
+        document.querySelector("[data-arr]").textContent = "Arrival";
         document.querySelectorAll("[data-eta]").forEach((el) => (el.textContent = COPY[v]));
       }
     </script>
