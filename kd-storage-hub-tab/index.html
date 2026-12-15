@@ -901,7 +901,6 @@
       <section class="panel nopad hidden" id="tab-list">
         <div class="resbar">
           <span class="n" id="listN">0 results</span>
-          <span class="pill sto" id="listSto">보관 0</span>
           <div class="right">
             <button type="button" class="btn primary sm"><i class="bi bi-printer"></i>오늘 출력</button>
             <button type="button" class="btn outline sm"><i class="bi bi-printer"></i>일괄 출력</button>
@@ -1394,7 +1393,6 @@
           rows = rows.slice().sort((a, b) => (key(a) > key(b) ? d : key(a) < key(b) ? -d : 0));
         }
         $("#listN").textContent = `${rows.length} results`;
-        $("#listSto").textContent = "보관 있음 " + rows.filter((b) => b.segs.some((s) => s.type === "STORAGE")).length;
         $("#listBody").innerHTML = rows.length ? rows.map((b, i) => `<tr>
             <td class="l-n">${i + 1}</td>
             <td><div class="bk"><span class="svc ${b.svc}">${b.svc}</span><br><span class="no bkno">${b.no}</span> <span class="mqty">짐 ${b.qty}개</span>${b.cancelled ? ` <span class="tag warn">자동취소</span>` : ""}</div></td>
