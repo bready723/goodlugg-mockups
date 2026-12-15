@@ -902,7 +902,7 @@
           <div class="stats noprint" id="stats" role="group" aria-labelledby="workLabel"></div>
           <div class="listbar">
             <span class="now" id="hubNow" aria-live="polite"></span>
-            <button type="button" class="btn outline sm noprint hidden" id="hubAll"><i class="bi bi-arrow-counterclockwise"></i>필터 해제</button>
+            <button type="button" class="btn outline sm noprint hidden" id="hubAll"><i class="bi bi-arrow-counterclockwise"></i>전체 보기</button>
             <input type="search" class="inp noprint" id="hubQ" placeholder="예약번호 / 호텔 검색" aria-label="보관소 검색" />
             <button type="button" class="btn outline sm noprint" id="printBtn"><i class="bi bi-printer"></i>출고 리스트 출력</button>
           </div>
@@ -952,6 +952,7 @@
             <tr><td><b>입고 확인 (공항 출발)</b></td><td>탭에 없음</td><td>배송 카드의 "맡긴 시각" 표시. 비어 있으면 [맡긴 시각 입력]</td></tr>
             <tr><td><b>입고 지연</b></td><td>규칙 없음</td><td>맡기는 시간이 끝났는데 맡긴 시각도 출발 기록도 없으면 지연 (공항 출발 줄만)</td></tr>
             <tr><td><b>담당자 없는 장소</b></td><td>안 보임</td><td>"담당자 없음"으로 표시. 숫자와 목록만, 버튼 없음</td></tr>
+            <tr><td><b>0건 보관소</b></td><td>짐이 없어도 카드 표시</td><td>그날 짐이 있는 보관소만 표시</td></tr>
             <tr><td><b>숫자 대조</b></td><td>없음</td><td>목록 위에 보관 일자 예약 수와 이 탭의 줄 수 대조 한 줄</td></tr>
             <tr><td><b>화면 구조</b></td><td>숫자 카드와 보관소 카드가 같은 모양, 상태 필터 중복</td><td>1. 보관소 목록 &rarr; 2. 상태 탭 &rarr; 처리 목록. 중복 필터 삭제</td></tr>
             <tr><td><b>휴대폰</b></td><td>PC 표 그대로</td><td>예약마다 카드 한 장, 큰 버튼, 상태 탭은 스크롤해도 위에 고정</td></tr>
@@ -1094,7 +1095,7 @@
         $("#hubLate").textContent = "지연 " + late;
         $("#hubLate").classList.toggle("hidden", !late);
         $("#hubTitle").textContent = `${slash(TODAY)} (${day(TODAY)}) 보관소 입출고`;
-        const places = HUBS.filter((h) => h.manager || all.some((r) => r.hub === h.key));
+        const places = HUBS.filter((h) => all.some((r) => r.hub === h.key));
         $("#hubSub").textContent = `보관소 ${places.length}곳, 예약 ${new Set(all.map((r) => r.b.no)).size}건`;
         const place = (k, name, sub, rows) => {
           const n = [N(rows, "in"), N(rows, "out"), N(rows, "hold")], l = N(rows, "late"), u = rows.filter((r) => r.unc && !isLate(r)).length;
@@ -1105,7 +1106,7 @@
             <span class="flag">${flag}</span>
           </button>`;
         };
-        $("#hubs").innerHTML = `<div class="phead" aria-hidden="true"><span>보관소</span><span>입고</span><span>출고</span><span>보관</span><span>할 일</span></div>` + place("", "전체", "", all) + places.map((h) => place(h.key, h.name, h.manager || "담당자 없음", all.filter((r) => r.hub === h.key))).join("");
+        $("#hubs").innerHTML = `<div class="phead" aria-hidden="true"><span>보관소</span><span>입고</span><span>출고</span><span>보관</span><span>할 일</span></div>` + places.map((h) => place(h.key, h.name, h.manager || "담당자 없음", all.filter((r) => r.hub === h.key))).join("");
         const sc = state.hub ? all.filter((r) => r.hub === state.hub) : all;
         $("#stats").innerHTML = STATS.map(([k, label]) => {
           const v = N(sc, k);
