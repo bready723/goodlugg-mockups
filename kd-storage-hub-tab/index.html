@@ -622,6 +622,12 @@
       .dtab.all.on { background: #343a40; border-color: #343a40; color: #fff; }
       .dtab.out.on { background: #0b6468; border-color: #0b6468; color: #fff; }
       .dtab.in.on { background: #1f55c4; border-color: #1f55c4; color: #fff; }
+      /* 합계 줄 */
+      #hubTotal th, #hubTotal td { background: #f1f3f5; font-size: 14px; font-weight: 800; color: #212529; text-align: left; vertical-align: middle; white-space: nowrap; }
+      #hubTotal .t-each { white-space: normal; font-weight: 600; }
+      .tsum { display: inline-block; margin-right: 16px; font-size: 13px; white-space: nowrap; }
+      .tsum.out { color: #0b5457; }
+      .tsum.in { color: #1a48a8; }
       .c-hub .nb { white-space: nowrap; }
       .dir { font-weight: 800; }
       .dir.from, .dir.out { color: #0b6468; }
@@ -725,6 +731,11 @@
         #hubTable .c-act { order: 10; }
         #hubTable .c-act:empty { display: none; }
         #hubTable .empty { grid-column: 1 / -1; padding: 24px; }
+        #hubTable #hubTotal tr { grid-template-columns: auto auto 1fr; align-items: baseline; gap: 6px 12px; background: #f1f3f5; padding: 12px 14px; }
+        #hubTable #hubTotal th, #hubTable #hubTotal td { display: block; border: 0; padding: 0; background: transparent; font-size: 15px; }
+        #hubTable #hubTotal .t-each { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+        #hubTable #hubTotal .t-each:empty { display: none; }
+        #hubTable #hubTotal .tsum { margin: 0; }
         .lab { display: inline-block; color: #5c636a; min-width: 30px; font-size: 12.5px; padding-top: 1px; }
         .bk { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .bk br { display: none; }
@@ -924,7 +935,7 @@
           <div class="stats noprint" id="stats" role="group" aria-labelledby="workLabel"></div>
           <div class="listbar">
             <span class="now" id="hubNow" aria-live="polite"></span>
-            <div class="dirs noprint hidden" id="dirs" role="group" aria-label="방향 선택"></div>
+            <div class="dirs noprint hidden" id="dirs" role="group" aria-label="방향 선택, 여러 개 가능"></div>
             <button type="button" class="btn outline sm noprint hidden" id="hubAll"><i class="bi bi-arrow-counterclockwise"></i>전체 보기</button>
             <input type="search" class="inp noprint" id="hubQ" placeholder="예약번호 / 호텔 검색" aria-label="보관소 검색" />
             <button type="button" class="btn outline sm noprint" id="printBtn"><i class="bi bi-printer"></i>출고 리스트 출력</button>
@@ -945,12 +956,9 @@
                 <th class="noprint">처리</th>
               </tr>
             </thead>
+            <tbody id="hubTotal"></tbody>
             <tbody id="hubBody"></tbody>
           </table>
-          <div class="legend">
-            예정 시각: 출고는 다음 구간의 카카오T 픽업 희망 시각, 다음 구간이 없으면 고객이 찾는 시각. 입고는 직전 배송 도착 시각, 직전 배송이
-            없으면 고객이 맡기는 시각. 공항 출발 줄은 고객이 맡기는 시각.
-          </div>
         </div>
       </section>
     </main>
@@ -1130,7 +1138,10 @@
         const k = pairKey(r);
         return k !== "CALT" ? placeShort(k) : "";
       }
-      const matchDir = (r, d) => !d || routesOf(r).includes(d);
+      /* 방향은 여러 개 선택 가능. state.dir = "out:CALT,in:CALT" 처럼 쉼표로 연결, 비어 있으면 전체 */
+      const dirList = (d) => (d ? d.split(",") : []);
+      const matchDir = (r, d) => !d || routesOf(r).some((x) => dirList(d).includes(x));
+      const dirTitle = (d) => (dirList(d).length > 1 ? `방향 ${dirList(d).length}개` : dirLabel(d));
       const placeShort = (k) => (k === "ETC" ? "호텔/숙소" : k === "STAY" ? "호텔/숙소" : k === "AIR" ? "공항" : k === "OTH" ? "기타" : k === "ICN" ? "ICN" : shortHub(k));
       const dirLabel = (d) => {
         const me = shortHub(state.hub), [a, k] = d.split(":");
@@ -1144,7 +1155,8 @@
         if (!show) return;
         const all = buildRows("v2").filter((r) => r.hub === state.hub), [outs, ins] = tabsOf(state.hub);
         const n = (d) => nBook(all.filter((r) => matchDir(r, d) && matchKind(r, state.kind)));
-        const tab = (d, c) => `<button type="button" class="dtab ${c} ${state.dir === d ? "on" : ""}" data-dir="${d}" aria-pressed="${state.dir === d}">${d ? esc(dirLabel(d)) : "전체"} <b>${n(d)}</b></button>`;
+        const on = (d) => (d ? dirList(state.dir).includes(d) : !state.dir);
+        const tab = (d, c) => `<button type="button" class="dtab ${c} ${on(d) ? "on" : ""}" data-dir="${d}" aria-pressed="${on(d)}">${d ? esc(dirLabel(d)) : "전체"} <b>${n(d)}</b></button>`;
         const grp = (a, c, t) => (a.length ? `<div class="dgrp" role="group" aria-label="${t}">${a.map((d) => tab(d, c)).join("")}</div>` : "");
         el.innerHTML = tab("", "all") + grp(outs, "out", "나가는 짐") + grp(ins, "in", "들어오는 짐");
       }
@@ -1270,8 +1282,12 @@
       function renderHubTable() {
         const rows = hubRows();
         const label = STATS.find((x) => x[0] === state.kind)[1];
-        $("#hubNow").textContent = `${state.hub ? hubName(state.hub) : "전체 보관소"}, ${state.dir ? dirLabel(state.dir) + (state.kind ? " " + label : "") : label}: 예약 ${nBook(rows)}건, 짐 ${bags(rows)}개${nBook(rows) !== rows.length ? ` (${rows.length}줄)` : ""}`;
+        $("#hubNow").textContent = `${state.hub ? hubName(state.hub) : "전체 보관소"}, ${state.dir ? dirTitle(state.dir) + (state.kind ? " " + label : "") : label}: 예약 ${nBook(rows)}건, 짐 ${bags(rows)}개${nBook(rows) !== rows.length ? ` (${rows.length}줄)` : ""}`;
         $("#hubAll").classList.toggle("hidden", !(state.hub || state.kind || state.hubQ));
+        /* 합계 줄: 선택한 방향 전체의 예약 수와 짐 개수. 탭이 2개 이상이면 방향별 내역도 표시. 같은 예약은 한 번만 셈 */
+        const picked = state.hub ? (state.dir ? dirList(state.dir) : tabsOf(state.hub).flat()) : [];
+        const each = picked.length > 1 ? picked.map((d) => { const x = rows.filter((r) => matchDir(r, d)); return `<span class="tsum ${d.startsWith("out") ? "out" : "in"}">${esc(dirLabel(d))} <b>${nBook(x)}건 ${bags(x)}개</b></span>`; }).join("") : "";
+        $("#hubTotal").innerHTML = state.mode === "v2" ? `<tr><th scope="row" class="t-cap" colspan="3">합계</th><td class="t-no">예약 ${nBook(rows)}건</td><td class="t-qty">짐 ${bags(rows)}개</td><td class="t-each" colspan="5">${each}</td></tr>` : "";
         $("#hubBody").innerHTML = rows.length ? rows.map((r) => {
           const { b, s, prev, next, kind, co, ci } = r;
           const apt = r.src === "apt";
@@ -1392,7 +1408,12 @@
         renderHubs();
         toWork();
       });
-      $("#dirs").addEventListener("click", (e) => { const b = e.target.closest("[data-dir]"); if (b) { state.dir = b.dataset.dir; renderHubs(); } });
+      $("#dirs").addEventListener("click", (e) => { const b = e.target.closest("[data-dir]"); if (!b) return;
+        const d = b.dataset.dir, cur = dirList(state.dir), all = tabsOf(state.hub).flat();
+        const next = !d ? [] : cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d];
+        state.dir = all.filter((x) => next.includes(x)).join(",");
+        renderHubs();
+        $(`#dirs [data-dir="${d}"]`).focus(); });
       $("#hubAll").addEventListener("click", () => { state.hub = state.dir = state.kind = state.hubQ = ""; $("#hubQ").value = ""; renderHubs(); });
       $("#hubBody").addEventListener("click", (e) => {
         const b = e.target.closest("[data-act]");
