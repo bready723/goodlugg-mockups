@@ -548,6 +548,12 @@
       .places { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
       .hub { text-align: left; background: #fff; border: 1px solid #ced4da; border-radius: 8px; padding: 10px 12px; cursor: pointer; color: var(--text); display: flex; flex-direction: column; gap: 6px; }
       .hub.line2 { grid-column-start: 1; }
+      /* v2: 1줄 4칸, 2줄 4칸(도심공항터미널 + 묶음 3개), 묶음을 펼치면 아래 한 칸 */
+      .places.v2 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; }
+      .hub.group.open { border-color: var(--blue); }
+      .hub .name .chev { float: right; color: #495057; font-size: 13px; }
+      .hub:disabled { cursor: default; }
+      .members { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: #e9ecef; border: 1px solid #ced4da; border-radius: 8px; padding: 8px; }
       .hub:hover { border-color: var(--blue); }
       .hub.on { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 1px var(--blue); }
       .hub .name { font-weight: 700; font-size: 13.5px; display: block; line-height: 1.35; word-break: keep-all; }
@@ -625,6 +631,13 @@
       /* 합계 줄 */
       #hubTotal th, #hubTotal td { background: #f1f3f5; font-size: 14px; font-weight: 800; color: #212529; text-align: left; vertical-align: middle; white-space: nowrap; }
       #hubTotal .t-each { white-space: normal; font-weight: 600; }
+      /* 줄을 눌러 고르기 */
+      #hubBody tr[data-row] { cursor: pointer; }
+      #hubBody tr[data-row]:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+      #hubBody tr.sel td { background: #d3e2ff; }
+      #hubTotal.picked th, #hubTotal.picked td { background: #1f3f8f; color: #fff; position: sticky; top: 35px; z-index: 4; }
+      #hubTotal.picked .tsum { color: #fff; }
+      .unsel { border: 1px solid #fff; background: transparent; color: #fff; border-radius: 6px; padding: 3px 9px; margin: -5px 0 -5px 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
       .tsum { display: inline-block; margin-right: 16px; font-size: 13px; white-space: nowrap; }
       .tsum.out { color: #0b5457; }
       .tsum.in { color: #1a48a8; }
@@ -696,6 +709,10 @@
         .hub .name { font-size: 14px; display: block; line-height: 1.3; }
         .hub .name i { display: none; }
         .hub .mgr { display: block; }
+        .hub .name .chev { display: inline-block; float: none; margin-left: 3px; }
+        .members { display: block; border: 0; border-radius: 0; padding: 0; }
+        .members .hub { padding-left: 26px; background: #f1f3f5; }
+        .members .hub.on { background: var(--blue-soft); }
         .hub .nums { display: contents; }
         .hub .nums span { font-size: 0; text-align: center; }
         .hub .nums b { font-size: 17px; }
@@ -716,6 +733,8 @@
         #hubTable td, #listTable td { display: block; padding: 0; border: 0; font-size: 14px; min-width: 0; background: transparent; }
         #hubTable tr.done { background: #f3faf6; }
         #hubTable tr.risk { background: #fff3f3; }
+        #hubTable #hubBody tr.sel { background: #d3e2ff; }
+        #hubTable #hubBody tr.sel td:not(.c-conf) { background: transparent; }
         #hubTable .c-kind { order: 1; }
         #hubTable .c-time { order: 2; text-align: right; }
         #hubTable .c-time .time { font-size: 21px; line-height: 1.1; }
@@ -736,6 +755,12 @@
         #hubTable #hubTotal .t-each { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
         #hubTable #hubTotal .t-each:empty { display: none; }
         #hubTable #hubTotal .tsum { margin: 0; }
+        #hubTable #hubTotal.picked { position: sticky; top: 81px; z-index: 4; }
+        #hubTable #hubTotal.picked tr { background: #1f3f8f; }
+        #hubTable #hubTotal.picked th, #hubTable #hubTotal.picked td { position: static; }
+        .unsel { position: relative; padding: 4px 9px; margin: -6px 0 -4px 4px; }
+        .unsel::after { content: ""; position: absolute; inset: -9px -6px; }
+        .places .hub, .places .hub.group.open, .places .hub:hover { border-color: var(--line); }
         .lab { display: inline-block; color: #5c636a; min-width: 30px; font-size: 12.5px; padding-top: 1px; }
         .bk { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .bk br { display: none; }
@@ -972,7 +997,7 @@
       const HUBS = [["ICN1", "인천공항 T1", "Seoul2024"], ["ICN2", "인천공항 T2", "Seoul2024"], ["CALT", "도심공항터미널", "CALT"], ["GMP", "김포공항", null], ["GMPC", "김포공항 화물터미널", null], ["COEX", "코엑스 러기지센터", "Seoul2024"], ["CGV", "CGV 명동", "Seoul2024"], ["HYD", "더현대 서울", null], ["ZDSEL", "제로데이 서울경부", null], ["ZDPUS", "제로데이 부산", null], ["ZD100", "제로데이 인천", null], ["ZD240", "제로데이 원주", null], ["ZDGJ", "제로데이 경주", null], ["CJPUS", "CJ택배 부산", null], ["ETC", "기타 보관 장소", null]].map(([key, name, manager]) => ({ key, name, manager }));
       const P = new URLSearchParams(location.search);
       let DATA, TODAY, NOW;
-      const state = { day: DAYS[P.get("day")] ? P.get("day") : "2026-12-16", mode: P.get("mode") === "asis" ? "asis" : "v2", tab: "hub", svc: "", basis: { d: true, s: true }, trk: "", q: "", hub: "", dir: "", kind: "", hubQ: "", listSort: { k: "", d: 1 }, hubSort: { k: "time", d: 1 }, confirm: {} };
+      const state = { day: DAYS[P.get("day")] ? P.get("day") : "2026-12-16", mode: P.get("mode") === "asis" ? "asis" : "v2", tab: "hub", svc: "", basis: { d: true, s: true }, trk: "", q: "", hub: "", open: "", sel: new Set(), dir: "", kind: "", hubQ: "", listSort: { k: "", d: 1 }, hubSort: { k: "time", d: 1 }, confirm: {} };
       const $ = (s, r = document) => r.querySelector(s);
       const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
       const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -981,7 +1006,12 @@
       /* 방향 열에 쓰는 짧은 이름 */
       const SHORT = { ICN1: "T1", ICN2: "T2", CALT: "도심", GMP: "GMP", GMPC: "GMP 화물", COEX: "Coex", CGV: "CGV", HYD: "더현대", ZDSEL: "제로 서울" };
       const shortHub = (k) => SHORT[k] || hubName(k).replace("제로데이 ", "제로 ");
-      const ALWAYS = ["HYD", "ZDSEL", "ZDPUS"];
+      const ALWAYS = ["COEX", "CGV", "CALT", "HYD", "ZDSEL", "ZDPUS", "ICN1", "ICN2"];
+      /* 카드 배치. 1줄: 직원이 직접 받고 보내는 곳 / 2줄: 도심공항터미널과 접는 묶음. 새 보관소는 묶음의 keys 에 추가 */
+      const LINE1 = ["ICN1", "ICN2", "COEX", "CGV"];
+      const GROUPS = [{ id: "ZD", name: "제로데이", keys: ["ZDSEL", "ZDPUS", "ZD100", "ZD240", "ZDGJ"] }, { id: "PT", name: "파트너", keys: ["HYD"] }, { id: "ETC", name: "기타 보관소", keys: ["GMP", "GMPC", "CJPUS", "ETC"] }];
+      const ORDER = [...LINE1, "CALT", ...GROUPS.flatMap((g) => g.keys)];
+      const groupOf = (k) => (GROUPS.find((g) => g.keys.includes(k)) || { id: "" }).id;
       /* 실제 날짜 우선: 픽업, 도착 기록이 있으면 그 날짜, 없으면 예정일(td) */
       const outDate = (s) => (s.picked_up ? s.picked_up.at.slice(0, 10) : s.td);
       const inDate = (s) => (s.arrived ? s.arrived.at.slice(0, 10) : outDate(s));
@@ -1171,7 +1201,7 @@
         const key = (r) => ({
           kind: { out: "0", in: "1", hold: "2" }[r.kind],
           time: r.time && r.kind !== "hold" ? r.time : r.kind === "hold" ? "98" + r.ed : "99",
-          hub: String(HUBS.findIndex((h) => h.key === r.hub)).padStart(2, "0") + Object.keys(DIR).indexOf(dirOf(r)) + (r.hub === "CALT" ? calt2(r).join() : ""),
+          hub: String(state.mode === "v2" ? ORDER.indexOf(r.hub) : HUBS.findIndex((h) => h.key === r.hub)).padStart(2, "0") + Object.keys(DIR).indexOf(dirOf(r)) + (r.hub === "CALT" ? calt2(r).join() : ""),
           no: r.b.no,
           qty: String(r.b.qty).padStart(3, "0"),
           from: r.prev ? r.prev.from : "",
@@ -1194,16 +1224,23 @@
         /* PC: 1줄 = 공항, 도심공항, 코엑스 / 2줄 = 제로데이부터 */
         const cut = places.findIndex((h) => /^(HYD|ZD)/.test(h.key)), line1 = cut < 0 ? places.length : cut;
         $("#hubs").style.setProperty("--cols", Math.max(5, line1, places.length - line1));
-        const place = (k, name, sub, rows) => {
+        const card = (cls, attrs, title, rows, managed) => {
           const n = [N(rows, "in"), N(rows, "out"), N(rows, "hold")], l = N(rows, "late"), u = rows.filter((r) => r.unc && !isLate(r)).length;
-          const flag = l ? `<span class="tag warn">지연 ${l}</span>` : u ? `<span class="tag amber">대기 ${u}</span>` : !k || hubOf(k).manager ? `<span class="tag ok soft">이상 없음</span>` : "";
-          return `<button type="button" class="hub ${state.hub === k ? "on" : ""}${cut >= 0 && places[cut].key === k ? " line2" : ""}" data-hub="${k}" aria-pressed="${state.hub === k}">
-            <span class="name"><i class="bi ${k ? "bi-geo-alt-fill" : "bi-grid-fill"}"></i> ${esc(name)} <span class="mgr">${esc(sub)}</span></span>
+          const flag = l ? `<span class="tag warn">지연 ${l}</span>` : u ? `<span class="tag amber">대기 ${u}</span>` : managed ? `<span class="tag ok soft">이상 없음</span>` : "";
+          return `<button type="button" class="hub ${cls}" ${attrs}>
+            <span class="name">${title}</span>
             <span class="nums">${["입고", "출고", "보관"].map((t, i) => `<span class="${n[i] ? "" : "z"}">${t}<b>${n[i]}</b></span>`).join("")}</span>
             <span class="flag">${flag}</span>
           </button>`;
         };
-        $("#hubs").innerHTML = `<div class="phead" aria-hidden="true"><span>보관소</span><span>입고</span><span>출고</span><span>보관</span><span>할 일</span></div>` + places.map((h) => place(h.key, h.name, h.manager || "담당자 없음", all.filter((r) => r.hub === h.key))).join("");
+        const place = (h) => card(`${state.hub === h.key ? "on" : ""}${state.mode === "asis" && cut >= 0 && places[cut].key === h.key ? " line2" : ""}`, `data-hub="${h.key}" aria-pressed="${state.hub === h.key}"`, `<i class="bi bi-geo-alt-fill"></i> ${esc(h.name)} <span class="mgr">${esc(h.manager || "담당자 없음")}</span>`, all.filter((r) => r.hub === h.key), !!h.manager);
+        /* 접는 묶음: 카드에는 합계, 누르면 바로 아래에 보관소 카드가 펼쳐짐 */
+        const group1 = (g) => {
+          const mem = g.keys.map(hubOf).filter((h) => places.includes(h)), open = state.open === g.id && mem.length > 0;
+          return card(`group${open ? " open" : groupOf(state.hub) === g.id ? " on" : ""}`, `data-group="${g.id}" aria-expanded="${open}"${mem.length ? "" : " disabled"}`, `<i class="bi bi-collection-fill"></i> ${esc(g.name)} <i class="bi bi-chevron-${open ? "up" : "down"} chev"></i><span class="mgr">${mem.length === 1 ? esc(mem[0].name) : mem.length + "곳"}</span>`, all.filter((r) => g.keys.includes(r.hub)), false) + (open ? `<div class="members" role="group" aria-label="${esc(g.name)}">${mem.map(place).join("")}</div>` : "");
+        };
+        $("#hubs").classList.toggle("v2", state.mode === "v2");
+        $("#hubs").innerHTML = `<div class="phead" aria-hidden="true"><span>보관소</span><span>입고</span><span>출고</span><span>보관</span><span>할 일</span></div>` + (state.mode === "v2" ? [...LINE1, "CALT"].map((k) => place(hubOf(k))).join("") + GROUPS.map(group1).join("") : places.map((h) => place(h)).join(""));
         const sc = state.hub ? all.filter((r) => r.hub === state.hub && matchDir(r, state.dir)) : all;
         $("#stats").innerHTML = STATS.map(([k, label]) => {
           const v = N(sc, k);
@@ -1279,6 +1316,14 @@
         if (ci.local || co.local) btn("undo", "되돌리기", "");
         return A.length ? `<div class="acts">${A.join("")}</div>` : "";
       }
+      const rowKey = (r) => [r.s.id, r.hub, r.dir || ""].join("_");
+      const selRows = () => (state.mode === "v2" && state.sel.size ? buildRows("v2").filter((r) => (!state.hub || r.hub === state.hub) && state.sel.has(rowKey(r))) : []);
+      function toggleRow(tr) {
+        const k = tr.dataset.row;
+        if (!state.sel.delete(k)) state.sel.add(k);
+        renderHubTable();
+        $(`#hubBody [data-row="${k}"]`).focus({ preventScroll: true });
+      }
       function renderHubTable() {
         const rows = hubRows();
         const label = STATS.find((x) => x[0] === state.kind)[1];
@@ -1286,8 +1331,11 @@
         $("#hubAll").classList.toggle("hidden", !(state.hub || state.kind || state.hubQ));
         /* 합계 줄: 선택한 방향 전체의 예약 수와 짐 개수. 탭이 2개 이상이면 방향별 내역도 표시. 같은 예약은 한 번만 셈 */
         const picked = state.hub ? (state.dir ? dirList(state.dir) : tabsOf(state.hub).flat()) : [];
-        const each = picked.length > 1 ? picked.map((d) => { const x = rows.filter((r) => matchDir(r, d)); return `<span class="tsum ${d.startsWith("out") ? "out" : "in"}">${esc(dirLabel(d))} <b>${nBook(x)}건 ${bags(x)}개</b></span>`; }).join("") : "";
-        $("#hubTotal").innerHTML = state.mode === "v2" ? `<tr><th scope="row" class="t-cap" colspan="3">합계</th><td class="t-no">예약 ${nBook(rows)}건</td><td class="t-qty">짐 ${bags(rows)}개</td><td class="t-each" colspan="5">${each}</td></tr>` : "";
+        const eachOf = (rows) => picked.length > 1 ? picked.map((d) => { const x = rows.filter((r) => matchDir(r, d)); return `<span class="tsum ${d.startsWith("out") ? "out" : "in"}">${esc(dirLabel(d))} <b>${nBook(x)}건 ${bags(x)}개</b></span>`; }).join("") : "";
+        /* 줄을 눌러 고르면 합계 줄이 고른 예약의 합계로 바뀜. 방향, 상태, 검색을 바꿔도 고른 예약은 유지 */
+        const sel = selRows(), sum = sel.length ? sel : rows;
+        $("#hubTotal").classList.toggle("picked", sel.length > 0);
+        $("#hubTotal").innerHTML = state.mode === "v2" ? `<tr><th scope="row" class="t-cap" colspan="3">${sel.length ? `선택 합계 <button type="button" class="unsel noprint" data-unsel>선택 해제</button>` : "합계"}</th><td class="t-no">예약 ${nBook(sum)}건</td><td class="t-qty">짐 ${bags(sum)}개</td><td class="t-each" colspan="5">${eachOf(sum)}</td></tr>` : "";
         $("#hubBody").innerHTML = rows.length ? rows.map((r) => {
           const { b, s, prev, next, kind, co, ci } = r;
           const apt = r.src === "apt";
@@ -1297,7 +1345,8 @@
           const from = near ? `${esc(hubName(near.hub))}<small>보관 후 이동, 배송 기록 없음</small>` : r.esc ? `공항에서 고객 만남<small>${dd(b.dd)} ${esc(b.dtm || "")}</small>` : prev ? `${esc(prev.from)}<small>${prev.arrived ? `${dd(prev.arrived.at.slice(0, 10))} ${prev.arrived.at.slice(11)} 도착` : `${dd(prev.td)} ${esc(prev.status_ko)}`}${prev.drv ? ", " + esc(prev.drv) : ""}</small>` : r.src === "via" && !r.gmp ? `제로데이 버스<small>다른 터미널에서 도착</small>` : `고객 직접 맡김<small>${dd(b.dd)} ${esc(b.dtm || "")}${apt && b.met && b.met.at.slice(0, 10) !== b.dd ? `, 실제 ${slash(b.met.at.slice(0, 10))} ${b.met.at.slice(11)} 맡김` : ""}</small>`;
           const to = far ? `${esc(hubName(far.hub))}<small>보관 장소 이동, 배송 기록 없음</small>` : r.esc ? `${esc(b.esc || "배송 없음")}<small>직원 메모 기준</small>` : next ? `${esc(next.to)}<small>${dd(inDate(next))} ${esc(co.local && apt ? "픽업 완료" : next.status_ko)}${next.drv ? ", " + esc(next.drv) : ""}</small>` : r.src === "via" && !r.gmp ? `제로데이 버스<small>다른 터미널로 출발</small>` : `고객 직접 수령<small>${dd(b.pd)} ${esc(b.ptm || "")}${b.flight ? `<br>항공편 ${fltLink(b.flight.replace(/(\d{2})-(\d{2}) /, "$1/$2 "))}` : ""}</small>`;
           const doneRow = co.st === "ok" && (kind === "out" || kind === "in");
-          return `<tr class="${isLate(r) ? "risk" : doneRow ? "done" : ""}">
+          const on = state.sel.has(rowKey(r));
+          return `<tr class="${isLate(r) ? "risk" : doneRow ? "done" : ""}${on ? " sel" : ""}"${state.mode === "v2" ? ` data-row="${rowKey(r)}" tabindex="0" aria-selected="${on}"` : ""}>
             <td class="c-kind">${kinds}</td>
             <td class="c-time">${time}</td>
             <td class="c-hub">${state.mode === "asis" ? esc(hubName(r.hub)) : r.hub === "CALT" ? `<span class="nb"><span class="dir in">From</span> ${calt2(r)[0]}</span><span class="nb"><span class="dir out">To</span> ${calt2(r)[1]}</span>` : `<span class="nb"><span class="dir ${dirOf(r)}">${DIR[dirOf(r)]}</span> ${esc(shortHub(r.hub))}</span>`}</td>
@@ -1368,9 +1417,9 @@
       const toWork = () => { if (matchMedia("(max-width: 1024px)").matches) $("#workLabel").scrollIntoView({ block: "start" }); };
       const toListTop = () => { const w = $(".work").getBoundingClientRect(); if (w.top < 0) $(".work").scrollIntoView({ block: "start" }); };
       group("tab", showTab);
-      group("day", (v) => { state.day = v; state.hub = state.dir = ""; state.kind = ""; renderAll(); });
-      group("mode", (v) => { state.mode = v; state.hub = state.dir = ""; state.kind = ""; renderAll(); });
-      group("svc", (v, c) => { state.svc = v; state.hub = state.dir = ""; $$("[data-svc]").forEach((x) => x.classList.toggle("on", x === c)); renderAll(); });
+      group("day", (v) => { state.sel.clear(); state.day = v; state.hub = state.dir = ""; state.kind = ""; renderAll(); });
+      group("mode", (v) => { state.sel.clear(); state.mode = v; state.hub = state.dir = ""; state.kind = ""; renderAll(); });
+      group("svc", (v, c) => { state.sel.clear(); state.svc = v; state.hub = state.dir = ""; $$("[data-svc]").forEach((x) => x.classList.toggle("on", x === c)); renderAll(); });
       /* 기준 버튼: 실제 어드민처럼 여러 개 선택, 하나는 항상 켜 둠 */
       group("basis", (v) => {
         const n = { ...state.basis, [v]: !state.basis[v] };
@@ -1401,9 +1450,17 @@
         toListTop();
       });
       $("#hubs").addEventListener("click", (e) => {
+        const g = e.target.closest("[data-group]");
+        if (g) {
+          state.open = state.open === g.dataset.group ? "" : g.dataset.group;
+          renderHubs();
+          $(`#hubs [data-group="${g.dataset.group}"]`).focus({ preventScroll: true });
+          return;
+        }
         const b = e.target.closest("[data-hub]");
         if (!b) return;
         state.dir = "";
+        state.sel.clear();
         state.hub = state.hub === b.dataset.hub ? "" : b.dataset.hub;
         renderHubs();
         toWork();
@@ -1414,18 +1471,26 @@
         state.dir = all.filter((x) => next.includes(x)).join(",");
         renderHubs();
         $(`#dirs [data-dir="${d}"]`).focus(); });
-      $("#hubAll").addEventListener("click", () => { state.hub = state.dir = state.kind = state.hubQ = ""; $("#hubQ").value = ""; renderHubs(); });
+      $("#hubAll").addEventListener("click", () => { state.sel.clear(); state.hub = state.dir = state.kind = state.hubQ = ""; $("#hubQ").value = ""; renderHubs(); });
       $("#hubBody").addEventListener("click", (e) => {
         const b = e.target.closest("[data-act]");
-        if (!b) return;
+        if (!b) {
+          const tr = e.target.closest("[data-row]");
+          if (tr && !e.target.closest("a, button") && !String(getSelection())) toggleRow(tr);
+          return;
+        }
         const { id, act } = b.dataset, label = b.textContent, at = kstNow();
         if (act === "undo") { delete state.confirm[id + "in"]; delete state.confirm[id + "out"]; toast("되돌렸습니다"); }
         else { state.confirm[id + act] = at; toast(`${label} ${at} 기록 (목업, 새로고침하면 초기화)`); }
         renderHubs();
       });
-      $("#printBtn").addEventListener("click", () => { state.kind = "out"; renderHubs(); window.print(); });
+      $("#hubBody").addEventListener("keydown", (e) => {
+        if ((e.key === " " || e.key === "Enter") && e.target.matches("[data-row]")) { e.preventDefault(); toggleRow(e.target); }
+      });
+      $("#hubTotal").addEventListener("click", (e) => { if (e.target.closest("[data-unsel]")) { state.sel.clear(); renderHubTable(); } });
+      $("#printBtn").addEventListener("click", () => { state.sel.clear(); state.kind = "out"; renderHubs(); window.print(); });
 
-      if (HUBS.some((h) => h.key === P.get("hub"))) state.hub = P.get("hub");
+      if (HUBS.some((h) => h.key === P.get("hub"))) { state.hub = P.get("hub"); state.open = groupOf(state.hub); }
       if (STATS.some((s) => s[0] === P.get("kind"))) state.kind = P.get("kind");
       renderAll();
       showTab(["list", "bundle"].includes(P.get("tab")) ? P.get("tab") : "hub");
