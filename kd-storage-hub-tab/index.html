@@ -634,7 +634,7 @@
       /* 줄을 눌러 고르기 */
       #hubBody tr[data-row] { cursor: pointer; }
       #hubBody tr[data-row]:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-      #hubBody tr.sel td { background: #d3e2ff; }
+      #hubBody tr.rowon td { background: #d3e2ff; }
       #hubTotal.picked th, #hubTotal.picked td { background: #1f3f8f; color: #fff; position: sticky; top: 35px; z-index: 4; }
       #hubTotal.picked .tsum { color: #fff; }
       .unsel { border: 1px solid #fff; background: transparent; color: #fff; border-radius: 6px; padding: 3px 9px; margin: -5px 0 -5px 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
@@ -733,8 +733,8 @@
         #hubTable td, #listTable td { display: block; padding: 0; border: 0; font-size: 14px; min-width: 0; background: transparent; }
         #hubTable tr.done { background: #f3faf6; }
         #hubTable tr.risk { background: #fff3f3; }
-        #hubTable #hubBody tr.sel { background: #d3e2ff; }
-        #hubTable #hubBody tr.sel td:not(.c-conf) { background: transparent; }
+        #hubTable #hubBody tr.rowon { background: #d3e2ff; }
+        #hubTable #hubBody tr.rowon td:not(.c-conf) { background: transparent; }
         #hubTable .c-kind { order: 1; }
         #hubTable .c-time { order: 2; text-align: right; }
         #hubTable .c-time .time { font-size: 21px; line-height: 1.1; }
@@ -1346,7 +1346,7 @@
           const to = far ? `${esc(hubName(far.hub))}<small>보관 장소 이동, 배송 기록 없음</small>` : r.esc ? `${esc(b.esc || "배송 없음")}<small>직원 메모 기준</small>` : next ? `${esc(next.to)}<small>${dd(inDate(next))} ${esc(co.local && apt ? "픽업 완료" : next.status_ko)}${next.drv ? ", " + esc(next.drv) : ""}</small>` : r.src === "via" && !r.gmp ? `제로데이 버스<small>다른 터미널로 출발</small>` : `고객 직접 수령<small>${dd(b.pd)} ${esc(b.ptm || "")}${b.flight ? `<br>항공편 ${fltLink(b.flight.replace(/(\d{2})-(\d{2}) /, "$1/$2 "))}` : ""}</small>`;
           const doneRow = co.st === "ok" && (kind === "out" || kind === "in");
           const on = state.sel.has(rowKey(r));
-          return `<tr class="${isLate(r) ? "risk" : doneRow ? "done" : ""}${on ? " sel" : ""}"${state.mode === "v2" ? ` data-row="${rowKey(r)}" tabindex="0" aria-selected="${on}"` : ""}>
+          return `<tr class="${isLate(r) ? "risk" : doneRow ? "done" : ""}${on ? " rowon" : ""}"${state.mode === "v2" ? ` data-row="${rowKey(r)}" tabindex="0" aria-selected="${on}"` : ""}>
             <td class="c-kind">${kinds}</td>
             <td class="c-time">${time}</td>
             <td class="c-hub">${state.mode === "asis" ? esc(hubName(r.hub)) : r.hub === "CALT" ? `<span class="nb"><span class="dir in">From</span> ${calt2(r)[0]}</span><span class="nb"><span class="dir out">To</span> ${calt2(r)[1]}</span>` : `<span class="nb"><span class="dir ${dirOf(r)}">${DIR[dirOf(r)]}</span> ${esc(shortHub(r.hub))}</span>`}</td>
