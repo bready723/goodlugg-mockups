@@ -168,6 +168,15 @@
       return '<li class="' + (n.red ? 'red' : '') + '"><span class="skdg-note-tag">' + n.label + '</span>' +
         '<span class="skdg-note-main">' + emph(p[0]) + '</span>' + (full && p[1] ? ' <span class="skdg-note-rest">' + emph(p[1]) + '</span>' : '') + '</li>';
     }
+    if (first === 0) {
+      /* collapsed: one line, tap to open */
+      var reds = notes.filter(function (x) { return x.red; }).length;
+      return '<details class="skdg-notes-fold"><summary><span>📍 Good to know for ' + esc(c.name) + '</span>' +
+        (reds ? '<span class="skdg-notes-count">' + reds + (reds > 1 ? ' restrictions' : ' restriction') + '</span>' : '') +
+        '<span class="skdg-notes-view">View</span></summary>' +
+        '<ul class="skdg-notes-list">' + notes.map(function (x) { return li(x, true); }).join('') + '</ul>' +
+        '<div class="skdg-verdict-src">Source: Korea Post and official customs pages / checked ' + R.checked + '</div></details>';
+    }
     var n = first || 3;
     return '<div class="skdg-notes-title">📍 Good to know for ' + esc(c.name) + '</div>' +
       '<ul class="skdg-notes-list">' + notes.slice(0, n).map(function (x) { return li(x, false); }).join('') + '</ul>' +

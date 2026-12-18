@@ -53,7 +53,7 @@
         : '* Select a country and a package size to see the price.';
     if (cs.closed) $('#calc-note').textContent = '* Shipping to ' + c.name + ' is not available right now.';
     $('#calc-country-notes').hidden = !cs.notes.length;
-    $('#calc-country-notes').innerHTML = c ? S.notesHtml(c.code, 3) : '';
+    $('#calc-country-notes').innerHTML = c ? S.notesHtml(c.code, 0) : '';
     $('#calc-book').disabled = !ready || over;
     $('#calc-rates-table').innerHTML = c
       ? '<table class="skdg-rates"><caption>' + esc(c.name) + ' (Korea Post EMS rate + service fee, checked ' + S.ratesChecked + ')</caption><thead><tr><th scope="col">Weight</th><th scope="col">Price</th></tr></thead><tbody>' +
