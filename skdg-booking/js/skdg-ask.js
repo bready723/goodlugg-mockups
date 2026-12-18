@@ -173,7 +173,7 @@
       var reds = notes.filter(function (x) { return x.red; }).length;
       return '<details class="skdg-notes-fold"><summary><span>📍 Good to know for ' + esc(c.name) + '</span>' +
         (reds ? '<span class="skdg-notes-count">' + reds + (reds > 1 ? ' restrictions' : ' restriction') + '</span>' : '') +
-        '<span class="skdg-notes-view">View</span></summary>' +
+        '<span class="skdg-notes-view">View</span><span class="skdg-notes-x" aria-label="Close">&#10005;</span></summary>' +
         '<ul class="skdg-notes-list">' + notes.map(function (x) { return li(x, true); }).join('') + '</ul>' +
         '<div class="skdg-verdict-src">Source: Korea Post and official customs pages / checked ' + R.checked + '</div></details>';
     }

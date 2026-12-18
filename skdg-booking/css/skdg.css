@@ -424,3 +424,11 @@ body.skdg-ask-open .askai-fab, body.skdg-ask-open .askai-fab-wrap, body.skdg-ask
 .skdg-complete-rules { margin-top: 16px; }
 .skdg-mp-btns button + button { background: #512772 !important; }
 
+
+/* round 6 */
+.skdg-notes-x { display: none; font-size: 16px; line-height: 1; color: #333; padding: 2px 4px; }
+.skdg-notes-fold[open] .skdg-notes-view { display: none; }
+.skdg-notes-fold[open] .skdg-notes-x { display: inline-block; }
+.skdg-sum-row .v { line-height: 1.45; }
+.skdg-sum-row .v .skdg-sub { display: inline-block; margin-top: 2px; line-height: 1.4; }
+.skdg-sum-row .l { line-height: 1.45; }

@@ -201,7 +201,9 @@
       window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 500); }, { passive: true });
       top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     }
-    var fab = document.querySelector('.askai-fab');
-    if (fab) fab.addEventListener('click', function (e) { e.preventDefault(); S.askPanel(); });
+    /* every sparkle button (mobile and desktop copies) opens the SKDG assistant, not the general one */
+    Array.prototype.forEach.call(document.querySelectorAll('.askai-fab, .askai-fab-wrap'), function (fab) {
+      fab.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); S.askPanel(); }, true);
+    });
   });
 })();
