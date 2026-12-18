@@ -1,7 +1,7 @@
 /* Shop Korea Deliver Global mockup: sample data only. No real customer data. */
 window.SKDG = window.SKDG || {};
 
-/* Destination countries. base/perKg are SAMPLE numbers, not Korea Post rates. */
+/* Destination countries. base/perKg are no longer used: see SKDG.rates. */
 SKDG.countries = [
   { code: 'US', name: 'United States', flag: '🇺🇸', dial: '+1', base: 29000, perKg: 9500, days: '5 to 10 days', max: 30, insure: true, auto: 'full' },
   { code: 'JP', name: 'Japan', flag: '🇯🇵', dial: '+81', base: 21000, perKg: 3500, days: '3 to 5 days', max: 30, insure: true, auto: 'full' },
@@ -74,19 +74,30 @@ SKDG.chargeable = function (kg, l, w, h) {
   return { volume: Math.round(vol * 10) / 10, billed: Math.ceil(billed * 2) / 2, byVolume: vol > (Number(kg) || 0) };
 };
 
-/* SAMPLE price. The live service uses the Korea Post EMS rate x 1.1, rounded to 10 won. */
+/* Prices read from the alpha2 preview server on 2026-12-18: Korea Post EMS rate x 1.1, rounded to 10 won,
+   for the weights in rateKg. Weights in between are estimated on a straight line, so they can differ slightly. */
+SKDG.rateKg = [0.5, 1, 2, 3, 5, 7, 10, 15, 20, 25, 30];
+SKDG.rates = {"AU":[36850,44550,60500,69300,89100,112200,150150,212850,277200,345950,410300],"CA":[33000,39600,54450,68200,98450,132550,183150,273900,360250,443850,528000],"CN":[19250,22000,29150,33000,42900,53350,66550,90750,113300,133100,155650],"DE":[47850,55000,66550,75900,97350,125400,165550,235950,306350,376750,446600],"FR":[34650,39600,49500,59950,80850,101200,138050,201850,266200,330550,394900],"GB":[43450,48950,61050,73150,100100,129250,179300,257400,337700,422400,501600],"HK":[28600,30800,35200,37400,42900,49500,61050,79750,100100,118800,139150],"ID":[25300,29150,37400,43450,55000,68200,86900,123200,162800,202400,242000],"IN":[26400,30250,37950,45100,62150,78100,112200,181500,250250,320650,388300],"JP":[28600,31350,39050,41800,47850,57200,69850,88550,108350,127050,145750],"MY":[22550,25300,30250,34650,47850,62150,83600,119900,155650,195250,232100],"PH":[24750,28050,33000,37950,48950,59950,78650,111100,144650,179300,212850],"SG":[15400,18150,24750,30250,42350,53900,72050,100650,129250,160600,189200],"TH":[22550,24200,28050,30800,40700,50050,67650,96250,125400,156200,185350],"TW":[24750,28050,35200,39600,50050,64350,83050,116050,151250,184800,219450],"US":[42900,50600,75350,94600,141350,188100,256850,369600,485100,600050,715000],"VN":[19800,21450,25850,30800,39600,45650,58850,81950,102850,122100,144100],"AE":[41250,47850,59950,70950,94600,119350,165000,246400,325600,409200,487850],"SA":[41250,47850,59950,70950,94600,119350,165000,246400,325600,409200,487850],"MN":[26950,30250,36300,41800,54450,66550,84150,119900,154550,180950,213950],"CH":[41250,47850,59950,70950,94600,119350,165000,246400,325600,409200,487850],"NL":[41250,47850,59950,70950,94600,119350,165000,246400,325600,409200,487850],"SE":[41250,47850,59950,70950,94600,119350,165000,246400,325600,409200,487850],"TR":[41250,47850,59950,70950,94600,119350,165000,246400,325600,409200,487850],"ES":[30250,36850,50050,62700,93500,122650,169400,241450,319000,394350,468050],"BR":[46200,57750,79750,96800,130350,176550,249150,369050,492250,622600,745800],"MX":[45650,54450,70400,84700,129800,174900,243650,365200,482350,608850,727100],"NZ":[34650,40150,56650,68200,95150,118250,163900,234850,306900,377850,448800],"RU":[33550,43450,62700,81950,121000,161700,235950,349250,445500,541750,638000]};
+SKDG.ratesChecked = '2026-12-18';
 SKDG.price = function (code, billedKg) {
-  var c = SKDG.country(code);
-  if (!c || !billedKg) return 0;
-  return Math.round(((c.base + c.perKg * billedKg) * 1.1) / 10) * 10;
+  var r = SKDG.rates[code], k = SKDG.rateKg, w = Math.max(0.5, Number(billedKg) || 0);
+  if (!r) return 0;
+  if (w >= 30) return r[r.length - 1];
+  for (var i = 1; i < k.length; i++) {
+    if (w <= k[i]) return Math.round((r[i - 1] + (r[i] - r[i - 1]) * (w - k[i - 1]) / (k[i] - k[i - 1])) / 10) * 10;
+  }
+  return r[r.length - 1];
 };
 
-/* SAMPLE insurance fee. */
-SKDG.insuranceFee = function (declaredKrw) {
-  var v = Number(declaredKrw) || 0;
+/* Insurance fee as the alpha2 preview server returned it on 2026-12-18 (12 test values):
+   Korea Post charges 2,800 won for the first block and 550 won for each further block of about 131,000 won,
+   and the Goodlugg 10 percent margin is applied on top. */
+SKDG.insuranceFee = function (insuredKrw) {
+  var v = Number(insuredKrw) || 0;
   if (v <= 0) return 0;
-  return 2800 + Math.max(0, Math.ceil((v - 114300) / 114300)) * 550;
+  return Math.round((2800 + (Math.max(1, Math.ceil(v / 131000)) - 1) * 550) * 1.1 / 10) * 10;
 };
+SKDG.usdKrw = 1400; /* sample exchange rate for the on-screen hint only */
 
 SKDG.won = function (n) { return '₩' + Math.round(Number(n) || 0).toLocaleString('en-US'); };
 
@@ -132,20 +143,51 @@ SKDG.checkItem = function (query, code) {
 
 /* Common items for the customs step. HS codes are filled in by the server, not shown to the customer. */
 SKDG.customsItems = [
-  { name: "Women's cotton T-shirt", group: 'Clothing', unitG: 150, unitUsd: 15 },
-  { name: "Men's cotton hoodie", group: 'Clothing', unitG: 550, unitUsd: 45 },
-  { name: 'Denim jeans', group: 'Clothing', unitG: 600, unitUsd: 50 },
-  { name: 'Leather sneakers', group: 'Shoes', unitG: 900, unitUsd: 90 },
-  { name: 'Face cream (skincare)', group: 'Cosmetics', unitG: 120, unitUsd: 25 },
-  { name: 'Cosmetic sheet masks', group: 'Cosmetics', unitG: 30, unitUsd: 2 },
-  { name: 'Lipstick', group: 'Cosmetics', unitG: 30, unitUsd: 18 },
-  { name: 'Dried seaweed snack', group: 'Food', unitG: 60, unitUsd: 4 },
-  { name: 'Instant noodles (no meat)', group: 'Food', unitG: 120, unitUsd: 1.5 },
-  { name: 'Chocolate and candy', group: 'Food', unitG: 200, unitUsd: 6 },
-  { name: 'K-pop album (CD)', group: 'Merch', unitG: 350, unitUsd: 20 },
-  { name: 'Character plush toy', group: 'Merch', unitG: 250, unitUsd: 22 },
-  { name: 'Stationery set', group: 'Merch', unitG: 180, unitUsd: 10 },
-  { name: 'Ceramic tableware', group: 'Home', unitG: 700, unitUsd: 35 }
+  { name: "Women's cotton T-shirt", group: "Clothing", unitG: 150, unitUsd: 15 },
+  { name: "Men's cotton hoodie", group: "Clothing", unitG: 550, unitUsd: 45 },
+  { name: "Denim jeans", group: "Clothing", unitG: 600, unitUsd: 50 },
+  { name: "Knit sweater", group: "Clothing", unitG: 400, unitUsd: 40 },
+  { name: "Padded winter jacket", group: "Clothing", unitG: 900, unitUsd: 120 },
+  { name: "Cotton socks", group: "Clothing", unitG: 50, unitUsd: 3 },
+  { name: "Hanbok (traditional dress)", group: "Clothing", unitG: 800, unitUsd: 90 },
+  { name: "Leather sneakers", group: "Shoes", unitG: 900, unitUsd: 90 },
+  { name: "Canvas sneakers", group: "Shoes", unitG: 700, unitUsd: 50 },
+  { name: "Sandals or slippers", group: "Shoes", unitG: 400, unitUsd: 25 },
+  { name: "Fabric tote bag", group: "Bags and accessories", unitG: 300, unitUsd: 25 },
+  { name: "Leather handbag", group: "Bags and accessories", unitG: 700, unitUsd: 150 },
+  { name: "Cap or hat", group: "Bags and accessories", unitG: 120, unitUsd: 20 },
+  { name: "Hair accessories", group: "Bags and accessories", unitG: 40, unitUsd: 8 },
+  { name: "Fashion jewelry (not gold)", group: "Bags and accessories", unitG: 40, unitUsd: 20 },
+  { name: "Sunglasses", group: "Bags and accessories", unitG: 120, unitUsd: 60 },
+  { name: "Face cream (skincare)", group: "Cosmetics", unitG: 120, unitUsd: 25 },
+  { name: "Cosmetic sheet masks", group: "Cosmetics", unitG: 30, unitUsd: 2 },
+  { name: "Lipstick", group: "Cosmetics", unitG: 30, unitUsd: 18 },
+  { name: "Cushion foundation", group: "Cosmetics", unitG: 80, unitUsd: 28 },
+  { name: "Sunscreen cream", group: "Cosmetics", unitG: 90, unitUsd: 15 },
+  { name: "Shampoo or body wash", group: "Cosmetics", unitG: 550, unitUsd: 12 },
+  { name: "Makeup brush set", group: "Cosmetics", unitG: 200, unitUsd: 25 },
+  { name: "Dried seaweed snack", group: "Food", unitG: 60, unitUsd: 4 },
+  { name: "Instant noodles (no meat)", group: "Food", unitG: 120, unitUsd: 1.5 },
+  { name: "Chocolate and candy", group: "Food", unitG: 200, unitUsd: 6 },
+  { name: "Biscuits and snacks", group: "Food", unitG: 150, unitUsd: 3 },
+  { name: "Tea bags", group: "Food", unitG: 100, unitUsd: 10 },
+  { name: "Instant coffee mix", group: "Food", unitG: 400, unitUsd: 12 },
+  { name: "Red ginseng candy or tea", group: "Health", unitG: 200, unitUsd: 25 },
+  { name: "Vitamins (tablets)", group: "Health", unitG: 200, unitUsd: 30 },
+  { name: "K-pop album (CD)", group: "K-pop and books", unitG: 350, unitUsd: 20 },
+  { name: "Photo cards and posters", group: "K-pop and books", unitG: 100, unitUsd: 15 },
+  { name: "Light stick (battery removed)", group: "K-pop and books", unitG: 300, unitUsd: 45 },
+  { name: "Book or comic", group: "K-pop and books", unitG: 400, unitUsd: 15 },
+  { name: "Character plush toy", group: "Toys and stationery", unitG: 250, unitUsd: 22 },
+  { name: "Stationery set", group: "Toys and stationery", unitG: 180, unitUsd: 10 },
+  { name: "Key ring or figure", group: "Toys and stationery", unitG: 60, unitUsd: 10 },
+  { name: "Board game or puzzle", group: "Toys and stationery", unitG: 700, unitUsd: 30 },
+  { name: "Ceramic tableware", group: "Home", unitG: 700, unitUsd: 35 },
+  { name: "Stainless chopsticks and spoon set", group: "Home", unitG: 150, unitUsd: 15 },
+  { name: "Cotton towel", group: "Home", unitG: 200, unitUsd: 10 },
+  { name: "Traditional souvenir (fan, pouch)", group: "Home", unitG: 100, unitUsd: 12 },
+  { name: "Plug-in hair straightener (no battery)", group: "Electronics without battery", unitG: 450, unitUsd: 60 },
+  { name: "Phone case", group: "Electronics without battery", unitG: 50, unitUsd: 15 }
 ];
 
 /* Sample pickup places in Korea. */

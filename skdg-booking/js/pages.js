@@ -22,22 +22,41 @@
   var cardB = bk.pay.ab === 'B' && bk.pay.method === 'CARD_EXIMBAY';
 
   /* ---------------- confirmation page ---------------- */
+  function sumRow(l, v) { return '<div class="skdg-sum-row"><span class="l">' + l + '</span><span class="v">' + v + '</span></div>'; }
+  function sumGroup(title, tone, rows) { return '<div class="skdg-sum-group ' + tone + '"><div class="skdg-sum-title">' + title + '</div>' + rows.join('') + '</div>'; }
   if ($('#complete-rows')) {
-    var rows = [
-      ['Booking number', esc(bk.booking.bookingNo)],
-      ['Ship to', esc(c.flag + ' ' + c.name)],
-      [bk.from.type === 'coex' ? 'Drop-off' : 'Pickup', esc(bk.from.name) + '<br><span class="skdg-sub">' + esc(bk.from.date + ', ' + bk.from.time) + '</span>'],
-      ['Box', bk.pkg.kg + ' kg (charged ' + bk.booking.billedKg + ' kg)'],
-      ['Paid', '<strong>' + won(bk.booking.paid) + '</strong><br><span class="skdg-sub">' + esc(METHOD[bk.pay.method]) + '</span>'],
-      ['Status', '<span class="skdg-status-pill">Booked</span>']
-    ];
-    $('#complete-rows').innerHTML = rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('');
+    var f0 = bk.from, t0 = bk.to, coex = f0.type === 'coex';
+    $('#complete-no').textContent = bk.booking.bookingNo;
+    $('#complete-rows').innerHTML =
+      sumGroup(coex ? 'Drop-off' : 'Pickup', 'dep', [
+        sumRow('Place', '<b>' + esc(f0.name) + '</b><br><span class="skdg-sub">' + esc(f0.addr) + '</span>'),
+        sumRow('Date and time', '<b>' + esc(f0.date) + '</b><br><span class="skdg-sub">' + esc(f0.time) + '</span>'),
+        sumRow('Sender', esc(f0.fname + ' ' + f0.lname))
+      ]) +
+      sumGroup('Ship to', 'arr', [
+        sumRow('Country', '<b>' + esc(c.flag + ' ' + c.name) + '</b>'),
+        sumRow('Receiver', esc(t0.fname + ' ' + t0.lname)),
+        sumRow('Address', esc([t0.detail, t0.line].filter(Boolean).join(', ')) + '<br><span class="skdg-sub">' + esc([t0.city, t0.state, t0.zip].filter(Boolean).join(', ')) + '</span>'),
+        sumRow('Delivery', esc(c.days) + ' after shipping')
+      ]) +
+      sumGroup('Package', 'plain', [
+        sumRow('Box', bk.pkg.kg + ' kg, ' + bk.pkg.l + ' x ' + bk.pkg.w + ' x ' + bk.pkg.h + ' cm'),
+        sumRow('Charged weight', '<b>' + bk.booking.billedKg + ' kg</b>'),
+        sumRow('Contents', bk.ct.items.length + (bk.ct.items.length > 1 ? ' items' : ' item') + ' declared'),
+        sumRow('Insurance', bk.ins.on ? 'Insured for ' + won(bk.ins.value) : 'Not added')
+      ]) +
+      sumGroup('Payment', 'plain', [
+        sumRow('Shipping', won(bk.booking.ship)),
+        (bk.booking.ins ? sumRow('Insurance fee', won(bk.booking.ins)) : ''),
+        sumRow('Paid today', '<b class="skdg-paid">' + won(bk.booking.paid) + '</b><br><span class="skdg-sub">' + esc(METHOD[bk.pay.method]) + '</span>'),
+        sumRow('If the box is heavier', cardB ? '<b>Charged to your saved card</b><br><span class="skdg-sub">up to ₩100,000, receipt by email</span>' : '<b>Payment link by email</b><br><span class="skdg-sub">nothing is charged automatically</span>')
+      ]);
     var next = [
-      bk.from.type === 'coex' ? 'Bring your box to the Goodlugg counter in COEX Mall at your chosen time.' : 'Hand over your box at ' + bk.from.name + ' at your chosen time.',
-      'We weigh and measure it. ' + (cardB ? 'If the price goes up, the difference is charged to your saved card and we email the receipt.' : 'If the price goes up, we email you a payment link for the difference.'),
-      'We ship it by air and email your tracking number. Delivery in ' + c.days + '.'
+      coex ? 'Bring your box to the <b>Goodlugg counter in COEX Mall</b> on <b>' + esc(f0.date) + '</b>.' : 'Hand over your box at <b>' + esc(f0.name) + '</b> on <b>' + esc(f0.date) + '</b>.',
+      'We <b>weigh and measure</b> it. ' + (cardB ? 'If the price goes up, the difference is <b>charged to your saved card</b> and we email the receipt.' : 'If the price goes up, we <b>email you a payment link</b> for the difference. <a href="email-extra-payment.html">See the email</a>'),
+      'We ship it by air and <b>email your tracking number</b>. Delivery in ' + esc(c.days) + '.'
     ];
-    $('#complete-next').innerHTML = next.map(function (t, i) { return '<li><span class="num">' + (i + 1) + '</span><span>' + esc(t) + '</span></li>'; }).join('');
+    $('#complete-next').innerHTML = next.map(function (t, i) { return '<li><span class="num">' + (i + 1) + '</span><span>' + t + '</span></li>'; }).join('');
   }
 
   /* ---------------- my page ---------------- */
@@ -45,46 +64,37 @@
     function row(label, value, sub) {
       return '<tr><td><div><div><div>' + label + '</div>' + (sub ? '<div>' + sub + '</div>' : '') + '</div><div>' + value + '</div></div></td></tr>';
     }
-    function head(t) { return '<tr><td><div><div style="max-width:none"><div style="color:#512771;font-weight:600">▶︎ ' + t + '</div></div></div></td></tr>'; }
+    function head(t) { return '<tr class="skdg-detail-head"><td><div><div style="max-width:none"><div>' + t + '</div></div></div></td></tr>'; }
+    function col(lines) { return '<div class="skdg-detail-col">' + lines.filter(Boolean).join('') + '</div>'; }
     function detail(b) {
-      var cc = S.country(b.pkg.country), f = b.from, t = b.to, B = b.pay.ab === 'B' && b.pay.method === 'CARD_EXIMBAY';
-      var h = '<div class="booking_detail_div"><table class="table no_line_table"><thead><tr><td>booking confirmation</td></tr></thead><tbody>';
-      h += row('booking number', esc(b.booking.bookingNo));
-      h += row('ship-to country', esc(cc.name));
-      h += row('tracking number', 'Issued after we ship your box');
-      h += head('Ship from');
-      h += row(f.type === 'coex' ? 'drop-off place' : 'pickup place', esc(f.name) + '<br>' + esc(f.addr));
-      h += row(f.type === 'coex' ? 'drop-off time' : 'pickup time', esc(f.date) + '<br>' + esc(f.time));
-      h += row('name', esc(f.fname + ' ' + f.lname));
-      h += row('mobile', esc(f.dial + ' ' + f.phone));
-      h += row('email', esc(f.email));
-      if (f.social) h += row('social media', esc(f.social + ': ' + (f.socialId || '')));
-      h += head('Ship to');
-      h += row('name', esc(t.fname + ' ' + t.lname));
-      h += row('mobile', esc(t.dial + ' ' + t.phone));
-      if (t.email) h += row('email', esc(t.email));
-      h += row('zip code', esc(t.zip));
-      h += row('street', esc([t.detail, t.line].filter(Boolean).join(', ')));
-      h += row('city', esc(t.city));
-      h += row('state', esc(t.state));
+      var cc = S.country(b.pkg.country), f = b.from, t = b.to, B = b.pay.ab === 'B' && b.pay.method === 'CARD_EXIMBAY', cx = f.type === 'coex';
+      var h = '<div class="booking_detail_div"><table class="table no_line_table"><thead><tr><td><div>Booking Confirmation</div></td></tr></thead><tbody>';
+      h += row('Booking Number', '<span class="booking-number">' + esc(b.booking.bookingNo) + '</span>');
+      h += row('Status', '<b>' + esc(b.status || 'Booked') + '</b>');
+      h += row('Tracking Number', b.status === 'Delivered' ? 'EG000000000KR (sample)' : 'Sent by email after we ship your box');
+      h += row('Customer Name', esc(f.fname + ' ' + f.lname));
+      h += row('Mobile Number', esc(f.dial + ' ' + f.phone));
+      h += row('Email', esc(f.email));
+      if (f.social) h += row('Social Media', esc(f.social + ': ' + (f.socialId || '')));
+      h += row('From', col(['<div><b>' + esc(f.name) + '</b></div>', '<div>' + esc(f.addr) + '</div>',
+        '<div class="kd-booking-datetime">' + (cx ? 'Drop-off' : 'Pickup') + ' Date/Time: ' + esc(f.date) + ' ' + esc(f.time) + '</div>']));
+      h += row('To', col(['<div><b>' + esc(t.fname + ' ' + t.lname) + '</b></div>',
+        '<div>' + esc([t.detail, t.line].filter(Boolean).join(', ')) + '</div>',
+        '<div>' + esc([t.city, t.state, t.zip].filter(Boolean).join(', ')) + '</div>', '<div>' + esc(cc.name) + '</div>',
+        '<div class="kd-booking-datetime">Phone: ' + esc(t.dial + ' ' + t.phone) + (t.email ? ' / ' + esc(t.email) : '') + '</div>']));
       h += head('Package');
-      h += row('package dimensions', b.pkg.l + ' x ' + b.pkg.w + ' x ' + b.pkg.h + ' cm');
-      h += row('package weight', b.pkg.kg + ' kg', 'charged ' + b.booking.billedKg + ' kg');
-      h += row('contents', b.ct.type === 'Gift' ? 'Gift' : 'Merchandise');
-      b.ct.items.forEach(function (i, n) {
-        h += row('item ' + (n + 1), '<div class="hsCodeWrapper">' +
-          '<div class="hsCodeWrapperRow"><div class="hsCodeTitle">product</div><div>' + esc(i.name) + '</div></div>' +
-          '<div class="hsCodeWrapperRow"><div class="hsCodeTitle">quantity</div><div>' + i.qty + '</div></div>' +
-          '<div class="hsCodeWrapperRow"><div class="hsCodeTitle">total value</div><div>$' + i.value.toLocaleString('en-US') + '</div></div>' +
-          '<div class="hsCodeWrapperRow"><div class="hsCodeTitle">total weight</div><div>' + i.weight.toLocaleString('en-US') + ' g</div></div>' +
-          '<div class="hsCodeWrapperRow"><div class="hsCodeTitle">origin</div><div>' + esc(i.origin) + '</div></div></div>');
-      });
-      h += row('insurance amount (KRW)', b.ins.on ? won(b.ins.value) : 'Not added');
+      h += row('Size', b.pkg.l + ' x ' + b.pkg.w + ' x ' + b.pkg.h + ' cm');
+      h += row('Weight', b.pkg.kg + ' kg', 'charged ' + b.booking.billedKg + ' kg');
+      h += row('Contents', b.ct.type === 'Gift' ? 'Gift' : 'Merchandise');
+      h += row('Items', '<div class="skdg-detail-items"><table><thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Value</th><th scope="col">Weight</th></tr></thead><tbody>' +
+        b.ct.items.map(function (i) {
+          return '<tr><td>' + esc(i.name) + '<br><span class="skdg-sub">Made in ' + esc(i.origin) + '</span></td><td>' + i.qty + '</td><td>$' + i.value.toLocaleString('en-US') + '</td><td>' + i.weight.toLocaleString('en-US') + ' g</td></tr>';
+        }).join('') + '</tbody></table></div>');
+      h += row('Insurance', b.ins.on ? 'Insured for ' + won(b.ins.value) : 'Not added');
       h += head('Payment');
-      h += row('paid', won(b.booking.paid), esc(METHOD[b.pay.method]));
-      h += row('if weight is higher', B ? 'Charged to saved card' : 'Payment link by email');
-      h += row('if parcel is returned', b.ret.who === 'other' ? 'Collected by ' + esc(b.ret.name) + '<br>' + esc(b.ret.phone) : 'I will collect it myself', 'free storage 6 months');
-      h += row('status', esc(b.status || 'Booked'));
+      h += row('Total Paid', '<b>' + won(b.booking.paid) + '</b>', esc(METHOD[b.pay.method]));
+      h += row('If Heavier', B ? 'Charged to saved card' : 'Payment link by email');
+      h += row('If Returned', b.ret.who === 'other' ? col(['<div>Collected by ' + esc(b.ret.name) + '</div>', '<div>' + esc(b.ret.phone) + '</div>']) : 'I will collect it myself', 'free storage 6 months');
       return h + '</tbody></table></div>';
     }
     var older = sample();
@@ -124,4 +134,25 @@
     var airports = ['Incheon Airport Terminal 1', 'Incheon Airport Terminal 2', 'Gimpo Airport'], n = 0;
     $('#ab-switch').addEventListener('click', function () { n = (n + 1) % airports.length; $('#ab-airport').textContent = airports[n]; });
   }
+})();
+
+/* Extra payment email preview */
+(function () {
+  var S = window.SKDG, $ = S.$, $$ = S.$$, won = S.won;
+  if (!$('#mail-body')) return;
+  var st = S.load(), has = st.booking && st.pkg;
+  var code = has ? st.pkg.country : 'US', kg = has ? st.booking.billedKg : 7, c = S.country(code);
+  var measured = Math.min(c.max, kg + 2.5), was = S.price(code, kg), now = S.price(code, measured);
+  var no = has ? st.booking.bookingNo : 'SK261218-SAMPLE';
+  var fill = { no: no, country: c.name, kg: kg + ' kg', measured: measured + ' kg', was: won(was), now: won(now), diff: won(now - was) };
+  $$('[data-f]').forEach(function (el) { el.textContent = fill[el.getAttribute('data-f')]; });
+  $$('[data-mail]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.getAttribute('data-mail');
+      $$('[data-mail]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      $$('[data-show]').forEach(function (el) { el.hidden = el.getAttribute('data-show') !== m; });
+    });
+  });
+  $('#mail-pay').addEventListener('click', function (e) { e.preventDefault(); $('#mail-paypage').hidden = false; $('#mail-paypage').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('#mail-pay-done').addEventListener('click', function () { S.toast('Paid. The box ships and the customer gets a receipt email.'); });
 })();

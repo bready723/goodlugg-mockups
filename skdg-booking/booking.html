@@ -8,21 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="css/bootstrap.min.css" />
-  <link rel="stylesheet" href="css/font-awesome.min.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/common.css" />
-  <link rel="stylesheet" href="css/goodlugg_style.css" />
-  <link rel="stylesheet" href="css/footer.css" />
-  <link rel="stylesheet" href="css/faq.css" />
-  <link rel="stylesheet" href="css/custom-select.css" />
-  <link rel="stylesheet" href="css/datetimepicker.css" />
-  <link rel="stylesheet" href="css/askai-widget.css" />
-  <link rel="stylesheet" href="css/kd-emailInput.css" />
-  <link rel="stylesheet" href="css/kd-bottomsheet.css" />
-  <link rel="stylesheet" href="css/d2d-booking.css" />
-  <link rel="stylesheet" href="css/d2d-aircargo.css" />
-  <link rel="stylesheet" href="css/skdg.css" />
+  <link rel="stylesheet" href="css/bootstrap.min.css?v=r4" />
+  <link rel="stylesheet" href="css/font-awesome.min.css?v=r4" />
+  <link rel="stylesheet" href="css/layout.css?v=r4" />
+  <link rel="stylesheet" href="css/common.css?v=r4" />
+  <link rel="stylesheet" href="css/goodlugg_style.css?v=r4" />
+  <link rel="stylesheet" href="css/footer.css?v=r4" />
+  <link rel="stylesheet" href="css/faq.css?v=r4" />
+  <link rel="stylesheet" href="css/custom-select.css?v=r4" />
+  <link rel="stylesheet" href="css/datetimepicker.css?v=r4" />
+  <link rel="stylesheet" href="css/askai-widget.css?v=r4" />
+  <link rel="stylesheet" href="css/kd-emailInput.css?v=r4" />
+  <link rel="stylesheet" href="css/kd-bottomsheet.css?v=r4" />
+  <link rel="stylesheet" href="css/d2d-booking.css?v=r4" />
+  <link rel="stylesheet" href="css/d2d-aircargo.css?v=r4" />
+  <link rel="stylesheet" href="css/skdg.css?v=r4" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
@@ -144,7 +144,8 @@
       </div>
       <div class="d2d-field">
         <div class="d2d-label"><span>Package size</span> <span class="req">*</span></div>
-        <div class="d2d-sub-tabs skdg-preset-tabs" id="pkg-presets" role="group" aria-label="Package size"></div>
+        <input type="text" class="d2d-input skdg-select-input" id="pkg-preset" readonly placeholder="Choose a box or suitcase size" aria-haspopup="dialog" />
+        <div class="d2d-note-gray" id="pkg-preset-note">Not sure? Pick the closest size. We weigh and measure it again.</div>
       </div>
       <div class="d2d-dt-row">
         <div class="d2d-field">
@@ -167,17 +168,18 @@
       </div>
       <div class="d2d-note-red">* Please enter the weight and size as accurately as you can. We weigh and measure the box again before shipping.</div>
       <div class="d2d-note-red">* If it is heavier or larger than booked, the difference is charged before it ships.</div>
-      <div class="d2d-note-red" id="pkg-max-note">* Up to 30 kg per box. Longest side up to 150 cm.</div>
+      <div class="d2d-note-red" id="pkg-max-note">* Up to 30 kg per box.</div>
+      <div class="d2d-note-gray">* One box per booking. To send more boxes, book each box separately.</div>
       <div class="d2dac-check" style="display:block">
         <div class="d2dac-sep"></div>
         <div class="d2dac-box">
           <div class="d2dac-lab"><span class="d2dac-warn">&#9888;&#65039;</span> <span>Items you cannot ship</span> <span class="req">*</span></div>
           <button type="button" class="d2dac-trigger" id="pkg-prohibited">
             <span class="d2dac-tic">&#9992;</span>
-            <span class="d2dac-tmain" id="pkg-prohibited-main">Check what cannot go in the box</span>
+            <span class="d2dac-tmain" id="pkg-prohibited-main">Check prohibited items</span>
             <span class="d2dac-tarrow">&#8250;</span>
           </button>
-          <p class="d2dac-hint" id="pkg-prohibited-hint">Required before the next step. Your box travels by air.</p>
+          <p class="d2dac-hint" id="pkg-prohibited-hint">Required. Read the list and tick both boxes to continue.</p>
         </div>
       </div>
     </div>
@@ -313,13 +315,14 @@
       </div>
 
       <div class="d2d-divider"></div>
-      <div class="d2d-section-label">Delivery address in <span id="to-country-name">the destination country</span></div>
+      <div class="d2d-section-label">Delivery address in <span id="to-country-name">the destination country</span> <span class="req">*</span></div>
       <div class="location-select-button" id="toAddrButton" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="location-select-content">
           <span class="location-select-icon">🔍</span>
           <span class="location-select-title">Search address</span>
         </div>
       </div>
+      <div class="selected-location" id="selectedTo"></div>
       <button type="button" class="skdg-link-btn" id="to-manual">Enter address manually</button>
 
       <div id="to-addr-fields" style="display:none">
@@ -381,12 +384,15 @@
       </div>
 
       <div id="ct-list"></div>
+      <button type="button" class="d2d-btn d2d-btn-outline skdg-add-more" id="ct-more" style="display:none">+ Add another item</button>
 
       <div class="skdg-item-form" id="ct-form">
+        <div class="skdg-item-form-title" id="ct-form-title">Add an item</div>
         <div class="d2d-field">
           <div class="d2d-label"><span>Item</span> <span class="req">*</span></div>
           <input type="text" class="d2d-input skdg-select-input" id="ct-name" readonly placeholder="Search or pick an item" aria-haspopup="dialog" />
         </div>
+        <div id="ct-check" aria-live="polite"></div>
         <div class="d2d-field">
           <div class="d2d-label"><span>Quantity</span> <span class="req">*</span></div>
           <div class="d2d-lug-row skdg-qty-row">
@@ -427,6 +433,7 @@
       </div>
 
       <div class="d2d-summary skdg-ct-totals" id="ct-totals"></div>
+      <div class="skdg-done-hint" id="ct-done" style="display:none">All items added? Tap <b>Next</b> to continue.</div>
       <div class="d2d-note-red">* A false or incomplete declaration can lead to seizure or fines at customs. No compensation is provided in that case.</div>
     </div>
     <div class="d2d-actions" id="actions-4" style="display:none">
@@ -443,11 +450,12 @@
           <div class="d2d-pay-opt" data-ins="yes" role="radio" tabindex="0" aria-checked="false"><div class="d2d-pay-radio"></div><span>Add insurance</span></div>
           <div class="d2d-card-panel" id="ins-panel">
             <div class="d2d-field">
-              <div class="d2d-label">Insured value (KRW)</div>
+              <div class="d2d-label"><span>Insured value (KRW)</span> <span class="req">*</span></div>
               <input type="number" inputmode="numeric" min="0" step="1000" class="d2d-input" id="ins-value" placeholder="e.g. 300000" />
               <div class="d2d-note-gray" id="ins-suggest"></div>
             </div>
-            <div class="d2d-note-gray" id="ins-fee-note">Fee: ₩2,800 for the first ₩114,300, then ₩550 for each additional ₩114,300.</div>
+            <div class="skdg-ins-fee" id="ins-fee-note"></div>
+            <div class="d2d-note-gray">How the fee is set: Korea Post charges ₩2,800 for the first ₩131,000 of insured value and ₩550 for each further ₩131,000. Our 10% service fee is included in the amount shown.</div>
           </div>
         </div>
         <div class="d2d-note-red" id="ins-unavailable" style="display:none">* Insurance is not available for this country.</div>
@@ -492,6 +500,7 @@
           <li><span class="num">2</span><span>If the price goes up, we <em>email you a payment link</em> for the difference.</span></li>
           <li><span class="num">3</span><span>Your box ships as soon as the link is paid. Unpaid boxes are held for 7 days.</span></li>
         </ol>
+        <a class="skdg-link-btn" href="email-extra-payment.html" target="_blank" rel="noopener">See what the email looks like ›</a>
       </div>
       <div class="skdg-extra" id="extra-B" hidden>
         <div class="skdg-extra-title">If your box is heavier than booked</div>
@@ -502,7 +511,7 @@
         </ol>
         <div class="d2d-agree" id="extra-B-agree-row" style="margin-top:10px;">
           <div class="d2d-agree-box d2d-required-agreement" id="extra-B-check" role="checkbox" tabindex="0" aria-checked="false"></div>
-          <div class="d2d-agree-text"><span class="d2d-agree-required">[Required]</span> <span>I allow Goodlugg to save this card and charge the difference, up to ₩100,000, if the measured weight is higher.</span></div>
+          <div class="d2d-agree-text"><span class="d2d-agree-required">[Required]</span> <span>I allow Goodlugg to save this card and charge the difference, <b>up to ₩100,000</b>, if the measured weight is higher.</span> <span class="req">*</span></div>
         </div>
         <div class="d2d-note-gray">Available with International Card only. Other payment methods receive an email payment link.</div>
       </div>
@@ -516,11 +525,11 @@
           <div class="d2d-pay-opt" data-ret="other" role="radio" tabindex="0" aria-checked="false"><div class="d2d-pay-radio"></div><span>Someone in Korea will collect it</span></div>
           <div class="d2d-card-panel" id="ret-panel">
             <div class="d2d-field">
-              <div class="d2d-label">Name</div>
+              <div class="d2d-label"><span>Name</span> <span class="req">*</span></div>
               <input type="text" class="d2d-input" id="ret-name" placeholder="Full name" />
             </div>
             <div class="d2d-field">
-              <div class="d2d-label">Phone in Korea</div>
+              <div class="d2d-label"><span>Phone in Korea</span> <span class="req">*</span></div>
               <input type="tel" class="d2d-input" id="ret-phone" placeholder="010-1234-5678" />
             </div>
           </div>
@@ -587,6 +596,38 @@
           <span class="d2d-final-label">Payment Amount</span>
           <span class="d2d-final-price" id="d2dFinalPrice">₩0</span>
         </div>
+      </div>
+    </div>
+  </div>
+  <!-- Prohibited items sheet: same structure as the Door2Door air cargo check -->
+  <div class="d2dac-overlay" id="d2dacOverlay">
+    <div class="d2dac-sheet" role="dialog" aria-modal="true" aria-label="Items you cannot ship">
+      <div class="d2dac-grip"></div>
+      <div class="d2dac-body" id="d2dacBody">
+        <div class="d2dac-page active" data-page="1">
+          <div class="d2dac-head">
+            <div class="d2dac-h2">Your box flies as air mail</div>
+            <button type="button" class="d2dac-x" id="d2dacX" aria-label="close">&#10005;</button>
+          </div>
+          <p class="d2dac-lead">These items are not accepted. Please take them out before you pack.</p>
+          <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image11.png" alt="" /><div class="ct"><strong>Food that can spoil or leak</strong><span><span class="red">fresh food</span>, <span class="red">raw meat</span>, kimchi, sauces, Chinese medicine</span></div></div>
+          <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image7.png" alt="" /><div class="ct"><strong>Lithium batteries or mercury</strong><span><span class="red">Bluetooth devices</span>, <span class="red">power banks</span>, phone batteries, massagers, hair-styling irons, thermometers</span></div></div>
+          <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image6.png" alt="" /><div class="ct"><strong>Sprays and perfumes</strong><span><span class="red">perfume</span>, diffusers, sun and hair sprays, hair mousse, insecticides</span></div></div>
+          <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image9.png" alt="" /><div class="ct"><strong>Electronics</strong><span><span class="red">laptops</span>, tablets, <span class="red">cell phones</span>, cameras</span></div></div>
+          <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image8.png" alt="" /><div class="ct"><strong>Personal goods</strong><span>nail polish and remover, hair dye, perm products</span></div></div>
+          <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image10.png" alt="" /><div class="ct"><strong>Inflammables</strong><span><span class="red">lighters</span>, <span class="red">e-cigarettes</span>, camp stoves, matches</span></div></div>
+          <div class="d2dac-yellow stop">
+            <div class="yh">If a prohibited item is found</div>
+            <p>The package is <b>returned to the Goodlugg Luggage Center</b> after security screening, and <b>a return fee applies</b>.</p>
+          </div>
+          <div class="d2dac-checks">
+            <div class="d2dac-chk" id="d2dacChk1" role="checkbox" tabindex="0" aria-checked="false"><span class="box"></span><div>My box has <b>none of these items</b></div></div>
+            <div class="d2dac-chk" id="d2dacChk2" role="checkbox" tabindex="0" aria-checked="false"><span class="box"></span><div>I agree that <b>a return fee applies</b> if a prohibited item is found</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="d2dac-foot">
+        <button type="button" class="d2dac-btn fwd" id="d2dacFwd" disabled>Confirm</button>
       </div>
     </div>
   </div>
@@ -762,14 +803,15 @@ Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</di
   <a href="booking.html">Booking</a>
   <a href="complete.html">Confirmed</a>
   <a href="mypage.html">My Page</a>
+  <a href="email-extra-payment.html">Extra payment email</a>
   <a href="airport-banner.html">Airport banner</a>
 </nav>
 </div>
 <button type="button" id="skdg-top" aria-label="Back to top">↑</button>
-<script src="js/skdg-data.js"></script>
-<script src="js/skdg-rules.js"></script>
-<script src="js/skdg-ask.js"></script>
-<script src="js/skdg.js"></script>
-<script src="js/booking.js"></script>
+<script src="js/skdg-data.js?v=r4"></script>
+<script src="js/skdg-rules.js?v=r4"></script>
+<script src="js/skdg-ask.js?v=r4"></script>
+<script src="js/skdg.js?v=r4"></script>
+<script src="js/booking.js?v=r4"></script>
 </body>
 </html>

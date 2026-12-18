@@ -46,7 +46,7 @@
     } else {
       var h = '<div class="d2d-price-breakdown-section">';
       h += '<div class="d2d-price-breakdown-section-item"><span>Air shipping to ' + esc(c.name) + ' (' + b.billed + ' kg)</span><span>' + won(shipPrice()) + '</span></div>';
-      if (st.from.type) h += '<div class="d2d-price-breakdown-section-item"><span>' + (st.from.type === 'coex' ? 'COEX counter drop-off' : 'Pickup in Korea') + '</span><span>' + won(0) + '</span></div>';
+      if (st.from.type) h += '<div class="d2d-price-breakdown-section-item"><span>' + (st.from.type === 'coex' ? 'COEX counter drop-off' : 'Pickup in Korea') + '</span><span>' + (st.from.type === 'coex' ? won(0) : 'To be decided') + '</span></div>';
       if (st.ins.on) h += '<div class="d2d-price-breakdown-section-item"><span>Insurance</span><span>' + won(insFee()) + '</span></div>';
       h += '</div>';
       box.innerHTML = h;
@@ -74,7 +74,7 @@
     $('#step-title').textContent = STEPS[n].title;
     $('#step-subtitle').textContent = STEPS[n].sub;
     if (n === 3) syncTo();
-    if (n === 4) renderItems();
+    if (n === 4) { showForm(!st.ct.items.length); renderItems(); syncForm(); }
     if (n === 5) syncIns();
     if (n === 6) renderSummary();
     renderPrice();
@@ -88,7 +88,7 @@
       if (!(st.pkg.kg > 0)) return fail('Please enter the weight of your box.', $('#pkg-kg'));
       if (st.pkg.kg > country().max) return fail('The limit for ' + country().name + ' is ' + country().max + ' kg per box.', $('#pkg-kg'));
       if (!(st.pkg.l > 0 && st.pkg.w > 0 && st.pkg.h > 0)) return fail('Please enter the length, width and height.', !st.pkg.l ? $('#pkg-l') : !st.pkg.w ? $('#pkg-w') : $('#pkg-h'));
-      if (!st.pkg.prohibited) return fail('Please check the items you cannot ship.', $('#pkg-prohibited'));
+      if (!st.pkg.prohibited) return fail('Please check the prohibited items and tick both boxes.', $('#pkg-prohibited'));
       return true;
     },
     2: function () {
@@ -121,12 +121,15 @@
     4: function () {
       if (!st.ct.type) return fail('Please choose Gift or My shopping.', $('#ct-type'));
       if (!st.ct.items.length) return fail('Please add at least one item.', $('#ct-name'));
+      if (formOpen && $('#ct-name').value) return fail('You started an item. Tap "Add to my list" or Cancel first.', $('#ct-add'));
       var g = st.ct.items.reduce(function (a, i) { return a + i.weight; }, 0);
       if (g > st.pkg.kg * 1000) return fail('The items weigh more than the box (' + st.pkg.kg + ' kg). Please check the weights.', $('#ct-totals'));
       return true;
     },
     5: function () {
       if (st.ins.on && !(Number(st.ins.value) > 0)) return fail('Please enter the insured value.', $('#ins-value'));
+      var usd5 = st.ct.items.reduce(function (a, i) { return a + i.value; }, 0);
+      if (st.ins.on && Number(st.ins.value) > Math.ceil(usd5 * S.usdKrw / 1000) * 1000) return fail('The insured value cannot be higher than the declared value.', $('#ins-value'));
       return true;
     }
   };
@@ -140,32 +143,39 @@
     var cs = c ? S.countryStatus(c.code) : { closed: false, notes: [] };
     $('#pkg-country-note').textContent = c ? (cs.closed ? 'Shipping to ' + c.name + ' is not available right now.' : 'Delivery in ' + c.days + ' after shipping') : '';
     $('#pkg-country-notes').hidden = !cs.notes.length;
-    $('#pkg-country-notes').innerHTML = c ? S.notesHtml(c.code, 2) : '';
+    $('#pkg-country-notes').innerHTML = c ? S.notesHtml(c.code, 3) : '';
     $('#pkg-max-note').textContent = '* Up to ' + (c ? c.max : 30) + ' kg per box.';
-    $$('#pkg-presets .d2d-sub-tab').forEach(function (t) {
-      var on = t.getAttribute('data-id') === st.pkg.preset;
-      t.classList.toggle('selected', on); t.setAttribute('aria-checked', on ? 'true' : 'false');
-    });
+    var pp = S.presets.filter(function (x) { return x.id === st.pkg.preset; })[0];
+    $('#pkg-preset').value = pp ? (pp.kg ? pp.name + ' (about ' + pp.kg + ' kg)' : 'My own size') : (st.pkg.kg ? 'My own size' : '');
+    $('#pkg-preset-note').textContent = pp && pp.kg ? pp.l + ' x ' + pp.w + ' x ' + pp.h + ' cm. Good for ' + pp.desc.toLowerCase() + '. You can edit the numbers below.'
+      : 'Not sure? Pick the closest size. We weigh and measure it again.';
     ['kg', 'l', 'w', 'h'].forEach(function (k) { var el = $('#pkg-' + k); if (document.activeElement !== el) el.value = st.pkg[k] || ''; });
     var b = billed();
     $('#pkg-billed').textContent = st.pkg.kg && st.pkg.l && st.pkg.w && st.pkg.h
       ? (b.byVolume ? 'This box is light for its size, so it is charged as ' + b.billed + ' kg (size based).' : 'Charged weight: ' + b.billed + ' kg')
       : '';
-    $('#pkg-prohibited-main').textContent = st.pkg.prohibited ? 'Checked. My box has none of these items' : 'Check what cannot go in the box';
+    $('#pkg-prohibited-main').textContent = st.pkg.prohibited ? 'Confirmed: no prohibited items' : 'Check prohibited items';
     $('#pkg-prohibited').classList.toggle('done', !!st.pkg.prohibited);
     $('#pkg-prohibited-hint').style.display = st.pkg.prohibited ? 'none' : '';
     renderPrice();
   }
-  $('#pkg-presets').innerHTML = S.presets.filter(function (p) { return p.kg; }).map(function (p) {
-    return '<div class="d2d-sub-tab" data-id="' + p.id + '" role="radio" tabindex="0" aria-checked="false"><span>' + esc(p.name) + '</span>' +
-      '<div class="d2d-sub-tab-desc">About ' + p.kg + ' kg</div></div>';
-  }).join('');
-  $$('#pkg-presets .d2d-sub-tab').forEach(function (t) {
-    press(t, function () {
-      var p = S.presets.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0];
-      st.pkg.preset = p.id; st.pkg.kg = p.kg; st.pkg.l = p.l; st.pkg.w = p.w; st.pkg.h = p.h;
-      ['kg', 'l', 'w', 'h'].forEach(function (k) { mark($('#pkg-' + k), false); });
-      syncPkg();
+  press($('#pkg-preset'), function () {
+    S.sheet({
+      id: 'pkg-preset', title: 'Package Size', subtitle: 'Pick the closest one. You can edit the weight and size after.',
+      items: function () {
+        return S.presets.map(function (p) {
+          return { icon: p.kg ? (/case|Carry/.test(p.name) ? '🧳' : '📦') : '✏️', name: p.kg ? p.name + ' (about ' + p.kg + ' kg)' : 'I know my exact weight and size',
+            desc: p.kg ? p.l + ' x ' + p.w + ' x ' + p.h + ' cm / ' + p.desc : 'Type the numbers yourself', id: p.id, selected: p.id === st.pkg.preset };
+        });
+      },
+      onSelect: function (it) {
+        var p = S.presets.filter(function (x) { return x.id === it.id; })[0];
+        st.pkg.preset = p.id;
+        if (p.kg) { st.pkg.kg = p.kg; st.pkg.l = p.l; st.pkg.w = p.w; st.pkg.h = p.h; }
+        ['kg', 'l', 'w', 'h', 'preset'].forEach(function (k) { mark($('#pkg-' + k), false); });
+        syncPkg();
+        if (!p.kg) $('#pkg-kg').focus();
+      }
     });
   });
   press($('#pkg-country'), function () {
@@ -177,32 +187,24 @@
   });
   ['kg', 'l', 'w', 'h'].forEach(function (k) {
     $('#pkg-' + k).addEventListener('input', function (e) {
-      st.pkg[k] = parseFloat(e.target.value) || 0; st.pkg.preset = '';
+      st.pkg[k] = parseFloat(e.target.value) || 0; st.pkg.preset = 'custom';
       syncPkg();
     });
   });
+  var ac = { overlay: $('#d2dacOverlay'), c1: $('#d2dacChk1'), c2: $('#d2dacChk2'), go: $('#d2dacFwd') };
+  function acSync() {
+    [ac.c1, ac.c2].forEach(function (c) { c.setAttribute('aria-checked', c.classList.contains('on') ? 'true' : 'false'); });
+    ac.go.disabled = !(ac.c1.classList.contains('on') && ac.c2.classList.contains('on'));
+  }
+  function acClose() { ac.overlay.classList.remove('open'); document.body.style.overflow = ''; }
   press($('#pkg-prohibited'), function () {
-    var groups = [
-      ['🥫', 'Food that can spoil or leak', 'Kimchi, gochujang, fish sauce, fresh food, raw meat'],
-      ['🔋', 'Lithium batteries', 'Power banks, phone batteries, Bluetooth devices, massagers'],
-      ['🧴', 'Sprays and perfume', 'Perfume, diffusers, sun and hair sprays, hair mousse'],
-      ['💻', 'Electronics', 'Laptops, tablets, phones, cameras'],
-      ['💅', 'Personal care', 'Nail polish and remover, hair dye, perm solution'],
-      ['🔥', 'Fire hazards', 'Lighters, e-cigarettes, camping stoves, matches']
-    ];
-    S.sheet({
-      id: 'prohibited', title: 'Items You Cannot Ship', subtitle: 'Your box travels by air. These items are not accepted.',
-      renderCustom: function (list, close) {
-        list.innerHTML = groups.map(function (g) {
-          return '<div class="bottomsheet-list-item skdg-static"><div class="bottomsheet-item-icon">' + g[0] + '</div><div class="bottomsheet-item-content">' +
-            '<div class="bottomsheet-item-name">' + g[1] + '</div><div class="bottomsheet-item-desc">' + g[2] + '</div></div></div>';
-        }).join('') +
-          '<div class="skdg-sheet-note">If a prohibited item is found at the International Post Office, the parcel is returned to Goodlugg and a return fee applies.</div>' +
-          '<div class="datetime-actions"><button type="button" class="datetime-confirm-btn enabled" id="prohibited-ok">My box has none of these</button></div>';
-        $('#prohibited-ok', list).addEventListener('click', function () { st.pkg.prohibited = true; mark($('#pkg-prohibited'), false); close(); syncPkg(); });
-      }
-    });
+    [ac.c1, ac.c2].forEach(function (c) { c.classList.toggle('on', !!st.pkg.prohibited); });
+    acSync(); ac.overlay.classList.add('open'); document.body.style.overflow = 'hidden'; $('#d2dacBody').scrollTop = 0;
   });
+  [ac.c1, ac.c2].forEach(function (c) { press(c, function () { c.classList.toggle('on'); acSync(); }); });
+  $('#d2dacX').addEventListener('click', acClose);
+  ac.overlay.addEventListener('click', function (e) { if (e.target === ac.overlay) acClose(); });
+  ac.go.addEventListener('click', function () { st.pkg.prohibited = true; mark($('#pkg-prohibited'), false); acClose(); syncPkg(); });
 
   /* ---------------- step 2: ship from ---------------- */
   var TYPES = [['hotel', 'Hotel'], ['stay', 'Airbnb'], ['other', 'Other'], ['coex', 'COEX Counter']];
@@ -245,6 +247,16 @@
     $('#from-social-id').disabled = !f.social;
     dialLabel($('#from-dial'), f.dial, f.dialFlag);
     renderPrice();
+  }
+  function cleanPhone(v, dial) {
+    var d = String(v || '').replace(/[^0-9]/g, ''), code = String(dial || '').replace(/[^0-9]/g, '');
+    var had = /^\s*(\+|00)/.test(String(v || ''));
+    if (code && d.indexOf(code) === 0 && (had || d.length - code.length >= 9)) d = d.slice(code.length);
+    return d;
+  }
+  function fixPhone(o, input) {
+    var c = cleanPhone(o.phone, o.dial);
+    if (c && c !== String(o.phone || '').replace(/[\s-]/g, '')) { o.phone = c; input.value = c; S.toast('Country code removed from the number: it is already selected on the left.'); }
   }
   function dialLabel(el, dial, flag) {
     el.classList.toggle('is-empty', !dial);
@@ -293,7 +305,8 @@
     $('#from-' + p[0]).addEventListener('input', function (e) { st.from[p[1]] = e.target.value.trim(); });
   });
   $('#from-social').addEventListener('change', function (e) { st.from.social = e.target.value; if (!e.target.value) st.from.socialId = ''; syncFrom(); });
-  press($('#from-dial'), function () { S.dialSheet(function (it) { st.from.dial = it.dial; st.from.dialFlag = it.flag; mark($('#from-dial'), false); syncFrom(); }); });
+  press($('#from-dial'), function () { S.dialSheet(function (it) { st.from.dial = it.dial; st.from.dialFlag = it.flag; mark($('#from-dial'), false); fixPhone(st.from, $('#from-phone')); syncFrom(); }); });
+  $('#from-phone').addEventListener('blur', function () { fixPhone(st.from, $('#from-phone')); });
 
   /* date sheet: same calendar markup as the real bottom sheet */
   function fmtDate(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
@@ -345,15 +358,28 @@
     dialLabel($('#to-dial'), t.dial, t.dialFlag);
     $('#to-addr-fields').style.display = t.addrSet ? '' : 'none';
     $('#to-manual').style.display = t.addrSet ? 'none' : '';
+    var picked = t.addrSet && t.auto && t.line;
+    $('#toAddrButton').style.display = picked ? 'none' : '';
     $$('#toAddrButton .location-select-title')[0].textContent = t.addrSet ? 'Search again' : 'Search address';
+    var card = $('#selectedTo');
+    card.classList.toggle('active', !!picked);
+    if (picked) {
+      card.innerHTML = '<div class="selected-location-label">Delivery address</div>' +
+        '<div class="selected-location-value"><div class="selected-location-icon">📍</div><div class="selected-location-info">' +
+        '<div class="selected-location-name-wrapper"><div class="selected-location-name">' + esc(t.line) + '</div></div>' +
+        '<div class="selected-location-address">' + esc([t.city, t.state, t.zip].filter(Boolean).join(', ')) + (c ? ', ' + esc(c.name) : '') + '</div></div>' +
+        '<button type="button" class="selected-location-change-btn" id="to-change">Change</button></div>';
+      $('#to-change').addEventListener('click', openAddr);
+    }
     var partial = t.addrSet && t.auto && c && c.auto === 'partial';
     $('#to-partial-note').style.display = partial ? '' : 'none';
     ['city', 'state', 'zip'].forEach(function (k) { $('#to-' + k).classList.toggle('skdg-need', !!partial && !t[k]); });
   }
   ['fname', 'lname', 'phone', 'email', 'line', 'detail', 'city', 'state', 'zip'].forEach(function (k) {
-    $('#to-' + k).addEventListener('input', function (e) { st.to[k] = e.target.value.trim(); e.target.classList.remove('skdg-need'); });
+    $('#to-' + k).addEventListener('input', function (e) { st.to[k] = e.target.value.trim(); e.target.classList.remove('skdg-need'); if (k === 'line' || k === 'city' || k === 'state' || k === 'zip') { var n = $('#selectedTo .selected-location-name'); if (n && k === 'line') n.textContent = e.target.value; } });
   });
-  press($('#to-dial'), function () { S.dialSheet(function (it) { st.to.dial = it.dial; st.to.dialFlag = it.flag; mark($('#to-dial'), false); syncTo(); }); });
+  press($('#to-dial'), function () { S.dialSheet(function (it) { st.to.dial = it.dial; st.to.dialFlag = it.flag; mark($('#to-dial'), false); fixPhone(st.to, $('#to-phone')); syncTo(); }); });
+  $('#to-phone').addEventListener('blur', function () { fixPhone(st.to, $('#to-phone')); });
   $('#to-same').addEventListener('click', function () {
     var f = st.from;
     if (!f.fname && !f.lname) return S.toast('Sender information is empty.');
@@ -362,28 +388,33 @@
     mark($('#to-dial'), false);
     syncTo(); S.toast("Sender's information applied. You can edit any field.");
   });
-  press($('#toAddrButton'), function () {
+  function openAddr() {
     var c = country();
     S.sheet({
       id: 'to-address', title: 'Delivery Address', subtitle: c ? 'Searching in ' + c.name : 'Search address', search: true, searchPlaceholder: 'Start typing a street address',
       renderCustom: function (list, close, q) {
         var all = (c && S.addresses[c.code]) || [];
         var rows = all.filter(function (a) { return !q || (a.line + ' ' + a.city + ' ' + a.zip).toLowerCase().indexOf(q.toLowerCase()) >= 0; });
-        list.innerHTML = '<div class="autocomplete-results">' + rows.map(function (a, i) {
+        /* The live page asks Google for matches. Here any typed street gets sample city choices, so the flow can be tried with any address. */
+        if (q.trim().length >= 3 && !rows.length) rows = all.map(function (a) { return { line: q.trim(), city: a.city, state: a.state, zip: a.zip }; });
+        list.innerHTML = (q ? '' : '<div class="skdg-sheet-note">Mockup: type any street and sample matches appear. The live page searches real addresses in ' + esc(c ? c.name : 'the country') + '.</div>') +
+          '<div class="autocomplete-results">' + rows.map(function (a, i) {
           return '<div class="autocomplete-item" data-i="' + i + '" role="button" tabindex="0"><div class="autocomplete-icon">📍</div><div class="autocomplete-content">' +
             '<div class="autocomplete-name">' + esc(a.line) + '</div><div class="autocomplete-address">' + esc([a.city, a.state, a.zip].filter(Boolean).join(', ')) + '</div></div></div>';
-        }).join('') + '</div>' + (rows.length ? '' : '<div class="skdg-sheet-note">No match. Close this and choose "Enter address manually".</div>');
+        }).join('') + '</div>';
         $$('.autocomplete-item', list).forEach(function (el) {
           press(el, function () {
             var a = rows[Number(el.getAttribute('data-i'))];
             st.to.line = a.line; st.to.city = a.city; st.to.state = a.state; st.to.zip = a.zip; st.to.addrSet = true; st.to.auto = true;
             mark($('#toAddrButton'), false);
             close(); syncTo();
+            setTimeout(function () { $('#selectedTo').scrollIntoView({ behavior: 'smooth', block: 'start' }); S.toast('Address filled in. Add the apartment or unit if there is one.'); }, 300);
           });
         });
       }
     });
-  });
+  }
+  press($('#toAddrButton'), openAddr);
   $('#to-manual').addEventListener('click', function () { st.to.addrSet = true; st.to.auto = false; mark($('#toAddrButton'), false); syncTo(); $('#to-line').focus(); });
 
   /* ---------------- step 4: contents ---------------- */
@@ -407,9 +438,21 @@
     $('#ct-example').textContent = t
       ? 'Enter the total for all ' + qty + ' on this line, not for one piece. Typical for this item: about $' + (t.unitUsd * qty).toFixed(t.unitUsd * qty % 1 ? 2 : 0) + ' and ' + (t.unitG * qty).toLocaleString('en-US') + ' g in total.'
       : 'Enter the total for all pieces on this line, not the price of one. Example: 2 T-shirts at $15 and 150 g each = $30 and 300 g.';
-    $('#ct-add').textContent = editing >= 0 ? 'Save changes' : '+ Add this item';
-    $('#ct-cancel').style.display = editing >= 0 ? '' : 'none';
+    $('#ct-add').textContent = editing >= 0 ? 'Save changes' : 'Add to my list';
+    $('#ct-form-title').textContent = editing >= 0 ? 'Edit item' : (st.ct.items.length ? 'Add another item' : 'Add your first item');
+    $('#ct-cancel').style.display = (editing >= 0 || st.ct.items.length) ? '' : 'none';
+    var chk = $('#ct-check'), r = name && country() ? S.ask(name, st.pkg.country) : null;
+    formBlocked = !!(r && r.verdict === 'no');
+    chk.innerHTML = r && (r.verdict === 'no' || r.verdict === 'cond') ? S.verdictHtml(r) : '';
   }
+  var formOpen = true, formBlocked = false;
+  function showForm(on) {
+    formOpen = on;
+    $('#ct-form').style.display = on ? '' : 'none';
+    $('#ct-more').style.display = !on && st.ct.items.length ? '' : 'none';
+    $('#ct-done').style.display = !on && st.ct.items.length ? '' : 'none';
+  }
+  $('#ct-more').addEventListener('click', function () { resetForm(); showForm(true); $('#ct-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   function resetForm() {
     editing = -1; qty = 1;
     $('#ct-name').value = ''; $('#ct-value').value = ''; $('#ct-weight').value = ''; $('#ct-origin').value = 'South Korea';
@@ -418,11 +461,11 @@
   }
   press($('#ct-name'), function () {
     S.sheet({
-      id: 'ct-item', title: 'Select Item', subtitle: 'Pick the closest match, or type your own description', search: true, searchPlaceholder: 'e.g. T-shirt, face cream, album',
+      id: 'ct-item', title: 'Select Item', subtitle: 'Common items are listed. Not here? Type it and choose "Use my own description"', search: true, searchPlaceholder: 'e.g. T-shirt, face cream, album',
       items: function (q) {
         var ql = q.toLowerCase();
         var rows = S.customsItems.filter(function (i) { return !ql || (i.name + ' ' + i.group).toLowerCase().indexOf(ql) >= 0; })
-          .map(function (i) { return { icon: { Clothing: '👕', Shoes: '👟', Cosmetics: '🧴', Food: '🍪', Merch: '💿', Home: '🍽️' }[i.group], name: i.name, desc: i.group }; });
+          .map(function (i) { return { icon: { Clothing: '👕', Shoes: '👟', 'Bags and accessories': '👜', Cosmetics: '🧴', Food: '🍪', Health: '🌿', 'K-pop and books': '💿', 'Toys and stationery': '🧸', Home: '🍽️', 'Electronics without battery': '🔌' }[i.group], name: i.name, desc: i.group }; });
         if (q.trim().length >= 3 && !rows.some(function (r) { return r.name.toLowerCase() === ql; })) rows.push({ icon: '✏️', name: q.trim(), desc: 'Use my own description' });
         return rows;
       },
@@ -431,22 +474,23 @@
   });
   $('#ct-minus').addEventListener('click', function () { qty = Math.max(1, qty - 1); syncForm(); });
   $('#ct-plus').addEventListener('click', function () { qty = Math.min(99, qty + 1); syncForm(); });
-  $('#ct-cancel').addEventListener('click', function () { resetForm(); renderItems(); });
+  $('#ct-cancel').addEventListener('click', function () { resetForm(); showForm(!st.ct.items.length); renderItems(); });
   $('#ct-add').addEventListener('click', function () {
     var name = $('#ct-name').value.trim(), value = parseFloat($('#ct-value').value), weight = parseFloat($('#ct-weight').value);
     if (!name) return fail('Please pick an item.', $('#ct-name'));
+    if (formBlocked) return fail('This item cannot be shipped to ' + country().name + '. Please remove it from your box.', $('#ct-check'));
     if (!(value > 0)) return fail('Please enter the total value in USD.', $('#ct-value'));
     if (!(weight > 0)) return fail('Please enter the total weight in grams.', $('#ct-weight'));
     var row = { name: name, qty: qty, value: Math.round(value * 100) / 100, weight: Math.round(weight), origin: $('#ct-origin').value };
     if (editing >= 0) st.ct.items[editing] = row; else st.ct.items.push(row);
     var was = editing >= 0;
-    resetForm(); renderItems(); persist();
-    S.toast(was ? 'Item updated.' : 'Item added. Add another, or tap Next.');
+    resetForm(); showForm(false); renderItems(); persist();
+    S.toast(was ? 'Item updated.' : 'Item added to your list.');
   });
   function renderItems() {
     setType(st.ct.type || '');
     var items = st.ct.items;
-    $('#ct-list').innerHTML = items.map(function (it, i) {
+    $('#ct-list').innerHTML = (items.length ? '<div class="skdg-list-title">My list (' + items.length + (items.length > 1 ? ' items)' : ' item)') + '</div>' : '') + items.map(function (it, i) {
       return '<div class="skdg-item-card' + (i === editing ? ' editing' : '') + '"><div class="skdg-item-main"><div class="skdg-item-name">' + esc(it.name) + '</div>' +
         '<div class="skdg-item-meta">Qty ' + it.qty + ' / $' + it.value.toLocaleString('en-US') + ' total / ' + it.weight.toLocaleString('en-US') + ' g total / Made in ' + esc(it.origin) + '</div></div>' +
         '<div class="skdg-item-actions"><button type="button" class="skdg-text-btn" data-edit="' + i + '">Edit</button>' +
@@ -457,11 +501,11 @@
         editing = Number(b.getAttribute('data-edit'));
         var it = items[editing];
         $('#ct-name').value = it.name; qty = it.qty; $('#ct-value').value = it.value; $('#ct-weight').value = it.weight; $('#ct-origin').value = it.origin;
-        syncForm(); renderItems(); $('#ct-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showForm(true); syncForm(); renderItems(); $('#ct-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     });
     $$('[data-del]', $('#ct-list')).forEach(function (b) {
-      b.addEventListener('click', function () { items.splice(Number(b.getAttribute('data-del')), 1); resetForm(); renderItems(); persist(); });
+      b.addEventListener('click', function () { items.splice(Number(b.getAttribute('data-del')), 1); resetForm(); showForm(!items.length); renderItems(); persist(); });
     });
     var usd = items.reduce(function (a, i) { return a + i.value; }, 0), g = items.reduce(function (a, i) { return a + i.weight; }, 0);
     var over = st.pkg.kg && g > st.pkg.kg * 1000;
@@ -488,10 +532,13 @@
     $('#ins-panel').classList.toggle('visible', !!st.ins.on);
     if (document.activeElement !== $('#ins-value')) $('#ins-value').value = st.ins.value || '';
     var usd = st.ct.items.reduce(function (a, i) { return a + i.value; }, 0);
-    $('#ins-suggest').textContent = usd ? 'Your declared value is $' + usd.toLocaleString('en-US') + ' (about ' + won(usd * 1400) + ').' : '';
-    $('#ins-fee-note').textContent = st.ins.on && Number(st.ins.value) > 0
-      ? 'Insurance fee: ' + won(insFee())
-      : 'Fee: ₩2,800 for the first ₩114,300, then ₩550 for each additional ₩114,300.';
+    var cap = Math.ceil(usd * S.usdKrw / 1000) * 1000;
+    $('#ins-suggest').innerHTML = usd ? 'Your declared value is <b>$' + usd.toLocaleString('en-US') + '</b> (about <b>' + won(cap) + '</b>). You can insure up to this amount. ' +
+      '<button type="button" class="skdg-text-btn" id="ins-use">Use ' + won(cap) + '</button>' : '';
+    var use = $('#ins-use'); if (use) use.addEventListener('click', function () { st.ins.value = String(cap); $('#ins-value').value = cap; mark($('#ins-value'), false); syncIns(); });
+    var over = st.ins.on && usd && Number(st.ins.value) > cap;
+    $('#ins-fee-note').innerHTML = over ? '<span class="skdg-red">The insured value cannot be higher than the declared value of your items (' + won(cap) + ').</span>'
+      : st.ins.on && Number(st.ins.value) > 0 ? 'Insurance fee: <b>' + won(insFee()) + '</b>' : 'Enter a value to see the fee.';
     renderPrice();
   }
   $$('#ins-opts .d2d-pay-opt').forEach(function (o) { press(o, function () { st.ins.on = o.getAttribute('data-ins') === 'yes'; syncIns(); }); });
@@ -502,8 +549,10 @@
     return '<div class="d2d-summary-item"><span class="d2d-summary-item-label">' + esc(label) + '</span><span class="d2d-summary-item-value">' + value + '</span></div>';
   }
   function section(title, n, rows) {
+    var tone = { 2: ' d2d-summary-group-dep', 3: ' d2d-summary-group-arr' }[n] || ' skdg-summary-group-plain';
     return '<div class="d2d-summary-section"><div class="d2d-summary-section-title">' + esc(title) +
-      '<button type="button" class="skdg-text-btn skdg-sum-edit" data-go="' + n + '">Edit</button></div>' + rows.join('') + '</div>';
+      '<button type="button" class="skdg-text-btn skdg-sum-edit" data-go="' + n + '">Edit</button></div>' +
+      '<div class="d2d-summary-group' + tone + '">' + rows.join('') + '</div></div>';
   }
   function renderSummary() {
     var c = country(), f = st.from, t = st.to, b = billed();
@@ -528,7 +577,7 @@
     h += section('Contents (' + (st.ct.type === 'Gift' ? 'Gift' : 'My shopping') + ')', 4, st.ct.items.map(function (i) {
       return item(i.name, 'Qty ' + i.qty + '<br><span class="skdg-sub">$' + i.value.toLocaleString('en-US') + ' / ' + i.weight.toLocaleString('en-US') + ' g</span>');
     }).concat([item('Declared value', '$' + usd.toLocaleString('en-US', { maximumFractionDigits: 2 }))]));
-    h += section('Insurance', 5, [item('Insurance', st.ins.on ? 'Insured for ' + won(st.ins.value) : 'Not added')]);
+    h += section('Insurance', 5, [item('Insurance', st.ins.on ? 'Insured for ' + won(st.ins.value) : 'Not added')].concat(st.ins.on ? [item('Insurance fee', won(insFee()))] : []));
     $('#booking-summary').innerHTML = h;
     $$('[data-go]', $('#booking-summary')).forEach(function (b2) { b2.addEventListener('click', function () { show(Number(b2.getAttribute('data-go'))); }); });
     syncPay();

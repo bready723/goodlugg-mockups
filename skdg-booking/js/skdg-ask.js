@@ -142,3 +142,95 @@
     out.verdict = 'ok'; out.title = 'You can ship this'; out.text = d.t || o.t || 'No special restriction found for this item.'; out.source = d.s || o.s; return out;
   };
 })();
+
+/* ---------- readable country notes + assistant panel (opens over any page) ---------- */
+(function () {
+  var S = window.SKDG, R = S.rules, esc = function (s) { return S.esc(s); };
+  var RED = /not accept|does not accept|suspend|prohibit|cannot|refus|barred|only when|returns? |destroy|not sendable|not offered|mandatory|must /i;
+  var LABEL = { 'de minimis': 'Duty and tax', 'ID requirement': 'Address and ID' };
+  function emph(t) {
+    /* bold the figures a customer must not miss: money, percent, weight, dates */
+    return esc(t).replace(/(\d[\d,.]*\s?(?:USD|EUR|GBP|AUD|CAD|JPY|CNY|SGD|THB|kg|%|days?|months?|weeks?)|\b20\d\d-\d\d-\d\d\b)/g, '<b>$1</b>');
+  }
+  function split(t) {
+    var m = /^(.*?[.!?])\s+(.*)$/.exec(t);
+    return m ? [m[1], m[2]] : [t, ''];
+  }
+  S.notesHtml = function (code, first) {
+    var c = S.country(code), cs = S.countryStatus(code);
+    if (!cs.notes.length) return '';
+    var notes = cs.notes.map(function (n) {
+      var red = n.k === 'service status' && RED.test(n.t);
+      return { red: red, label: red ? 'Restriction' : (LABEL[n.k] || 'Service'), t: n.t };
+    }).sort(function (a, b) { return (b.red ? 1 : 0) - (a.red ? 1 : 0); });
+    function li(n, full) {
+      var p = split(n.t);
+      return '<li class="' + (n.red ? 'red' : '') + '"><span class="skdg-note-tag">' + n.label + '</span>' +
+        '<span class="skdg-note-main">' + emph(p[0]) + '</span>' + (full && p[1] ? ' <span class="skdg-note-rest">' + emph(p[1]) + '</span>' : '') + '</li>';
+    }
+    var n = first || 3;
+    return '<div class="skdg-notes-title">📍 Good to know for ' + esc(c.name) + '</div>' +
+      '<ul class="skdg-notes-list">' + notes.slice(0, n).map(function (x) { return li(x, false); }).join('') + '</ul>' +
+      '<details><summary>Read the full details (' + notes.length + ')</summary><ul class="skdg-notes-list">' + notes.map(function (x) { return li(x, true); }).join('') + '</ul>' +
+      '<div class="skdg-verdict-src">Source: Korea Post and official customs pages / checked ' + R.checked + '</div></details>';
+  };
+
+  var MARK = { ok: '○', cond: '△', no: '✕', unknown: '?', info: 'i' };
+  S.verdictHtml = function (r) {
+    return '<div class="skdg-verdict ' + r.verdict + '"><div class="skdg-verdict-head"><span class="skdg-verdict-mark" aria-hidden="true">' + MARK[r.verdict] + '</span>' +
+      '<span>' + esc(r.title) + '</span></div>' +
+      (r.q ? '<div class="skdg-verdict-q">' + esc(r.q) + '</div>' : '') +
+      '<div class="skdg-verdict-text">' + emph(r.text) + '</div>' +
+      (r.source ? '<div class="skdg-verdict-src">Source: ' + esc(r.source) + (r.checked ? ' / checked ' + r.checked : '') + '</div>' : '') +
+      (r.verdict === 'unknown' ? '<a class="skdg-verdict-link" href="#customer">Ask our team on chat</a>' : '') + '</div>';
+  };
+
+  var panel = null, code = 'US';
+  function build() {
+    var el = document.createElement('div');
+    el.className = 'skdg-askp-overlay';
+    el.innerHTML =
+      '<div class="skdg-askp" role="dialog" aria-modal="true" aria-label="Ask Goodlugg AI">' +
+      '<div class="skdg-askp-head"><div class="sparkle-icon"></div><div class="skdg-askp-title"><div class="brand-text">Ask <span class="brand-bold">Goodlugg AI</span><span class="beta-badge">BETA</span></div>' +
+      '<div class="skdg-ai-scope">Shop Korea Deliver Global only</div></div>' +
+      '<button type="button" class="skdg-askp-x" aria-label="Close">×</button></div>' +
+      '<div class="skdg-askp-country"><label for="skdg-askp-sel">Shipping to</label><select id="skdg-askp-sel"></select></div>' +
+      '<div class="skdg-askp-log" aria-live="polite"><div class="skdg-askp-hello">Ask how the service works, what it costs, or whether an item can be shipped to your country.</div></div>' +
+      '<div class="skdg-chip-row skdg-askp-chips"></div>' +
+      '<div class="skdg-askp-input"><input type="text" placeholder="Ask a question or type an item" aria-label="Question or item" autocomplete="off" /><button type="button">Ask</button></div>' +
+      '<p class="skdg-ai-disclaimer">For guidance only. Final decisions are made by Korea Post and destination customs.</p></div>';
+    document.body.appendChild(el);
+    var sel = el.querySelector('select'), input = el.querySelector('.skdg-askp-input input'), log = el.querySelector('.skdg-askp-log');
+    sel.innerHTML = S.countries.map(function (c) { return '<option value="' + c.code + '">' + c.flag + ' ' + esc(c.name) + '</option>'; }).join('');
+    el.querySelector('.skdg-askp-chips').innerHTML = ['How does it work?', 'Face cream', 'Power bank', 'What if my box is heavier?', 'Kimchi', 'Can I cancel?'].map(function (t) {
+      return '<button type="button" class="skdg-chip">' + t + '</button>';
+    }).join('');
+    function ask(q) {
+      q = (q || input.value).trim();
+      if (!q) { input.focus(); return; }
+      var r = S.ask(q, sel.value);
+      log.insertAdjacentHTML('beforeend', '<div class="skdg-askp-me">' + esc(q) + '</div>' + S.verdictHtml(r));
+      input.value = '';
+      log.scrollTop = log.scrollHeight;
+    }
+    function close() { el.classList.remove('open'); document.body.style.overflow = ''; }
+    el.querySelector('.skdg-askp-x').addEventListener('click', close);
+    el.addEventListener('click', function (e) { if (e.target === el) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && el.classList.contains('open')) close(); });
+    el.querySelector('.skdg-askp-input button').addEventListener('click', function () { ask(); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
+    Array.prototype.forEach.call(el.querySelectorAll('.skdg-chip'), function (b) { b.addEventListener('click', function () { ask(b.textContent); }); });
+    return { el: el, sel: sel, input: input, ask: ask };
+  }
+  /* S.askPanel({ country: 'US', q: 'face cream' }) */
+  S.askPanel = function (o) {
+    o = o || {};
+    if (!panel) panel = build();
+    var st = S.load();
+    code = o.country || (st.pkg && st.pkg.country) || code;
+    panel.sel.value = code;
+    panel.el.classList.add('open');
+    if (window.innerWidth < 768) document.body.style.overflow = 'hidden';
+    if (o.q) panel.ask(o.q); else setTimeout(function () { panel.input.focus(); }, 50);
+  };
+})();

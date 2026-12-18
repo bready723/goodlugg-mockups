@@ -154,12 +154,6 @@
       top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     }
     var fab = document.querySelector('.askai-fab');
-    if (fab) {
-      fab.addEventListener('click', function () {
-        var target = document.getElementById('skdg-itemcheck');
-        if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i = target.querySelector('input'); if (i) i.focus({ preventScroll: true }); }
-        else { location.href = 'index.html#skdg-itemcheck'; }
-      });
-    }
+    if (fab) fab.addEventListener('click', function (e) { e.preventDefault(); S.askPanel(); });
   });
 })();
