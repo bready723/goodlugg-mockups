@@ -1,0 +1,240 @@
+/* From templates/myPage/myPage.html and myBooking.html */
+
+      .mypage-container {display: table; height: 42px; border-bottom: 1px solid lightgray; background-color: white; z-index: 1000; width:100%; }
+      .mypage-menu-wrapper { height: 42px; display: table-cell; vertical-align: middle; text-align: center; font-size: 14px; }
+      .mypage-menu-title {font-weight:bold; color:#321b49; width: 455px; padding: 10px 15px 0 15px; margin: auto; font-size:16px; text-align: left;}
+      .mypage-menu-wrapper .menu { list-style: none; vertical-align: middle; display: inline-block; }
+      .mypage-menu-wrapper .menu li{display:inline-block; position: relative; padding-left: 10px; margin-left:8px;}
+      .mypage-menu-wrapper .menu li:first-child {padding-left:0; margin-left:0;}
+      .mypage-menu-wrapper .menu li:first-child:before {display:none;}
+      .mypage-menu-wrapper .menu li:before {position: absolute; left:0; top:50%; width:2px; height:14px; background-color:#a6a6a6; content:""; transform: translate(0,-50%);}
+      .mypage-menu-wrapper .menu li a { color: #313030; }
+      .menu>li>a.active, .menu>li>a.active:focus {font-weight: bold;}
+      .menu>li>a:focus, .menu>li>a:hover {background-color:transparent;}
+      @media all and (max-width : 575px) {
+          /* 5개 탭(영문 Bookings/Rewards/Coupons/Referral/Personal Info)이 2줄로 넘치던 문제 →
+             flex 균등배치(space-between) + 구분자 제거 + 폰트 축소로 한 줄에 맞춘다(가로스크롤 없이).
+             컨테이너를 table→block 으로 풀어야 flex 가 뷰포트 폭에 갇힌다. (375px 실측 검증) */
+          .mypage-container { display: block; }
+          .mypage-menu-wrapper { display: block; }
+          .mypage-menu-wrapper .menu { display: flex; width: 100%; justify-content: space-between; align-items: center;
+              font-size: 12px; padding: 0 10px; box-sizing: border-box; }
+          .mypage-menu-wrapper .menu li { padding-left: 0; margin-left: 0; flex: 0 0 auto; }
+          .mypage-menu-wrapper .menu li:before { display: none; }
+          .nav>li>a { padding: 10px 2px; }
+          .mypage-menu-title { width: 100%; padding: 10px 10px 0 10px; }
+      }
+
+      @media all and (max-width : 360px) {
+          .mypage-menu-wrapper .menu { font-size: 11px; padding: 0 6px; }
+      }
+  
+
+  #goodlugg-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+  .content-wrapper {
+    flex: 1;
+  }
+  .service-menu-table {
+    width: 100%;
+    height: 50px;
+  }
+  .service-menu-table td {
+    border: 1px solid #512772;
+    width: 33%;
+  }
+
+  .service-menu-table tr {
+    height: 50px;
+  }
+
+  .service-menu-table a {
+    color: #333;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    white-space: break-spaces;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .service-menu-table td.active {
+    background-color: #512772;
+  }
+
+  .service-menu-table td.active a {
+    color: white;
+  }
+  .booking-list-table-wrapper {
+    margin-top: 25px;
+  }
+  .booking-list-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+  }
+  .booking-list-table > thead {
+    background-color: #F3F3F3;
+  }
+  .booking-list-table > tbody > tr > td,
+  .booking-list-table > thead > tr > th {
+    padding: 9px;
+    color: #000;
+    text-align: center;
+    font-size: 14px;
+    line-height: normal;
+  }
+  .booking-list-table > tbody > tr > td,
+  .booking-list-table > thead > tr > th {
+    font-weight: 500;
+  }
+  .booking-list-table > tbody > tr > td,
+  .booking-list-table > thead > tr > th {
+    font-weight: 400;
+  }
+  .booking-list-table > tbody > tr > td:first-child,
+  .booking-list-table > thead > tr > th:first-child {
+    border-radius: 8px 0 0 8px;
+    border-top: 1px solid #ECECEC;
+    border-left: 1px solid #ECECEC;
+    border-bottom: 1px solid #ECECEC;
+  }
+  .booking-list-table > tbody > tr > td:last-child,
+  .booking-list-table > thead > tr > th:last-child {
+    border-radius: 0 8px 8px 0;
+    border-top: 1px solid #ECECEC;
+    border-right: 1px solid #ECECEC;
+    border-bottom: 1px solid #ECECEC;
+  }
+  .booking-list-table > tbody > tr > td:not(:first-child):not(:last-child),
+  .booking-list-table > thead > tr > th:not(:first-child):not(:last-child) {
+    border-top: 1px solid #ECECEC;
+    border-bottom: 1px solid #ECECEC;
+  }
+  .booking_detail_div thead td {
+    border-radius: 8px 8px 0px 0px;
+    background-color: #512771;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 7px;
+  }
+  .booking_detail_div tbody tr:last-child td {
+    border-radius: 0px 0px 8px 8px;
+  }
+  .booking_detail_div tbody td {
+    background-color: #F3F3F3;
+    padding: 0 12px !important;
+  }
+  .booking_detail_div tbody td > div {
+    display: flex;
+    border-bottom: 1px solid #E6E5E5;
+    padding: 4px 0;
+  }
+  .booking_detail_div tbody tr:last-child td > div {
+    border-bottom: unset;
+  }
+  .booking_detail_div tbody td > div > div {
+    flex: 1;
+  }
+  .booking_detail_div tbody td > div > div:first-child {
+    max-width: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .booking_detail_div tbody td > div > div:last-child {
+    display: flex;
+    align-items: center;
+  }
+  .booking_detail_div tbody td > div > div:first-child > div:first-child {
+    color: #636363;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: -0.24px;
+  }
+  .booking_detail_div tbody td > div > div:first-child > div:last-child {
+    color: #7F7F7F;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: -0.2px;
+  }
+  .refund-info tbody td {
+    background-color: unset;
+  }
+
+  .hsCodeWrapper {
+      border: 1px solid #d9d9d9;
+      border-radius: 10px;
+      background-color: white;
+      flex-direction: column;
+      padding: 10px !important;
+      margin-top: 10px;
+      max-width: 100% !important
+  }
+  .hsCodeWrapper .hsCodeWrapperRow {
+      display: flex;
+      flex-direction: row !important;
+      gap: 10px;
+      justify-content: left !important;
+  }
+  .hsCodeWrapper .hsCodeWrapperRow .hsCodeTitle {
+      width: 80px;
+  }
+
+  /* 모바일: My Bookings 목록을 카드형으로. 4컬럼 테이블이 폭을 넘어 Status 가 잘리던 문제 해결
+     (가로스크롤 없이). 메인 행(.booking_head)만 카드화하고 상세(.booking_detail)는 그대로 카드 아래에 펼침. */
+  @media all and (max-width: 575px) {
+    /* table→block 으로 풀어야 grid 카드 행이 뷰포트 폭에 맞는다(안 그러면 table 레이아웃이 폭을 넓힘). */
+    .booking-list-table, .booking-list-table > tbody { display: block; width: 100%; border-spacing: 0; }
+    .booking-list-table > thead { display: none; }
+    .booking-list-table > tbody > tr.booking_head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "num status" "date city";
+      align-items: center;
+      gap: 4px 10px;
+      border: 1px solid #ECECEC;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .booking-list-table > tbody > tr.booking_head > td {
+      /* common.css 의 레거시 .booking_head td{width:25%} (옛 4컬럼 표용) 를 무력화해야
+         grid 트랙이 td 폭을 제어한다. 안 그러면 td 가 25% 로 짜부라져 번호가 중간에 잘리고
+         도시명이 세로로 한 글자씩 깨진다(격리 CSS 로는 재현 안 됨 — 실제 캐스케이드에서만 발생). */
+      width: auto;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      text-align: left;
+      font-size: 13px;
+    }
+    .booking-list-table > tbody > tr.booking_head > td.booking-number {
+      /* !important: common.css 의 ja/zh word-break:normal !important(#731) 보다 우선해야 좁은 화면에서
+         긴 예약번호가 grid 트랙을 넓혀 카드가 화면 밖으로 밀리지 않는다. */
+      grid-area: num; font-weight: 700; font-size: 15px; color: #222; word-break: break-all !important;
+    }
+    .booking-list-table > tbody > tr.booking_head > td.status {
+      grid-area: status; text-align: right; font-weight: 600; white-space: nowrap;
+    }
+    .booking-list-table > tbody > tr.booking_head > td:nth-child(1) { grid-area: date; color: #888; }
+    .booking-list-table > tbody > tr.booking_head > td:nth-child(3) { grid-area: city; color: #888; text-align: right; }
+    /* 펼친 상세(booking_detail): base td 규칙(td:last-child border-radius:0 8px 8px 0 → 좌측 코너 각짐,
+       레거시 td{width:25%}, 사방 테두리)이 그대로 먹어 ①폭 안맞음 ②좌측 상/하 코너 각짐 ③하단 여백 없음이 났다.
+       바깥 td 테두리·폭을 무력화해 안쪽 .booking_detail_div 표의 정상 둥근모서리가 그대로 보이게 하고,
+       block+전폭으로 카드와 폭을 맞추고 카드처럼 아래 여백을 준다. */
+    .booking-list-table > tbody > tr.booking_detail { display: block; width: 100%; margin-bottom: 10px; }
+    .booking-list-table > tbody > tr.booking_detail > td {
+      display: block; width: 100%; border: none !important; border-radius: 0 !important; padding: 0 !important;
+    }
+  }

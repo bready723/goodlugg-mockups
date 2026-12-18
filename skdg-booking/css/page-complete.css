@@ -1,0 +1,130 @@
+/* From templates/paymentResult/paymentComplete.html */
+
+    #goodlugg-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+    .content-wrapper {
+      flex: 1;
+    }
+    .icon-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .luggage-icon {
+      height: 63px;
+    }
+    .icon-title span {
+      color: #512972;
+      
+      font-size: 14px;
+      font-weight: 500;
+      line-height: normal;
+      margin-top: 11px;
+    }
+    .booking-result {
+      margin-top: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .booking-result-message {
+      color: #512972;
+      
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 100%;
+      letter-spacing: -0.2px;
+    }
+    .search-booking-button {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+    }
+    .search-booking-button div {
+      color: #919191;
+      
+      font-size: 14px;
+      font-weight: 500;
+      line-height: normal;
+      letter-spacing: -0.28px;
+    }
+    .search-booking-button img {
+      margin-left: 6px;
+      height: 9px;
+    }
+    .sub-info-list { padding-left: 0.5em; text-indent: -0.5em; }
+    .rounded-button {
+      width: 180px;
+      height: 38px;
+      border-radius: 40px;
+      background-color: #512772;
+      font-size: 13px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rounded-button:hover {
+      color: white;
+    }
+    .highlighter {
+      background: linear-gradient(to top, #fdd8d8 30%, transparent 30%);
+    }
+    
+    .move-to-customs-content {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 20px;
+      justify-content: space-around;
+    }
+    .move-to-customs-text1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #512772;
+      margin-bottom: 10px;
+      line-height: 32px;
+    }
+    .move-to-customs-text2 {
+      font-size: 17px;
+      margin-bottom: 20px;
+      line-height: 22px;
+    }
+    .move-to-customs img {
+      visibility: hidden;
+      width: 100%;
+    }
+    .whats-not-covered-button {
+        display: inline-block;
+        border-radius: 6px;
+        padding: 6px 12px;
+        color: white;
+        font-size: 12px;
+        background-color: #4B296E;
+        width: fit-content;
+    }
+    em {
+        font-weight: bold;
+    }
+
+    @media (max-width: 520px) {
+      .rounded-button {
+        width: 100%;
+        height: 35px;
+      }
+      .move-to-customs-text1 {
+        font-size: 16px;
+        line-height: 24px;
+        margin-bottom: 8px;
+      }
+      .move-to-customs-text2 {
+        font-size: 13px;
+        line-height: 17px;
+        margin-bottom: 8px;
+      }
+    }
+  

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Shop Korea Deliver Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/font-awesome.min.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/goodlugg_style.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/faq.css" />
+  <link rel="stylesheet" href="css/custom-select.css" />
+  <link rel="stylesheet" href="css/datetimepicker.css" />
+  <link rel="stylesheet" href="css/askai-widget.css" />
+  <link rel="stylesheet" href="css/d2d-landing.css" />
+  <link rel="stylesheet" href="css/kd-bottomsheet.css" />
+  <link rel="stylesheet" href="css/skdg.css" />
+</head>
+<body>
+
+  <div id="goodlugg-wrapper" class="wrapper">
+
+    <header>
+
+  <button type="button" class="gl-app-back" aria-label="Back">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+
+  <button type="button" id="langGlobeBtn" class="gl-lang-globe" aria-label="Language" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="8"></circle>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path>
+    </svg>
+  </button>
+  <div class="container" style="height: 61px;">
+    <div class="logo">
+      <a href="index.html"><h1><img alt="Goodlugg" src="assets/logo-2758ef.png"/></h1></a>
+    </div>
+    <div class="menu-wrapper">
+      <ul class="menu">
+        <li class="menu-item">
+          <div>
+            <img alt="" src="assets/Union-bf6c60.svg" style="width: 17px; height: 17px;"/>
+            <select name="languageSelect" aria-label="Select language" id="languageSelectPc" style="border: unset;">
+              <option value="ko">한국어</option>
+              <option value="en" selected>English</option>
+              <option value="ja">日本語</option>
+              <option value="zh_CN">简体中文</option>
+              <option value="zh_TW">繁體中文</option>
+            </select>
+          </div>
+        </li>
+
+          <li class="menu-item"><a href="mypage.html">My Bookings</a></li>
+          <li class="menu-item"><a href="#customer">Tracking</a></li>
+          <li class="menu-item"><a href="#customer">Reviews</a></li>
+          <li class="menu-item"><a href="#customer">Contact Us</a></li>
+          <li class="menu-item"><a href="#customer">Notices</a></li>
+          <li class="menu-item"><a href="booking.html" style="color: #512772; font-weight: 700;">Log In</a></li>
+
+      </ul>
+      <div class="mobile-menu-icon">
+        <button type="button" id="dMenu" aria-label="Menu" style="background:none;border:none;padding:0;cursor:pointer;color:#333;display:flex;align-items:center;">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="langSheet" class="gl-sheet" hidden>
+    <div class="gl-sheet__backdrop"></div>
+    <div class="gl-sheet__panel" role="dialog" aria-modal="true" aria-label="Language">
+      <span class="gl-sheet__grip" aria-hidden="true"></span>
+      <ul class="gl-lang-list">
+        <li><button type="button" class="gl-lang-item">한국어</button></li>
+        <li><button type="button" class="gl-lang-item  is-current">English</button></li>
+        <li><button type="button" class="gl-lang-item">日本語</button></li>
+        <li><button type="button" class="gl-lang-item">简体中文</button></li>
+        <li><button type="button" class="gl-lang-item">繁體中文</button></li>
+      </ul>
+    </div>
+  </div>
+
+</header>
+
+    <nav id="mLeftMenuNav" class="menu-nav" aria-label="Language">
+  <ul class="mobile-menu">
+    <li class=""><a href="#customer">한국어</a></li>
+    <li class=""><a href="#customer">English</a></li>
+    <li class=""><a href="#customer">日本語</a></li>
+  </ul>
+</nav><nav id="mMenuNav" class="menu-nav" aria-label="Main menu">
+  <ul class="mobile-menu">
+
+      <li class=""><a href="mypage.html">My Bookings</a></li>
+      <li class=""><a href="#customer">Tracking</a></li>
+      <li class=""><a href="#customer">Reviews</a></li>
+      <li class=""><a href="#customer">Contact Us</a></li>
+      <li class=""><a href="#customer">Notices</a></li>
+      <li class=""><a href="booking.html">Log In</a></li>
+
+  </ul>
+</nav>
+
+<div class="content-wrapper">
+  <div class="display">
+    <div class="d2d-header">
+      <div class="d2d-header-image">
+        <img class="d2d-header-photo" src="assets/skdg-hero.jpg" alt="Shop Korea, Deliver Global: easy international shipping from Korea" />
+      </div>
+      <div class="d2d-about">
+        <h2 class="d2d-about-title">What is Shop Korea Deliver Global?</h2>
+        <div class="d2d-about-body">
+          <p class="d2d-about-description">Shopped too much in Korea? We pick up your shopping <em>from your hotel or Airbnb</em> and ship it <em>straight to your home abroad</em> by air.</p>
+          <p class="d2d-about-airbnb">Skip the airline excess baggage fee!</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="d2d-benefits-section">
+      <h2 class="d2d-benefits-title">Why Travelers Love It</h2>
+      <div class="d2d-benefit-card">
+        <div class="d2d-benefit-icon"><img src="assets/d2d-benefit-coverage.svg" alt="" /></div>
+        <div class="d2d-benefit-text">
+          <h3 class="d2d-benefit-title">Know the price first</h3>
+          <p class="d2d-benefit-desc">Pick your country and box size to see the price <em>before you book</em>.</p>
+        </div>
+      </div>
+      <div class="d2d-benefit-card">
+        <div class="d2d-benefit-icon"><img src="assets/d2d-benefit-airbnb.svg" alt="" /></div>
+        <div class="d2d-benefit-text">
+          <h3 class="d2d-benefit-title">Pickup from anywhere in Korea</h3>
+          <p class="d2d-benefit-desc">Hotel, Airbnb or our COEX counter. You choose where to hand it over.</p>
+        </div>
+      </div>
+      <div class="d2d-benefit-card">
+        <div class="d2d-benefit-icon"><img src="assets/d2d-benefit-flexible.svg" alt="" /></div>
+        <div class="d2d-benefit-text">
+          <h3 class="d2d-benefit-title">Customs made simple</h3>
+          <p class="d2d-benefit-desc">Pick your items from a list. <em>We prepare the customs form</em> for you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Item checker: same box as the Ask Goodlugg AI launcher -->
+    <div class="askai-launcher-service" id="skdg-itemcheck">
+      <div class="ai-section-container askai-launcher-box">
+        <div class="ai-chat-header">
+          <div class="ai-header-left">
+            <div class="sparkle-icon"></div>
+            <div class="brand-text">Ask <span class="brand-bold">Goodlugg AI</span><span class="beta-badge">BETA</span></div>
+          </div>
+        </div>
+        <div class="skdg-ai-scope">Shop Korea Deliver Global only</div>
+        <div class="skdg-ai-q">Ask about shipping to <button type="button" class="skdg-ai-country" id="ai-country-btn" aria-haspopup="dialog"><span id="ai-country-label">🇺🇸 United States</span> ▾</button></div>
+        <div class="ai-chat-content">
+          <div class="chat-input-wrapper">
+            <div class="chat-input-container">
+              <input type="text" class="ai-launcher-input skdg-ai-input" id="ai-item" placeholder="Ask a question or type an item" aria-label="Question or item" autocomplete="off" />
+            </div>
+            <button type="button" class="ai-chat-try-btn" id="ai-check">Ask</button>
+          </div>
+        </div>
+        <div class="skdg-chip-row" id="ai-chips" role="group" aria-label="Example questions"></div>
+        <div class="skdg-verdict" id="ai-result" hidden aria-live="polite"></div>
+        <p class="skdg-ai-disclaimer">Answers cover this service only: how it works, prices, and what you can ship to 30 countries. For guidance only. Final decisions are made by Korea Post and destination customs.</p>
+      </div>
+    </div>
+
+    <section class="d2d-location-section" id="d2d-calculator">
+      <h2 class="section-title">Price calculator</h2>
+
+      <div class="d2d-location-field d2d-place-field">
+        <div class="d2d-location-label"><span class="label-icon">📍</span> <span>Ship to</span></div>
+        <button type="button" class="d2d-place-row" id="calc-country-row" aria-haspopup="dialog">
+          <span class="d2d-place-row-text">
+            <span class="value" id="calc-country-value">Select a country</span>
+            <span class="addr" id="calc-country-addr"></span>
+          </span>
+          <span class="go">Change</span>
+        </button>
+      </div>
+
+      <div class="d2d-location-field d2d-place-field">
+        <div class="d2d-location-label"><span class="label-icon">📦</span> <span>Package</span></div>
+        <div class="d2d-place-toggle" id="calc-presets" role="group" aria-label="Package size"></div>
+        <div class="skdg-preset-hint" id="calc-preset-hint">Not sure? Pick the closest size. We weigh it again at pickup.</div>
+        <div class="skdg-exact" id="calc-exact" hidden>
+          <div class="skdg-exact-row">
+            <label for="calc-kg">Weight (kg)</label>
+            <input type="number" inputmode="decimal" min="0.5" max="30" step="0.5" class="d2d-location-input" id="calc-kg" placeholder="e.g. 7" />
+          </div>
+          <div class="skdg-exact-row">
+            <span class="skdg-exact-label" id="calc-dim-label">Size (cm)</span>
+            <div class="skdg-dims" role="group" aria-labelledby="calc-dim-label">
+              <input type="number" inputmode="numeric" min="1" class="d2d-location-input" id="calc-l" placeholder="Length" aria-label="Length in cm" />
+              <input type="number" inputmode="numeric" min="1" class="d2d-location-input" id="calc-w" placeholder="Width" aria-label="Width in cm" />
+              <input type="number" inputmode="numeric" min="1" class="d2d-location-input" id="calc-h" placeholder="Height" aria-label="Height in cm" />
+            </div>
+          </div>
+        </div>
+        <div class="skdg-notes" id="calc-country-notes" hidden></div>
+        <div class="d2d-calc-info">
+          <button type="button" class="d2d-calc-info-toggle" id="calc-rates-toggle" aria-expanded="false" aria-controls="calc-rates-panel">
+            <span>Rates by weight</span>
+            <span class="state" id="calc-rates-state">View</span>
+          </button>
+          <div class="d2d-calc-info-panel" id="calc-rates-panel" hidden>
+            <div id="calc-rates-table"></div>
+            <p class="d2d-luggage-note">* A large but light box is charged by size: Length x Width x Height (cm) / 6,000 = kg.</p>
+            <p class="d2d-luggage-note d2d-luggage-note--info">* Duties and taxes in the destination country are not included.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="d2d-price-result" class="d2d-price-result">
+        <div id="calc-lines"></div>
+        <div class="d2d-price-line total">
+          <span>Total</span>
+          <span class="price" id="calc-total">₩0</span>
+        </div>
+        <p class="d2d-luggage-note d2d-luggage-note--info" id="calc-note">* Select a country and a package size to see the price.</p>
+        <button type="button" class="d2d-price-btn d2d-book-with-price-btn" id="calc-book" disabled>Book with these options</button>
+      </div>
+    </section>
+
+    <section class="process-section">
+      <h2 class="section-title">How It Works</h2>
+      <div class="process-list">
+        <div class="process-step">
+          <div class="step-icon step1-icon"></div>
+          <div class="step-content">
+            <h3 class="step-title">STEP 1</h3>
+            <p class="step-description">Check the price and your items, then book online</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon step2-icon"></div>
+          <div class="step-content">
+            <h3 class="step-title">STEP 2</h3>
+            <p class="step-description">Hand over your box at your hotel, or drop it at our COEX counter</p>
+            <p class="step-description-note">* For Airbnb pickup: choose 8, 9, or 10 am and hand it to our driver in person.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon step3-icon"></div>
+          <div class="step-content">
+            <h3 class="step-title">STEP 3</h3>
+            <p class="step-description">We weigh, pack check and ship by air. Track it in real time</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-icon step4-icon"></div>
+          <div class="step-content">
+            <h3 class="step-title">STEP 4</h3>
+            <p class="step-description">Receive it at your home in 5 to 15 days</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="d2d-frame29-section">
+      <div class="d2d-frame29-card d2d-frame29-card--gray">
+        <div class="d2d-frame29-card-head">
+          <h3 class="d2d-frame29-card-title">What You Cannot Ship</h3>
+          <div class="d2d-frame29-required">
+            <span class="d2d-frame29-required-icon">✱</span>
+            <span>Air mail rules apply to every country.</span>
+          </div>
+        </div>
+        <ul class="d2d-frame29-bullets">
+          <li><span class="d2d-frame29-dot"></span><span><em>Food that can spoil or leak:</em> kimchi, gochujang, fish sauce, fresh food, raw meat</span></li>
+          <li><span class="d2d-frame29-dot"></span><span><em>Lithium batteries:</em> power banks, phone batteries, Bluetooth devices, massagers</span></li>
+          <li><span class="d2d-frame29-dot"></span><span><em>Sprays and perfume:</em> perfume, diffusers, sun and hair sprays, hair mousse</span></li>
+          <li><span class="d2d-frame29-dot"></span><span><em>Electronics:</em> laptops, tablets, phones, cameras</span></li>
+          <li><span class="d2d-frame29-dot"></span><span><em>Personal care:</em> nail polish and remover, hair dye, perm solution</span></li>
+          <li><span class="d2d-frame29-dot"></span><span><em>Fire hazards:</em> lighters, e-cigarettes, camping stoves, matches</span></li>
+        </ul>
+        <div class="d2d-frame29-warning">
+          <span class="d2d-frame29-warning-icon" aria-hidden="true">⚠️</span>
+          <span>If a prohibited item is found at the International Post Office, the parcel comes back to Goodlugg and a return fee applies.</span>
+        </div>
+        <button type="button" class="skdg-link-btn" data-scroll="#skdg-itemcheck">Check an item for your country ›</button>
+      </div>
+
+      <div class="d2d-frame29-card d2d-frame29-card--green">
+        <div class="d2d-frame29-card-head">
+          <h3 class="d2d-frame29-card-title">Weight and Extra Charges</h3>
+        </div>
+        <ul class="d2d-frame29-bullets">
+          <li><span class="d2d-frame29-dot"></span><span>You pay the estimated price when you book.</span></li>
+          <li><span class="d2d-frame29-dot"></span><span>We <em>weigh and measure your box again</em> before shipping.</span></li>
+          <li><span class="d2d-frame29-dot"></span><span>If it is heavier or larger, <em>the difference is charged before your box ships</em>.</span></li>
+        </ul>
+        <div class="d2d-frame29-warning d2d-frame29-warning--purple">
+          <span>* Please enter the weight as accurately as you can. A luggage scale is available at the COEX counter.</span>
+        </div>
+      </div>
+
+      <div class="d2d-frame29-card d2d-frame29-card--gray">
+        <h3 class="d2d-frame29-card-title">If Your Parcel Comes Back</h3>
+        <ul class="d2d-frame29-asterisks">
+          <li><span class="d2d-frame29-asterisk">✱</span><span>A parcel can be returned if customs refuses it or the address cannot be reached.</span></li>
+          <li><span class="d2d-frame29-asterisk">✱</span><span>Goodlugg <em>stores a returned parcel free for up to 6 months</em>.</span></li>
+          <li><span class="d2d-frame29-asterisk">✱</span><span>You, or <em>a person you name when booking</em>, can collect it in Korea.</span></li>
+          <li><span class="d2d-frame29-asterisk">✱</span><span>Return shipping costs and the original shipping fee are not refunded.</span></li>
+        </ul>
+      </div>
+
+      <div class="d2d-frame29-card d2d-frame29-card--gray">
+        <h3 class="d2d-frame29-card-title">Customs and Duties</h3>
+        <ul class="d2d-frame29-asterisks">
+          <li><span class="d2d-frame29-asterisk">✱</span><span>Our price <em>does not include duties or taxes</em> charged by the destination country. In most countries the receiver pays them on delivery. Some countries, such as the United States, require them to be paid before shipping.</span></li>
+          <li><span class="d2d-frame29-asterisk">✱</span><span>List every item with its real value. <em>A false declaration can lead to seizure and fines</em>, and no compensation is provided.</span></li>
+          <li><span class="d2d-frame29-asterisk">✱</span><span>Delivery usually takes 5 to 15 days and can take up to 21 business days depending on customs.</span></li>
+        </ul>
+      </div>
+
+      <div class="d2d-frame29-card d2d-frame29-card--gray">
+        <h3 class="d2d-frame29-card-title">Booking &amp; Cancellation</h3>
+        <ul class="d2d-frame29-asterisks">
+          <li><span class="d2d-frame29-asterisk">✱</span><span><em>Booking:</em> Must be completed by midnight (Korea time) the day before pickup.</span></li>
+          <li><span class="d2d-frame29-asterisk">✱</span><span><em>Change/Cancellation:</em> Free until midnight the day before pickup. After we ship your box, it cannot be cancelled.</span></li>
+          <li><span class="d2d-frame29-asterisk">✱</span><span><em>Use the English name that exactly matches your passport.</em></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="d2d-bottom-bar">
+      <button type="button" class="d2d-book-btn" id="book-now">Book Now</button>
+    </div>
+  </div>
+</div>
+
+<footer id="customer">
+
+  <div class="askai-fab-wrap">
+    <span class="askai-fab-tip" aria-hidden="true"></span>
+    <button type="button" class="askai-fab ai-chat-launcher" aria-label="Ask Goodlugg AI">
+      <span class="askai-fab-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="ai-chat-popup" style="display: none;">
+    <div class="ai-chat-popup-header">
+      <div class="ai-header-left">
+        <div class="sparkle-icon"></div>
+        <div class="brand-text">Ask <span class="brand-bold">Goodlugg AI</span><span class="beta-badge">BETA</span></div>
+      </div>
+      <button type="button" class="ai-chat-close" aria-label="close">&times;</button>
+    </div>
+    <div class="chat-messages"></div>
+    <div class="chat-input-wrapper">
+      <div class="chat-input-container">
+        <textarea class="chat-input" autocomplete="off" rows="1" style="resize:none;overflow-y:auto;"
+                  placeholder="Ask anything about Korea delivery"></textarea>
+      </div>
+      <div class="input-send-btn" role="button" aria-label="send" title="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </div>
+    </div>
+
+    <div class="askai-disclaimer" aria-hidden="false"></div>
+  </div>
+
+  <div class="chat-button-wrapper">
+    <a class="btn chat" href="https://wa.me/821086930419?text=" target="_blank"><img alt="WhatsApp 상담" src="assets/whatsapp_icon-2a4374.png"/></a><br/>
+  </div>
+
+  <div class="m">
+    <div>
+      <div class="footer-title">
+        <span>Learn more about Goodlugg </span><br/>
+        <span></span>
+      </div>
+      <div class="footer-content">
+
+        <ul class="sns">
+          <li>
+            <a href="https://wa.me/821086930419?text=" target="_blank">
+              <img alt="" src="assets/whatsapp_icon-2a4374.png"/>
+              <p>
+                <span >Official Whatsapp Channel</span>
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://pf.kakao.com/_AxoCxeC" target="_blank">
+              <img alt="" src="assets/kakaotalk_icon-46069d.png"/>
+              <p>
+                <span >KakaoTalk</span>
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/goodlugg/" target="_blank">
+              <img alt="" src="assets/instagram_icon-bb00ab.png"/>
+              <p>
+                <span >Instagram</span>
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/haveagoodlugg" target="_blank">
+              <img alt="" src="assets/naverblog_icon-2db1f0.png"/>
+              <p>
+                <span >Official Blog</span>
+              </p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-company">
+      <div>Goodlugg Company I CEO: Sohee Yun I Corporate Registration No.: 240-81-01436</div>
+      <div>Online Business Registration No.: 2025-BusanNamgu-0728</div>
+      <div style="white-space: pre-line;">Busan Office: BIFC, 133 Jeonpo-daero, Nam-gu, Busan, Korea
+Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</div>
+      <br/>
+      <br/>
+      <span class="footer-customer-center">Contact Us</span><br/>
+      <br/>
+      <span>Kakao Talk(ID: goodlugg): 24/7 live chat</span><br/>
+      <a href="mailto:have@goodlugg.com">Service Inquiry: have@goodlugg.com</a><br/>
+      <a href="mailto:contact@goodlugg.com">Partnership Inquiry: contact@goodlugg.com</a><br/>
+      <br/>
+      <br/>
+      <span class="footer-terms">
+        <a href="#customer">Terms of Service</a> | <a href="#customer">Privacy Policy</a>
+      </span>
+    </div>
+  </div>
+  <div class="p">
+    <div style="flex: 1">
+      <div class="footer-title">
+        <span>Learn more about Goodlugg </span>
+        <span></span>
+      </div>
+      <div style="display: flex; flex-direction: row;">
+        <div class="footer-content">
+
+          <ul class="sns">
+            <li>
+              <a href="https://wa.me/821086930419?text=" target="_blank">
+                <img alt="" src="assets/whatsapp_icon-2a4374.png"/>
+                <p>
+                  <span >Official Whatsapp Channel</span>
+                </p>
+              </a>
+            </li>
+            <li>
+              <a href="https://pf.kakao.com/_AxoCxeC" target="_blank">
+                <img alt="" src="assets/kakaotalk_icon-46069d.png"/>
+                <p>
+                  <span >KakaoTalk</span>
+                </p>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/goodlugg/" target="_blank">
+                <img alt="" src="assets/instagram_icon-bb00ab.png"/>
+                <p>
+                  <span >Instagram</span>
+                </p>
+              </a>
+            </li>
+            <li>
+              <a href="https://blog.naver.com/haveagoodlugg" target="_blank">
+                <img alt="" src="assets/naverblog_icon-2db1f0.png"/>
+                <p>
+                  <span >Official Blog</span>
+                </p>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div style="font-weight: 400; font-size: 12px; line-height: 17px; display: flex; flex-direction: column; justify-content: space-between;text-align: center;">
+          <div>Goodlugg Company I CEO: Sohee Yun I Corporate Registration No.: 240-81-01436</div>
+          <div>Online Business Registration No.: 2025-BusanNamgu-0728</div>
+          <div style="white-space: pre-line;">Busan Office: BIFC, 133 Jeonpo-daero, Nam-gu, Busan, Korea
+Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-company">
+      <span class="footer-customer-center">Contact Us</span><br/>
+      <br/>
+      <span>Kakao Talk(ID: goodlugg): 24/7 live chat</span><br/>
+      <a href="mailto:have@goodlugg.com">Service Inquiry: have@goodlugg.com</a><br/>
+      <a href="mailto:contact@goodlugg.com">Partnership Inquiry: contact@goodlugg.com</a><br/>
+      <br/>
+      <br/>
+      <span class="footer-terms">
+        <a href="#customer">Terms of Service</a> | <a href="#customer">Privacy Policy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<nav class="skdg-mocknav" aria-label="Mockup pages">
+  <span>📍 Mockup pages</span>
+  <a href="index.html">Details</a>
+  <a href="booking.html">Booking</a>
+  <a href="complete.html">Confirmed</a>
+  <a href="mypage.html">My Page</a>
+  <a href="airport-banner.html">Airport banner</a>
+</nav>
+</div>
+<button type="button" id="skdg-top" aria-label="Back to top">↑</button>
+<script src="js/skdg-data.js"></script>
+<script src="js/skdg-rules.js"></script>
+<script src="js/skdg-ask.js"></script>
+<script src="js/skdg.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

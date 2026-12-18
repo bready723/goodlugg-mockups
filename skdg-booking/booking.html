@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en" class="gl-no-footer-m">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Booking: Shop Korea Deliver Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/font-awesome.min.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/goodlugg_style.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/faq.css" />
+  <link rel="stylesheet" href="css/custom-select.css" />
+  <link rel="stylesheet" href="css/datetimepicker.css" />
+  <link rel="stylesheet" href="css/askai-widget.css" />
+  <link rel="stylesheet" href="css/kd-emailInput.css" />
+  <link rel="stylesheet" href="css/kd-bottomsheet.css" />
+  <link rel="stylesheet" href="css/d2d-booking.css" />
+  <link rel="stylesheet" href="css/d2d-aircargo.css" />
+  <link rel="stylesheet" href="css/skdg.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+  <div id="goodlugg-wrapper" class="wrapper">
+
+    <header>
+
+  <button type="button" class="gl-app-back" aria-label="Back">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+
+  <button type="button" id="langGlobeBtn" class="gl-lang-globe" aria-label="Language" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="8"></circle>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path>
+    </svg>
+  </button>
+  <div class="container" style="height: 61px;">
+    <div class="logo">
+      <a href="index.html"><h1><img alt="Goodlugg" src="assets/logo-2758ef.png"/></h1></a>
+    </div>
+    <div class="menu-wrapper">
+      <ul class="menu">
+        <li class="menu-item">
+          <div>
+            <img alt="" src="assets/Union-bf6c60.svg" style="width: 17px; height: 17px;"/>
+            <select name="languageSelect" aria-label="Select language" id="languageSelectPc" style="border: unset;">
+              <option value="ko">한국어</option>
+              <option value="en" selected>English</option>
+              <option value="ja">日本語</option>
+              <option value="zh_CN">简体中文</option>
+              <option value="zh_TW">繁體中文</option>
+            </select>
+          </div>
+        </li>
+
+          <li class="menu-item"><a href="mypage.html">My Bookings</a></li>
+          <li class="menu-item"><a href="#customer">Tracking</a></li>
+          <li class="menu-item"><a href="#customer">Reviews</a></li>
+          <li class="menu-item"><a href="#customer">Contact Us</a></li>
+          <li class="menu-item"><a href="#customer">Notices</a></li>
+          <li class="menu-item"><a href="mypage.html">My Page</a></li>
+          <li class="menu-item"><a href="index.html">Log Out</a></li>
+
+      </ul>
+      <div class="mobile-menu-icon">
+        <button type="button" id="dMenu" aria-label="Menu" style="background:none;border:none;padding:0;cursor:pointer;color:#333;display:flex;align-items:center;">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="langSheet" class="gl-sheet" hidden>
+    <div class="gl-sheet__backdrop"></div>
+    <div class="gl-sheet__panel" role="dialog" aria-modal="true" aria-label="Language">
+      <span class="gl-sheet__grip" aria-hidden="true"></span>
+      <ul class="gl-lang-list">
+        <li><button type="button" class="gl-lang-item">한국어</button></li>
+        <li><button type="button" class="gl-lang-item  is-current">English</button></li>
+        <li><button type="button" class="gl-lang-item">日本語</button></li>
+        <li><button type="button" class="gl-lang-item">简体中文</button></li>
+        <li><button type="button" class="gl-lang-item">繁體中文</button></li>
+      </ul>
+    </div>
+  </div>
+
+</header>
+
+    <nav id="mLeftMenuNav" class="menu-nav" aria-label="Language">
+  <ul class="mobile-menu">
+    <li class=""><a href="#customer">한국어</a></li>
+    <li class=""><a href="#customer">English</a></li>
+    <li class=""><a href="#customer">日本語</a></li>
+  </ul>
+</nav><nav id="mMenuNav" class="menu-nav" aria-label="Main menu">
+  <ul class="mobile-menu">
+
+      <li class=""><a href="mypage.html">My Bookings</a></li>
+      <li class=""><a href="#customer">Tracking</a></li>
+      <li class=""><a href="#customer">Reviews</a></li>
+      <li class=""><a href="#customer">Contact Us</a></li>
+      <li class=""><a href="#customer">Notices</a></li>
+      <li class=""><a href="mypage.html">My Page</a></li>
+      <li class=""><a href="index.html">Log Out</a></li>
+
+  </ul>
+</nav>
+
+<div class="content-wrapper" id="wrapper">
+  <div class="display">
+    <!-- Progress -->
+    <div class="d2d-progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="Booking step">
+      <div class="d2d-progress-step active" id="prog-1"></div>
+      <div class="d2d-progress-step" id="prog-2"></div>
+      <div class="d2d-progress-step" id="prog-3"></div>
+      <div class="d2d-progress-step" id="prog-4"></div>
+      <div class="d2d-progress-step" id="prog-5"></div>
+      <div class="d2d-progress-step" id="prog-6"></div>
+    </div>
+    <div class="d2d-step-title" id="step-title">Package</div>
+    <div class="d2d-step-subtitle" id="step-subtitle">Where is it going, and how big is it?</div>
+
+    <!-- ==================== STEP 1: Package ==================== -->
+    <div class="d2d-step active" id="step-1">
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Ship to</span> <span class="req">*</span></div>
+        <input type="text" class="d2d-input skdg-select-input" id="pkg-country" readonly placeholder="Select a country" aria-haspopup="dialog" />
+        <div class="d2d-note-gray" id="pkg-country-note"></div>
+        <div class="skdg-notes" id="pkg-country-notes" hidden></div>
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Package size</span> <span class="req">*</span></div>
+        <div class="d2d-sub-tabs skdg-preset-tabs" id="pkg-presets" role="group" aria-label="Package size"></div>
+      </div>
+      <div class="d2d-dt-row">
+        <div class="d2d-field">
+          <div class="d2d-label"><span>Weight (kg)</span> <span class="req">*</span></div>
+          <input type="number" inputmode="decimal" min="0.5" max="30" step="0.5" class="d2d-input" id="pkg-kg" placeholder="e.g. 7" />
+        </div>
+        <div class="d2d-field">
+          <div class="d2d-label"><span>Boxes</span></div>
+          <input type="text" class="d2d-input" value="1 box" disabled aria-label="Number of boxes" />
+        </div>
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label" id="pkg-dim-label"><span>Size (cm)</span> <span class="req">*</span></div>
+        <div class="d2d-card-row" role="group" aria-labelledby="pkg-dim-label">
+          <input type="number" inputmode="numeric" min="1" class="d2d-input" id="pkg-l" placeholder="Length" aria-label="Length in cm" />
+          <input type="number" inputmode="numeric" min="1" class="d2d-input" id="pkg-w" placeholder="Width" aria-label="Width in cm" />
+          <input type="number" inputmode="numeric" min="1" class="d2d-input" id="pkg-h" placeholder="Height" aria-label="Height in cm" />
+        </div>
+        <div class="d2d-note-gray" id="pkg-billed"></div>
+      </div>
+      <div class="d2d-note-red">* Please enter the weight and size as accurately as you can. We weigh and measure the box again before shipping.</div>
+      <div class="d2d-note-red">* If it is heavier or larger than booked, the difference is charged before it ships.</div>
+      <div class="d2d-note-red" id="pkg-max-note">* Up to 30 kg per box. Longest side up to 150 cm.</div>
+      <div class="d2dac-check" style="display:block">
+        <div class="d2dac-sep"></div>
+        <div class="d2dac-box">
+          <div class="d2dac-lab"><span class="d2dac-warn">&#9888;&#65039;</span> <span>Items you cannot ship</span> <span class="req">*</span></div>
+          <button type="button" class="d2dac-trigger" id="pkg-prohibited">
+            <span class="d2dac-tic">&#9992;</span>
+            <span class="d2dac-tmain" id="pkg-prohibited-main">Check what cannot go in the box</span>
+            <span class="d2dac-tarrow">&#8250;</span>
+          </button>
+          <p class="d2dac-hint" id="pkg-prohibited-hint">Required before the next step. Your box travels by air.</p>
+        </div>
+      </div>
+    </div>
+    <div class="d2d-actions" id="actions-1">
+      <button type="button" class="d2d-btn d2d-btn-next" data-next>Next</button>
+    </div>
+
+    <!-- ==================== STEP 2: Ship From ==================== -->
+    <div class="d2d-step" id="step-2">
+      <div class="location-select-button" id="fromSelectButton" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="location-select-content">
+          <span class="location-select-icon">📍</span>
+          <span class="location-select-title">Select a pickup location</span>
+        </div>
+      </div>
+      <div class="selected-location" id="selectedFrom"></div>
+
+      <div class="d2d-cond" id="from-hotel-panel">
+        <div class="d2d-agree-group req-agree" id="from-hotel-confirm" role="checkbox" tabindex="0" aria-checked="false">
+          <div class="d2d-agree">
+            <div class="d2d-agree-box"></div>
+            <div class="d2d-agree-text">This hotel has a staffed front desk where I can leave my box. It is not an unmanned or locker-type hotel.</div>
+          </div>
+        </div>
+      </div>
+      <div class="d2d-cond" id="from-stay-panel">
+        <div class="d2d-field">
+          <div class="d2d-label">Detailed address</div>
+          <input type="text" class="d2d-input" id="from-stay-detail" placeholder="Unit, floor, etc." />
+        </div>
+        <div class="d2d-warn-box">
+          <div class="d2d-meet-rules-title"><em>Meet-up Rules</em></div>
+          <div class="d2d-meet-rules-list">
+            <div>• Choose a meet-up time: <em>8 am, 9 am, or 10 am</em></div>
+            <div>• Be at the spot <em>10 min before</em> your time</div>
+            <div>• Driver will wait <em>up to 10 min</em></div>
+          </div>
+        </div>
+      </div>
+      <div class="d2d-cond" id="from-coex-panel">
+        <div class="d2d-note-gray">Drop your box at the Goodlugg Luggage Center in COEX Mall. Open daily 10:00 to 20:00. A scale and packing tape are available.</div>
+      </div>
+
+      <div id="from-schedule" style="display:none">
+        <div class="d2d-divider"></div>
+        <div class="d2d-section-label" id="from-schedule-label">Pickup schedule</div>
+        <div class="d2d-dt-row">
+          <div class="d2d-field">
+            <div class="d2d-label"><span>Date</span> <span class="req">*</span></div>
+            <input type="text" class="d2d-input dt-trigger" id="from-date" placeholder="Select date" readonly aria-haspopup="dialog" />
+          </div>
+          <div class="d2d-field">
+            <div class="d2d-label"><span>Time slot</span> <span class="req">*</span></div>
+            <select class="d2d-input skdg-select-input" id="from-time" aria-label="Time slot">
+              <option value="">Select</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="d2d-divider"></div>
+      <div class="d2d-section-label">Sender</div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>First Name</span> <span class="req">*</span></div>
+        <div class="d2d-note-gray d2d-note-above">Please enter your name in English as shown on your passport</div>
+        <input type="text" class="d2d-input" id="from-fname" placeholder="First name" autocomplete="given-name" />
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Last Name</span> <span class="req">*</span></div>
+        <input type="text" class="d2d-input" id="from-lname" placeholder="Last name" autocomplete="family-name" />
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Email</span> <span class="req">*</span></div>
+        <div class="email-input-wrapper">
+          <input class="d2d-input" id="from-email" placeholder="Email" spellcheck="false" type="email" autocomplete="email" />
+        </div>
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Phone</span> <span class="req">*</span></div>
+        <div class="d2d-phone-row">
+          <div class="d2d-phone-code is-empty" id="from-dial" role="button" tabindex="0" aria-haspopup="dialog" style="cursor:pointer;display:flex;align-items:center;"><span>Country code</span></div>
+          <input type="tel" class="d2d-input" id="from-phone" placeholder="Phone number" autocomplete="tel" />
+        </div>
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Social media</span></div>
+        <select class="d2d-input skdg-select-input" id="from-social" aria-label="Social media app">
+          <option value="">Select one</option>
+          <option value="KakaoTalk">KakaoTalk</option>
+          <option value="Line">Line</option>
+          <option value="Telegram">Telegram</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="WeChat">WeChat</option>
+        </select>
+        <div class="d2d-hotel-resv-name-row" style="margin-top:8px;">
+          <input type="text" class="d2d-input" id="from-social-id" placeholder="ID" disabled aria-label="Social media ID" />
+        </div>
+      </div>
+    </div>
+    <div class="d2d-actions" id="actions-2" style="display:none">
+      <button type="button" class="d2d-btn d2d-btn-prev" data-prev>Previous</button>
+      <button type="button" class="d2d-btn d2d-btn-next" data-next>Next</button>
+    </div>
+
+    <!-- ==================== STEP 3: Ship To ==================== -->
+    <div class="d2d-step" id="step-3">
+      <div class="d2d-section-label">Receiver</div>
+      <div class="d2d-hotel-resv-name-row skdg-same-row">
+        <span class="d2d-note-gray">Sending it to yourself?</span>
+        <button type="button" class="d2d-btn d2d-btn-outline d2d-hotel-resv-name-fill" id="to-same">Use sender's information</button>
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>First Name</span> <span class="req">*</span></div>
+        <input type="text" class="d2d-input" id="to-fname" placeholder="First name" />
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Last Name</span> <span class="req">*</span></div>
+        <input type="text" class="d2d-input" id="to-lname" placeholder="Last name" />
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Phone</span> <span class="req">*</span></div>
+        <div class="d2d-note-gray d2d-note-above">A number the courier can reach in the destination country</div>
+        <div class="d2d-phone-row">
+          <div class="d2d-phone-code is-empty" id="to-dial" role="button" tabindex="0" aria-haspopup="dialog" style="cursor:pointer;display:flex;align-items:center;"><span>Country code</span></div>
+          <input type="tel" class="d2d-input" id="to-phone" placeholder="Phone number" />
+        </div>
+      </div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Email</span></div>
+        <div class="email-input-wrapper">
+          <input class="d2d-input" id="to-email" placeholder="Email" spellcheck="false" type="email" />
+        </div>
+      </div>
+
+      <div class="d2d-divider"></div>
+      <div class="d2d-section-label">Delivery address in <span id="to-country-name">the destination country</span></div>
+      <div class="location-select-button" id="toAddrButton" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="location-select-content">
+          <span class="location-select-icon">🔍</span>
+          <span class="location-select-title">Search address</span>
+        </div>
+      </div>
+      <button type="button" class="skdg-link-btn" id="to-manual">Enter address manually</button>
+
+      <div id="to-addr-fields" style="display:none">
+        <div class="d2d-field">
+          <div class="d2d-label"><span>Street address</span> <span class="req">*</span></div>
+          <input type="text" class="d2d-input" id="to-line" placeholder="Street and house number" />
+        </div>
+        <div class="d2d-field">
+          <div class="d2d-label"><span>Apartment, unit, floor</span></div>
+          <input type="text" class="d2d-input" id="to-detail" placeholder="e.g. Apt 12B" />
+        </div>
+        <div class="d2d-dt-row">
+          <div class="d2d-field">
+            <div class="d2d-label"><span>City</span> <span class="req">*</span></div>
+            <input type="text" class="d2d-input" id="to-city" placeholder="City" />
+          </div>
+          <div class="d2d-field">
+            <div class="d2d-label"><span>State / Province</span> <span class="req">*</span></div>
+            <input type="text" class="d2d-input" id="to-state" placeholder="State or province" />
+          </div>
+        </div>
+        <div class="d2d-field">
+          <div class="d2d-label"><span>Postal code</span> <span class="req">*</span></div>
+          <input type="text" class="d2d-input" id="to-zip" placeholder="Postal code" />
+        </div>
+        <div class="d2d-note-red" id="to-partial-note" style="display:none">* Some fields could not be filled in automatically for this country. Please complete the highlighted fields.</div>
+        <div class="d2d-note-gray">Write the address in English letters. P.O. boxes are not accepted.</div>
+      </div>
+      <div class="d2d-note-red" style="margin-top:10px;">* Duties and taxes charged by the destination country are not included in our price.</div>
+    </div>
+    <div class="d2d-actions" id="actions-3" style="display:none">
+      <button type="button" class="d2d-btn d2d-btn-prev" data-prev>Previous</button>
+      <button type="button" class="d2d-btn d2d-btn-next" data-next>Next</button>
+    </div>
+
+    <!-- ==================== STEP 4: Contents ==================== -->
+    <div class="d2d-step" id="step-4">
+      <div class="d2d-field">
+        <div class="d2d-label"><span>What are you sending?</span> <span class="req">*</span></div>
+        <div class="d2d-sub-tabs d2d-sub-tabs-row" id="ct-type" role="radiogroup" aria-label="Type of contents">
+          <div class="d2d-sub-tab" data-type="Gift" role="radio" tabindex="0" aria-checked="false">
+            <span class="d2d-sub-tab-icon">🎁</span>
+            <span>Gift</span>
+            <div class="d2d-sub-tab-desc">For family or friends</div>
+          </div>
+          <div class="d2d-sub-tab" data-type="Merchandise" role="radio" tabindex="0" aria-checked="false">
+            <span class="d2d-sub-tab-icon">🛍️</span>
+            <span>My shopping</span>
+            <div class="d2d-sub-tab-desc">Things I bought for myself</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d2d-section-label">Items in the box</div>
+      <div class="d2d-note-gray" style="margin:-4px 0 10px;">Add one line per type of item. Customs reads this list, so be specific.</div>
+      <div class="skdg-goodbad" role="group" aria-label="How to describe an item">
+        <div class="skdg-goodbad-row bad"><span class="mark">✕</span><span>Clothes</span></div>
+        <div class="skdg-goodbad-row good"><span class="mark">○</span><span>Women's cotton T-shirt</span></div>
+      </div>
+
+      <div id="ct-list"></div>
+
+      <div class="skdg-item-form" id="ct-form">
+        <div class="d2d-field">
+          <div class="d2d-label"><span>Item</span> <span class="req">*</span></div>
+          <input type="text" class="d2d-input skdg-select-input" id="ct-name" readonly placeholder="Search or pick an item" aria-haspopup="dialog" />
+        </div>
+        <div class="d2d-field">
+          <div class="d2d-label"><span>Quantity</span> <span class="req">*</span></div>
+          <div class="d2d-lug-row skdg-qty-row">
+            <div class="d2d-lug-info"><div class="d2d-lug-name" id="ct-qty-name">How many of this item?</div></div>
+            <div class="d2d-qty">
+              <button type="button" class="d2d-qty-btn" id="ct-minus" aria-label="Decrease quantity">-</button>
+              <span class="d2d-qty-val" id="ct-qty" aria-live="polite">1</span>
+              <button type="button" class="d2d-qty-btn" id="ct-plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="d2d-dt-row">
+          <div class="d2d-field">
+            <div class="d2d-label"><span>Total value (USD)</span> <span class="req">*</span></div>
+            <input type="number" inputmode="decimal" min="0" step="0.01" class="d2d-input" id="ct-value" placeholder="e.g. 30" />
+          </div>
+          <div class="d2d-field">
+            <div class="d2d-label"><span>Total weight (g)</span> <span class="req">*</span></div>
+            <input type="number" inputmode="numeric" min="0" class="d2d-input" id="ct-weight" placeholder="e.g. 300" />
+          </div>
+        </div>
+        <div class="d2d-note-gray" id="ct-example">Enter the total for all pieces on this line, not the price of one. Example: 2 T-shirts at $15 and 150 g each = $30 and 300 g.</div>
+        <div class="d2d-field" style="margin-top:12px;">
+          <div class="d2d-label"><span>Made in</span></div>
+          <select class="d2d-input skdg-select-input" id="ct-origin" aria-label="Country where the item was made">
+            <option value="South Korea">South Korea</option>
+            <option value="China">China</option>
+            <option value="Vietnam">Vietnam</option>
+            <option value="Japan">Japan</option>
+            <option value="United States">United States</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="skdg-form-actions">
+          <button type="button" class="d2d-btn d2d-btn-outline" id="ct-cancel" style="display:none">Cancel</button>
+          <button type="button" class="d2d-btn d2d-btn-outline skdg-add-btn" id="ct-add">+ Add this item</button>
+        </div>
+      </div>
+
+      <div class="d2d-summary skdg-ct-totals" id="ct-totals"></div>
+      <div class="d2d-note-red">* A false or incomplete declaration can lead to seizure or fines at customs. No compensation is provided in that case.</div>
+    </div>
+    <div class="d2d-actions" id="actions-4" style="display:none">
+      <button type="button" class="d2d-btn d2d-btn-prev" data-prev>Previous</button>
+      <button type="button" class="d2d-btn d2d-btn-next" data-next>Next</button>
+    </div>
+
+    <!-- ==================== STEP 5: Insurance ==================== -->
+    <div class="d2d-step" id="step-5">
+      <div class="d2d-field">
+        <div class="d2d-label"><span>Shipping insurance</span> <span class="req">*</span></div>
+        <div class="d2d-pay-methods" id="ins-opts" role="radiogroup" aria-label="Shipping insurance">
+          <div class="d2d-pay-opt selected" data-ins="no" role="radio" tabindex="0" aria-checked="true"><div class="d2d-pay-radio"></div><span>No insurance</span></div>
+          <div class="d2d-pay-opt" data-ins="yes" role="radio" tabindex="0" aria-checked="false"><div class="d2d-pay-radio"></div><span>Add insurance</span></div>
+          <div class="d2d-card-panel" id="ins-panel">
+            <div class="d2d-field">
+              <div class="d2d-label">Insured value (KRW)</div>
+              <input type="number" inputmode="numeric" min="0" step="1000" class="d2d-input" id="ins-value" placeholder="e.g. 300000" />
+              <div class="d2d-note-gray" id="ins-suggest"></div>
+            </div>
+            <div class="d2d-note-gray" id="ins-fee-note">Fee: ₩2,800 for the first ₩114,300, then ₩550 for each additional ₩114,300.</div>
+          </div>
+        </div>
+        <div class="d2d-note-red" id="ins-unavailable" style="display:none">* Insurance is not available for this country.</div>
+      </div>
+      <div class="d2d-note-gray">Without insurance, compensation for loss or damage follows the Korea Post EMS standard limit.</div>
+      <div class="d2d-note-gray">Insurance covers loss or damage in transit. It does not cover customs seizure or prohibited items.</div>
+    </div>
+    <div class="d2d-actions" id="actions-5" style="display:none">
+      <button type="button" class="d2d-btn d2d-btn-prev" data-prev>Previous</button>
+      <button type="button" class="d2d-btn d2d-btn-next" data-next>Next</button>
+    </div>
+
+    <!-- ==================== STEP 6: Review & Pay ==================== -->
+    <div class="d2d-step" id="step-6">
+      <div class="d2d-section-label">Booking Summary</div>
+      <div class="d2d-summary" id="booking-summary"></div>
+
+      <div class="d2d-divider"></div>
+      <div class="skdg-mocknote" id="pay-ab">
+        <div class="skdg-mocknote-title">📍 Mockup only: compare the two extra payment options</div>
+        <div class="skdg-ab-toggle" role="group" aria-label="Extra payment option">
+          <button type="button" class="active" data-ab="A">Option A: Email link</button>
+          <button type="button" data-ab="B">Option B: Saved card</button>
+        </div>
+      </div>
+
+      <div class="d2d-field" style="margin-top:16px;">
+        <div class="d2d-label"><span>Payment Method</span> <span class="req">*</span></div>
+        <div class="d2d-pay-methods" id="pay-methods" role="radiogroup" aria-label="Payment method">
+          <div class="d2d-pay-opt selected" data-method="CARD_EXIMBAY" role="radio" tabindex="0" aria-checked="true"><div class="d2d-pay-radio"></div><span>International Card</span></div>
+          <div class="d2d-pay-opt" data-method="PAYPAL" role="radio" tabindex="0" aria-checked="false"><div class="d2d-pay-radio"></div><span>PayPal</span></div>
+          <div class="d2d-pay-opt" data-method="UNIONPAY" role="radio" tabindex="0" aria-checked="false"><div class="d2d-pay-radio"></div><span>UnionPay</span></div>
+          <div class="d2d-pay-opt" data-method="WECHAT" role="radio" tabindex="0" aria-checked="false"><div class="d2d-pay-radio"></div><span>WeChat Pay</span></div>
+          <div class="d2d-pay-opt" data-method="ALIPAY" role="radio" tabindex="0" aria-checked="false"><div class="d2d-pay-radio"></div><span>Alipay+</span></div>
+        </div>
+      </div>
+
+      <div class="skdg-extra" id="extra-A">
+        <div class="skdg-extra-title">If your box is heavier than booked</div>
+        <ol class="skdg-extra-steps">
+          <li><span class="num">1</span><span>We weigh and measure your box at pickup.</span></li>
+          <li><span class="num">2</span><span>If the price goes up, we <em>email you a payment link</em> for the difference.</span></li>
+          <li><span class="num">3</span><span>Your box ships as soon as the link is paid. Unpaid boxes are held for 7 days.</span></li>
+        </ol>
+      </div>
+      <div class="skdg-extra" id="extra-B" hidden>
+        <div class="skdg-extra-title">If your box is heavier than booked</div>
+        <ol class="skdg-extra-steps">
+          <li><span class="num">1</span><span>We weigh and measure your box at pickup.</span></li>
+          <li><span class="num">2</span><span>If the price goes up, the difference is <em>charged to the card you pay with today</em>.</span></li>
+          <li><span class="num">3</span><span>We email you the new weight, a photo of the scale and the receipt. Your box ships without delay.</span></li>
+        </ol>
+        <div class="d2d-agree" id="extra-B-agree-row" style="margin-top:10px;">
+          <div class="d2d-agree-box d2d-required-agreement" id="extra-B-check" role="checkbox" tabindex="0" aria-checked="false"></div>
+          <div class="d2d-agree-text"><span class="d2d-agree-required">[Required]</span> <span>I allow Goodlugg to save this card and charge the difference, up to ₩100,000, if the measured weight is higher.</span></div>
+        </div>
+        <div class="d2d-note-gray">Available with International Card only. Other payment methods receive an email payment link.</div>
+      </div>
+
+      <div class="d2d-divider"></div>
+      <div class="d2d-field">
+        <div class="d2d-label"><span>If the parcel is returned to Korea</span> <span class="req">*</span></div>
+        <div class="d2d-note-gray d2d-note-above">Goodlugg stores a returned parcel free for up to 6 months.</div>
+        <div class="d2d-pay-methods" id="ret-opts" role="radiogroup" aria-label="Who collects a returned parcel">
+          <div class="d2d-pay-opt selected" data-ret="self" role="radio" tabindex="0" aria-checked="true"><div class="d2d-pay-radio"></div><span>I will collect it myself</span></div>
+          <div class="d2d-pay-opt" data-ret="other" role="radio" tabindex="0" aria-checked="false"><div class="d2d-pay-radio"></div><span>Someone in Korea will collect it</span></div>
+          <div class="d2d-card-panel" id="ret-panel">
+            <div class="d2d-field">
+              <div class="d2d-label">Name</div>
+              <input type="text" class="d2d-input" id="ret-name" placeholder="Full name" />
+            </div>
+            <div class="d2d-field">
+              <div class="d2d-label">Phone in Korea</div>
+              <input type="tel" class="d2d-input" id="ret-phone" placeholder="010-1234-5678" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d2d-divider"></div>
+      <div class="d2d-terms-section">
+        <div class="d2d-agree" id="d2d-all-agree">
+          <div class="d2d-agree-box" id="all-terms-check" role="checkbox" tabindex="0" aria-checked="false"></div>
+          <div class="d2d-agree-text"><span class="d2d-agree-title">Agree to all</span></div>
+        </div>
+        <div class="d2d-agree">
+          <div class="d2d-agree-box d2d-required-agreement" id="service-check" role="checkbox" tabindex="0" aria-checked="false"></div>
+          <div class="d2d-agree-text"><span class="d2d-agree-required">[Required]</span> <span>Terms of Service</span> <span class="d2d-agree-link">View</span></div>
+        </div>
+        <div class="d2d-agree">
+          <div class="d2d-agree-box d2d-required-agreement" id="privacy-check" role="checkbox" tabindex="0" aria-checked="false"></div>
+          <div class="d2d-agree-text"><span class="d2d-agree-required">[Required]</span> <span>Collection and Use of Personal Information</span> <span class="d2d-agree-link">View</span></div>
+        </div>
+        <div class="d2d-agree">
+          <div class="d2d-agree-box d2d-required-agreement" id="third-party-check" role="checkbox" tabindex="0" aria-checked="false"></div>
+          <div class="d2d-agree-text" style="flex: 1;">
+            <div><span class="d2d-agree-required">[Required]</span> <span>Provision of Personal Information to Third Parties</span> <span class="d2d-agree-link">View</span></div>
+          </div>
+        </div>
+        <div class="d2d-agree">
+          <div class="d2d-agree-box d2d-required-agreement" id="rules-check" role="checkbox" tabindex="0" aria-checked="false"></div>
+          <div class="d2d-agree-text" style="flex: 1;">
+            <div><span class="d2d-agree-required">[Required]</span> <span>International shipping rules</span></div>
+            <div class="d2d-agree-desc">
+              <div class="d2d-agree-desc-item"><span class="d2d-agree-desc-icon">✓</span><span>My box has no prohibited items. If one is found, the parcel is returned and a return fee applies.</span></div>
+              <div class="d2d-agree-desc-item"><span class="d2d-agree-desc-icon">✓</span><span>The contents, quantities and values I declared are true.</span></div>
+              <div class="d2d-agree-desc-item"><span class="d2d-agree-desc-icon">✓</span><span id="rules-extra-line">If the measured weight is higher, I will pay the difference before it ships.</span></div>
+              <div class="d2d-agree-desc-item"><span class="d2d-agree-desc-icon">✓</span><span>Duties and taxes in the destination country are not included in the price I pay today.</span></div>
+              <div class="d2d-agree-desc-item"><span class="d2d-agree-desc-icon">✓</span><span>A returned parcel is stored free for 6 months, then disposed of. Shipping fees are not refunded.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d2d-actions" id="actions-6" style="display:none">
+      <button type="button" class="d2d-btn d2d-btn-prev" data-prev>Previous</button>
+      <button type="button" class="d2d-btn d2d-btn-pay" id="btn-pay">Pay Now</button>
+    </div>
+  </div>
+
+  <!-- Price box (same as D2D) -->
+  <div class="d2d-price-container active" id="d2dPriceContainer">
+    <div class="d2d-price-container-handle" role="button" tabindex="0" aria-label="Show price details" aria-expanded="false">
+      <span class="d2d-expand-price-details"><i class="ph-bold ph-caret-up"></i></span>
+      <span class="d2d-collapse-price-details"><i class="ph-bold ph-caret-down"></i></span>
+    </div>
+    <div class="d2d-price-section">
+      <div class="d2d-price-details">
+        <h3>Estimated Price</h3>
+        <div class="d2d-price-breakdown" id="d2dPriceBreakdown">
+          <div class="d2d-price-empty">Please enter your booking details</div>
+        </div>
+        <div class="d2d-divider"></div>
+      </div>
+      <div class="d2d-price-total-section">
+        <div class="d2d-final-total">
+          <span class="d2d-final-label">Payment Amount</span>
+          <span class="d2d-final-price" id="d2dFinalPrice">₩0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="customer">
+
+  <div class="askai-fab-wrap">
+    <span class="askai-fab-tip" aria-hidden="true"></span>
+    <button type="button" class="askai-fab ai-chat-launcher" aria-label="Ask Goodlugg AI">
+      <span class="askai-fab-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="ai-chat-popup" style="display: none;">
+    <div class="ai-chat-popup-header">
+      <div class="ai-header-left">
+        <div class="sparkle-icon"></div>
+        <div class="brand-text">Ask <span class="brand-bold">Goodlugg AI</span><span class="beta-badge">BETA</span></div>
+      </div>
+      <button type="button" class="ai-chat-close" aria-label="close">&times;</button>
+    </div>
+    <div class="chat-messages"></div>
+    <div class="chat-input-wrapper">
+      <div class="chat-input-container">
+        <textarea class="chat-input" autocomplete="off" rows="1" style="resize:none;overflow-y:auto;"
+                  placeholder="Ask anything about Korea delivery"></textarea>
+      </div>
+      <div class="input-send-btn" role="button" aria-label="send" title="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </div>
+    </div>
+
+    <div class="askai-disclaimer" aria-hidden="false"></div>
+  </div>
+
+  <div class="chat-button-wrapper">
+    <a class="btn chat" href="https://wa.me/821086930419?text=" target="_blank"><img alt="WhatsApp 상담" src="assets/whatsapp_icon-2a4374.png"/></a><br/>
+  </div>
+
+  <div class="m">
+    <div>
+      <div class="footer-title">
+        <span>Learn more about Goodlugg </span><br/>
+        <span></span>
+      </div>
+      <div class="footer-content">
+
+        <ul class="sns">
+          <li>
+            <a href="https://wa.me/821086930419?text=" target="_blank">
+              <img alt="" src="assets/whatsapp_icon-2a4374.png"/>
+              <p>
+                <span >Official Whatsapp Channel</span>
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://pf.kakao.com/_AxoCxeC" target="_blank">
+              <img alt="" src="assets/kakaotalk_icon-46069d.png"/>
+              <p>
+                <span >KakaoTalk</span>
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/goodlugg/" target="_blank">
+              <img alt="" src="assets/instagram_icon-bb00ab.png"/>
+              <p>
+                <span >Instagram</span>
+              </p>
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/haveagoodlugg" target="_blank">
+              <img alt="" src="assets/naverblog_icon-2db1f0.png"/>
+              <p>
+                <span >Official Blog</span>
+              </p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-company">
+      <div>Goodlugg Company I CEO: Sohee Yun I Corporate Registration No.: 240-81-01436</div>
+      <div>Online Business Registration No.: 2025-BusanNamgu-0728</div>
+      <div style="white-space: pre-line;">Busan Office: BIFC, 133 Jeonpo-daero, Nam-gu, Busan, Korea
+Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</div>
+      <br/>
+      <br/>
+      <span class="footer-customer-center">Contact Us</span><br/>
+      <br/>
+      <span>Kakao Talk(ID: goodlugg): 24/7 live chat</span><br/>
+      <a href="mailto:have@goodlugg.com">Service Inquiry: have@goodlugg.com</a><br/>
+      <a href="mailto:contact@goodlugg.com">Partnership Inquiry: contact@goodlugg.com</a><br/>
+      <br/>
+      <br/>
+      <span class="footer-terms">
+        <a href="#customer">Terms of Service</a> | <a href="#customer">Privacy Policy</a>
+      </span>
+    </div>
+  </div>
+  <div class="p">
+    <div style="flex: 1">
+      <div class="footer-title">
+        <span>Learn more about Goodlugg </span>
+        <span></span>
+      </div>
+      <div style="display: flex; flex-direction: row;">
+        <div class="footer-content">
+
+          <ul class="sns">
+            <li>
+              <a href="https://wa.me/821086930419?text=" target="_blank">
+                <img alt="" src="assets/whatsapp_icon-2a4374.png"/>
+                <p>
+                  <span >Official Whatsapp Channel</span>
+                </p>
+              </a>
+            </li>
+            <li>
+              <a href="https://pf.kakao.com/_AxoCxeC" target="_blank">
+                <img alt="" src="assets/kakaotalk_icon-46069d.png"/>
+                <p>
+                  <span >KakaoTalk</span>
+                </p>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/goodlugg/" target="_blank">
+                <img alt="" src="assets/instagram_icon-bb00ab.png"/>
+                <p>
+                  <span >Instagram</span>
+                </p>
+              </a>
+            </li>
+            <li>
+              <a href="https://blog.naver.com/haveagoodlugg" target="_blank">
+                <img alt="" src="assets/naverblog_icon-2db1f0.png"/>
+                <p>
+                  <span >Official Blog</span>
+                </p>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div style="font-weight: 400; font-size: 12px; line-height: 17px; display: flex; flex-direction: column; justify-content: space-between;text-align: center;">
+          <div>Goodlugg Company I CEO: Sohee Yun I Corporate Registration No.: 240-81-01436</div>
+          <div>Online Business Registration No.: 2025-BusanNamgu-0728</div>
+          <div style="white-space: pre-line;">Busan Office: BIFC, 133 Jeonpo-daero, Nam-gu, Busan, Korea
+Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-company">
+      <span class="footer-customer-center">Contact Us</span><br/>
+      <br/>
+      <span>Kakao Talk(ID: goodlugg): 24/7 live chat</span><br/>
+      <a href="mailto:have@goodlugg.com">Service Inquiry: have@goodlugg.com</a><br/>
+      <a href="mailto:contact@goodlugg.com">Partnership Inquiry: contact@goodlugg.com</a><br/>
+      <br/>
+      <br/>
+      <span class="footer-terms">
+        <a href="#customer">Terms of Service</a> | <a href="#customer">Privacy Policy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<nav class="skdg-mocknav" aria-label="Mockup pages">
+  <span>📍 Mockup pages</span>
+  <a href="index.html">Details</a>
+  <a href="booking.html">Booking</a>
+  <a href="complete.html">Confirmed</a>
+  <a href="mypage.html">My Page</a>
+  <a href="airport-banner.html">Airport banner</a>
+</nav>
+</div>
+<button type="button" id="skdg-top" aria-label="Back to top">↑</button>
+<script src="js/skdg-data.js"></script>
+<script src="js/skdg-rules.js"></script>
+<script src="js/skdg-ask.js"></script>
+<script src="js/skdg.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
