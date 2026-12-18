@@ -53,7 +53,7 @@
     { k: ['customs', 'duty', 'duties', 'tax', 'vat', 'declaration', 'declare'], title: 'Customs and duties',
       text: 'Our price does not include duties or taxes charged by the destination country. List every item with its real total value and weight. A false declaration can lead to seizure and fines, and no compensation is provided. Some countries have special rules, shown when you pick the country.' },
     { k: ['return', 'returned', 'comes back', 'come back', 'refused', 'storage', 'undeliverable'], title: 'If your parcel comes back',
-      text: 'A parcel can be returned if customs refuses it or the address cannot be reached. Goodlugg stores a returned parcel free for up to 6 months. You, or a person you name when booking, can collect it in Korea. Shipping fees are not refunded.' },
+      text: 'A parcel can be returned if customs refuses it or the address cannot be reached. The return shipping cost is paid by the sender. Goodlugg stores a returned parcel free for up to 6 months. You, or a person you name when booking, can collect it in Korea. Shipping fees are not refunded.' },
     { k: ['cancel', 'refund', 'change my booking', 'reschedule', 'modify'], title: 'Change and cancellation',
       text: 'Free change or cancellation until midnight (Korea time) the day before pickup. After we ship your box, it cannot be cancelled.' },
     { k: ['insurance', 'insure', 'lost', 'damage', 'broken', 'compensation'], title: 'Insurance',

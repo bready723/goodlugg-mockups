@@ -49,7 +49,7 @@
       : '';
     $('#calc-total').textContent = ready && !over ? won(S.price(c.code, b.billed)) : won(0);
     $('#calc-note').textContent = over ? '* The limit for ' + c.name + ' is ' + c.max + ' kg per box. Please split it into two boxes.'
-      : ready ? '* Estimate only. The final price is set after we weigh and measure your box. Duties and taxes are not included.'
+      : ready ? '* Estimate for drop-off at COEX. Pickup from your hotel or stay adds the Door2Door fare (from ₩24,000 in Seoul). Final price is set after we weigh your box. Duties and taxes are not included.'
         : '* Select a country and a package size to see the price.';
     if (cs.closed) $('#calc-note').textContent = '* Shipping to ' + c.name + ' is not available right now.';
     $('#calc-country-notes').hidden = !cs.notes.length;

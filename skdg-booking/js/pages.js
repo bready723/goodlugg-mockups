@@ -46,7 +46,8 @@
         sumRow('Insurance', bk.ins.on ? 'Insured for ' + won(bk.ins.value) : 'Not added')
       ]) +
       sumGroup('Payment', 'plain', [
-        sumRow('Shipping', won(bk.booking.ship)),
+        sumRow('International shipping', won(bk.booking.ship)),
+        sumRow(coex ? 'COEX drop-off' : 'Door2Door pickup', won(bk.booking.pickup || 0)),
         (bk.booking.ins ? sumRow('Insurance fee', won(bk.booking.ins)) : ''),
         sumRow('Paid today', '<b class="skdg-paid">' + won(bk.booking.paid) + '</b><br><span class="skdg-sub">' + esc(METHOD[bk.pay.method]) + '</span>'),
         sumRow('If the box is heavier', cardB ? '<b>Charged to your saved card</b><br><span class="skdg-sub">up to ₩100,000, receipt by email</span>' : '<b>Payment link by email</b><br><span class="skdg-sub">nothing is charged automatically</span>')
@@ -92,9 +93,12 @@
         }).join('') + '</tbody></table></div>');
       h += row('Insurance', b.ins.on ? 'Insured for ' + won(b.ins.value) : 'Not added');
       h += head('Payment');
+      h += row('Shipping', won(b.booking.ship || 0), 'international');
+      h += row(cx ? 'Drop-off' : 'Pickup', won(b.booking.pickup || 0), cx ? 'at COEX' : 'Door2Door fare');
+      if (b.booking.ins) h += row('Insurance Fee', won(b.booking.ins));
       h += row('Total Paid', '<b>' + won(b.booking.paid) + '</b>', esc(METHOD[b.pay.method]));
       h += row('If Heavier', B ? 'Charged to saved card' : 'Payment link by email');
-      h += row('If Returned', b.ret.who === 'other' ? col(['<div>Collected by ' + esc(b.ret.name) + '</div>', '<div>' + esc(b.ret.phone) + '</div>']) : 'I will collect it myself', 'free storage 6 months');
+      h += row('If Returned', b.ret.who === 'other' ? col(['<div>Collected by ' + esc(b.ret.name) + '</div>', '<div>' + esc(b.ret.phone) + '</div>']) : 'I will collect it myself', 'return cost paid by sender');
       return h + '</tbody></table></div>';
     }
     var older = sample();

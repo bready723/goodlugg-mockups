@@ -25,7 +25,8 @@
   function billed() { return S.chargeable(st.pkg.kg, st.pkg.l, st.pkg.w, st.pkg.h); }
   function shipPrice() { return country() && st.pkg.kg ? S.price(st.pkg.country, billed().billed) : 0; }
   function insFee() { return st.ins.on ? S.insuranceFee(st.ins.value) : 0; }
-  function total() { return shipPrice() + insFee(); }
+  function pickupFee() { return S.pickupFee(st.pkg, st.from); }
+  function total() { return shipPrice() + pickupFee() + insFee(); }
   function press(el, fn) {
     el.addEventListener('click', fn);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } });
@@ -46,7 +47,7 @@
     } else {
       var h = '<div class="d2d-price-breakdown-section">';
       h += '<div class="d2d-price-breakdown-section-item"><span>Air shipping to ' + esc(c.name) + ' (' + b.billed + ' kg)</span><span>' + won(shipPrice()) + '</span></div>';
-      if (st.from.type) h += '<div class="d2d-price-breakdown-section-item"><span>' + (st.from.type === 'coex' ? 'COEX counter drop-off' : 'Pickup in Korea') + '</span><span>' + (st.from.type === 'coex' ? won(0) : 'To be decided') + '</span></div>';
+      if (st.from.type) h += '<div class="d2d-price-breakdown-section-item"><span>' + (st.from.type === 'coex' ? 'COEX counter drop-off' : 'Door2Door pickup to COEX (' + S.d2dSizes[S.d2dSize(st.pkg)] + ')') + '</span><span>' + won(pickupFee()) + '</span></div>';
       if (st.ins.on) h += '<div class="d2d-price-breakdown-section-item"><span>Insurance</span><span>' + won(insFee()) + '</span></div>';
       h += '</div>';
       box.innerHTML = h;
@@ -224,6 +225,13 @@
     }
     $('#from-hotel-panel').classList.toggle('visible', f.type === 'hotel');
     $('#from-stay-panel').classList.toggle('visible', f.type === 'stay' || f.type === 'other');
+    var fee = $('#from-fee');
+    if (fee) {
+      fee.style.display = f.type ? '' : 'none';
+      fee.innerHTML = f.type === 'coex' ? 'Drop-off at COEX: <b>no pickup fee</b>.'
+        : 'Pickup fee: <b>' + won(pickupFee()) + '</b> (Door2Door fare from this place to the COEX Luggage Center, ' + S.d2dSizes[S.d2dSize(st.pkg)] + ')' +
+          (f.d2dEstimate ? '. Estimate: the exact fare is set by the address.' : '.') + ' <span class="skdg-sub">Total = pickup + international shipping.</span>';
+    }
     $('#from-coex-panel').classList.toggle('visible', f.type === 'coex');
     $('#from-hotel-confirm .d2d-agree-box').classList.toggle('checked', !!f.hotelConfirm);
     $('#from-hotel-confirm').setAttribute('aria-checked', f.hotelConfirm ? 'true' : 'false');
@@ -283,6 +291,7 @@
           press(el, function () {
             var p = rows[Number(el.getAttribute('data-i'))];
             st.from.type = cur; st.from.name = p.name; st.from.addr = p.typed ? 'Korea' : p.addr; st.from.hotelConfirm = false;
+            st.from.d2d = cur === 'coex' ? null : (p.d2d || null); st.from.d2dEstimate = cur !== 'coex' && !p.d2d;
             mark($('#fromSelectButton'), false);
             close(); syncFrom();
           });
@@ -566,6 +575,7 @@
     h += section('Ship From', 2, [
       item(f.type === 'coex' ? 'Drop-off' : 'Pickup', esc(f.name) + '<br><span class="skdg-sub">' + esc(f.addr) + '</span>'),
       item('Schedule', esc(f.date) + '<br><span class="skdg-sub">' + esc(f.time) + '</span>'),
+      item(f.type === 'coex' ? 'Drop-off fee' : 'Door2Door pickup fee', won(pickupFee()) + (f.type !== 'coex' ? '<br><span class="skdg-sub">' + S.d2dSizes[S.d2dSize(st.pkg)] + (f.d2dEstimate ? ', estimate until the address is confirmed' : '') + '</span>' : '')),
       item('Sender', esc(f.fname + ' ' + f.lname)),
       item('Contact', esc(f.dial + ' ' + f.phone) + '<br><span class="skdg-sub">' + esc(f.email) + '</span>')
     ]);
@@ -629,7 +639,7 @@
     st.booking = {
       bookingNo: 'SK' + String(now.getFullYear()).slice(2) + ('0' + (now.getMonth() + 1)).slice(-2) + ('0' + now.getDate()).slice(-2) + '-SAMPLE',
       created: now.toLocaleDateString('en-CA'),
-      paid: total(), ship: shipPrice(), ins: insFee(), billedKg: billed().billed
+      paid: total(), ship: shipPrice(), pickup: pickupFee(), ins: insFee(), billedKg: billed().billed
     };
     persist();
     $('#btn-pay').disabled = true; $('#btn-pay').textContent = 'Processing...';

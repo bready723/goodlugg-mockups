@@ -193,19 +193,32 @@ SKDG.customsItems = [
 /* Sample pickup places in Korea. */
 SKDG.places = {
   hotel: [
-    { name: 'Lotte Hotel Seoul', addr: '30 Eulji-ro, Jung-gu, Seoul' },
-    { name: 'Nine Tree Premier Hotel Myeongdong 2', addr: '28 Mareunnae-ro, Jung-gu, Seoul' },
-    { name: 'L7 Hongdae by Lotte', addr: '141 Yanghwa-ro, Mapo-gu, Seoul' },
-    { name: 'Shilla Stay Haeundae', addr: '46 Haeun-daero 570beon-gil, Haeundae-gu, Busan' }
+    { name: 'Lotte Hotel Seoul', d2d: [31000,37300,43500], addr: '30 Eulji-ro, Jung-gu, Seoul' },
+    { name: 'Nine Tree Premier Hotel Myeongdong 2', d2d: [30200,36400,42700], addr: '28 Mareunnae-ro, Jung-gu, Seoul' },
+    { name: 'L7 Hongdae by Lotte', d2d: [34800,41000,47300], addr: '141 Yanghwa-ro, Mapo-gu, Seoul' },
+    { name: 'Shilla Stay Haeundae', d2d: [55000,61300,67500], addr: '46 Haeun-daero 570beon-gil, Haeundae-gu, Busan' }
   ],
   stay: [
-    { name: 'Airbnb near Hongik University Station', addr: '25 Wausan-ro 29-gil, Mapo-gu, Seoul' },
-    { name: 'Guesthouse in Bukchon', addr: '11 Bukchon-ro 5-gil, Jongno-gu, Seoul' }
+    { name: 'Airbnb near Hongik University Station', d2d: [34700,40900,47200], addr: '25 Wausan-ro 29-gil, Mapo-gu, Seoul' },
+    { name: 'Guesthouse in Bukchon', d2d: [32000,38300,44500], addr: '11 Bukchon-ro 5-gil, Jongno-gu, Seoul' }
   ],
   other: [
-    { name: 'Seoul Station, Exit 1', addr: '405 Hangang-daero, Yongsan-gu, Seoul' },
-    { name: 'The Hyundai Seoul', addr: '108 Yeoui-daero, Yeongdeungpo-gu, Seoul' }
+    { name: 'Seoul Station, Exit 1', d2d: [31000,37300,43500], addr: '405 Hangang-daero, Yongsan-gu, Seoul' },
+    { name: 'The Hyundai Seoul', d2d: [33700,39900,46200], addr: '108 Yeoui-daero, Yeongdeungpo-gu, Seoul' }
   ]
+};
+/* Pickup = the Door2Door fare from the customer's place to the COEX Luggage Center (CEO rule, 2026-12-18).
+   d2d = fares for 1 piece read from the alpha2 Door2Door calculator on 2026-12-18: [Carry-on up to 22", Checked-in up to 28", Oversize up to 32"].
+   A typed address has no fare yet, so the central Seoul fare is shown as an estimate. */
+SKDG.d2dDefault = [31000, 37300, 43500];
+SKDG.d2dSizes = ['Carry-on size', 'Checked-in size', 'Oversize'];
+SKDG.d2dSize = function (pkg) {
+  var longest = Math.max(Number(pkg.l) || 0, Number(pkg.w) || 0, Number(pkg.h) || 0);
+  return longest <= 56 ? 0 : longest <= 72 ? 1 : 2;   /* 22 inch = 56 cm, 28 inch = 71 cm */
+};
+SKDG.pickupFee = function (pkg, from) {
+  if (!from || !from.type || from.type === 'coex') return 0;
+  return (from.d2d || SKDG.d2dDefault)[SKDG.d2dSize(pkg)];
 };
 SKDG.coex = { name: 'Goodlugg Luggage Center COEX', addr: '513 Yeongdong-daero, Gangnam-gu, Seoul' };
 
