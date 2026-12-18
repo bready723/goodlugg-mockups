@@ -143,7 +143,7 @@
             '<div class="autocomplete-content"><div class="autocomplete-name">' + S.esc(p.name) + '</div><div class="autocomplete-address">' + S.esc(p.addr) + '</div></div></div>';
         }).join('') + '</div>' +
           (cur === 'coex'
-            ? '<div class="skdg-sheet-note">Bring your box to our counter in COEX Mall. No pickup needed.<br><b>No extra delivery fee in Korea.</b> You pay international shipping only.</div>'
+            ? '<div class="skdg-sheet-note">Bring your box to our counter in COEX Mall. No pickup needed.<span class="skdg-nofee">✅ No extra delivery fee in Korea</span>You pay international shipping only.</div>'
             : '<div class="skdg-sheet-note">We pick up your box and bring it to the COEX Luggage Center. <b>The Door2Door fare is added</b> to the shipping price.</div>');
         S.$$('.autocomplete-item', list).forEach(function (el) {
           function pick() { var p = rows[Number(el.getAttribute('data-i'))]; close(); onPick(p, cur); }

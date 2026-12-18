@@ -144,7 +144,7 @@
     var cs = c ? S.countryStatus(c.code) : { closed: false, notes: [] };
     $('#pkg-country-note').textContent = c ? (cs.closed ? 'Shipping to ' + c.name + ' is not available right now.' : 'Delivery in ' + c.days + ' after shipping') : '';
     $('#pkg-country-notes').hidden = !cs.notes.length;
-    $('#pkg-country-notes').innerHTML = c ? S.notesHtml(c.code, 3) : '';
+    $('#pkg-country-notes').innerHTML = c ? S.notesHtml(c.code, 0) : '';
     $('#pkg-max-note').textContent = '* Up to ' + (c ? c.max : 30) + ' kg per box.';
     var pp = S.presets.filter(function (x) { return x.id === st.pkg.preset; })[0];
     $('#pkg-preset').value = pp ? (pp.kg ? pp.name + ' (about ' + pp.kg + ' kg)' : 'My own size') : (st.pkg.kg ? 'My own size' : '');
@@ -228,7 +228,7 @@
     var fee = $('#from-fee');
     if (fee) {
       fee.style.display = f.type ? '' : 'none';
-      fee.innerHTML = f.type === 'coex' ? 'Drop-off at COEX: <b>no extra delivery fee in Korea</b>. You pay international shipping only.'
+      fee.innerHTML = f.type === 'coex' ? 'Drop-off at COEX Mall counter.' + '<span class="skdg-nofee">✅ No extra delivery fee in Korea</span>' + '<span class="skdg-sub">You pay international shipping only.</span>'
         : 'Pickup fee: <b>' + won(pickupFee()) + '</b> (Door2Door fare from this place to the COEX Luggage Center, ' + S.d2dSizes[S.d2dSize(st.pkg)] + ')' +
           (f.d2dEstimate ? '. Estimate: the exact fare is set by the address.' : '.') + ' <span class="skdg-sub">Total = pickup + international shipping.</span>';
     }
@@ -674,6 +674,7 @@
   });
 
   /* ---------------- start ---------------- */
+  st.pkg.prohibited = false; /* never pre-confirmed: the customer reads the list on every visit */
   S.defaultPlace(st.from);
   syncPkg(); syncFrom(); syncTo(); resetForm(); renderItems(); syncIns(); okAll();
   var m = /step([1-6])/.exec(location.hash || '');

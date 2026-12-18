@@ -37,6 +37,7 @@
       sumRow('Paid today', '<b class="skdg-paid">' + won(bb.paid) + '</b><br><span class="skdg-sub">Shipping ' + won(bb.ship) + (extra.length ? ' + ' + extra.join(' + ') : '') + '</span>'),
       sumRow('If heavier', cardB ? '<b>Charged to your saved card</b>' : '<b>Payment link by email</b>')
     ]);
+    if ($('#complete-rules')) $('#complete-rules').innerHTML = S.notesHtml(c.code, 0).replace('Good to know for', 'Customs rules for');
     $('#book-another').addEventListener('click', function () {
       var n = { pkg: { country: bk.pkg.country }, from: Object.assign({}, bk.from, { hotelConfirm: false }), to: Object.assign({}, bk.to),
         ct: { type: bk.ct.type, items: [] }, ins: { on: false, value: '' }, pay: { ab: bk.pay.ab, method: bk.pay.method }, ret: Object.assign({}, bk.ret) };

@@ -414,3 +414,13 @@ button.d2dac-trigger { font-family: inherit; }
 .skdg-askp-me { border-radius: 14px 14px 2px 14px; }
 
 body.skdg-ask-open .askai-fab, body.skdg-ask-open .askai-fab-wrap, body.skdg-ask-open a.btn.chat, body.skdg-ask-open #skdg-top { display: none !important; }
+
+/* round 5 */
+.skdg-notes-list li.red .skdg-note-main { color: #222 !important; }
+.skdg-notes-count { color: #333 !important; border-color: #ddd !important; }
+.skdg-nofee { display: block; width: fit-content; margin: 8px 0; padding: 6px 12px; border-radius: 999px; background: #f4f3c9; border: 1px solid #c7c22e; color: #3d3a05; font-weight: 700; }
+.skdg-complete-wrap { max-width: 600px !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; }
+.skdg-complete-wrap .sub-info-list { padding-left: 12px; text-indent: -12px; }
+.skdg-complete-rules { margin-top: 16px; }
+.skdg-mp-btns button + button { background: #512772 !important; }
+
