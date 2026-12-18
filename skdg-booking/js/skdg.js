@@ -32,11 +32,12 @@
       '<div class="bottomsheet-title">' + S.esc(opts.title) + '</div>' +
       '<button type="button" class="bottomsheet-close-btn" aria-label="Close">×</button></div>' +
       (opts.subtitle ? '<div class="bottomsheet-subtitle">' + S.esc(opts.subtitle) + '</div>' : '') +
+      (opts.headerFirst ? (opts.headerHtml || '') : '') +
       (opts.search
         ? '<div class="bottomsheet-search-container active"><div class="bottomsheet-search-box"><div class="bottomsheet-search-icon">🔍</div>' +
           '<input type="text" class="bottomsheet-search-input" placeholder="' + S.esc(opts.searchPlaceholder || 'Search') + '"/></div></div>'
         : '') +
-      (opts.headerHtml || '') +
+      (opts.headerFirst ? '' : (opts.headerHtml || '')) +
       '</div>' +
       '<div class="bottomsheet-content"><div class="bottomsheet-list-container active"></div>' +
       '<div class="bottomsheet-empty-state"><div class="bottomsheet-empty-icon">🔍</div>' +
@@ -121,6 +122,53 @@
       onSelect: onSelect
     });
   };
+
+  /* ---------- pickup place sheet: type tabs on top, COEX first and default ---------- */
+  S.PLACE_TYPES = [['coex', 'COEX Counter'], ['hotel', 'Hotel'], ['stay', 'Airbnb'], ['other', 'Other']];
+  S.placeSheet = function (curType, onPick) {
+    var cur = curType || 'coex';
+    function searchBox() { return document.querySelector('.bottomsheet-component[data-id="from-location"] .bottomsheet-search-container'); }
+    var sheet = S.sheet({
+      id: 'from-location', title: 'Pickup Location', subtitle: 'Where should we pick up your box?', search: true, searchPlaceholder: 'Search hotel name or address', headerFirst: true,
+      headerHtml: '<div class="skdg-sheet-toggle" id="from-type-toggle" role="group" aria-label="Place type">' +
+        S.PLACE_TYPES.map(function (t) { return '<button type="button" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>',
+      renderCustom: function (list, close, q) {
+        S.$$('#from-type-toggle button').forEach(function (b) { var on = b.getAttribute('data-t') === cur; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        var rows = cur === 'coex' ? [S.coex] : (S.places[cur] || []).filter(function (p) {
+          return !q || (p.name + ' ' + p.addr).toLowerCase().indexOf(q.toLowerCase()) >= 0;
+        });
+        if (q && cur !== 'coex' && !rows.length) rows = [{ name: q, addr: 'Use this address', typed: true }];
+        list.innerHTML = '<div class="autocomplete-results">' + rows.map(function (p, i) {
+          return '<div class="autocomplete-item" data-i="' + i + '" role="button" tabindex="0"><div class="autocomplete-icon">' + (cur === 'coex' ? '🏬' : cur === 'hotel' ? '🏨' : '📍') + '</div>' +
+            '<div class="autocomplete-content"><div class="autocomplete-name">' + S.esc(p.name) + '</div><div class="autocomplete-address">' + S.esc(p.addr) + '</div></div></div>';
+        }).join('') + '</div>' +
+          (cur === 'coex'
+            ? '<div class="skdg-sheet-note">Bring your box to our counter in COEX Mall. No pickup needed.<br><b>No extra delivery fee in Korea.</b> You pay international shipping only.</div>'
+            : '<div class="skdg-sheet-note">We pick up your box and bring it to the COEX Luggage Center. <b>The Door2Door fare is added</b> to the shipping price.</div>');
+        S.$$('.autocomplete-item', list).forEach(function (el) {
+          function pick() { var p = rows[Number(el.getAttribute('data-i'))]; close(); onPick(p, cur); }
+          el.addEventListener('click', pick);
+          el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+        });
+      }
+    });
+    function syncSearch() { var box = searchBox(); if (box) box.style.display = cur === 'coex' ? 'none' : ''; }
+    S.$$('#from-type-toggle button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        cur = b.getAttribute('data-t');
+        var inp = document.querySelector('.bottomsheet-component[data-id="from-location"] .bottomsheet-search-input');
+        if (inp) inp.value = '';
+        syncSearch(); sheet.rerender('');
+      });
+    });
+    syncSearch();
+  };
+  S.setPlace = function (from, p, cur) {
+    from.type = cur; from.name = p.name; from.addr = p.typed ? 'Korea' : p.addr; from.hotelConfirm = false;
+    from.d2d = cur === 'coex' ? null : (p.d2d || null); from.d2dEstimate = cur !== 'coex' && !p.d2d;
+    return from;
+  };
+  S.defaultPlace = function (from) { if (!from.type) S.setPlace(from, S.coex, 'coex'); return from; };
 
   /* ---------- toast ---------- */
   S.toast = function (msg) {

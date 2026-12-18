@@ -27,37 +27,21 @@
   if ($('#complete-rows')) {
     var f0 = bk.from, t0 = bk.to, coex = f0.type === 'coex';
     $('#complete-no').textContent = bk.booking.bookingNo;
-    $('#complete-rows').innerHTML =
-      sumGroup(coex ? 'Drop-off' : 'Pickup', 'dep', [
-        sumRow('Place', '<b>' + esc(f0.name) + '</b><br><span class="skdg-sub">' + esc(f0.addr) + '</span>'),
-        sumRow('Date and time', '<b>' + esc(f0.date) + '</b><br><span class="skdg-sub">' + esc(f0.time) + '</span>'),
-        sumRow('Sender', esc(f0.fname + ' ' + f0.lname))
-      ]) +
-      sumGroup('Ship to', 'arr', [
-        sumRow('Country', '<b>' + esc(c.flag + ' ' + c.name) + '</b>'),
-        sumRow('Receiver', esc(t0.fname + ' ' + t0.lname)),
-        sumRow('Address', esc([t0.detail, t0.line].filter(Boolean).join(', ')) + '<br><span class="skdg-sub">' + esc([t0.city, t0.state, t0.zip].filter(Boolean).join(', ')) + '</span>'),
-        sumRow('Delivery', esc(c.days) + ' after shipping')
-      ]) +
-      sumGroup('Package', 'plain', [
-        sumRow('Box', bk.pkg.kg + ' kg, ' + bk.pkg.l + ' x ' + bk.pkg.w + ' x ' + bk.pkg.h + ' cm'),
-        sumRow('Charged weight', '<b>' + bk.booking.billedKg + ' kg</b>'),
-        sumRow('Contents', bk.ct.items.length + (bk.ct.items.length > 1 ? ' items' : ' item') + ' declared'),
-        sumRow('Insurance', bk.ins.on ? 'Insured for ' + won(bk.ins.value) : 'Not added')
-      ]) +
-      sumGroup('Payment', 'plain', [
-        sumRow('International shipping', won(bk.booking.ship)),
-        sumRow(coex ? 'COEX drop-off' : 'Door2Door pickup', won(bk.booking.pickup || 0)),
-        (bk.booking.ins ? sumRow('Insurance fee', won(bk.booking.ins)) : ''),
-        sumRow('Paid today', '<b class="skdg-paid">' + won(bk.booking.paid) + '</b><br><span class="skdg-sub">' + esc(METHOD[bk.pay.method]) + '</span>'),
-        sumRow('If the box is heavier', cardB ? '<b>Charged to your saved card</b><br><span class="skdg-sub">up to ₩100,000, receipt by email</span>' : '<b>Payment link by email</b><br><span class="skdg-sub">nothing is charged automatically</span>')
-      ]);
-    var next = [
-      coex ? 'Bring your box to the <b>Goodlugg counter in COEX Mall</b> on <b>' + esc(f0.date) + '</b>.' : 'Hand over your box at <b>' + esc(f0.name) + '</b> on <b>' + esc(f0.date) + '</b>.',
-      'We <b>weigh and measure</b> it. ' + (cardB ? 'If the price goes up, the difference is <b>charged to your saved card</b> and we email the receipt.' : 'If the price goes up, we <b>email you a payment link</b> for the difference. <a href="email-extra-payment.html">See the email</a>'),
-      'We ship it by air and <b>email your tracking number</b>. Delivery in ' + esc(c.days) + '.'
-    ];
-    $('#complete-next').innerHTML = next.map(function (t, i) { return '<li><span class="num">' + (i + 1) + '</span><span>' + t + '</span></li>'; }).join('');
+    var bb = bk.booking, extra = [];
+    if (bb.pickup) extra.push('Door2Door pickup ' + won(bb.pickup));
+    if (bb.ins) extra.push('insurance ' + won(bb.ins));
+    $('#complete-rows').innerHTML = sumGroup('Booking summary', 'plain', [
+      sumRow('Ship to', '<b>' + esc(c.flag + ' ' + c.name) + '</b><br><span class="skdg-sub">' + esc(t0.fname + ' ' + t0.lname) + ', ' + esc(c.days) + '</span>'),
+      sumRow(coex ? 'Drop-off' : 'Pickup', '<b>' + esc(f0.name) + '</b><br><span class="skdg-sub">' + esc(f0.date) + ', ' + esc(f0.time) + '</span>'),
+      sumRow('Box', bb.billedKg + ' kg charged, ' + bk.ct.items.length + (bk.ct.items.length > 1 ? ' items' : ' item')),
+      sumRow('Paid today', '<b class="skdg-paid">' + won(bb.paid) + '</b><br><span class="skdg-sub">Shipping ' + won(bb.ship) + (extra.length ? ' + ' + extra.join(' + ') : '') + '</span>'),
+      sumRow('If heavier', cardB ? '<b>Charged to your saved card</b>' : '<b>Payment link by email</b>')
+    ]);
+    $('#book-another').addEventListener('click', function () {
+      var n = { pkg: { country: bk.pkg.country }, from: Object.assign({}, bk.from, { hotelConfirm: false }), to: Object.assign({}, bk.to),
+        ct: { type: bk.ct.type, items: [] }, ins: { on: false, value: '' }, pay: { ab: bk.pay.ab, method: bk.pay.method }, ret: Object.assign({}, bk.ret) };
+      S.save(n); location.href = 'booking.html';
+    });
   }
 
   /* ---------------- my page ---------------- */
@@ -67,39 +51,45 @@
     }
     function head(t) { return '<tr class="skdg-detail-head"><td><div><div style="max-width:none"><div>' + t + '</div></div></div></td></tr>'; }
     function col(lines) { return '<div class="skdg-detail-col">' + lines.filter(Boolean).join('') + '</div>'; }
+    function arrow(t) { return '<tr><td><div><div><div class="skdg-mp-arrow">▶︎ ' + t + '</div></div><div>&nbsp;</div></div></td></tr>'; }
     function detail(b) {
-      var cc = S.country(b.pkg.country), f = b.from, t = b.to, B = b.pay.ab === 'B' && b.pay.method === 'CARD_EXIMBAY', cx = f.type === 'coex';
-      var h = '<div class="booking_detail_div"><table class="table no_line_table"><thead><tr><td><div>Booking Confirmation</div></td></tr></thead><tbody>';
-      h += row('Booking Number', '<span class="booking-number">' + esc(b.booking.bookingNo) + '</span>');
-      h += row('Status', '<b>' + esc(b.status || 'Booked') + '</b>');
-      h += row('Tracking Number', b.status === 'Delivered' ? 'EG000000000KR (sample)' : 'Sent by email after we ship your box');
-      h += row('Customer Name', esc(f.fname + ' ' + f.lname));
+      var cc = S.country(b.pkg.country), f = b.from, t = b.to, B = b.pay.ab === 'B' && b.pay.method === 'CARD_EXIMBAY', cx = f.type === 'coex', bb = b.booking;
+      var h = '<div class="booking_detail_div skdg-mp"><table class="table no_line_table"><thead><tr><td><div>Booking Confirmation</div></td></tr></thead><tbody>';
+      h += row('Booking Number', '<span class="booking-number">' + esc(bb.bookingNo) + '</span>');
+      h += row('Country', esc(cc.code) + ' (' + esc(cc.name) + ')');
+      h += row('Tracking Number', b.status === 'Delivered' ? 'EG000000000KR (sample)' : 'Sent by email after shipping');
+      h += arrow('Ship From');
+      h += row('Full Name', esc(f.fname + ' ' + f.lname));
       h += row('Mobile Number', esc(f.dial + ' ' + f.phone));
-      h += row('Email', esc(f.email));
+      h += row('E-mail', esc(f.email));
       if (f.social) h += row('Social Media', esc(f.social + ': ' + (f.socialId || '')));
-      h += row('From', col(['<div><b>' + esc(f.name) + '</b></div>', '<div>' + esc(f.addr) + '</div>',
-        '<div class="kd-booking-datetime">' + (cx ? 'Drop-off' : 'Pickup') + ' Date/Time: ' + esc(f.date) + ' ' + esc(f.time) + '</div>']));
-      h += row('To', col(['<div><b>' + esc(t.fname + ' ' + t.lname) + '</b></div>',
-        '<div>' + esc([t.detail, t.line].filter(Boolean).join(', ')) + '</div>',
-        '<div>' + esc([t.city, t.state, t.zip].filter(Boolean).join(', ')) + '</div>', '<div>' + esc(cc.name) + '</div>',
-        '<div class="kd-booking-datetime">Phone: ' + esc(t.dial + ' ' + t.phone) + (t.email ? ' / ' + esc(t.email) : '') + '</div>']));
-      h += head('Package');
-      h += row('Size', b.pkg.l + ' x ' + b.pkg.w + ' x ' + b.pkg.h + ' cm');
-      h += row('Weight', b.pkg.kg + ' kg', 'charged ' + b.booking.billedKg + ' kg');
-      h += row('Contents', b.ct.type === 'Gift' ? 'Gift' : 'Merchandise');
-      h += row('Items', '<div class="skdg-detail-items"><table><thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Value</th><th scope="col">Weight</th></tr></thead><tbody>' +
-        b.ct.items.map(function (i) {
-          return '<tr><td>' + esc(i.name) + '<br><span class="skdg-sub">Made in ' + esc(i.origin) + '</span></td><td>' + i.qty + '</td><td>$' + i.value.toLocaleString('en-US') + '</td><td>' + i.weight.toLocaleString('en-US') + ' g</td></tr>';
-        }).join('') + '</tbody></table></div>');
-      h += row('Insurance', b.ins.on ? 'Insured for ' + won(b.ins.value) : 'Not added');
-      h += head('Payment');
-      h += row('Shipping', won(b.booking.ship || 0), 'international');
-      h += row(cx ? 'Drop-off' : 'Pickup', won(b.booking.pickup || 0), cx ? 'at COEX' : 'Door2Door fare');
-      if (b.booking.ins) h += row('Insurance Fee', won(b.booking.ins));
-      h += row('Total Paid', '<b>' + won(b.booking.paid) + '</b>', esc(METHOD[b.pay.method]));
+      h += row(cx ? 'Drop-off' : 'Pickup', esc(f.name) + (f.detail ? ', ' + esc(f.detail) : ''));
+      h += row('Date/Time', esc(f.date) + ' ' + esc(f.time));
+      h += arrow('Ship To');
+      h += row('Full Name', esc(t.fname + ' ' + t.lname));
+      h += row('Mobile Number', esc(t.dial + ' ' + t.phone));
+      if (t.email) h += row('E-mail', esc(t.email));
+      h += row('Zip Code', esc(t.zip));
+      h += row('Street Address', esc([t.line, t.detail].filter(Boolean).join(', ')));
+      h += row('City', esc(t.city));
+      h += row('State/Province', esc(t.state));
+      h += row('Dimensions(cm)', b.pkg.l + ' x ' + b.pkg.w + ' x ' + b.pkg.h + ' cm');
+      h += row('Package Weight(kg)', b.pkg.kg + 'kg' + (bb.billedKg !== b.pkg.kg ? ' (charged ' + bb.billedKg + 'kg)' : ''));
+      h += '<tr><td>' + b.ct.items.map(function (i) {
+        return '<div class="skdg-mp-item">' + [['Category', b.ct.type === 'Gift' ? 'Gift' : 'Personal use'], ['Product', esc(i.name)], ['Quantity', i.qty], ['Value(USD)', i.value], ['Net Weight(g)', i.weight], ['Country of Origin', esc(i.origin)]]
+          .map(function (p) { return '<div class="r"><span class="k">' + p[0] + '</span><span>' + p[1] + '</span></div>'; }).join('') + '</div>';
+      }).join('') + '</td></tr>';
+      h += row('Add Insurance Amount', 'KRW ' + (b.ins.on ? Number(b.ins.value).toLocaleString('en-US') : '0'));
+      h += row('Shipping Fee', won(bb.ship || 0));
+      h += row(cx ? 'Drop-off Fee' : 'Pickup Fee', won(bb.pickup || 0));
+      if (bb.ins) h += row('Insurance Fee', won(bb.ins));
+      h += row('Total Paid', '<span><b>' + won(bb.paid) + '</b> (' + esc(METHOD[b.pay.method]) + ')</span>');
       h += row('If Heavier', B ? 'Charged to saved card' : 'Payment link by email');
-      h += row('If Returned', b.ret.who === 'other' ? col(['<div>Collected by ' + esc(b.ret.name) + '</div>', '<div>' + esc(b.ret.phone) + '</div>']) : 'I will collect it myself', 'return cost paid by sender');
-      return h + '</tbody></table></div>';
+      h += row('If Returned', (b.ret.who === 'other' ? 'Collected by ' + esc(b.ret.name) + ' (' + esc(b.ret.phone) + ')' : 'I will collect it myself') + ', return cost paid by sender');
+      h += row('Status', esc(b.status || 'Booked'));
+      h += '</tbody></table>';
+      if (!b.status || b.status === 'Booked') h += '<div class="skdg-mp-btns"><button type="button" data-mp="cancel">Cancel</button><button type="button" data-mp="modify">Modify</button></div>';
+      return h + '</div>';
     }
     var older = sample();
     older.booking = { bookingNo: 'SK261102-SAMPLE', created: '2026-11-02', paid: S.price('JP', 3), ship: S.price('JP', 3), ins: 0, billedKg: 3 };
@@ -123,6 +113,7 @@
       tr.addEventListener('click', toggle);
       tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     });
+    $$('[data-mp]').forEach(function (bt) { bt.addEventListener('click', function (e) { e.stopPropagation(); S.toast(bt.getAttribute('data-mp') === 'cancel' ? 'Cancel works as on the live site.' : 'Modify works as on the live site.'); }); });
     $$('[data-soon]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); S.toast('Only the Bookings tab is part of this mockup.'); }); });
   }
 
@@ -148,7 +139,8 @@
   var code = has ? st.pkg.country : 'US', kg = has ? st.booking.billedKg : 7, c = S.country(code);
   var measured = Math.min(c.max, kg + 2.5), was = S.price(code, kg), now = S.price(code, measured);
   var no = has ? st.booking.bookingNo : 'SK261218-SAMPLE';
-  var fill = { no: no, country: c.name, kg: kg + ' kg', measured: measured + ' kg', was: won(was), now: won(now), diff: won(now - was) };
+  var pk = has ? st.pkg : { l: 40, w: 30, h: 30 };
+  var fill = { no: no, country: c.name, kg: kg + ' kg', measured: measured + ' kg', size: pk.l + ' x ' + pk.w + ' x ' + pk.h + ' cm', msize: (pk.l + 2) + ' x ' + (pk.w + 1) + ' x ' + (pk.h + 2) + ' cm', was: won(was), now: won(now), diff: won(now - was) };
   $$('[data-f]').forEach(function (el) { el.textContent = fill[el.getAttribute('data-f')]; });
   $$('[data-mail]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -157,6 +149,7 @@
       $$('[data-show]').forEach(function (el) { el.hidden = el.getAttribute('data-show') !== m; });
     });
   });
+  $('#mail-back').addEventListener('click', function () { if (document.referrer && history.length > 1) history.back(); else location.href = 'booking.html#step6'; });
   $('#mail-pay').addEventListener('click', function (e) { e.preventDefault(); $('#mail-paypage').hidden = false; $('#mail-paypage').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#mail-pay-done').addEventListener('click', function () { S.toast('Paid. The box ships and the customer gets a receipt email.'); });
 })();

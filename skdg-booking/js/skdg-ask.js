@@ -200,19 +200,19 @@
     el.className = 'skdg-askp-overlay';
     el.innerHTML =
       '<div class="skdg-askp" role="dialog" aria-modal="true" aria-label="Ask Goodlugg AI">' +
-      '<div class="skdg-askp-head"><div class="sparkle-icon"></div><div class="skdg-askp-title"><div class="brand-text">Ask <span class="brand-bold">Goodlugg AI</span><span class="beta-badge">BETA</span></div>' +
-      '<div class="skdg-ai-scope">Shop Korea Deliver Global only</div></div>' +
-      '<button type="button" class="skdg-askp-x" aria-label="Close">×</button></div>' +
+      '<div class="skdg-askp-head"><div class="sparkle-icon"></div><div class="skdg-askp-title"><div class="brand-text">Ask <span class="brand-bold">Goodlugg AI</span><span class="beta-badge">BETA</span></div></div>' +
+      '<button type="button" class="skdg-askp-x" aria-label="Close">&#10005;</button></div>' +
+      '<div class="skdg-askp-body">' +
       '<div class="skdg-askp-country"><label for="skdg-askp-sel">Shipping to</label><select id="skdg-askp-sel"></select></div>' +
-      '<div class="skdg-askp-log" aria-live="polite"><div class="skdg-askp-hello">Ask how the service works, what it costs, or whether an item can be shipped to your country.</div></div>' +
-      '<div class="skdg-chip-row skdg-askp-chips"></div>' +
-      '<div class="skdg-askp-input"><input type="text" placeholder="Ask a question or type an item" aria-label="Question or item" autocomplete="off" /><button type="button">Ask</button></div>' +
-      '<p class="skdg-ai-disclaimer">For guidance only. Final decisions are made by Korea Post and destination customs.</p></div>';
+      '<div class="skdg-askp-log" aria-live="polite"><div class="skdg-askp-hello">Hi! I\'m Ask Goodlugg AI for <b>Shop Korea Deliver Global</b>.<br>Ask how it works, what it costs, or whether an item can go to your country.</div>' +
+      '<div class="skdg-askp-chips"></div></div></div>' +
+      '<div class="skdg-askp-foot"><div class="skdg-askp-input"><input type="text" placeholder="Ask a question or type an item" aria-label="Question or item" autocomplete="off" /><button type="button" aria-label="Send">&#8593;</button></div>' +
+      '<p class="skdg-ai-disclaimer">For guidance only. Final decisions are made by Korea Post and destination customs.</p></div></div>';
     document.body.appendChild(el);
     var sel = el.querySelector('select'), input = el.querySelector('.skdg-askp-input input'), log = el.querySelector('.skdg-askp-log');
     sel.innerHTML = S.countries.map(function (c) { return '<option value="' + c.code + '">' + c.flag + ' ' + esc(c.name) + '</option>'; }).join('');
-    el.querySelector('.skdg-askp-chips').innerHTML = ['How does it work?', 'Face cream', 'Power bank', 'What if my box is heavier?', 'Kimchi', 'Can I cancel?'].map(function (t) {
-      return '<button type="button" class="skdg-chip">' + t + '</button>';
+    el.querySelector('.skdg-askp-chips').innerHTML = ['How does it work?', 'What if my box is heavier?', 'Can I cancel?', 'Face cream', 'Power bank', 'Kimchi'].map(function (t) {
+      return '<button type="button" class="skdg-chip askai-suggest-btn">' + t + '</button>';
     }).join('');
     function ask(q) {
       q = (q || input.value).trim();
@@ -220,9 +220,9 @@
       var r = S.ask(q, sel.value);
       log.insertAdjacentHTML('beforeend', '<div class="skdg-askp-me">' + esc(q) + '</div>' + S.verdictHtml(r));
       input.value = '';
-      log.scrollTop = log.scrollHeight;
+      var body = el.querySelector('.skdg-askp-body'); body.scrollTop = body.scrollHeight;
     }
-    function close() { el.classList.remove('open'); document.body.style.overflow = ''; }
+    function close() { el.classList.remove('open'); document.body.style.overflow = ''; document.body.classList.remove('skdg-ask-open'); }
     el.querySelector('.skdg-askp-x').addEventListener('click', close);
     el.addEventListener('click', function (e) { if (e.target === el) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && el.classList.contains('open')) close(); });
@@ -238,7 +238,7 @@
     var st = S.load();
     code = o.country || (st.pkg && st.pkg.country) || code;
     panel.sel.value = code;
-    panel.el.classList.add('open');
+    panel.el.classList.add('open'); document.body.classList.add('skdg-ask-open');
     if (window.innerWidth < 768) document.body.style.overflow = 'hidden';
     if (o.q) panel.ask(o.q); else setTimeout(function () { panel.input.focus(); }, 50);
   };

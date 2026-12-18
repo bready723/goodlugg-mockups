@@ -8,21 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="css/bootstrap.min.css?v=r6" />
-  <link rel="stylesheet" href="css/font-awesome.min.css?v=r6" />
-  <link rel="stylesheet" href="css/layout.css?v=r6" />
-  <link rel="stylesheet" href="css/common.css?v=r6" />
-  <link rel="stylesheet" href="css/goodlugg_style.css?v=r6" />
-  <link rel="stylesheet" href="css/footer.css?v=r6" />
-  <link rel="stylesheet" href="css/faq.css?v=r6" />
-  <link rel="stylesheet" href="css/custom-select.css?v=r6" />
-  <link rel="stylesheet" href="css/datetimepicker.css?v=r6" />
-  <link rel="stylesheet" href="css/askai-widget.css?v=r6" />
-  <link rel="stylesheet" href="css/kd-emailInput.css?v=r6" />
-  <link rel="stylesheet" href="css/kd-bottomsheet.css?v=r6" />
-  <link rel="stylesheet" href="css/d2d-booking.css?v=r6" />
-  <link rel="stylesheet" href="css/d2d-aircargo.css?v=r6" />
-  <link rel="stylesheet" href="css/skdg.css?v=r6" />
+  <link rel="stylesheet" href="css/bootstrap.min.css?v=r10" />
+  <link rel="stylesheet" href="css/font-awesome.min.css?v=r10" />
+  <link rel="stylesheet" href="css/layout.css?v=r10" />
+  <link rel="stylesheet" href="css/common.css?v=r10" />
+  <link rel="stylesheet" href="css/goodlugg_style.css?v=r10" />
+  <link rel="stylesheet" href="css/footer.css?v=r10" />
+  <link rel="stylesheet" href="css/faq.css?v=r10" />
+  <link rel="stylesheet" href="css/custom-select.css?v=r10" />
+  <link rel="stylesheet" href="css/datetimepicker.css?v=r10" />
+  <link rel="stylesheet" href="css/askai-widget.css?v=r10" />
+  <link rel="stylesheet" href="css/kd-emailInput.css?v=r10" />
+  <link rel="stylesheet" href="css/kd-bottomsheet.css?v=r10" />
+  <link rel="stylesheet" href="css/d2d-booking.css?v=r10" />
+  <link rel="stylesheet" href="css/d2d-aircargo.css?v=r10" />
+  <link rel="stylesheet" href="css/skdg.css?v=r10" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
@@ -261,7 +261,7 @@
       <div class="d2d-field">
         <div class="d2d-label"><span>Phone</span> <span class="req">*</span></div>
         <div class="d2d-phone-row">
-          <div class="d2d-phone-code is-empty" id="from-dial" role="button" tabindex="0" aria-haspopup="dialog" style="cursor:pointer;display:flex;align-items:center;"><span>Country code</span></div>
+          <div class="d2d-phone-code is-empty" id="from-dial" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Country code (required)" style="cursor:pointer;display:flex;align-items:center;"><span>Select code</span></div>
           <input type="tel" class="d2d-input" id="from-phone" placeholder="Phone number" autocomplete="tel" />
         </div>
       </div>
@@ -288,13 +288,13 @@
     <!-- ==================== STEP 3: Ship To ==================== -->
     <div class="d2d-step" id="step-3">
       <div class="d2d-section-label">Receiver</div>
-      <div class="d2d-hotel-resv-name-row skdg-same-row">
-        <span class="d2d-note-gray">Sending it to yourself?</span>
-        <button type="button" class="d2d-btn d2d-btn-outline d2d-hotel-resv-name-fill" id="to-same">Use sender's information</button>
-      </div>
       <div class="d2d-field">
         <div class="d2d-label"><span>First Name</span> <span class="req">*</span></div>
-        <input type="text" class="d2d-input" id="to-fname" placeholder="First name" />
+        <div class="d2d-hotel-resv-name-row">
+          <input type="text" class="d2d-input" id="to-fname" placeholder="First name" />
+          <button type="button" class="d2d-btn d2d-btn-outline d2d-hotel-resv-name-fill" id="to-same">Same as sender</button>
+        </div>
+        <div class="d2d-note-gray">Sending it to yourself? Tap <b>Same as sender</b> to copy your name, phone and email.</div>
       </div>
       <div class="d2d-field">
         <div class="d2d-label"><span>Last Name</span> <span class="req">*</span></div>
@@ -304,7 +304,7 @@
         <div class="d2d-label"><span>Phone</span> <span class="req">*</span></div>
         <div class="d2d-note-gray d2d-note-above">A number the courier can reach in the destination country</div>
         <div class="d2d-phone-row">
-          <div class="d2d-phone-code is-empty" id="to-dial" role="button" tabindex="0" aria-haspopup="dialog" style="cursor:pointer;display:flex;align-items:center;"><span>Country code</span></div>
+          <div class="d2d-phone-code is-empty" id="to-dial" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Country code (required)" style="cursor:pointer;display:flex;align-items:center;"><span>Select code</span></div>
           <input type="tel" class="d2d-input" id="to-phone" placeholder="Phone number" />
         </div>
       </div>
@@ -353,6 +353,7 @@
         <div class="d2d-note-gray">Write the address in English letters. P.O. boxes are not accepted.</div>
       </div>
       <div class="d2d-note-red" style="margin-top:10px;">* Duties and taxes charged by the destination country are not included in our price.</div>
+      <div class="d2d-note-gray skdg-duty-note"><b>Duties and taxes are paid by the receiver.</b> If the destination country charges them, the local post office or customs may contact the receiver by text, email or a notice card to pay before delivery.</div>
     </div>
     <div class="d2d-actions" id="actions-3" style="display:none">
       <button type="button" class="d2d-btn d2d-btn-prev" data-prev>Previous</button>
@@ -367,12 +368,12 @@
           <div class="d2d-sub-tab" data-type="Gift" role="radio" tabindex="0" aria-checked="false">
             <span class="d2d-sub-tab-icon">🎁</span>
             <span>Gift</span>
-            <div class="d2d-sub-tab-desc">For family or friends</div>
+            <div class="d2d-sub-tab-desc">Free of charge, for family or friends</div>
           </div>
           <div class="d2d-sub-tab" data-type="Merchandise" role="radio" tabindex="0" aria-checked="false">
             <span class="d2d-sub-tab-icon">🛍️</span>
-            <span>My shopping</span>
-            <div class="d2d-sub-tab-desc">Things I bought for myself</div>
+            <span>Personal use</span>
+            <div class="d2d-sub-tab-desc">New things I bought for myself, not for resale</div>
           </div>
         </div>
       </div>
@@ -405,20 +406,26 @@
             </div>
           </div>
         </div>
+        <div class="skdg-ab-toggle skdg-unit-toggle" id="ct-unit" role="group" aria-label="How to enter value and weight">
+          <button type="button" class="active" data-u="total" aria-pressed="true">Total for this line</button>
+          <button type="button" data-u="each" aria-pressed="false">Per piece</button>
+        </div>
         <div class="d2d-dt-row">
           <div class="d2d-field">
-            <div class="d2d-label"><span>Total value (USD)</span> <span class="req">*</span></div>
+            <div class="d2d-label"><span id="ct-value-label">Total value (USD)</span> <span class="req">*</span></div>
             <input type="number" inputmode="decimal" min="0" step="0.01" class="d2d-input" id="ct-value" placeholder="e.g. 30" />
           </div>
           <div class="d2d-field">
-            <div class="d2d-label"><span>Total weight (g)</span> <span class="req">*</span></div>
+            <div class="d2d-label"><span id="ct-weight-label">Total weight (g)</span> <span class="req">*</span></div>
             <input type="number" inputmode="numeric" min="0" class="d2d-input" id="ct-weight" placeholder="e.g. 300" />
           </div>
         </div>
         <div class="d2d-note-gray" id="ct-example">Enter the total for all pieces on this line, not the price of one. Example: 2 T-shirts at $15 and 150 g each = $30 and 300 g.</div>
+        <div class="skdg-line-total" id="ct-line-total" aria-live="polite"></div>
         <div class="d2d-field" style="margin-top:12px;">
           <div class="d2d-label"><span>Made in</span></div>
-          <select class="d2d-input skdg-select-input" id="ct-origin" aria-label="Country where the item was made">
+          <div class="skdg-origin-line" id="ct-origin-line"><span id="ct-origin-text">South Korea</span> <button type="button" class="skdg-text-btn" id="ct-origin-change">Change</button></div>
+          <select class="d2d-input skdg-select-input" id="ct-origin" aria-label="Country where the item was made" style="display:none">
             <option value="South Korea">South Korea</option>
             <option value="China">China</option>
             <option value="Vietnam">Vietnam</option>
@@ -436,6 +443,7 @@
       <div class="d2d-summary skdg-ct-totals" id="ct-totals"></div>
       <div class="skdg-done-hint" id="ct-done" style="display:none">All items added? Tap <b>Next</b> to continue.</div>
       <div class="d2d-note-red">* A false or incomplete declaration can lead to seizure or fines at customs. No compensation is provided in that case.</div>
+      <button type="button" class="skdg-link-btn skdg-rules-link" id="ct-rules">📍 Check the customs rules for <span class="ct-country-name">the destination country</span> again ›</button>
     </div>
     <div class="d2d-actions" id="actions-4" style="display:none">
       <button type="button" class="d2d-btn d2d-btn-prev" data-prev>Previous</button>
@@ -496,6 +504,7 @@
 
       <div class="skdg-extra" id="extra-A">
         <div class="skdg-extra-title">If your box is heavier than booked</div>
+        <p class="skdg-extra-today">Today you pay for <b>the weight you entered (<span id="extra-kg"></span>)</b>. Nothing more is charged without your OK.</p>
         <ol class="skdg-extra-steps">
           <li><span class="num">1</span><span>We weigh and measure your box at pickup.</span></li>
           <li><span class="num">2</span><span>If the price goes up, we <em>email you a payment link</em> for the difference.</span></li>
@@ -611,12 +620,20 @@
             <button type="button" class="d2dac-x" id="d2dacX" aria-label="close">&#10005;</button>
           </div>
           <p class="d2dac-lead">These items are not accepted. Please take them out before you pack.</p>
+          <div class="d2dac-block-h">Never accepted, to any country</div>
           <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image11.png" alt="" /><div class="ct"><strong>Food that can spoil or leak</strong><span><span class="red">fresh food</span>, <span class="red">raw meat</span>, kimchi, sauces, Chinese medicine</span></div></div>
           <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image7.png" alt="" /><div class="ct"><strong>Lithium batteries or mercury</strong><span><span class="red">Bluetooth devices</span>, <span class="red">power banks</span>, phone batteries, massagers, hair-styling irons, thermometers</span></div></div>
           <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image6.png" alt="" /><div class="ct"><strong>Sprays and perfumes</strong><span><span class="red">perfume</span>, diffusers, sun and hair sprays, hair mousse, insecticides</span></div></div>
           <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image9.png" alt="" /><div class="ct"><strong>Electronics</strong><span><span class="red">laptops</span>, tablets, <span class="red">cell phones</span>, cameras</span></div></div>
           <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image8.png" alt="" /><div class="ct"><strong>Personal goods</strong><span>nail polish and remover, hair dye, perm products</span></div></div>
           <div class="d2dac-cat"><img class="ic" src="assets/iss_step1_image10.png" alt="" /><div class="ct"><strong>Inflammables</strong><span><span class="red">lighters</span>, <span class="red">e-cigarettes</span>, camp stoves, matches</span></div></div>
+          <div class="d2dac-block-h cond">Depends on the country</div>
+          <div class="skdg-cond-tiles">
+            <div class="tile"><span class="em" aria-hidden="true">🍜</span><b>Packaged food</b></div>
+            <div class="tile"><span class="em" aria-hidden="true">🧴</span><b>Cosmetics</b></div>
+            <div class="tile"><span class="em" aria-hidden="true">💊</span><b>Supplements</b></div>
+          </div>
+          <p class="d2dac-lead small">Some countries limit these. Ask AI tells you the rule for your destination.</p>
           <div class="d2dac-yellow stop">
             <div class="yh">If a prohibited item is found</div>
             <p>The package is <b>returned to the Goodlugg Luggage Center</b> after security screening, and <b>a return fee applies</b>.</p>
@@ -809,10 +826,10 @@ Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</di
 </nav>
 </div>
 <button type="button" id="skdg-top" aria-label="Back to top">↑</button>
-<script src="js/skdg-data.js?v=r6"></script>
-<script src="js/skdg-rules.js?v=r6"></script>
-<script src="js/skdg-ask.js?v=r6"></script>
-<script src="js/skdg.js?v=r6"></script>
-<script src="js/booking.js?v=r6"></script>
+<script src="js/skdg-data.js?v=r10"></script>
+<script src="js/skdg-rules.js?v=r10"></script>
+<script src="js/skdg-ask.js?v=r10"></script>
+<script src="js/skdg.js?v=r10"></script>
+<script src="js/booking.js?v=r10"></script>
 </body>
 </html>

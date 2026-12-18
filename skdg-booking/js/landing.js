@@ -3,6 +3,7 @@
   var S = window.SKDG, $ = S.$, $$ = S.$$, esc = S.esc, won = S.won;
   var st = S.load();
   st.pkg = st.pkg || {};
+  st.from = S.defaultPlace(st.from || {});
   
   /* ---------- item check: opens the assistant window ---------- */
   function check(q) {
@@ -43,13 +44,16 @@
     var over = ready && kg > c.max;
     var cs = c ? S.countryStatus(c.code) : { closed: false, notes: [] };
     if (cs.closed) ready = false;
+    var fr = st.from, coex = fr.type === 'coex', pick = S.pickupFee(st.pkg, fr), ship = ready && !over ? S.price(c.code, b.billed) : 0;
+    $('#calc-from-value').textContent = coex ? 'COEX Counter' : fr.name;
+    $('#calc-from-addr').textContent = coex ? 'Drop off at COEX Mall: no extra delivery fee in Korea' : 'Door2Door pickup to COEX' + (fr.d2dEstimate ? ' (estimate)' : '');
     $('#calc-lines').innerHTML = ready && !over
-      ? '<div class="d2d-price-line"><span>Air shipping to ' + esc(c.name) + '<br><small>Charged weight ' + b.billed + ' kg' + (b.byVolume ? ' (size based)' : '') + '</small></span><span class="price">' + won(S.price(c.code, b.billed)) + '</span></div>' +
-        ''
+      ? '<div class="d2d-price-line"><span>Air shipping to ' + esc(c.name) + '<br><small>Charged weight ' + b.billed + ' kg' + (b.byVolume ? ' (size based)' : '') + '</small></span><span class="price">' + won(ship) + '</span></div>' +
+        '<div class="d2d-price-line"><span>' + (coex ? 'COEX drop-off<br><small>No extra delivery fee in Korea</small>' : 'Door2Door pickup to COEX<br><small>' + esc(fr.name) + ', ' + S.d2dSizes[S.d2dSize(st.pkg)] + (fr.d2dEstimate ? ' (estimate)' : '') + '</small>') + '</span><span class="price">' + won(pick) + '</span></div>'
       : '';
-    $('#calc-total').textContent = ready && !over ? won(S.price(c.code, b.billed)) : won(0);
+    $('#calc-total').textContent = ready && !over ? won(ship + pick) : won(0);
     $('#calc-note').textContent = over ? '* The limit for ' + c.name + ' is ' + c.max + ' kg per box. Please split it into two boxes.'
-      : ready ? '* Estimate for drop-off at COEX. Pickup from your hotel or stay adds the Door2Door fare (from ₩24,000 in Seoul). Final price is set after we weigh your box. Duties and taxes are not included.'
+      : ready ? (coex ? '* Drop-off at COEX: no extra delivery fee in Korea.' : '* Includes the Door2Door fare from your place to the COEX Luggage Center.') + ' Final price is set after we weigh your box. Duties and taxes are not included.'
         : '* Select a country and a package size to see the price.';
     if (cs.closed) $('#calc-note').textContent = '* Shipping to ' + c.name + ' is not available right now.';
     $('#calc-country-notes').hidden = !cs.notes.length;
@@ -63,6 +67,9 @@
       : '<p class="d2d-luggage-note">Select a country to see its rates.</p>';
     S.save(st);
   }
+  $('#calc-from-row').addEventListener('click', function () {
+    S.placeSheet(st.from.type, function (p, cur) { S.setPlace(st.from, p, cur); render(); });
+  });
   $('#calc-country-row').addEventListener('click', function () { S.countrySheet(st.pkg.country, function (code) { st.pkg.country = code; render(); }); });
   $$('#calc-presets button').forEach(function (b) {
     b.addEventListener('click', function () {

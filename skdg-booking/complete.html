@@ -8,18 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="css/bootstrap.min.css?v=r6" />
-  <link rel="stylesheet" href="css/font-awesome.min.css?v=r6" />
-  <link rel="stylesheet" href="css/layout.css?v=r6" />
-  <link rel="stylesheet" href="css/common.css?v=r6" />
-  <link rel="stylesheet" href="css/goodlugg_style.css?v=r6" />
-  <link rel="stylesheet" href="css/footer.css?v=r6" />
-  <link rel="stylesheet" href="css/faq.css?v=r6" />
-  <link rel="stylesheet" href="css/custom-select.css?v=r6" />
-  <link rel="stylesheet" href="css/datetimepicker.css?v=r6" />
-  <link rel="stylesheet" href="css/askai-widget.css?v=r6" />
-  <link rel="stylesheet" href="css/page-complete.css?v=r6" />
-  <link rel="stylesheet" href="css/skdg.css?v=r6" />
+  <link rel="stylesheet" href="css/bootstrap.min.css?v=r10" />
+  <link rel="stylesheet" href="css/font-awesome.min.css?v=r10" />
+  <link rel="stylesheet" href="css/layout.css?v=r10" />
+  <link rel="stylesheet" href="css/common.css?v=r10" />
+  <link rel="stylesheet" href="css/goodlugg_style.css?v=r10" />
+  <link rel="stylesheet" href="css/footer.css?v=r10" />
+  <link rel="stylesheet" href="css/faq.css?v=r10" />
+  <link rel="stylesheet" href="css/custom-select.css?v=r10" />
+  <link rel="stylesheet" href="css/datetimepicker.css?v=r10" />
+  <link rel="stylesheet" href="css/askai-widget.css?v=r10" />
+  <link rel="stylesheet" href="css/page-complete.css?v=r10" />
+  <link rel="stylesheet" href="css/skdg.css?v=r10" />
 </head>
 <body>
 
@@ -137,27 +137,22 @@
           <span class="v" id="complete-no"></span>
           <span class="skdg-status-pill">Booked</span>
         </div>
-        <div class="skdg-sum" id="complete-rows"></div>
+        <div class="skdg-sum skdg-sum-tight" id="complete-rows"></div>
 
-        <div class="skdg-next">
-          <h3>What happens next</h3>
-          <ol class="skdg-extra-steps" id="complete-next"></ol>
-        </div>
-
-        <div style="display: flex; align-items: center; margin-top: 30px">
+        <div style="display: flex; align-items: center; margin-top: 24px">
           <img alt="" class="pot" src="assets/noti_icon-3115ef.png" style="height: 18px; margin-right: 6px" />
           <div class="info-header" style="font-weight: 700; color: #512772">Please check</div>
         </div>
-        <p class="sub-info sub-info-list">- A <b>confirmation email</b> with your booking number has been sent.</p>
-        <p class="sub-info sub-info-list">- Pack your box securely and close it with tape. <b>Write your booking number on the box.</b></p>
-        <p class="sub-info sub-info-list">- <span class="skdg-red">Do not pack prohibited items.</span> If one is found, the parcel is returned and <span class="skdg-red">a return fee applies</span>.</p>
-        <p class="sub-info sub-info-list">- If the parcel is returned to Korea, <b>the return shipping cost is paid by you</b>. We store it <b>free for up to 6 months</b>.</p>
-        <p class="sub-info sub-info-list">- <b>Duties and taxes</b> in the destination country are <b>not included</b> in the price you paid.</p>
-        <p class="sub-info sub-info-list">- Free change or cancellation <b>until midnight (Korea time) the day before</b> your drop-off or pickup.</p>
+        <p class="sub-info sub-info-list">- A confirmation email was sent. <b>Write your booking number on the box.</b></p>
+        <p class="sub-info sub-info-list">- <span class="skdg-red">Do not pack prohibited items.</span> If one is found, <span class="skdg-red">a return fee applies</span>.</p>
+        <p class="sub-info sub-info-list">- If the parcel comes back, <b>the return shipping cost is paid by you</b>. We store it <b>free for up to 6 months</b>.</p>
+        <p class="sub-info sub-info-list">- <b>Duties and taxes</b> are not included. Free change or cancellation <b>until midnight (Korea time) the day before</b>.</p>
 
-        <div style="display: flex; justify-content: center; margin-top: 28px">
+        <div class="skdg-complete-btns">
           <a class="rounded-button" href="mypage.html">View my booking</a>
+          <button type="button" class="rounded-button skdg-outline" id="book-another">Book another box</button>
         </div>
+        <p class="skdg-complete-hint">Another box? We copy your sender, receiver and pickup details so you only add the box and its items.</p>
       </div>
     </div>
   </div>
@@ -338,10 +333,10 @@ Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</di
 </nav>
 </div>
 <button type="button" id="skdg-top" aria-label="Back to top">↑</button>
-<script src="js/skdg-data.js?v=r6"></script>
-<script src="js/skdg-rules.js?v=r6"></script>
-<script src="js/skdg-ask.js?v=r6"></script>
-<script src="js/skdg.js?v=r6"></script>
-<script src="js/pages.js?v=r6"></script>
+<script src="js/skdg-data.js?v=r10"></script>
+<script src="js/skdg-rules.js?v=r10"></script>
+<script src="js/skdg-ask.js?v=r10"></script>
+<script src="js/skdg.js?v=r10"></script>
+<script src="js/pages.js?v=r10"></script>
 </body>
 </html>
