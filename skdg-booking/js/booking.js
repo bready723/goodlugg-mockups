@@ -205,7 +205,8 @@
       var on = t.getAttribute('data-g') === condOpen;
       t.classList.toggle('active', on); t.setAttribute('aria-expanded', on ? 'true' : 'false');
     });
-    $('#cond-lead').textContent = 'Some countries limit these. Tap a card to see the rule for ' + (c ? c.name : 'your destination') + '.';
+    $('#cond-head').textContent = c ? 'Shipping to ' + c.name : 'Depends on the country';
+    $('#cond-lead').textContent = c ? 'These items have limits for ' + c.name + '. Tap a card to see the rule.' : 'Some countries limit these. Tap a card to see the rule for your destination.';
     if (!condOpen) { box.hidden = true; box.innerHTML = ''; return; }
     var g = COND[condOpen];
     var html = '<div class="skdg-cond-h"><span>' + esc(g[0]) + (c ? ' to ' + esc(c.name) : '') + '</span><button type="button" class="skdg-cond-x" aria-label="Close">✕</button></div>';
