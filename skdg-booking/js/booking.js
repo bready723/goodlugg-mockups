@@ -11,6 +11,7 @@
     { title: 'Review & Pay', sub: 'Check your details before payment.' }
   ];
   var st = S.load();
+  document.body.classList.add('skdg-booking-page');
   st.pkg = st.pkg || {};
   st.from = st.from || {};
   st.to = st.to || {};
@@ -223,7 +224,13 @@
     box.querySelector('.skdg-cond-x').addEventListener('click', function () { condOpen = ''; condRender(); });
   }
   $$('.skdg-cond-tiles .tile').forEach(function (t) {
-    t.addEventListener('click', function () { var g = t.getAttribute('data-g'); condOpen = condOpen === g ? '' : g; condRender(); });
+    t.addEventListener('click', function () {
+      var g = t.getAttribute('data-g'); condOpen = condOpen === g ? '' : g; condRender();
+      if (!condOpen) return;
+      // bring the cards + rules into view: on a phone the rules otherwise open below the screen, behind Confirm
+      var body = $('#d2dacBody'), tiles = t.closest('.skdg-cond-tiles');
+      if (body && tiles) body.scrollTo({ top: body.scrollTop + tiles.getBoundingClientRect().top - body.getBoundingClientRect().top - 44, behavior: 'smooth' });
+    });
   });
   function acClose() { ac.overlay.classList.remove('open'); document.body.style.overflow = ''; document.body.classList.remove('skdg-ac-open'); }
   press($('#pkg-prohibited'), function () {
