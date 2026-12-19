@@ -124,7 +124,7 @@
   };
 
   /* ---------- pickup place sheet: type tabs on top, COEX first and default ---------- */
-  S.PLACE_TYPES = [['coex', 'COEX Counter'], ['hotel', 'Hotel'], ['stay', 'Airbnb'], ['other', 'Other']];
+  S.PLACE_TYPES = [['coex', 'Goodlugg / COEX'], ['hotel', 'Hotel'], ['stay', 'Airbnb'], ['other', 'Other']];
   S.placeSheet = function (curType, onPick) {
     var cur = curType || 'coex';
     function searchBox() { return document.querySelector('.bottomsheet-component[data-id="from-location"] .bottomsheet-search-container'); }
