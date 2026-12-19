@@ -91,7 +91,8 @@
     /* drop lines that only say "open" or "no ID needed": they are not useful to a customer */
     var notes = [];
     c.notes.forEach(function (n) {
-      if (n.k !== 'service status' && n.k !== 'ID requirement') return;
+      /* shown: what the customer must act on. Hidden: duty amounts (de minimis) and paperwork our staff prepare (documents) */
+      if (n.k !== 'service status' && n.k !== 'ID requirement' && n.k !== 'strict bans') return;
       var t = n.t.replace(/^IMPORTANT:\s*/, '');
       if (/^EMS acceptance is open/.test(t)) return;
       t = t.replace(/^No [^.]*\.\s*/, '').replace(/^(SUSPENDED|OPEN)\.\s*/, '');
@@ -160,7 +161,7 @@
     var c = S.country(code), cs = S.countryStatus(code);
     if (!cs.notes.length) return '';
     var notes = cs.notes.map(function (n) {
-      var red = n.k === 'service status' && RED.test(n.t);
+      var red = n.k === 'strict bans' || (n.k === 'service status' && RED.test(n.t));
       return { red: red, label: red ? 'Restriction' : (LABEL[n.k] || 'Service'), t: n.t };
     }).sort(function (a, b) { return (b.red ? 1 : 0) - (a.red ? 1 : 0); });
     function li(n, full) {
