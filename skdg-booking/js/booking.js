@@ -143,7 +143,7 @@
     var c = country();
     $('#pkg-country').value = c ? c.flag + ' ' + c.name : '';
     var cs = c ? S.countryStatus(c.code) : { closed: false, notes: [] };
-    $('#pkg-country-note').textContent = c ? (cs.closed ? 'Shipping to ' + c.name + ' is not available right now.' : 'Delivery in ' + c.days + ' after shipping') : '';
+    $('#pkg-country-note').textContent = c ? (cs.closed ? 'Shipping to ' + c.name + ' is not available right now.' : 'Delivery in ' + c.days + ' after shipping (Korea Post time for documents). Parcels can take longer because of customs.') : '';
     $('#pkg-country-notes').hidden = !cs.notes.length;
     $('#pkg-country-notes').innerHTML = c ? S.notesHtml(c.code, 0) : '';
     $('#pkg-max-note').textContent = '* Up to ' + (c ? c.max : 30) + ' kg per box.';
