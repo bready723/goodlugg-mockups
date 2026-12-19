@@ -30,6 +30,7 @@
   function render() {
     var c = S.country(st.pkg.country), p = preset();
     $('#calc-country-value').textContent = c ? c.flag + ' ' + c.name : 'Select a country';
+    $('#calc-country-value').classList.toggle('skdg-picked', !!c);
     $('#calc-country-addr').textContent = c ? 'Delivery in ' + c.days + ' / up to ' + c.max + ' kg per box' : '';
     $$('#calc-country-row .go')[0].textContent = c ? 'Change' : 'Select';
     $$('#calc-presets button').forEach(function (b) {

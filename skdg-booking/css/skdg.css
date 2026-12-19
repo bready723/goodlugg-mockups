@@ -432,3 +432,5 @@ body.skdg-ask-open .askai-fab, body.skdg-ask-open .askai-fab-wrap, body.skdg-ask
 .skdg-sum-row .v { line-height: 1.45; }
 .skdg-sum-row .v .skdg-sub { display: inline-block; margin-top: 2px; line-height: 1.4; }
 .skdg-sum-row .l { line-height: 1.45; }
+
+#calc-country-value.skdg-picked, #calc-from-value { color: #222 !important; font-weight: 600 !important; opacity: 1 !important; }
