@@ -205,7 +205,7 @@
   ac.go.addEventListener('click', function () { st.pkg.prohibited = true; mark($('#pkg-prohibited'), false); acClose(); syncPkg(); });
 
   /* ---------------- step 2: ship from ---------------- */
-  var TYPES = [['hotel', 'Hotel'], ['stay', 'Airbnb'], ['other', 'Other'], ['coex', 'Goodlugg / COEX']];
+  var TYPES = [['hotel', 'Hotel'], ['stay', 'Airbnb'], ['other', 'Other'], ['coex', 'Goodlugg COEX']];
   function typeLabel(t) { return TYPES.filter(function (x) { return x[0] === t; })[0][1]; }
   function syncFrom() {
     var f = st.from, has = !!f.type;

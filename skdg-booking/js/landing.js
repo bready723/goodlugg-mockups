@@ -46,7 +46,7 @@
     var cs = c ? S.countryStatus(c.code) : { closed: false, notes: [] };
     if (cs.closed) ready = false;
     var fr = st.from, coex = fr.type === 'coex', pick = S.pickupFee(st.pkg, fr), ship = ready && !over ? S.price(c.code, b.billed) : 0;
-    $('#calc-from-value').textContent = coex ? 'Goodlugg / COEX' : fr.name;
+    $('#calc-from-value').textContent = coex ? 'Goodlugg COEX' : fr.name;
     $('#calc-from-addr').textContent = coex ? 'Drop off at COEX Mall: no extra delivery fee in Korea' : 'Door2Door pickup to COEX' + (fr.d2dEstimate ? ' (estimate)' : '');
     $('#calc-lines').innerHTML = ready && !over
       ? '<div class="d2d-price-line"><span>Air shipping to ' + esc(c.name) + '<br><small>Charged weight ' + b.billed + ' kg' + (b.byVolume ? ' (size based)' : '') + '</small></span><span class="price">' + won(ship) + '</span></div>' +
