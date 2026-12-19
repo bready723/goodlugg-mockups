@@ -434,3 +434,11 @@ body.skdg-ask-open .askai-fab, body.skdg-ask-open .askai-fab-wrap, body.skdg-ask
 .skdg-sum-row .l { line-height: 1.45; }
 
 #calc-country-value.skdg-picked, #calc-from-value { color: #222 !important; font-weight: 600 !important; opacity: 1 !important; }
+
+/* round 7: iPhone zooms in when a field under 16px gets focus, and stays zoomed */
+@media (max-width: 768px) { input, select, textarea { font-size: 16px !important; } }
+#pkg-presets { margin-top: 4px; }
+.skdg-sheet-toggle button { line-height: 1.25; }
+
+/* round 7: Book Now bar spans the same column as the page (real D2D caps it at 480px) */
+.skdg-iss .d2d-bottom-bar { max-width: 640px; padding-left: 16px; padding-right: 16px; }

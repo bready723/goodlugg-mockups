@@ -131,7 +131,7 @@
     var sheet = S.sheet({
       id: 'from-location', title: 'Pickup Location', subtitle: 'Where should we pick up your box?', search: true, searchPlaceholder: 'Search hotel name or address', headerFirst: true,
       headerHtml: '<div class="skdg-sheet-toggle" id="from-type-toggle" role="group" aria-label="Place type">' +
-        S.PLACE_TYPES.map(function (t) { return '<button type="button" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>',
+        S.PLACE_TYPES.map(function (t) { return '<button type="button" data-t="' + t[0] + '">' + t[1].replace(' / ', '<br>') + '</button>'; }).join('') + '</div>',
       renderCustom: function (list, close, q) {
         S.$$('#from-type-toggle button').forEach(function (b) { var on = b.getAttribute('data-t') === cur; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         var rows = cur === 'coex' ? [S.coex] : (S.places[cur] || []).filter(function (p) {

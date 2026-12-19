@@ -147,7 +147,10 @@
     $('#pkg-country-notes').innerHTML = c ? S.notesHtml(c.code, 0) : '';
     $('#pkg-max-note').textContent = '* Up to ' + (c ? c.max : 30) + ' kg per box.';
     var pp = S.presets.filter(function (x) { return x.id === st.pkg.preset; })[0];
-    $('#pkg-preset').value = pp ? (pp.kg ? pp.name + ' (about ' + pp.kg + ' kg)' : 'My own size') : (st.pkg.kg ? 'My own size' : '');
+    $$('#pkg-presets button').forEach(function (btn) {
+      var on = btn.getAttribute('data-id') === st.pkg.preset;
+      btn.classList.toggle('active', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     $('#pkg-preset-note').textContent = pp && pp.kg ? pp.l + ' x ' + pp.w + ' x ' + pp.h + ' cm. Good for ' + pp.desc.toLowerCase() + '. You can edit the numbers below.'
       : 'Not sure? Pick the closest size. We weigh and measure it again.';
     ['kg', 'l', 'w', 'h'].forEach(function (k) { var el = $('#pkg-' + k); if (document.activeElement !== el) el.value = st.pkg[k] || ''; });
@@ -160,23 +163,17 @@
     $('#pkg-prohibited-hint').style.display = st.pkg.prohibited ? 'none' : '';
     renderPrice();
   }
-  press($('#pkg-preset'), function () {
-    S.sheet({
-      id: 'pkg-preset', title: 'Package Size', subtitle: 'Pick the closest one. You can edit the weight and size after.',
-      items: function () {
-        return S.presets.map(function (p) {
-          return { icon: p.kg ? (/case|Carry/.test(p.name) ? '🧳' : '📦') : '✏️', name: p.kg ? p.name + ' (about ' + p.kg + ' kg)' : 'I know my exact weight and size',
-            desc: p.kg ? p.l + ' x ' + p.w + ' x ' + p.h + ' cm / ' + p.desc : 'Type the numbers yourself', id: p.id, selected: p.id === st.pkg.preset };
-        });
-      },
-      onSelect: function (it) {
-        var p = S.presets.filter(function (x) { return x.id === it.id; })[0];
-        st.pkg.preset = p.id;
-        if (p.kg) { st.pkg.kg = p.kg; st.pkg.l = p.l; st.pkg.w = p.w; st.pkg.h = p.h; }
-        ['kg', 'l', 'w', 'h', 'preset'].forEach(function (k) { mark($('#pkg-' + k), false); });
-        syncPkg();
-        if (!p.kg) $('#pkg-kg').focus();
-      }
+  $('#pkg-presets').innerHTML = S.presets.map(function (p) {
+    return '<button type="button" data-id="' + p.id + '"><span>' + esc(p.name) + '</span>' + (p.kg ? '<small>about ' + p.kg + ' kg</small>' : '<small>kg and cm</small>') + '</button>';
+  }).join('');
+  $$('#pkg-presets button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = S.presets.filter(function (x) { return x.id === btn.getAttribute('data-id'); })[0];
+      st.pkg.preset = p.id;
+      if (p.kg) { st.pkg.kg = p.kg; st.pkg.l = p.l; st.pkg.w = p.w; st.pkg.h = p.h; }
+      ['kg', 'l', 'w', 'h'].forEach(function (k) { mark($('#pkg-' + k), false); });
+      syncPkg();
+      if (!p.kg) $('#pkg-kg').focus();
     });
   });
   press($('#pkg-country'), function () {
@@ -238,7 +235,7 @@
     $('#from-schedule').style.display = has ? '' : 'none';
     $('#from-schedule-label').textContent = f.type === 'coex' ? 'Drop-off schedule' : 'Pickup schedule';
     var slots = f.type === 'coex' ? ['10:00 to 13:00', '13:00 to 16:00', '16:00 to 20:00']
-      : f.type === 'hotel' ? ['Before 10:00 (leave at front desk)', 'Before 13:00 (leave at front desk)']
+      : f.type === 'hotel' ? ['By 11:00 (leave at front desk)']
         : ['8:00 am meet-up', '9:00 am meet-up', '10:00 am meet-up'];
     var sel = $('#from-time');
     if (sel.getAttribute('data-type') !== f.type) {

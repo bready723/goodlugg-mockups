@@ -7,7 +7,7 @@
   function sample() {
     return {
       pkg: { country: 'US', kg: 7, l: 40, w: 30, h: 30 },
-      from: { type: 'hotel', name: 'Lotte Hotel Seoul', addr: '30 Eulji-ro, Jung-gu, Seoul', date: 'Mon, Dec 21, 2026', time: 'Before 10:00 (leave at front desk)', fname: 'Alex', lname: 'Sample', email: 'alex@example.com', dial: '+1', phone: '555 0100', social: 'WhatsApp', socialId: 'alex.sample' },
+      from: { type: 'hotel', name: 'Lotte Hotel Seoul', addr: '30 Eulji-ro, Jung-gu, Seoul', date: 'Mon, Dec 21, 2026', time: 'By 11:00 (leave at front desk)', fname: 'Alex', lname: 'Sample', email: 'alex@example.com', dial: '+1', phone: '555 0100', social: 'WhatsApp', socialId: 'alex.sample' },
       to: { fname: 'Alex', lname: 'Sample', dial: '+1', phone: '555 0100', email: 'alex@example.com', line: '350 5th Ave', detail: 'Apt 12B', city: 'New York', state: 'NY', zip: '10118' },
       ct: { type: 'Merchandise', items: [{ name: "Women's cotton T-shirt", qty: 2, value: 30, weight: 300, origin: 'South Korea' }, { name: 'Sheet masks', qty: 10, value: 20, weight: 300, origin: 'South Korea' }] },
       ins: { on: false, value: '' },
