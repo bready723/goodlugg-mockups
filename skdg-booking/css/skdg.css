@@ -442,3 +442,24 @@ body.skdg-ask-open .askai-fab, body.skdg-ask-open .askai-fab-wrap, body.skdg-ask
 
 /* round 7: Book Now bar spans the same column as the page (real D2D caps it at 480px) */
 .skdg-iss .d2d-bottom-bar { max-width: 640px; padding-left: 16px; padding-right: 16px; }
+
+/* round 8: tappable "Depends on the country" cards with the country's exact rule */
+.skdg-cond-tiles button.tile { font: inherit; color: inherit; cursor: pointer; width: 100%; }
+.skdg-cond-tiles .tile.active { border: 2px solid #512772; background: #f3eef8; }
+.skdg-cond-rules { margin: 10px 0 4px; border: 1px solid #e6dcef; border-radius: 12px; background: #fff; padding: 12px 14px; }
+.skdg-cond-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: #321b49; margin-bottom: 6px; }
+.skdg-cond-x { border: 0; background: #f1f1f1; border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; flex: 0 0 auto; }
+.skdg-cond-rules ul { list-style: none; margin: 0; padding: 0; }
+.skdg-cond-rules li { padding: 10px 0; border-top: 1px solid #f0f0f0; }
+.skdg-cond-rules li:first-child { border-top: 0; }
+.skdg-cond-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; color: #222; }
+.skdg-cond-rules li p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #333; }
+.skdg-cond-tag { flex: 0 0 auto; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 9px; }
+.skdg-cond-tag.ok { color: #1f7a3a; background: #e6f4ea; }
+.skdg-cond-tag.cond { color: #7a5b00; background: #fbf1cf; }
+.skdg-cond-tag.no { color: #c21f1f; background: #fde6e6; }
+.skdg-cond-tag.unknown { color: #555; background: #eee; }
+.skdg-cond-src { margin-top: 4px; font-size: 11px; color: #888; overflow-wrap: anywhere; }
+.skdg-cond-src a { color: #888; text-decoration: underline; }
+.skdg-cond-note, .skdg-cond-empty { margin: 8px 0 0; font-size: 12px; color: #777; }
+body.skdg-ac-open .askai-fab, body.skdg-ac-open .askai-fab-wrap, body.skdg-ac-open a.btn.chat, body.skdg-ac-open #skdg-top { display: none !important; }

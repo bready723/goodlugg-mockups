@@ -194,10 +194,41 @@
     [ac.c1, ac.c2].forEach(function (c) { c.setAttribute('aria-checked', c.classList.contains('on') ? 'true' : 'false'); });
     ac.go.disabled = !(ac.c1.classList.contains('on') && ac.c2.classList.contains('on'));
   }
-  function acClose() { ac.overlay.classList.remove('open'); document.body.style.overflow = ''; }
+  // Country-specific rules behind the "Depends on the country" cards (data: SKDG.rules, same as Ask AI)
+  var COND = { food: ['Packaged food', [6, 7, 8, 9, 10, 11]], cosm: ['Cosmetics', [0, 1, 2, 3, 4, 5]], supp: ['Supplements', [12, 13, 14]] };
+  var VTAG = { ok: ['OK', 'ok'], cond: ['Conditional', 'cond'], no: ['Not allowed', 'no'], unknown: ['Needs checking', 'unknown'] };
+  var condOpen = '';
+  function condRender() {
+    var box = $('#cond-rules'), code = st.pkg.country, c = code ? S.country(code) : null, R = S.rules, cr = code && R.countries[code];
+    $$('.skdg-cond-tiles .tile').forEach(function (t) {
+      var on = t.getAttribute('data-g') === condOpen;
+      t.classList.toggle('active', on); t.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    $('#cond-lead').textContent = 'Some countries limit these. Tap a card to see the rule for ' + (c ? c.name : 'your destination') + '.';
+    if (!condOpen) { box.hidden = true; box.innerHTML = ''; return; }
+    var g = COND[condOpen];
+    var html = '<div class="skdg-cond-h"><span>' + esc(g[0]) + (c ? ' to ' + esc(c.name) : '') + '</span><button type="button" class="skdg-cond-x" aria-label="Close">✕</button></div>';
+    if (!cr) {
+      html += '<p class="skdg-cond-empty">' + (c ? 'No rule data yet for ' + esc(c.name) + '. Ask our team on chat.' : 'Choose a country in Ship to first.') + '</p>';
+    } else {
+      html += '<ul>' + g[1].map(function (i) {
+        var it = cr.items[i] || { v: 'unknown' }, v = VTAG[it.v] || VTAG.unknown;
+        var name = R.cats[i].replace(/ *\(.*\)/, '');
+        return '<li><div class="skdg-cond-row"><b>' + esc(name.charAt(0).toUpperCase() + name.slice(1)) + '</b><span class="skdg-cond-tag ' + v[1] + '">' + v[0] + '</span></div>' +
+          '<p>' + esc(it.t || 'We have not confirmed this rule yet. Ask our team on chat before you pack it.') + '</p>' +
+          (it.s ? '<div class="skdg-cond-src">Source: ' + (it.u ? '<a href="' + esc(it.u) + '" target="_blank" rel="noopener">' + esc(it.s) + '</a>' : esc(it.s)) + ' / checked ' + esc(R.checked) + '</div>' : '') + '</li>';
+      }).join('') + '</ul><p class="skdg-cond-note">For guidance only. Final decisions are made by Korea Post and destination customs.</p>';
+    }
+    box.innerHTML = html; box.hidden = false;
+    box.querySelector('.skdg-cond-x').addEventListener('click', function () { condOpen = ''; condRender(); });
+  }
+  $$('.skdg-cond-tiles .tile').forEach(function (t) {
+    t.addEventListener('click', function () { var g = t.getAttribute('data-g'); condOpen = condOpen === g ? '' : g; condRender(); });
+  });
+  function acClose() { ac.overlay.classList.remove('open'); document.body.style.overflow = ''; document.body.classList.remove('skdg-ac-open'); }
   press($('#pkg-prohibited'), function () {
     [ac.c1, ac.c2].forEach(function (c) { c.classList.toggle('on', !!st.pkg.prohibited); });
-    acSync(); ac.overlay.classList.add('open'); document.body.style.overflow = 'hidden'; $('#d2dacBody').scrollTop = 0;
+    condOpen = ''; condRender(); acSync(); document.body.classList.add('skdg-ac-open'); ac.overlay.classList.add('open'); document.body.style.overflow = 'hidden'; $('#d2dacBody').scrollTop = 0;
   });
   [ac.c1, ac.c2].forEach(function (c) { press(c, function () { c.classList.toggle('on'); acSync(); }); });
   $('#d2dacX').addEventListener('click', acClose);
