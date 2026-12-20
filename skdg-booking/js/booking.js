@@ -63,6 +63,12 @@
   });
 
   /* ---------------- step navigation ---------------- */
+  function syncDuty() {
+    var d = S.duty(st.pkg.country);
+    $('#duty-red').textContent = d.red;
+    $('#duty-gray').innerHTML = d.gray;
+    $('#rules-duty-line').textContent = d.agree;
+  }
   function show(n) {
     step = n;
     $$('.d2d-step').forEach(function (el) { el.classList.toggle('active', el.id === 'step-' + n); });
@@ -75,10 +81,10 @@
     $('.d2d-progress').setAttribute('aria-valuenow', n);
     $('#step-title').textContent = STEPS[n].title;
     $('#step-subtitle').textContent = STEPS[n].sub;
-    if (n === 3) syncTo();
+    if (n === 3) { syncTo(); syncDuty(); }
     if (n === 4) { showForm(!st.ct.items.length); renderItems(); syncForm(); }
     if (n === 5) syncIns();
-    if (n === 6) renderSummary();
+    if (n === 6) { syncDuty(); renderSummary(); }
     renderPrice();
     window.scrollTo(0, 0);
     history.replaceState(null, '', '#step' + n);

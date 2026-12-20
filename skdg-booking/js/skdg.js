@@ -206,4 +206,21 @@
       fab.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); S.askPanel(); }, true);
     });
   });
+  /* Who pays duties. Korea Post US page: duties and fees are paid when the parcel is sent and are not refunded. */
+  S.duty = function (code) {
+    if (code === 'US') return {
+      us: true,
+      short: 'US import duty is paid when we send your box and is added to your final payment.',
+      red: '* For the United States, Korea Post collects the import duty and fee when the box is sent. We pay it for you and add it to your final payment after we check your items.',
+      gray: '<b>The receiver pays nothing on delivery.</b> Gifts of 100 USD or less are duty free. Duty and fees paid to Korea Post are not refunded after the box is sent.',
+      agree: 'For the United States, the import duty and fee are added to my final payment and are not refunded after the box is sent.'
+    };
+    return {
+      us: false,
+      short: 'Duties and taxes are not included.',
+      red: '* Duties and taxes charged by the destination country are not included in our price.',
+      gray: '<b>Duties and taxes are paid by the receiver.</b> If the destination country charges them, the local post office or customs may contact the receiver by text, email or a notice card to pay before delivery.',
+      agree: 'Duties and taxes in the destination country are not included in the price I pay today.'
+    };
+  };
 })();

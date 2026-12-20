@@ -54,7 +54,7 @@
       : '';
     $('#calc-total').textContent = ready && !over ? won(ship + pick) : won(0);
     $('#calc-note').textContent = over ? '* The limit for ' + c.name + ' is ' + c.max + ' kg per box. Please split it into two boxes.'
-      : ready ? (coex ? '* Drop-off at COEX: no extra delivery fee in Korea.' : '* Includes the Door2Door fare from your place to the COEX Luggage Center.') + ' Final price is set after we weigh your box. Duties and taxes are not included.'
+      : ready ? (coex ? '* Drop-off at COEX: no extra delivery fee in Korea.' : '* Includes the Door2Door fare from your place to the COEX Luggage Center.') + ' Final price is set after we weigh your box. ' + S.duty(c.code).short
         : '* Select a country and a package size to see the price.';
     if (cs.closed) $('#calc-note').textContent = '* Shipping to ' + c.name + ' is not available right now.';
     $('#calc-country-notes').hidden = !cs.notes.length;
