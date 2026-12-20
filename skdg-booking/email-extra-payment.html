@@ -8,17 +8,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="css/bootstrap.min.css?v=r31" />
-  <link rel="stylesheet" href="css/font-awesome.min.css?v=r31" />
-  <link rel="stylesheet" href="css/layout.css?v=r31" />
-  <link rel="stylesheet" href="css/common.css?v=r31" />
-  <link rel="stylesheet" href="css/goodlugg_style.css?v=r31" />
-  <link rel="stylesheet" href="css/footer.css?v=r31" />
-  <link rel="stylesheet" href="css/faq.css?v=r31" />
-  <link rel="stylesheet" href="css/custom-select.css?v=r31" />
-  <link rel="stylesheet" href="css/datetimepicker.css?v=r31" />
-  <link rel="stylesheet" href="css/askai-widget.css?v=r31" />
-  <link rel="stylesheet" href="css/skdg.css?v=r31" />
+  <link rel="stylesheet" href="css/bootstrap.min.css?v=r32" />
+  <link rel="stylesheet" href="css/font-awesome.min.css?v=r32" />
+  <link rel="stylesheet" href="css/layout.css?v=r32" />
+  <link rel="stylesheet" href="css/common.css?v=r32" />
+  <link rel="stylesheet" href="css/goodlugg_style.css?v=r32" />
+  <link rel="stylesheet" href="css/footer.css?v=r32" />
+  <link rel="stylesheet" href="css/faq.css?v=r32" />
+  <link rel="stylesheet" href="css/custom-select.css?v=r32" />
+  <link rel="stylesheet" href="css/datetimepicker.css?v=r32" />
+  <link rel="stylesheet" href="css/askai-widget.css?v=r32" />
+  <link rel="stylesheet" href="css/skdg.css?v=r32" />
 </head>
 <body>
 
@@ -136,8 +136,8 @@
       <div class="skdg-mail-logo"><img src="assets/logo-2758ef.png" alt="Goodlugg" /></div>
       <div class="skdg-mail-bar">Have a Goodlugg for Every Trip!</div>
       <p class="skdg-mail-hello">Hello, thank you for using <strong>Goodlugg</strong>.<br />
-        <span data-show="A">We weighed and measured your box. It is <b>heavier than booked</b>, so an extra payment is needed before we can ship it.</span>
-        <span data-show="B" hidden>We weighed and measured your box. It is <b>heavier than booked</b>, so the difference was charged to the card you saved.</span>
+        <span data-show="A">We weighed and measured your box. It is <b>heavier than booked</b>, so an extra payment is needed before we can ship it.<span class="skdg-us-only" hidden> It also includes the <b>US import duty</b> that Korea Post collects when we send your box.</span></span>
+        <span data-show="B" hidden>We weighed and measured your box. It is <b>heavier than booked</b>, so the difference was charged to the card you saved.<span class="skdg-us-only" hidden> The <b>US import duty</b> that Korea Post collected was charged with it.</span></span>
       </p>
 
       <table class="skdg-mail-table">
@@ -164,6 +164,8 @@
         <tbody>
           <tr><th scope="row">Paid at booking</th><td data-f="was"></td></tr>
           <tr><th scope="row">New price</th><td data-f="now"></td></tr>
+          <tr class="skdg-us-only" hidden><th scope="row">Extra weight</th><td data-f="wdiff"></td></tr>
+          <tr class="skdg-us-only" hidden><th scope="row">US import duty and filing fee</th><td><span data-f="duty"></span><br /><small>Set by Korea Post when the box was sent (sample)</small></td></tr>
           <tr data-show="A"><th scope="row">Amount to pay</th><td><b class="skdg-red" data-f="diff"></b></td></tr>
           <tr data-show="B" hidden><th scope="row">Charged to your card</th><td><b data-f="diff"></b></td></tr>
         </tbody>
@@ -177,7 +179,7 @@
       </div>
       <div data-show="B" hidden>
         <p class="skdg-mail-note">- <b>No action is needed.</b> Your box is on its way and the tracking number follows in a separate email.</p>
-        <p class="skdg-mail-note">- The charge is within the <b>₩100,000 limit</b> you agreed to when booking.</p>
+        <p class="skdg-mail-note">- The weight charge is within the <b>₩100,000 limit</b> you agreed to when booking.<span class="skdg-us-only" hidden> The US import duty is charged as set by Korea Post.</span></p>
         <p class="skdg-mail-note">- If you think the weight is wrong, reply to this email within 7 days.</p>
       </div>
     </div>
@@ -187,7 +189,7 @@
       <div class="skdg-paycard">
         <div class="skdg-paycard-title">Extra payment</div>
         <div class="skdg-sum-row"><span class="l">Booking number</span><span class="v" data-f="no"></span></div>
-        <div class="skdg-sum-row"><span class="l">Reason</span><span class="v">Measured weight <span data-f="measured"></span> (booked <span data-f="kg"></span>)</span></div>
+        <div class="skdg-sum-row"><span class="l">Reason</span><span class="v">Measured weight <span data-f="measured"></span> (booked <span data-f="kg"></span>)<span class="skdg-us-only" hidden><br />US import duty <span data-f="duty"></span></span></span></div>
         <div class="skdg-sum-row"><span class="l">Amount</span><span class="v"><b data-f="diff"></b></span></div>
         <button type="button" class="d2d-btn-like" id="mail-pay-done">Pay with card</button>
         <p class="skdg-mail-note">This uses the payment link page that already exists in the admin tool.</p>
@@ -371,10 +373,10 @@ Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</di
 </nav>
 </div>
 <button type="button" id="skdg-top" aria-label="Back to top">↑</button>
-<script src="js/skdg-data.js?v=r31"></script>
-<script src="js/skdg-rules.js?v=r31"></script>
-<script src="js/skdg-ask.js?v=r31"></script>
-<script src="js/skdg.js?v=r31"></script>
-<script src="js/pages.js?v=r31"></script>
+<script src="js/skdg-data.js?v=r32"></script>
+<script src="js/skdg-rules.js?v=r32"></script>
+<script src="js/skdg-ask.js?v=r32"></script>
+<script src="js/skdg.js?v=r32"></script>
+<script src="js/pages.js?v=r32"></script>
 </body>
 </html>

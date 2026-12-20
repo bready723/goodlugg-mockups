@@ -8,21 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="css/bootstrap.min.css?v=r31" />
-  <link rel="stylesheet" href="css/font-awesome.min.css?v=r31" />
-  <link rel="stylesheet" href="css/layout.css?v=r31" />
-  <link rel="stylesheet" href="css/common.css?v=r31" />
-  <link rel="stylesheet" href="css/goodlugg_style.css?v=r31" />
-  <link rel="stylesheet" href="css/footer.css?v=r31" />
-  <link rel="stylesheet" href="css/faq.css?v=r31" />
-  <link rel="stylesheet" href="css/custom-select.css?v=r31" />
-  <link rel="stylesheet" href="css/datetimepicker.css?v=r31" />
-  <link rel="stylesheet" href="css/askai-widget.css?v=r31" />
-  <link rel="stylesheet" href="css/kd-emailInput.css?v=r31" />
-  <link rel="stylesheet" href="css/kd-bottomsheet.css?v=r31" />
-  <link rel="stylesheet" href="css/d2d-booking.css?v=r31" />
-  <link rel="stylesheet" href="css/d2d-aircargo.css?v=r31" />
-  <link rel="stylesheet" href="css/skdg.css?v=r31" />
+  <link rel="stylesheet" href="css/bootstrap.min.css?v=r32" />
+  <link rel="stylesheet" href="css/font-awesome.min.css?v=r32" />
+  <link rel="stylesheet" href="css/layout.css?v=r32" />
+  <link rel="stylesheet" href="css/common.css?v=r32" />
+  <link rel="stylesheet" href="css/goodlugg_style.css?v=r32" />
+  <link rel="stylesheet" href="css/footer.css?v=r32" />
+  <link rel="stylesheet" href="css/faq.css?v=r32" />
+  <link rel="stylesheet" href="css/custom-select.css?v=r32" />
+  <link rel="stylesheet" href="css/datetimepicker.css?v=r32" />
+  <link rel="stylesheet" href="css/askai-widget.css?v=r32" />
+  <link rel="stylesheet" href="css/kd-emailInput.css?v=r32" />
+  <link rel="stylesheet" href="css/kd-bottomsheet.css?v=r32" />
+  <link rel="stylesheet" href="css/d2d-booking.css?v=r32" />
+  <link rel="stylesheet" href="css/d2d-aircargo.css?v=r32" />
+  <link rel="stylesheet" href="css/skdg.css?v=r32" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
@@ -503,25 +503,25 @@
       </div>
 
       <div class="skdg-extra" id="extra-A">
-        <div class="skdg-extra-title">If your box is heavier than booked</div>
+        <div class="skdg-extra-title" id="extra-A-title">If your box is heavier than booked</div>
         <p class="skdg-extra-today">Today you pay for <b>the weight you entered (<span id="extra-kg"></span>)</b>. Nothing more is charged without your OK.</p>
         <ol class="skdg-extra-steps">
           <li><span class="num">1</span><span>We weigh and measure your box at pickup.</span></li>
-          <li><span class="num">2</span><span>If the price goes up, we <em>email you a payment link</em> for the difference.</span></li>
+          <li><span class="num">2</span><span id="extra-A-2">If the price goes up, we <em>email you a payment link</em> for the difference.</span></li>
           <li><span class="num">3</span><span>Your box ships as soon as the link is paid. Unpaid boxes are held for 7 days.</span></li>
         </ol>
         <a class="skdg-link-btn" href="email-extra-payment.html" target="_blank" rel="noopener">See what the email looks like ›</a>
       </div>
       <div class="skdg-extra" id="extra-B" hidden>
-        <div class="skdg-extra-title">If your box is heavier than booked</div>
+        <div class="skdg-extra-title" id="extra-B-title">If your box is heavier than booked</div>
         <ol class="skdg-extra-steps">
           <li><span class="num">1</span><span>We weigh and measure your box at pickup.</span></li>
-          <li><span class="num">2</span><span>If the price goes up, the difference is <em>charged to the card you pay with today</em>.</span></li>
+          <li><span class="num">2</span><span id="extra-B-2">If the price goes up, the difference is <em>charged to the card you pay with today</em>.</span></li>
           <li><span class="num">3</span><span>We email you the new weight, a photo of the scale and the receipt. Your box ships without delay.</span></li>
         </ol>
         <div class="d2d-agree" id="extra-B-agree-row" style="margin-top:10px;">
           <div class="d2d-agree-box d2d-required-agreement" id="extra-B-check" role="checkbox" tabindex="0" aria-checked="false"></div>
-          <div class="d2d-agree-text"><span class="d2d-agree-required">[Required]</span> <span>I allow Goodlugg to save this card and charge the difference, <b>up to ₩100,000</b>, if the measured weight is higher.</span> <span class="req">*</span></div>
+          <div class="d2d-agree-text"><span class="d2d-agree-required">[Required]</span> <span id="extra-B-agree">I allow Goodlugg to save this card and charge the difference, <b>up to ₩100,000</b>, if the measured weight is higher.</span> <span class="req">*</span></div>
         </div>
         <div class="d2d-note-gray">Available with International Card only. Other payment methods receive an email payment link.</div>
       </div>
@@ -827,10 +827,10 @@ Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea</di
 </nav>
 </div>
 <button type="button" id="skdg-top" aria-label="Back to top">↑</button>
-<script src="js/skdg-data.js?v=r31"></script>
-<script src="js/skdg-rules.js?v=r31"></script>
-<script src="js/skdg-ask.js?v=r31"></script>
-<script src="js/skdg.js?v=r31"></script>
-<script src="js/booking.js?v=r31"></script>
+<script src="js/skdg-data.js?v=r32"></script>
+<script src="js/skdg-rules.js?v=r32"></script>
+<script src="js/skdg-ask.js?v=r32"></script>
+<script src="js/skdg.js?v=r32"></script>
+<script src="js/booking.js?v=r32"></script>
 </body>
 </html>

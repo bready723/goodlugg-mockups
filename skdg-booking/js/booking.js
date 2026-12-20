@@ -645,6 +645,12 @@
     $('#extra-B').hidden = ab !== 'B';
     var cardOnly = ab === 'B' && st.pay.method === 'CARD_EXIMBAY';
     $('#extra-B-agree-row').style.display = cardOnly ? '' : 'none';
+    var us = st.pkg.country === 'US';
+    $('#extra-A-title').textContent = us ? 'Your final payment (weight and US import duty)' : 'If your box is heavier than booked';
+    $('#extra-B-title').textContent = $('#extra-A-title').textContent;
+    $('#extra-A-2').innerHTML = us ? 'We <em>email you one payment link</em> for the US import duty set by Korea Post, plus any weight difference.' : 'If the price goes up, we <em>email you a payment link</em> for the difference.';
+    $('#extra-B-2').innerHTML = us ? 'The US import duty set by Korea Post, plus any weight difference, is <em>charged to the card you pay with today</em>.' : 'If the price goes up, the difference is <em>charged to the card you pay with today</em>.';
+    $('#extra-B-agree').innerHTML = us ? 'I allow Goodlugg to save this card and charge the US import duty set by Korea Post, plus any weight difference <b>up to ₩100,000</b>.' : 'I allow Goodlugg to save this card and charge the difference, <b>up to ₩100,000</b>, if the measured weight is higher.';
     $('#rules-extra-line').textContent = cardOnly
       ? 'If the measured weight is higher, the difference is charged to my saved card.'
       : 'If the measured weight is higher, I will pay the difference by the emailed link before it ships.';

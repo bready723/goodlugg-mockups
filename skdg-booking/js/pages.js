@@ -141,7 +141,11 @@
   var measured = Math.min(c.max, kg + 2.5), was = S.price(code, kg), now = S.price(code, measured);
   var no = has ? st.booking.bookingNo : 'SK261218-SAMPLE';
   var pk = has ? st.pkg : { l: 40, w: 30, h: 30 };
-  var fill = { no: no, country: c.name, kg: kg + ' kg', measured: measured + ' kg', size: pk.l + ' x ' + pk.w + ' x ' + pk.h + ' cm', msize: (pk.l + 2) + ' x ' + (pk.w + 1) + ' x ' + (pk.h + 2) + ' cm', was: won(was), now: won(now), diff: won(now - was) };
+  /* US only: sample duty = 12.5% minimum of the declared value; the real amount comes from Korea Post. */
+  var us = code === 'US', usd = has && st.ct && st.ct.items && st.ct.items.length ? st.ct.items.reduce(function (a, i) { return a + i.value; }, 0) : 45;
+  var duty = us ? Math.round(usd * 0.125 * S.usdKrw / 100) * 100 : 0;
+  var fill = { no: no, country: c.name, kg: kg + ' kg', measured: measured + ' kg', size: pk.l + ' x ' + pk.w + ' x ' + pk.h + ' cm', msize: (pk.l + 2) + ' x ' + (pk.w + 1) + ' x ' + (pk.h + 2) + ' cm', was: won(was), now: won(now), wdiff: won(now - was), duty: won(duty), diff: won(now - was + duty) };
+  $$('.skdg-us-only').forEach(function (el) { el.hidden = !us; });
   $$('[data-f]').forEach(function (el) { el.textContent = fill[el.getAttribute('data-f')]; });
   $$('[data-mail]').forEach(function (b) {
     b.addEventListener('click', function () {
