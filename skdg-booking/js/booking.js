@@ -602,6 +602,12 @@
       '<button type="button" class="skdg-text-btn skdg-sum-edit" data-go="' + n + '">Edit</button></div>' +
       '<div class="d2d-summary-group' + tone + '">' + rows.join('') + '</div></div>';
   }
+  /* Estimate only: Korea Post US page lists a 12.5% minimum duty and a 100 USD duty-free limit. */
+  function usDuty(usd) {
+    if (st.ct.type === 'Gift' && usd <= 100) return item('Estimated US duty', 'Duty free<br><span class="skdg-sub">Gift of 100 USD or less. A filing fee may still apply.</span>');
+    var min = Math.round(usd * 0.125 * S.usdKrw / 100) * 100;
+    return item('Estimated US duty', 'From ' + won(min) + '<br><span class="skdg-sub">At least 12.5% of your declared $' + usd.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '. Korea Post sets the final duty and filing fee when we send your box. It is added to your final payment, not today\'s price.</span>');
+  }
   function renderSummary() {
     var c = country(), f = st.from, t = st.to, b = billed();
     var usd = st.ct.items.reduce(function (a, i) { return a + i.value; }, 0);
@@ -625,7 +631,7 @@
     ]);
     h += section('Contents (' + (st.ct.type === 'Gift' ? 'Gift' : 'Personal use') + ')', 4, st.ct.items.map(function (i) {
       return item(i.name, 'Qty ' + i.qty + '<br><span class="skdg-sub">$' + i.value.toLocaleString('en-US') + ' / ' + i.weight.toLocaleString('en-US') + ' g</span>');
-    }).concat([item('Declared value', '$' + usd.toLocaleString('en-US', { maximumFractionDigits: 2 }))]));
+    }).concat([item('Declared value', '$' + usd.toLocaleString('en-US', { maximumFractionDigits: 2 }))]).concat(c.code === 'US' ? [usDuty(usd)] : []));
     h += section('Insurance', 5, [item('Insurance', st.ins.on ? 'Insured for ' + won(st.ins.value) : 'Not added')].concat(st.ins.on ? [item('Insurance fee', won(insFee()))] : []));
     $('#booking-summary').innerHTML = h;
     $$('[data-go]', $('#booking-summary')).forEach(function (b2) { b2.addEventListener('click', function () { show(Number(b2.getAttribute('data-go'))); }); });
