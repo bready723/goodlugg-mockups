@@ -223,4 +223,11 @@
       agree: 'Duties and taxes in the destination country are not included in the price I pay today.'
     };
   };
+  /* Korea Post customs value limit per box (country pages, checked 2026-12-19). Above it a formal customs entry is needed. */
+  S.valueLimit = function (code) {
+    if (code === 'US') return { usd: 2500, label: '$2,500' };
+    if (code === 'ID') return { usd: 2000, label: '$2,000' };
+    if (code === 'DE') return { usd: Math.round(1000 * S.eurUsd), label: '\u20ac1,000 (about $' + Math.round(1000 * S.eurUsd).toLocaleString('en-US') + ' at our sample rate)' };
+    return null;
+  };
 })();

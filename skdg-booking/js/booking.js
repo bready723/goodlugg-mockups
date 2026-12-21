@@ -132,6 +132,8 @@
       if (formOpen && $('#ct-name').value) return fail('You started an item. Tap "Add to my list" or Cancel first.', $('#ct-add'));
       var g = st.ct.items.reduce(function (a, i) { return a + i.weight; }, 0);
       if (g > st.pkg.kg * 1000) return fail('The items weigh more than the box (' + st.pkg.kg + ' kg). Please check the weights.', $('#ct-totals'));
+      var lim4 = S.valueLimit(st.pkg.country), usd4 = st.ct.items.reduce(function (a, i) { return a + i.value; }, 0);
+      if (lim4 && usd4 > lim4.usd) return fail('Korea Post accepts up to ' + lim4.label + ' per box to ' + (st.pkg.country === 'US' ? 'the ' : '') + country().name + '. Remove some items or send them in a second box.', $('#ct-totals'));
       return true;
     },
     5: function () {
@@ -496,7 +498,11 @@
     formOpen = on;
     $('#ct-form').style.display = on ? '' : 'none';
     $('#ct-more').style.display = !on && st.ct.items.length ? '' : 'none';
-    $('#ct-done').style.display = !on && st.ct.items.length ? '' : 'none';
+    $('#ct-done').style.display = !on && st.ct.items.length && !ctOverLimit() ? '' : 'none';
+  }
+  function ctOverLimit() {
+    var lim = S.valueLimit(st.pkg.country);
+    return !!(lim && st.ct.items.reduce(function (a, i) { return a + i.value; }, 0) > lim.usd);
   }
   $('#ct-more').addEventListener('click', function () { resetForm(); showForm(true); $('#ct-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   function resetForm() {
@@ -557,14 +563,17 @@
     });
     var usd = items.reduce(function (a, i) { return a + i.value; }, 0), g = items.reduce(function (a, i) { return a + i.weight; }, 0);
     var over = st.pkg.kg && g > st.pkg.kg * 1000;
+    var lim = S.valueLimit(st.pkg.country), overV = !!(lim && usd > lim.usd), cn = st.pkg.country ? (st.pkg.country === 'US' ? 'the ' : '') + S.country(st.pkg.country).name : '';
     $('#ct-totals').innerHTML = items.length
       ? '<div class="d2d-summary-section"><div class="d2d-summary-section-title">Declared totals</div>' +
         '<div class="d2d-summary-item"><span class="d2d-summary-item-label">Lines</span><span class="d2d-summary-item-value">' + items.length + '</span></div>' +
-        '<div class="d2d-summary-item"><span class="d2d-summary-item-label">Total value</span><span class="d2d-summary-item-value">$' + usd.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</span></div>' +
+        '<div class="d2d-summary-item"><span class="d2d-summary-item-label">Total value</span><span class="d2d-summary-item-value' + (overV ? ' skdg-over' : '') + '">$' + usd.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</span></div>' +
         '<div class="d2d-summary-item"><span class="d2d-summary-item-label">Items weight</span><span class="d2d-summary-item-value' + (over ? ' skdg-over' : '') + '">' + (g / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' kg of ' + st.pkg.kg + ' kg box</span></div>' +
-        (over ? '<div class="d2d-note-red">* The items weigh more than the box weight you entered in step 1.</div>' : '') + '</div>'
+        (over ? '<div class="d2d-note-red">* The items weigh more than the box weight you entered in step 1.</div>' : '') +
+        (overV ? '<div class="d2d-note-red" id="ct-value-limit">* Korea Post accepts up to ' + lim.label + ' per box to ' + esc(cn) + '. Above that, a formal customs entry is needed, which we cannot handle. Remove some items, or send them in a second box (you can book another box after this one).</div>' : '') + '</div>'
       : '';
     $('#ct-totals').style.display = items.length ? '' : 'none';
+    $('#ct-done').style.display = !formOpen && items.length && !overV ? '' : 'none';
   }
 
   /* ---------------- step 5: insurance ---------------- */

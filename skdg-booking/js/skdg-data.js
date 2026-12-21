@@ -153,6 +153,7 @@ SKDG.insuranceFee = function (insuredKrw) {
   return Math.round((2800 + (Math.max(1, Math.ceil(v / 131000)) - 1) * 550) * 1.1 / 10) * 10;
 };
 SKDG.usdKrw = 1400; /* sample exchange rate for the on-screen hint only */
+SKDG.eurUsd = 1.15; /* sample EUR to USD rate, used only for the Germany value limit */
 
 SKDG.won = function (n) { return '₩' + Math.round(Number(n) || 0).toLocaleString('en-US'); };
 
