@@ -450,7 +450,7 @@
     });
     mark($('#ct-type'), false);
   }
-  $$('#ct-type .d2d-sub-tab').forEach(function (el) { press(el, function () { setType(el.getAttribute('data-type')); }); });
+  $$('#ct-type .d2d-sub-tab').forEach(function (el) { press(el, function () { setType(el.getAttribute('data-type')); renderItems(); }); });
   function typical() {
     var name = $('#ct-name').value;
     return S.customsItems.filter(function (i) { return i.name === name; })[0];
@@ -499,6 +499,15 @@
     $('#ct-form').style.display = on ? '' : 'none';
     $('#ct-more').style.display = !on && st.ct.items.length ? '' : 'none';
     $('#ct-done').style.display = !on && st.ct.items.length && !ctOverLimit() ? '' : 'none';
+  }
+  /* US only: duty estimate while the customer enters values (same rule as the Review & Pay line) */
+  function ctDutyRow(usd) {
+    var free = st.ct.type === 'Gift' && usd <= 100;
+    var v = free ? 'Duty free' : 'From ' + won(Math.round(usd * 0.125 * S.usdKrw / 100) * 100);
+    var note = free ? 'Gift of $100 or less. A filing fee may still apply.'
+      : 'At least 12.5% of $' + usd.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '. Korea Post sets the final duty when we send your box. It is added to your final payment, not today\'s price.';
+    return '<div class="d2d-summary-item" id="ct-us-duty"><span class="d2d-summary-item-label">Estimated US duty</span><span class="d2d-summary-item-value">' + v + '</span></div>' +
+      '<div class="skdg-ct-duty-note">' + note + '</div>';
   }
   function ctOverLimit() {
     var lim = S.valueLimit(st.pkg.country);
@@ -569,6 +578,7 @@
         '<div class="d2d-summary-item"><span class="d2d-summary-item-label">Lines</span><span class="d2d-summary-item-value">' + items.length + '</span></div>' +
         '<div class="d2d-summary-item"><span class="d2d-summary-item-label">Total value</span><span class="d2d-summary-item-value' + (overV ? ' skdg-over' : '') + '">$' + usd.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</span></div>' +
         '<div class="d2d-summary-item"><span class="d2d-summary-item-label">Items weight</span><span class="d2d-summary-item-value' + (over ? ' skdg-over' : '') + '">' + (g / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' kg of ' + st.pkg.kg + ' kg box</span></div>' +
+        (st.pkg.country === 'US' && !overV ? ctDutyRow(usd) : '') +
         (over ? '<div class="d2d-note-red">* The items weigh more than the box weight you entered in step 1.</div>' : '') +
         (overV ? '<div class="d2d-note-red" id="ct-value-limit">* Korea Post accepts up to ' + lim.label + ' per box to ' + esc(cn) + '. Above that, a formal customs entry is needed, which we cannot handle. Remove some items, or send them in a second box (you can book another box after this one).</div>' : '') + '</div>'
       : '';
