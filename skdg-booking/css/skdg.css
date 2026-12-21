@@ -474,3 +474,6 @@ body.skdg-ac-open .askai-fab, body.skdg-ac-open .askai-fab-wrap, body.skdg-ac-op
 }
 /* "Depends on the country" cards: keep each word whole ("Supplements" broke as Supplement / s at 393px) */
 .skdg-cond-tiles button.tile { font-size: 13px; line-height: 1.3; word-break: keep-all; overflow-wrap: normal; hyphens: none; }
+
+/* tax refund item: emoji in place of an icon image */
+.skdg-ic-emoji { display: flex !important; align-items: center; justify-content: center; font-size: 34px; line-height: 1; }

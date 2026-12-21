@@ -96,7 +96,7 @@
       if (!(st.pkg.kg > 0)) return fail('Please enter the weight of your box.', $('#pkg-kg'));
       if (st.pkg.kg > country().max) return fail('The limit for ' + country().name + ' is ' + country().max + ' kg per box.', $('#pkg-kg'));
       if (!(st.pkg.l > 0 && st.pkg.w > 0 && st.pkg.h > 0)) return fail('Please enter the length, width and height.', !st.pkg.l ? $('#pkg-l') : !st.pkg.w ? $('#pkg-w') : $('#pkg-h'));
-      if (!st.pkg.prohibited) return fail('Please check the prohibited items and tick both boxes.', $('#pkg-prohibited'));
+      if (!st.pkg.prohibited) return fail('Please check the prohibited items and tick all three boxes.', $('#pkg-prohibited'));
       return true;
     },
     2: function () {
@@ -196,10 +196,10 @@
       syncPkg();
     });
   });
-  var ac = { overlay: $('#d2dacOverlay'), c1: $('#d2dacChk1'), c2: $('#d2dacChk2'), go: $('#d2dacFwd') };
+  var ac = { overlay: $('#d2dacOverlay'), c1: $('#d2dacChk1'), c2: $('#d2dacChk2'), c3: $('#d2dacChk3'), go: $('#d2dacFwd') };
   function acSync() {
-    [ac.c1, ac.c2].forEach(function (c) { c.setAttribute('aria-checked', c.classList.contains('on') ? 'true' : 'false'); });
-    ac.go.disabled = !(ac.c1.classList.contains('on') && ac.c2.classList.contains('on'));
+    [ac.c1, ac.c2, ac.c3].forEach(function (c) { c.setAttribute('aria-checked', c.classList.contains('on') ? 'true' : 'false'); });
+    ac.go.disabled = !(ac.c1.classList.contains('on') && ac.c2.classList.contains('on') && ac.c3.classList.contains('on'));
   }
   // Country-specific rules behind the "Depends on the country" cards (data: SKDG.rules, same as Ask AI)
   var COND = { food: ['Packaged food', [6, 7, 8, 9, 10, 11]], cosm: ['Cosmetics', [0, 1, 2, 3, 4, 5]], supp: ['Supplements', [12, 13, 14]] };
@@ -241,10 +241,10 @@
   });
   function acClose() { ac.overlay.classList.remove('open'); document.body.style.overflow = ''; document.body.classList.remove('skdg-ac-open'); }
   press($('#pkg-prohibited'), function () {
-    [ac.c1, ac.c2].forEach(function (c) { c.classList.toggle('on', !!st.pkg.prohibited); });
+    [ac.c1, ac.c2, ac.c3].forEach(function (c) { c.classList.toggle('on', !!st.pkg.prohibited); });
     condOpen = ''; condRender(); acSync(); document.body.classList.add('skdg-ac-open'); ac.overlay.classList.add('open'); document.body.style.overflow = 'hidden'; $('#d2dacBody').scrollTop = 0;
   });
-  [ac.c1, ac.c2].forEach(function (c) { press(c, function () { c.classList.toggle('on'); acSync(); }); });
+  [ac.c1, ac.c2, ac.c3].forEach(function (c) { press(c, function () { c.classList.toggle('on'); acSync(); }); });
   $('#d2dacX').addEventListener('click', acClose);
   ac.overlay.addEventListener('click', function (e) { if (e.target === ac.overlay) acClose(); });
   ac.go.addEventListener('click', function () { st.pkg.prohibited = true; mark($('#pkg-prohibited'), false); acClose(); syncPkg(); });
