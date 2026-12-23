@@ -51,7 +51,7 @@
     { k: ['track', 'tracking', 'where is my'], title: 'Tracking',
       text: 'We email your tracking number when the box ships. You can also see it in My Page under Bookings.' },
     { k: ['tax refund', 'tax-free', 'tax free', 'vat refund', 'instant refund', 'immediate refund', 'downtown refund', 'tax back'], title: 'Tax refund items',
-      text: 'Items with no tax refund, or with an instant refund at the store, can be shipped. Items you plan to claim at the airport or a downtown refund booth cannot: that refund needs you to show the items at customs when you leave Korea, and a shipped box cannot be shown. Keep those items with you. You confirm this when you check the prohibited items.' },
+      text: 'No. We cannot ship any item with a tax refund: instant refund at the store, downtown refund or airport refund. Carry those items with you when you leave Korea. Only items bought with no tax refund can be shipped. You confirm this when you check the prohibited items.' },
     { k: ['customs', 'duty', 'duties', 'tax', 'vat', 'declaration', 'declare'], title: 'Customs and duties',
       text: 'Our price does not include duties or taxes charged by the destination country, except the United States: Korea Post collects US import duty when the box is sent, so we add it to your final payment and the receiver pays nothing on delivery. List every item with its real total value and weight. A false declaration can lead to seizure and fines, and no compensation is provided. Some countries have special rules, shown when you pick the country.' },
     { k: ['return', 'returned', 'comes back', 'come back', 'refused', 'storage', 'undeliverable'], title: 'If your parcel comes back',
