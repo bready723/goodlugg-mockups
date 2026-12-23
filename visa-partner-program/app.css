@@ -405,3 +405,12 @@ a.card {
 a.card h3 {
   color: var(--purple);
 }
+table.fit td:first-child,
+table.fit th:first-child {
+  white-space: normal;
+}
+table.fit td,
+table.fit th {
+  padding-left: 10px;
+  padding-right: 10px;
+}
