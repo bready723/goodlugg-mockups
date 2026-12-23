@@ -70,7 +70,7 @@
     <script>
       var PW = sessionStorage.getItem("gl_admin") || "";
       var S = null;
-      var PLAN = { pct10: "추천안: 유료 짐 10%", ceo: "대표안: $3 + 3%", muse: "Muse안: $3 + 10%" };
+      var PLAN = { muse: "추천안: $3 + 10%", ceo: "대표안: $3 + 3%", pct10: "정률만: 유료 짐 10%" };
       var ST = { pending: "wait", approved: "ok", rejected: "bad", suspended: "bad", completed: "ok", cancelled: "bad", refunded: "bad", no_show: "bad", confirmed: "ok", paid: "ok", reversed: "bad", ready: "wait" };
       var KO = { pending: "대기", approved: "승인", rejected: "거절", suspended: "정지", completed: "완료", cancelled: "취소", refunded: "환불", no_show: "노쇼", confirmed: "확정", paid: "지급 완료", reversed: "차감", ready: "지급 대기", earn: "적립", reversal: "차감" };
       function tag(s) {

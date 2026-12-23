@@ -25,22 +25,23 @@
         <table id="tb-b"></table>
       </div>
 
-      <h2 id="plans">수수료 3안 비교</h2>
+      <h2 id="plans">수수료안 비교</h2>
       <div class="card">
         <div class="fgrid f3">
-          <div><label for="i-flat">내 안: 정액 (USD)</label><input id="i-flat" type="number" step="0.5" min="0" value="0" /></div>
-          <div><label for="i-pct">내 안: 유료 짐 비율 (%)</label><input id="i-pct" type="number" step="0.5" min="0" value="10" /></div>
+          <div><label for="i-flat">직접 입력: 정액 (USD)</label><input id="i-flat" type="number" step="0.5" min="0" value="1" /></div>
+          <div><label for="i-pct">직접 입력: 유료 짐 비율 (%)</label><input id="i-pct" type="number" step="0.5" min="0" value="10" /></div>
           <div><label for="i-fx">환율 (원/USD)</label><input id="i-fx" type="number" step="1" min="1" value="1444" /></div>
         </div>
-        <p class="muted">위 세 칸을 바꾸면 아래 "내 안" 열이 바로 다시 계산됨. 환율 1,444는 계획서의 ₩130,000 = $90 기준</p>
+        <p class="muted">위 세 칸을 바꾸면 아래 "직접 입력" 열이 바로 다시 계산됨. 환율 1,444는 계획서의 ₩130,000 = $90 기준</p>
       </div>
       <div class="tw">
         <table id="tb-p"></table>
       </div>
       <div class="grid g3">
         <div class="card"><h3>대표안의 실체</h3>지급액의 <b id="flatshare"></b> 가 정액 $3. 이름은 3% 이지만 사실상 건당 $3 정액제</div>
-        <div class="card"><h3>무료만 쓰는 예약</h3>전체의 26% (115건). 대표안과 Muse안은 여기에도 $3 지급, 추천안은 0</div>
+        <div class="card"><h3>무료만 쓰는 예약</h3>전체의 26% (115건). 무료 짐은 Visa 선지급으로 충당되므로 추천안은 여기에도 $3 지급. 정률만 적용하면 약 $0.46</div>
         <div class="card"><h3>크리에이터가 듣는 숫자</h3>타사: Bounce 10%, Viator 8%, GetYourGuide 8%. "3%" 는 최하단, "10%" 는 시장 수준</div>
+        <div class="card"><h3>추천안의 비용</h3>442건 전체에 적용하면 유료 매출의 17.4%. 실제 지급은 파트너가 데려온 예약에만 발생. 파트너 예약 100건 기준 약 $700</div>
       </div>
 
       <h2 id="market">시장별</h2>
@@ -100,9 +101,9 @@
         var fx = Math.max(1, Number($("i-fx").value) || 1444);
         var plans = [
           ["대표안 $3 + 3%", 3, 3],
-          ["Muse안 $3 + 10%", 3, 10],
-          ["추천안 10%", 0, 10],
-          ["내 안", Number($("i-flat").value) || 0, Number($("i-pct").value) || 0],
+          ["추천안 $3 + 10%", 3, 10],
+          ["정률만 10%", 0, 10],
+          ["직접 입력", Number($("i-flat").value) || 0, Number($("i-pct").value) || 0],
         ];
         var paid = 0;
         B.forEach(function (b) {
@@ -143,7 +144,7 @@
           r += "<tr><td>" + p[0] + "</td><td class='n'>" + bookings.toFixed(1) + "건</td><td class='n'>" + usd(e) + "</td><td class='n'>" + (fee > 0 ? Math.round((100 * e) / fee) + "%" : "") + "</td></tr>";
         });
         $("tb-r").innerHTML = r;
-        $("k4").textContent = usd(bookings * (((10 / 100) * paid) / fx / N));
+        $("k4").textContent = usd(bookings * (3 + ((10 / 100) * paid) / fx / N));
       }
       ["i-flat", "i-pct", "i-fx", "i-views", "i-rate", "i-fee"].forEach(function (id) {
         $(id).addEventListener("input", calc);
