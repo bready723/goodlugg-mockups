@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>수익 모델: Visa 파트너 프로그램</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>수익 모델</h1>
+      <p class="pin">📍 계획서의 대표 사례(무료 1개 + 유료 3개)는 전체 예약의 7%. 가장 흔한 예약은 무료 1개 + 유료 1개</p>
+
+      <div class="kpis">
+        <a class="kpi" href="#data"><i>↓</i><b id="k1">442건</b><span>Visa 무료 예약</span></a>
+        <a class="kpi" href="#data"><i>↓</i><b id="k2">₩58,590</b><span>건당 평균 결제액</span></a>
+        <a class="kpi" href="#plans"><i>↓</i><b id="k3"></b><span>대표안 실제 비용 (유료 매출 대비)</span></a>
+        <a class="kpi" href="#reel"><i>↓</i><b id="k4"></b><span>릴스 1건 예상 수익 (추천안)</span></a>
+      </div>
+
+      <h2 id="data">실제 예약 분포</h2>
+      <p class="lead">2026년 11월 1일부터 12월 23일(KST) 완료 상태 Visa 무료 예약, 운영 DB 집계</p>
+      <div class="tw">
+        <table id="tb-b"></table>
+      </div>
+
+      <h2 id="plans">수수료 3안 비교</h2>
+      <div class="card">
+        <div class="fgrid f3">
+          <div><label for="i-flat">내 안: 정액 (USD)</label><input id="i-flat" type="number" step="0.5" min="0" value="0" /></div>
+          <div><label for="i-pct">내 안: 유료 짐 비율 (%)</label><input id="i-pct" type="number" step="0.5" min="0" value="10" /></div>
+          <div><label for="i-fx">환율 (원/USD)</label><input id="i-fx" type="number" step="1" min="1" value="1444" /></div>
+        </div>
+        <p class="muted">위 세 칸을 바꾸면 아래 "내 안" 열이 바로 다시 계산됨. 환율 1,444는 계획서의 ₩130,000 = $90 기준</p>
+      </div>
+      <div class="tw">
+        <table id="tb-p"></table>
+      </div>
+      <div class="grid g3">
+        <div class="card"><h3>대표안의 실체</h3>지급액의 <b id="flatshare"></b> 가 정액 $3. 이름은 3% 이지만 사실상 건당 $3 정액제</div>
+        <div class="card"><h3>무료만 쓰는 예약</h3>전체의 26% (115건). 대표안과 Muse안은 여기에도 $3 지급, 추천안은 0</div>
+        <div class="card"><h3>크리에이터가 듣는 숫자</h3>타사: Bounce 10%, Viator 8%, GetYourGuide 8%. "3%" 는 최하단, "10%" 는 시장 수준</div>
+      </div>
+
+      <h2 id="market">시장별</h2>
+      <div class="tw">
+        <table>
+          <tr>
+            <th>시장 (전화 국가코드)</th>
+            <th class="n">예약</th>
+            <th class="n">평균 짐</th>
+            <th class="n">무료만</th>
+            <th class="n">평균 결제</th>
+          </tr>
+          <tr><td>미국, 캐나다 (+1)</td><td class="n">119</td><td class="n">2.51</td><td class="n">18%</td><td class="n">₩71,792</td></tr>
+          <tr><td>일본 (+81)</td><td class="n">117</td><td class="n">1.73</td><td class="n">45%</td><td class="n">₩25,109</td></tr>
+          <tr><td>싱가포르 (+65)</td><td class="n">62</td><td class="n">2.61</td><td class="n">11%</td><td class="n">₩76,869</td></tr>
+          <tr><td>호주 (+61)</td><td class="n">25</td><td class="n">2.64</td><td class="n">0%</td><td class="n">₩84,200</td></tr>
+          <tr><td>홍콩 (+852)</td><td class="n">11</td><td class="n">1.55</td><td class="n">55%</td><td class="n">₩18,655</td></tr>
+          <tr><td>필리핀 (+63)</td><td class="n">11</td><td class="n">2.91</td><td class="n">0%</td><td class="n">₩97,827</td></tr>
+          <tr><td>대만 (+886)</td><td class="n">10</td><td class="n">1.00</td><td class="n">100%</td><td class="n">₩3,520</td></tr>
+          <tr><td>유럽 전체</td><td class="n">19</td><td class="n">2.11</td><td class="n">21%</td><td class="n">₩70,321</td></tr>
+          <tr class="hl"><td>영어권 서구 합계</td><td class="n">148</td><td class="n">2.53</td><td class="n">16%</td><td class="n">₩73,591</td></tr>
+          <tr class="hl"><td>아시아 합계</td><td class="n">255</td><td class="n">2.09</td><td class="n">35%</td><td class="n">₩46,096</td></tr>
+        </table>
+      </div>
+      <div class="grid g2">
+        <div class="card"><h3>맞는 부분</h3>일본, 홍콩, 대만은 무료만 쓰는 비중이 높음</div>
+        <div class="card"><h3>다른 부분</h3>싱가포르, 필리핀은 미국보다 결제액이 큼. 아시아 전체 제외가 아니라 국가별 선별. 유럽은 예약의 4%인데 후보 30명 중 13명</div>
+      </div>
+
+      <h2 id="reel">릴스 1건으로 버는 돈</h2>
+      <div class="card">
+        <div class="fgrid f3">
+          <div><label for="i-views">릴스 조회수</label><input id="i-views" type="number" step="1000" min="0" value="180000" /></div>
+          <div><label for="i-rate">조회 1만 회당 완료 예약</label><input id="i-rate" type="number" step="0.1" min="0" value="0.9" /></div>
+          <div><label for="i-fee">같은 급 크리에이터 릴스 시세 (USD)</label><input id="i-fee" type="number" step="50" min="0" value="1000" /></div>
+        </div>
+        <p class="muted">기본값: 지난 6월 ANTJE10 코드 릴스. 코드 사용 17건은 DB 확인, 조회수 약 18만은 Muse 보고 수치(미검증)</p>
+      </div>
+      <div class="tw">
+        <table id="tb-r"></table>
+      </div>
+      <p class="pin">📍 수수료만으로는 10만 팔로워급의 전용 릴스를 살 수 없음. 수수료는 이미 콘텐츠가 있는 사람용, 전용 릴스는 체험 + 보장금 필요</p>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      // [bags label, bookings, average paid KRW]: production aggregates, no customer data
+      var B = [
+        ["1개 (무료만)", 115, 6607],
+        ["2개", 197, 44270],
+        ["3개", 71, 84055],
+        ["4개 (계획서 대표 사례)", 32, 138234],
+        ["5개", 13, 183572],
+        ["6개 이상", 14, 259844],
+      ];
+      var N = 442;
+      function calc() {
+        var fx = Math.max(1, Number($("i-fx").value) || 1444);
+        var plans = [
+          ["대표안 $3 + 3%", 3, 3],
+          ["Muse안 $3 + 10%", 3, 10],
+          ["추천안 10%", 0, 10],
+          ["내 안", Number($("i-flat").value) || 0, Number($("i-pct").value) || 0],
+        ];
+        var paid = 0;
+        B.forEach(function (b) {
+          paid += b[1] * b[2];
+        });
+        var h = "<tr><th>짐 개수</th><th class='n'>예약</th><th class='n'>비중</th><th class='n'>평균 결제</th></tr>";
+        B.forEach(function (b) {
+          h += "<tr><td>" + b[0] + "</td><td class='n'>" + b[1] + "</td><td class='n'>" + Math.round((100 * b[1]) / N) + "%</td><td class='n'>" + krw(b[2]) + "</td></tr>";
+        });
+        h += "<tr class='hl'><td>합계</td><td class='n'>" + N + "</td><td class='n'>100%</td><td class='n'>총 " + krw(paid) + "</td></tr>";
+        $("tb-b").innerHTML = h;
+
+        function one(p, k) {
+          return p[1] + ((p[2] / 100) * k) / fx;
+        }
+        var rows = [
+          ["무료만 (26%)", function (p) { return usd(one(p, B[0][2])); }],
+          ["무료 1 + 유료 1 (45%, 가장 흔함)", function (p) { return usd(one(p, B[1][2])); }],
+          ["무료 1 + 유료 3 (7%, 계획서 사례)", function (p) { return usd(one(p, B[3][2])); }],
+          ["건당 평균 크리에이터 수익", function (p) { return usd(p[1] + ((p[2] / 100) * paid) / fx / N); }],
+          ["$30 정산까지 필요한 예약", function (p) { var a = p[1] + ((p[2] / 100) * paid) / fx / N; return a > 0 ? Math.ceil(30 / a) + "건" : "해당 없음"; }],
+          ["442건 총 지급액", function (p) { return usd(p[1] * N + ((p[2] / 100) * paid) / fx); }],
+          ["굿럭 비용 (유료 매출 대비)", function (p) { return ((100 * (p[1] * N + ((p[2] / 100) * paid) / fx)) / (paid / fx)).toFixed(1) + "%"; }],
+        ];
+        var t = "<tr><th>항목</th>" + plans.map(function (p) { return "<th class='n'>" + p[0] + "</th>"; }).join("") + "</tr>";
+        rows.forEach(function (r, i) {
+          t += "<tr" + (i === 6 ? " class='hl'" : "") + "><td>" + r[0] + "</td>" + plans.map(function (p) { return "<td class='n'>" + r[1](p) + "</td>"; }).join("") + "</tr>";
+        });
+        $("tb-p").innerHTML = t;
+        $("k3").textContent = rows[6][1](plans[0]);
+        $("flatshare").textContent = Math.round((100 * 3 * N) / (3 * N + (0.03 * paid) / fx)) + "%";
+
+        var bookings = ((Number($("i-views").value) || 0) / 10000) * (Number($("i-rate").value) || 0);
+        var fee = Number($("i-fee").value) || 0;
+        var r = "<tr><th>수수료안</th><th class='n'>예상 예약</th><th class='n'>크리에이터 수익</th><th class='n'>시세 대비</th></tr>";
+        plans.forEach(function (p) {
+          var e = bookings * (p[1] + ((p[2] / 100) * paid) / fx / N);
+          r += "<tr><td>" + p[0] + "</td><td class='n'>" + bookings.toFixed(1) + "건</td><td class='n'>" + usd(e) + "</td><td class='n'>" + (fee > 0 ? Math.round((100 * e) / fee) + "%" : "") + "</td></tr>";
+        });
+        $("tb-r").innerHTML = r;
+        $("k4").textContent = usd(bookings * (((10 / 100) * paid) / fx / N));
+      }
+      ["i-flat", "i-pct", "i-fx", "i-views", "i-rate", "i-fee"].forEach(function (id) {
+        $(id).addEventListener("input", calc);
+      });
+      calc();
+    </script>
+  </body>
+</html>

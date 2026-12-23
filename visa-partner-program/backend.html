@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>백엔드: Visa 파트너 프로그램</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>백엔드</h1>
+      <p class="pin">📍 이 모델의 신청, 클릭, 예약, 수수료, 정산은 모두 실제 서버 DB 에 저장됨. 예약 입력만 시뮬레이터이며, 실제 사이트 연결에는 아래 개발 작업 필요</p>
+
+      <div class="kpis">
+        <a class="kpi" href="#flow"><i>↓</i><b>7개</b><span>DB 테이블</span></a>
+        <a class="kpi" href="#fn"><i>↓</i><b>11개</b><span>서버 기능</span></a>
+        <a class="kpi" href="#gap"><i>↓</i><b>3개</b><span>현재 사이트가 인식하는 유입 값</span></a>
+        <a class="kpi" href="#prod"><i>↓</i><b>4단계</b><span>실제 연결 개발 작업</span></a>
+      </div>
+
+      <h2 id="flow">흐름</h2>
+      <div class="flow">
+        <div><b>신청</b>apply_partner: 핸들, 이메일 중복 확인 후 partners 에 대기 상태 저장</div>
+        <div><b>승인</b>admin_review: 승인된 파트너의 링크만 귀속</div>
+        <div><b>클릭</b>track_click: clicks 에 기록, 30일 귀속</div>
+        <div><b>예약 완료</b>admin_add_booking: bookings 저장 + 수수료 적립</div>
+        <div><b>확정</b>admin_confirm_due: 완료 후 7일 지난 건 확정</div>
+        <div><b>취소, 환불, 노쇼</b>admin_set_booking_status: 차감 줄 추가</div>
+        <div><b>정산</b>admin_create_payouts: 최소 금액 이상만 대기열</div>
+        <div><b>지급</b>admin_mark_paid: 원장 상태를 지급 완료로</div>
+      </div>
+
+      <h2 id="tables">DB 구조</h2>
+      <div class="tw">
+        <table>
+          <tr><th>테이블</th><th>내용</th><th>주요 항목</th></tr>
+          <tr><td class="mono">partners</td><td>신청자와 승인 상태</td><td>code, handle, email, country, platform, payout_method, track, status, token</td></tr>
+          <tr><td class="mono">clicks</td><td>추적 링크 방문</td><td>partner_id, code, attributed, referrer, device, expires_at</td></tr>
+          <tr><td class="mono">bookings</td><td>귀속된 예약</td><td>order_ref, partner_id, source, market, bags, paid_krw, status, completed_at</td></tr>
+          <tr><td class="mono">commissions</td><td>수수료 원장. 수정 없이 줄만 추가</td><td>booking_id, kind(적립, 차감), amount_usd, status, available_at, payout_id</td></tr>
+          <tr><td class="mono">payouts</td><td>파트너별 지급 건</td><td>partner_id, amount_usd, method, status, paid_at</td></tr>
+          <tr><td class="mono">settings</td><td>수수료 규칙. 코드가 아닌 설정값</td><td>flat_usd, pct, confirm_days, window_days, min_payout_usd, fx_krw_per_usd</td></tr>
+          <tr><td class="mono">audit_log</td><td>누가 무엇을 했는지 기록</td><td>actor, action, detail</td></tr>
+        </table>
+      </div>
+
+      <h2 id="fn">서버 기능과 보안</h2>
+      <div class="grid g2">
+        <div class="card">
+          <h3>누구나 호출 가능</h3>
+          <ul>
+            <li><span class="mono">apply_partner</span> 신청. 시간당 30건 제한</li>
+            <li><span class="mono">track_click</span> 클릭 기록. 분당 120건 제한</li>
+            <li><span class="mono">partner_dashboard</span> 본인 전용 비공개 링크로만 조회</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>비밀번호 필요 (어드민 8개)</h3>
+          <ul>
+            <li>조회, 승인, 규칙 변경, 예약 입력, 상태 변경, 확정, 정산 생성, 지급 처리</li>
+            <li>비밀번호는 암호화된 값만 DB 에 저장. 페이지 코드와 저장소에는 없음</li>
+          </ul>
+        </div>
+      </div>
+      <ul>
+        <li>모든 테이블은 외부에서 직접 읽기, 쓰기 불가. 위 기능을 통해서만 접근</li>
+        <li>신청자 이메일은 어드민 화면에서만 표시</li>
+        <li>페이지에 들어 있는 키는 공개용 키. 테이블 접근 권한 없음</li>
+        <li>화면에 표시하는 모든 입력값은 문자 그대로 출력 (스크립트 삽입 방지)</li>
+      </ul>
+
+      <h2 id="gap">현재 굿럭 사이트의 실제 상태</h2>
+      <div class="tw">
+        <table>
+          <tr><th>항목</th><th>확인 결과 (12월 21일 KST 기준 운영 코드)</th></tr>
+          <tr><td><span class="mono">?ref=</span> 처리</td><td>코드 없음. 링크를 눌러도 아무 것도 기록되지 않음</td></tr>
+          <tr><td>기존 유입 기록 방식</td><td><span class="mono">?from=</span> 값이 coex, icn, intercon 일 때만 쿠키 저장 후 예약의 FROM 항목에 기록</td></tr>
+          <tr><td>실제 기록 현황</td><td>11월 1일 이후 국내 배송 예약 1,228건 중 42건 (coex 21, intercon 18, icn 3)</td></tr>
+          <tr><td>쿠키 수명</td><td>브라우저를 닫으면 사라짐. 인스타그램에서 보고 나중에 예약하면 귀속 불가</td></tr>
+          <tr><td><span class="mono">goodlugg.com/partners</span></td><td>없는 페이지</td></tr>
+          <tr><td><span class="mono">goodlugg.com/delivery</span></td><td>해외 호텔 공항 배송 화면. 한국 배송 아님</td></tr>
+        </table>
+      </div>
+
+      <h2 id="prod">실제 연결 개발 작업</h2>
+      <p class="lead">새 시스템을 만들지 않고, 이미 있는 from 경로를 넓히는 최소 변경</p>
+      <ol>
+        <li>
+          <b>파트너 코드 목록을 DB 로</b>: 지금은 <span class="mono">PartnerQrUtm.java</span> 에 3개 값이 코드로 박혀 있어 파트너 1명 추가마다 전체 배포 필요.
+          파트너 테이블을 읽도록 변경
+        </li>
+        <li>
+          <b>쿠키 수명 30일</b>: <span class="mono">PartnerCookieFilter.java</span> 의 from 쿠키에 만료 기간 추가. 랜딩은
+          <span class="mono">/luggage-delivery/korea?language=en&amp;promo=visa&amp;from=코드</span>
+        </li>
+        <li><b>결제 화면에 추천 코드 칸</b>: 할인 없음, 귀속 전용. 인스타그램 앱에서 보고 PC 로 예약하는 경우 대비</li>
+        <li>
+          <b>월말 집계</b>: KD_BOOKING.FROM + KD_PAYMENT.PAID_AMOUNT + 짐 수량을 예약번호로 묶어 완료 건만 추출. 이 모델의
+          예약 입력 자리에 그대로 연결
+        </li>
+      </ol>
+      <div class="grid g2">
+        <div class="card"><h3>부정 사용 점검</h3>본인 링크로 본인 예약, 같은 이메일 반복, 완료 전 취소 반복, 비승인 코드 클릭</div>
+        <div class="card"><h3>별도 확인 필요</h3>더현대 서울 데스크 예약은 실결제액 15% 수수료가 이미 있음. 제휴 수수료와 겹치는 경로의 마진</div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

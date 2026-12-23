@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Goodlugg: Visa 1 Bag Free</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Taking you to Goodlugg</h1>
+      <div class="card" id="box">Recording your visit.</div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      (async function () {
+        var q = new URLSearchParams(location.search);
+        var code = (q.get("p") || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 20);
+        var dest =
+          "https://www.goodlugg.com/luggage-delivery/korea?language=en&promo=visa&utm_source=partner&utm_medium=affiliate&utm_campaign=visa_1bagfree&utm_content=" +
+          encodeURIComponent(code);
+        var r = { ok: false };
+        try {
+          r = await rpc("track_click", {
+            p_code: code,
+            p_referrer: document.referrer ? new URL(document.referrer).hostname : "",
+            p_device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
+          });
+        } catch (x) {}
+        var note = r.ok
+          ? "Click recorded for partner code <b>" + esc(code) + "</b>. Credit window: " + esc(r.window_days) + " days."
+          : "This partner code is not active yet, so no credit is recorded.";
+        if (q.get("stay") === "1") {
+          $("box").innerHTML = note + '<br /><a class="btn" style="margin-top:10px" href="' + esc(dest) + '">Continue To Goodlugg</a>';
+        } else {
+          $("box").innerHTML = note + "<br />Opening the Visa 1 Bag Free page.";
+          setTimeout(function () {
+            location.replace(dest);
+          }, 900);
+        }
+      })();
+    </script>
+  </body>
+</html>

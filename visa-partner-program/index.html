@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Visa 1 Bag Free 파트너 프로그램: 작동 모델</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Visa 1 Bag Free 파트너 프로그램: 작동 모델</h1>
+      <p class="pin">
+        📍 방향은 유효, 보상 구조만 교체 권고: 정액 $3 삭제, 유료 짐 결제액의 10% 지급. 굿럭 비용은 대표안과
+        같고(유료 매출의 10.0% 대 10.4%), 무료 1개만 쓰는 예약에는 지급 0
+      </p>
+
+      <div class="kpis">
+        <a class="kpi" href="model.html#data"><i>↓</i><b>442건</b><span>Visa 무료 예약 (11/1부터 12/23, KST)</span></a>
+        <a class="kpi" href="model.html#data"><i>↓</i><b>29%</b><span>유료 짐 2개 이상 추가 비중 (계획서 가정: 대부분)</span></a>
+        <a class="kpi" href="model.html#plans"><i>↓</i><b>$4.22</b><span>대표안 실제 건당 크리에이터 수익 (계획서: $5.70)</span></a>
+        <a class="kpi" href="backend.html#gap"><i>↓</i><b>0건</b><span>현재 사이트에서 ?ref= 로 귀속되는 예약</span></a>
+      </div>
+
+      <h2 id="try">직접 눌러 보는 순서</h2>
+      <div class="flow">
+        <div><b>1. 신청</b><a href="apply.html">파트너 신청</a>에서 테스트 정보로 신청. 서버 DB 에 저장</div>
+        <div><b>2. 승인</b><a href="admin.html">어드민</a>에서 비밀번호 입력 후 승인</div>
+        <div><b>3. 클릭</b>발급된 추적 링크를 열면 클릭 1건 기록 후 굿럭 Visa 페이지로 이동</div>
+        <div><b>4. 예약</b>어드민의 예약 시뮬레이터로 완료 예약 입력</div>
+        <div><b>5. 수수료</b>원장에 자동 계산. 완료 7일 뒤 확정</div>
+        <div><b>6. 취소</b>예약을 취소, 환불, 노쇼로 바꾸면 수수료 자동 차감</div>
+        <div><b>7. 정산</b>확정 금액이 최소 금액 이상이면 정산 대기열 생성, 지급 완료 처리</div>
+        <div><b>8. 확인</b><a href="partner.html">파트너 화면</a>에서 본인 클릭, 예약, 수익 확인</div>
+      </div>
+
+      <h2 id="tracks">3개 트랙</h2>
+      <div class="grid g3">
+        <div class="card">
+          <h3>A. 오픈 제휴</h3>
+          <p>블로그, 유튜브, 페이스북 그룹, 숙소 호스트, 가이드, 과거 고객</p>
+          <p><span class="tag pur">유료 짐 10%</span></p>
+          <p class="muted">이미 한국 콘텐츠가 있는 사람에게 링크만 추가. 제작비 없음</p>
+        </div>
+        <div class="card">
+          <h3>B. 선별 크리에이터</h3>
+          <p>10명 안팎. 실제 서비스 무료 체험 + 소액 보장금 + 10%</p>
+          <p><span class="tag pur">체험 + 보장금 + 10%</span></p>
+          <p class="muted">수수료만으로는 전용 릴스 제작 동기 부족. 팔로워 수가 아니라 방한 시청자 비중으로 선정</p>
+        </div>
+        <div class="card">
+          <h3>C. 현장 접점</h3>
+          <p>게스트하우스, 투어 가이드, 기사, 커뮤니티 운영자</p>
+          <p><span class="tag pur">유료 짐 10%에서 15%</span></p>
+          <p class="muted">여행자가 짐 문제를 겪는 바로 그 순간에 노출</p>
+        </div>
+      </div>
+
+      <h2 id="market">시장 우선순위 (실데이터 기준)</h2>
+      <div class="tw">
+        <table>
+          <tr>
+            <th>우선</th>
+            <th>시장</th>
+            <th class="n">무료만 이용</th>
+            <th class="n">건당 평균 결제</th>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>호주</td>
+            <td class="n">0%</td>
+            <td class="n">₩84,200</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>싱가포르</td>
+            <td class="n">11%</td>
+            <td class="n">₩76,869</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>미국, 캐나다</td>
+            <td class="n">18%</td>
+            <td class="n">₩71,792</td>
+          </tr>
+          <tr>
+            <td>보류</td>
+            <td>유럽 (전체 19건)</td>
+            <td class="n">21%</td>
+            <td class="n">₩70,321</td>
+          </tr>
+          <tr>
+            <td>제외</td>
+            <td>일본, 홍콩, 대만</td>
+            <td class="n">45%에서 100%</td>
+            <td class="n">₩3,520에서 ₩25,109</td>
+          </tr>
+        </table>
+      </div>
+      <p class="muted">전화번호 국가코드 기준 집계. 국적이나 카드 발급국과 다를 수 있음</p>
+
+      <h2 id="steps">실행 순서</h2>
+      <ol>
+        <li>수수료안 확정: 유료 짐 10%, 정액 없음</li>
+        <li>개발: 추적 구현 (<a href="backend.html#prod">백엔드</a> 참고). 구현 전 외부 발송 금지</li>
+        <li>문서 수정: 12%, 2월 13일, 링크 경로, 가격, 최소 2개 조건</li>
+        <li>파일럿 10명: 호주, 싱가포르, 미국 중심. 체험 제공</li>
+        <li>판단 지표: 조회 1만 회당 완료 예약, 예약당 유료 짐 수, 게시물당 크리에이터 수익</li>
+        <li>1월 22일 확대, 유지, 중단 판단</li>
+      </ol>
+
+      <h2 id="pages">화면 목록</h2>
+      <div class="grid g2">
+        <a class="card" href="model.html"><h3>수익 모델</h3>실데이터 442건으로 3개 수수료안 비교. 입력값 수정 가능</a>
+        <a class="card" href="apply.html"><h3>파트너 신청 (영문)</h3>크리에이터가 보는 화면. 신청 즉시 DB 저장</a>
+        <a class="card" href="partner.html"><h3>파트너 화면 (영문)</h3>클릭, 예약, 대기 및 확정 수익</a>
+        <a class="card" href="admin.html"><h3>어드민</h3>승인, 예약 시뮬레이터, 수수료 원장, 정산, CSV</a>
+        <a class="card" href="backend.html"><h3>백엔드</h3>DB 구조, 보안, 실제 사이트 연결 방법</a>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

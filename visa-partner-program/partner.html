@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Partner Dashboard: Goodlugg</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1 id="title">Partner Dashboard</h1>
+      <div id="body">
+        <div class="card">
+          Open this page with the private link you received when you applied. To see a sample, open the admin screen and
+          press "Dashboard" next to any partner.
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      (async function () {
+        var t = new URLSearchParams(location.search).get("t");
+        if (!/^[0-9a-f-]{36}$/i.test(t || "")) return;
+        var d;
+        try {
+          d = await rpc("partner_dashboard", { p_token: t });
+        } catch (x) {
+          $("body").innerHTML = '<div class="msg err">Could not reach the server.</div>';
+          return;
+        }
+        if (!d.ok) {
+          $("body").innerHTML = '<div class="msg err">This dashboard link is not valid.</div>';
+          return;
+        }
+        var p = d.partner,
+          r = d.rule;
+        var link = baseUrl() + "go.html?p=" + encodeURIComponent(p.code);
+        var st = { approved: "ok", pending: "wait", rejected: "bad", suspended: "bad" }[p.status] || "";
+        var conv = d.clicks ? ((100 * d.bookings) / d.clicks).toFixed(1) + "%" : "0%";
+        var rule = (Number(r.flat_usd) > 0 ? usd(r.flat_usd) + " per completed booking + " : "") + Number(r.pct) + "% of paid bags";
+        $("title").textContent = "@" + p.handle;
+        var h =
+          '<p><span class="tag ' + st + '">' + esc(p.status) + "</span> " + esc(rule) + "</p>" +
+          '<div class="kpis">' +
+          '<a class="kpi" href="#ledger"><i>↓</i><b>' + esc(d.clicks) + "</b><span>link clicks</span></a>" +
+          '<a class="kpi" href="#ledger"><i>↓</i><b>' + esc(d.bookings) + "</b><span>completed bookings (" + conv + " of clicks)</span></a>" +
+          '<a class="kpi" href="#ledger"><i>↓</i><b>' + usd(d.pending_usd) + "</b><span>pending (within " + esc(r.confirm_days) + " days of delivery)</span></a>" +
+          '<a class="kpi" href="#ledger"><i>↓</i><b>' + usd(Number(d.confirmed_usd) + Number(d.paid_usd)) + "</b><span>confirmed, of which " + usd(d.paid_usd) + " paid</span></a>" +
+          "</div>" +
+          '<div class="card"><h3>Your Tracking Link</h3><span class="mono">' + esc(link) + "</span>" +
+          '<p class="muted">Clicks are credited to you for ' + esc(r.window_days) + " days. Payout by " + esc(p.payout_method) + " once confirmed earnings reach " + usd(r.min_payout_usd) + ".</p></div>" +
+          '<h2 id="ledger">Earnings Line By Line</h2><div class="tw"><table><tr><th>Date</th><th>Booking</th><th class="n">Bags</th><th class="n">Paid</th><th class="n">Earning</th><th>Status</th></tr>';
+        if (!d.ledger.length) h += '<tr><td colspan="6">No bookings yet.</td></tr>';
+        d.ledger.forEach(function (x) {
+          var c = { pending: "wait", confirmed: "ok", paid: "ok", reversed: "bad" }[x.status] || "";
+          h +=
+            "<tr><td>" + day(x.created_at) + "</td><td class='mono'>" + esc(x.order_ref) + "</td><td class='n'>" + esc(x.bags) +
+            "</td><td class='n'>" + krw(x.paid_krw) + "</td><td class='n'>" + usd(x.amount_usd) + "</td><td><span class='tag " + c + "'>" +
+            esc(x.kind === "reversal" ? "reversal" : x.status) + "</span></td></tr>";
+        });
+        h += "</table></div>";
+        $("body").innerHTML = h;
+      })();
+    </script>
+  </body>
+</html>

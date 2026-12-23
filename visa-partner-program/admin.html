@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>어드민: Visa 파트너 프로그램</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>어드민</h1>
+      <div class="card" id="gate">
+        <label for="pw">어드민 비밀번호</label>
+        <div class="row">
+          <input id="pw" type="password" style="max-width: 260px" autocomplete="off" />
+          <button class="btn" id="enter" type="button">들어가기</button>
+        </div>
+        <div id="gmsg"></div>
+      </div>
+      <div id="app" hidden>
+        <div class="kpis" id="kpis"></div>
+        <div id="flash"></div>
+
+        <h2 id="s-plan">수수료 규칙</h2>
+        <div class="card">
+          <div class="row" id="plans"></div>
+          <p class="muted" id="planinfo"></p>
+        </div>
+
+        <h2 id="s-partners">파트너</h2>
+        <div class="tw"><table id="t-partners"></table></div>
+
+        <h2 id="s-sim">예약 시뮬레이터</h2>
+        <div class="card">
+          <div class="fgrid f3">
+            <div><label for="b-code">파트너</label><select id="b-code"></select></div>
+            <div><label for="b-bags">짐 개수 (무료 1개 포함)</label><input id="b-bags" type="number" min="1" max="20" value="2" /></div>
+            <div><label for="b-paid">유료 결제액 (원)</label><input id="b-paid" type="number" min="0" step="100" value="44000" /></div>
+            <div><label for="b-market">시장</label><input id="b-market" value="US" maxlength="20" /></div>
+            <div>
+              <label for="b-src">귀속 방식</label>
+              <select id="b-src">
+                <option value="link">링크 클릭</option>
+                <option value="code">추천 코드 입력</option>
+              </select>
+            </div>
+            <div><label for="b-ago">완료 시점 (며칠 전)</label><input id="b-ago" type="number" min="0" max="120" value="0" /></div>
+          </div>
+          <p style="margin-top: 12px"><button class="btn" id="b-add" type="button">완료 예약 넣기</button></p>
+          <p class="muted">실제 운영에서는 굿럭 예약 시스템이 이 입력을 자동으로 보냄. 완료 시점을 8일 전으로 넣으면 확정 처리까지 시험 가능</p>
+        </div>
+
+        <h2 id="s-bookings">귀속 예약</h2>
+        <div class="tw"><table id="t-bookings"></table></div>
+
+        <h2 id="s-ledger">수수료 원장</h2>
+        <div class="row">
+          <button class="btn" id="confirm" type="button">완료 후 7일 지난 건 확정</button>
+          <button class="btn alt" id="csv" type="button">CSV 내려받기</button>
+        </div>
+        <div class="tw"><table id="t-ledger"></table></div>
+
+        <h2 id="s-payouts">정산</h2>
+        <div class="row"><button class="btn" id="mkpay" type="button">정산 대기열 만들기</button></div>
+        <div class="tw"><table id="t-payouts"></table></div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      var PW = sessionStorage.getItem("gl_admin") || "";
+      var S = null;
+      var PLAN = { pct10: "추천안: 유료 짐 10%", ceo: "대표안: $3 + 3%", muse: "Muse안: $3 + 10%" };
+      var ST = { pending: "wait", approved: "ok", rejected: "bad", suspended: "bad", completed: "ok", cancelled: "bad", refunded: "bad", no_show: "bad", confirmed: "ok", paid: "ok", reversed: "bad", ready: "wait" };
+      var KO = { pending: "대기", approved: "승인", rejected: "거절", suspended: "정지", completed: "완료", cancelled: "취소", refunded: "환불", no_show: "노쇼", confirmed: "확정", paid: "지급 완료", reversed: "차감", ready: "지급 대기", earn: "적립", reversal: "차감" };
+      function tag(s) {
+        return '<span class="tag ' + (ST[s] || "") + '">' + esc(KO[s] || s) + "</span>";
+      }
+      function flash(t, bad) {
+        $("flash").innerHTML = '<div class="msg' + (bad ? " err" : "") + '">' + esc(t) + "</div>";
+      }
+      async function call(fn, args, okmsg) {
+        try {
+          var r = await rpc(fn, Object.assign({ p_pass: PW }, args || {}));
+          if (!r.ok) {
+            flash("처리하지 못함: " + (r.error || "비밀번호 확인"), true);
+            return null;
+          }
+          if (okmsg) flash(typeof okmsg === "function" ? okmsg(r) : okmsg);
+          await load();
+          return r;
+        } catch (x) {
+          flash("서버 연결 실패", true);
+          return null;
+        }
+      }
+      async function load() {
+        var r = await rpc("admin_state", { p_pass: PW });
+        if (!r.ok) {
+          sessionStorage.removeItem("gl_admin");
+          $("gmsg").innerHTML = '<div class="msg err">비밀번호가 맞지 않음</div>';
+          $("app").hidden = true;
+          $("gate").hidden = false;
+          return false;
+        }
+        S = r;
+        sessionStorage.setItem("gl_admin", PW);
+        $("gate").hidden = true;
+        $("app").hidden = false;
+        render();
+        return true;
+      }
+      function render() {
+        var t = S.totals,
+          s = S.settings;
+        var pend = S.partners.filter(function (p) { return p.status === "pending"; }).length;
+        var paidUsd = Number(t.paid_krw) / Number(s.fx_krw_per_usd);
+        var all = Number(t.liability_usd) + Number(t.paid_usd);
+        $("kpis").innerHTML =
+          '<a class="kpi" href="#s-partners"><i>↓</i><b>' + pend + "명</b><span>승인 대기</span></a>" +
+          '<a class="kpi" href="#s-bookings"><i>↓</i><b>' + esc(t.bookings) + "건</b><span>완료 예약 (클릭 " + esc(t.clicks) + ")</span></a>" +
+          '<a class="kpi" href="#s-ledger"><i>↓</i><b>' + usd(t.liability_usd) + "</b><span>지급 예정 (지급 완료 " + usd(t.paid_usd) + ")</span></a>" +
+          '<a class="kpi" href="#s-plan"><i>↓</i><b>' + (paidUsd > 0 ? ((100 * all) / paidUsd).toFixed(1) : "0") + "%</b><span>수수료 비용 (유료 매출 " + krw(t.paid_krw) + " 대비)</span></a>";
+        $("plans").innerHTML = Object.keys(PLAN)
+          .map(function (k) {
+            return '<button type="button" class="btn sm ' + (s.plan === k ? "" : "alt") + '" data-plan="' + k + '">' + PLAN[k] + "</button>";
+          })
+          .join("");
+        $("planinfo").textContent =
+          "현재: 완료 예약당 $" + Number(s.flat_usd) + " + 유료 짐 " + Number(s.pct) + "%. 확정 " + s.confirm_days + "일, 귀속 " + s.window_days + "일, 최소 정산 $" + Number(s.min_payout_usd) + ". 규칙 변경은 이후 들어오는 예약부터 적용";
+
+        var h = "<tr><th>핸들</th><th>상태</th><th>국가</th><th>채널</th><th class='n'>클릭</th><th class='n'>예약</th><th class='n'>수익</th><th>이메일</th><th>처리</th></tr>";
+        S.partners.forEach(function (p) {
+          var act = "";
+          if (p.status === "pending") act = '<button class="btn sm" data-rev="approved" data-id="' + p.id + '">승인</button> <button class="btn sm alt" data-rev="rejected" data-id="' + p.id + '">거절</button>';
+          else if (p.status === "approved") act = '<button class="btn sm alt" data-rev="suspended" data-id="' + p.id + '">정지</button>';
+          else act = '<button class="btn sm alt" data-rev="approved" data-id="' + p.id + '">다시 승인</button>';
+          h +=
+            "<tr><td>@" + esc(p.handle) + (p.is_demo ? ' <span class="tag">예시</span>' : "") + "</td><td>" + tag(p.status) + "</td><td>" + esc(p.country) + "</td><td>" + esc(p.platform) +
+            "</td><td class='n'>" + esc(p.clicks) + "</td><td class='n'>" + esc(p.bookings) + "</td><td class='n'>" + usd(p.earned_usd) + "</td><td>" + esc(p.email) + "</td><td>" + act +
+            ' <a class="btn sm alt" href="partner.html?t=' + esc(p.token) + '">Dashboard</a> <a class="btn sm alt" href="go.html?stay=1&amp;p=' + esc(p.code) + '">링크</a></td></tr>';
+        });
+        $("t-partners").innerHTML = h;
+        var keep = $("b-code").value;
+        $("b-code").innerHTML = S.partners
+          .filter(function (p) { return p.status === "approved"; })
+          .map(function (p) { return '<option value="' + esc(p.code) + '">@' + esc(p.handle) + "</option>"; })
+          .join("");
+        if (keep) $("b-code").value = keep;
+
+        h = "<tr><th>완료일</th><th>예약</th><th>파트너</th><th>시장</th><th>귀속</th><th class='n'>짐</th><th class='n'>유료 결제</th><th>상태</th><th>상태 변경</th></tr>";
+        S.bookings.forEach(function (b) {
+          var act = b.status === "completed" ? ["cancelled", "refunded", "no_show"].map(function (x) { return '<button class="btn sm alt" data-bst="' + x + '" data-id="' + b.id + '">' + KO[x] + "</button>"; }).join(" ") : "";
+          h += "<tr><td>" + day(b.completed_at) + "</td><td class='mono'>" + esc(b.order_ref) + "</td><td>@" + esc(b.handle) + "</td><td>" + esc(b.market) + "</td><td>" + esc(b.source === "code" ? "코드" : "링크") + "</td><td class='n'>" + esc(b.bags) + "</td><td class='n'>" + krw(b.paid_krw) + "</td><td>" + tag(b.status) + "</td><td>" + act + "</td></tr>";
+        });
+        $("t-bookings").innerHTML = h;
+
+        h = "<tr><th>번호</th><th>파트너</th><th>예약</th><th>구분</th><th class='n'>금액</th><th>상태</th><th>확정 가능일</th><th>계산 근거</th></tr>";
+        S.ledger.forEach(function (c) {
+          h += "<tr><td class='n'>" + c.id + "</td><td>@" + esc(c.handle) + "</td><td class='mono'>" + esc(c.order_ref) + "</td><td>" + esc(KO[c.kind]) + "</td><td class='n'>" + usd(c.amount_usd) + "</td><td>" + tag(c.status) + "</td><td>" + day(c.available_at) + "</td><td>" + esc(c.note) + "</td></tr>";
+        });
+        $("t-ledger").innerHTML = h;
+
+        h = "<tr><th>생성일</th><th>파트너</th><th>수단</th><th class='n'>금액</th><th>상태</th><th>처리</th></tr>";
+        if (!S.payouts.length) h += '<tr><td colspan="6">정산 대기 없음. 확정 금액이 최소 정산 금액 이상인 파트너만 생성됨</td></tr>';
+        S.payouts.forEach(function (y) {
+          h += "<tr><td>" + day(y.created_at) + "</td><td>@" + esc(y.handle) + "</td><td>" + esc(y.method) + "</td><td class='n'>" + usd(y.amount_usd) + "</td><td>" + tag(y.status) + "</td><td>" + (y.status === "ready" ? '<button class="btn sm" data-pay="' + y.id + '">지급 완료 처리</button>' : day(y.paid_at)) + "</td></tr>";
+        });
+        $("t-payouts").innerHTML = h;
+      }
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.plan) call("admin_set_plan", { p_plan: b.dataset.plan }, "수수료 규칙 변경");
+        else if (b.dataset.rev) call("admin_review", { p_partner: b.dataset.id, p_action: b.dataset.rev }, "파트너 상태 변경");
+        else if (b.dataset.bst) call("admin_set_booking_status", { p_booking: b.dataset.id, p_status: b.dataset.bst }, "예약 상태 변경, 수수료 차감 반영");
+        else if (b.dataset.pay) call("admin_mark_paid", { p_payout: b.dataset.pay }, "지급 완료 처리");
+      });
+      $("b-add").onclick = function () {
+        call(
+          "admin_add_booking",
+          { p_code: $("b-code").value, p_bags: Number($("b-bags").value), p_paid_krw: Number($("b-paid").value), p_market: $("b-market").value, p_source: $("b-src").value, p_days_ago: Number($("b-ago").value) },
+          function (r) { return "예약 " + r.order_ref + " 저장, 수수료 $" + Number(r.commission_usd).toFixed(2) + " 적립"; }
+        );
+      };
+      $("confirm").onclick = function () {
+        call("admin_confirm_due", {}, function (r) { return r.confirmed + "건 확정"; });
+      };
+      $("mkpay").onclick = function () {
+        call("admin_create_payouts", {}, function (r) { return "정산 " + r.created + "건 생성"; });
+      };
+      $("csv").onclick = function () {
+        var rows = [["id", "partner", "order", "kind", "amount_usd", "status", "available_at", "note"]].concat(
+          S.ledger.map(function (c) { return [c.id, c.handle, c.order_ref, c.kind, c.amount_usd, c.status, day(c.available_at), c.note]; })
+        );
+        var txt = rows.map(function (r) { return r.map(function (v) { return '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob(["\ufeff" + txt], { type: "text/csv" }));
+        a.download = "partner_commission_ledger.csv";
+        a.click();
+      };
+      async function enter() {
+        PW = $("pw").value;
+        $("gmsg").innerHTML = "";
+        try {
+          await load();
+        } catch (x) {
+          $("gmsg").innerHTML = '<div class="msg err">서버 연결 실패</div>';
+        }
+      }
+      $("enter").onclick = enter;
+      $("pw").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") enter();
+      });
+      if (PW) load().catch(function () {});
+    </script>
+  </body>
+</html>
