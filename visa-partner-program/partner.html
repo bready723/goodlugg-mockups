@@ -38,7 +38,7 @@
         var link = baseUrl() + "go.html?p=" + encodeURIComponent(p.code);
         var st = { approved: "ok", pending: "wait", rejected: "bad", suspended: "bad" }[p.status] || "";
         var conv = d.clicks ? ((100 * d.bookings) / d.clicks).toFixed(1) + "%" : "0%";
-        var rule = (Number(r.flat_usd) > 0 ? usd(r.flat_usd) + " per completed booking + " : "") + Number(r.pct) + "% of paid bags";
+        var rule = (Number(r.flat_usd) > 0 ? usd(r.flat_usd) + " per completed booking + " : "") + Number(r.pct) + "% of what the traveler pays, storage included";
         $("title").textContent = "@" + p.handle;
         var h =
           '<p><span class="tag ' + st + '">' + esc(p.status) + "</span> " + esc(rule) + "</p>" +
