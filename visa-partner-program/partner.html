@@ -50,13 +50,20 @@
           "</div>" +
           '<div class="card"><h3>Your Tracking Link</h3><span class="mono">' + esc(link) + "</span>" +
           '<p class="muted">Clicks are credited to you for ' + esc(r.window_days) + " days. Payout by " + esc(p.payout_method) + " once confirmed earnings reach " + usd(r.min_payout_usd) + ".</p></div>" +
+          (function () {
+            var n = Number(d.bookings), a1 = Number(r.bonus1_at), a2 = Number(r.bonus2_at);
+            if (!a1) return "";
+            var next = n < a1 ? [a1, r.bonus1_usd] : n < a2 ? [a2, r.bonus2_usd] : null;
+            return '<div class="card"><h3>Bonus</h3>' + usd(r.bonus1_usd) + " at " + a1 + " completed bookings, " + usd(r.bonus2_usd) + " at " + a2 + ". " +
+              (next ? "<b>" + (next[0] - n) + " more to earn " + usd(next[1]) + "</b>" : "<b>Both bonuses earned</b>") + "</div>";
+          })() +
           '<h2 id="ledger">Earnings Line By Line</h2><div class="tw"><table><tr><th>Date</th><th>Booking</th><th class="n">Bags</th><th class="n">Paid</th><th class="n">Earning</th><th>Status</th></tr>';
         if (!d.ledger.length) h += '<tr><td colspan="6">No bookings yet.</td></tr>';
         d.ledger.forEach(function (x) {
           var c = { pending: "wait", confirmed: "ok", paid: "ok", reversed: "bad" }[x.status] || "";
           h +=
-            "<tr><td>" + day(x.created_at) + "</td><td class='mono'>" + esc(x.order_ref) + "</td><td class='n'>" + esc(x.bags) +
-            "</td><td class='n'>" + krw(x.paid_krw) + "</td><td class='n'>" + usd(x.amount_usd) + "</td><td><span class='tag " + c + "'>" +
+            "<tr><td>" + day(x.created_at) + "</td><td class='mono'>" + esc(x.kind === "bonus" ? "Bonus" : x.order_ref || "") + "</td><td class='n'>" + esc(x.kind === "bonus" ? "" : x.bags) +
+            "</td><td class='n'>" + (x.kind === "bonus" ? "" : krw(x.paid_krw)) + "</td><td class='n'>" + usd(x.amount_usd) + "</td><td><span class='tag " + c + "'>" +
             esc(x.kind === "reversal" ? "reversal" : x.status) + "</span></td></tr>";
         });
         h += "</table></div>";

@@ -29,7 +29,27 @@
         </div>
 
         <h2 id="s-partners">파트너</h2>
-        <div class="tw"><table id="t-partners"></table></div>
+        <div class="fgrid f3">
+          <div><label for="q">검색 (핸들, 이름, 국가)</label><input id="q" autocomplete="off" /></div>
+          <div>
+            <label for="fst">상태</label>
+            <select id="fst">
+              <option value="">전체</option>
+              <option value="pending">대기</option>
+              <option value="approved">승인</option>
+              <option value="rejected">거절</option>
+              <option value="suspended">정지</option>
+            </select>
+          </div>
+          <div>
+            <label for="fwarn">경고</label>
+            <select id="fwarn">
+              <option value="">전체</option>
+              <option value="1">경고 있는 건만</option>
+            </select>
+          </div>
+        </div>
+        <div class="tw" style="margin-top: 10px"><table id="t-partners" class="fit"></table></div>
 
         <h2 id="s-sim">예약 시뮬레이터</h2>
         <div class="card">
@@ -64,6 +84,9 @@
         <h2 id="s-payouts">정산</h2>
         <div class="row"><button class="btn" id="mkpay" type="button">정산 대기열 만들기</button></div>
         <div class="tw"><table id="t-payouts"></table></div>
+
+        <h2 id="s-audit">활동 기록</h2>
+        <div class="tw"><table id="t-audit"></table></div>
       </div>
     </div>
     <script src="app.js"></script>
@@ -72,9 +95,26 @@
       var S = null;
       var PLAN = { muse: "추천안: $3 + 10%", ceo: "대표안: $3 + 3%", pct10: "정률만: 결제액 10%" };
       var ST = { pending: "wait", approved: "ok", rejected: "bad", suspended: "bad", completed: "ok", cancelled: "bad", refunded: "bad", no_show: "bad", confirmed: "ok", paid: "ok", reversed: "bad", ready: "wait" };
-      var KO = { pending: "대기", approved: "승인", rejected: "거절", suspended: "정지", completed: "완료", cancelled: "취소", refunded: "환불", no_show: "노쇼", confirmed: "확정", paid: "지급 완료", reversed: "차감", ready: "지급 대기", earn: "적립", reversal: "차감" };
+      var KO = { pending: "대기", approved: "승인", rejected: "거절", suspended: "정지", completed: "완료", cancelled: "취소", refunded: "환불", no_show: "노쇼", confirmed: "확정", paid: "지급 완료", reversed: "차감", ready: "지급 대기", earn: "적립", reversal: "차감", bonus: "보너스" };
       function tag(s) {
         return '<span class="tag ' + (ST[s] || "") + '">' + esc(KO[s] || s) + "</span>";
+      }
+      var SHOW = {};
+      function num(v) {
+        return v === null || v === undefined ? "" : Number(v).toLocaleString("en-US");
+      }
+      function mask(e) {
+        var i = String(e || "").indexOf("@");
+        return i < 1 ? "" : e.charAt(0) + "***" + e.slice(i);
+      }
+      function warns(p) {
+        var w = [], f = Number(p.followers), v = Number(p.median_views);
+        if (p.followers === null || p.followers === undefined) w.push("팔로워 수 미입력");
+        if (p.median_views === null || p.median_views === undefined) w.push("평균 조회수 미입력");
+        if (f > 0 && p.median_views !== null && p.median_views !== undefined && v / f < 0.05) w.push("조회수가 팔로워의 " + ((100 * v) / f).toFixed(1) + "%: 도달 품질 확인");
+        if (f >= 100000) w.push("대형 계정: 게시 약속 먼저 확인");
+        if (!p.audience_geo) w.push("시청자 국가 미입력");
+        return w;
       }
       function flash(t, bad) {
         $("flash").innerHTML = '<div class="msg' + (bad ? " err" : "") + '">' + esc(t) + "</div>";
@@ -127,19 +167,31 @@
           })
           .join("");
         $("planinfo").textContent =
-          "현재: 완료 예약당 $" + Number(s.flat_usd) + " + 고객 결제액 " + Number(s.pct) + "%. 확정 " + s.confirm_days + "일, 귀속 " + s.window_days + "일, 최소 정산 $" + Number(s.min_payout_usd) + ". 규칙 변경은 이후 들어오는 예약부터 적용";
+          "현재: 완료 예약당 $" + Number(s.flat_usd) + " + 고객 결제액 " + Number(s.pct) + "%. 확정 " + s.confirm_days + "일, 귀속 " + s.window_days + "일, 최소 정산 $" + Number(s.min_payout_usd) + ". 보너스: 완료 " + s.bonus1_at + "건 $" + Number(s.bonus1_usd) + ", " + s.bonus2_at + "건 $" + Number(s.bonus2_usd) + ". 규칙 변경은 이후 들어오는 예약부터 적용";
 
-        var h = "<tr><th>핸들</th><th>상태</th><th>국가</th><th>채널</th><th class='n'>클릭</th><th class='n'>예약</th><th class='n'>수익</th><th>이메일</th><th>처리</th></tr>";
+        var q = $("q").value.trim().toLowerCase(), fst = $("fst").value, fwarn = $("fwarn").value;
+        var h = "<tr><th>파트너</th><th>상태</th><th class='n'>팔로워</th><th class='n'>평균 조회</th><th class='n'>클릭</th><th class='n'>예약</th><th class='n'>수익</th><th>이메일</th><th>처리</th></tr>";
+        var shown = 0;
         S.partners.forEach(function (p) {
+          var w = warns(p);
+          if (fst && p.status !== fst) return;
+          if (fwarn && !w.length) return;
+          if (q && (p.handle + " " + p.name + " " + (p.country || "") + " " + (p.audience_geo || "")).toLowerCase().indexOf(q) < 0) return;
+          shown++;
           var act = "";
           if (p.status === "pending") act = '<button class="btn sm" data-rev="approved" data-id="' + p.id + '">승인</button> <button class="btn sm alt" data-rev="rejected" data-id="' + p.id + '">거절</button>';
           else if (p.status === "approved") act = '<button class="btn sm alt" data-rev="suspended" data-id="' + p.id + '">정지</button>';
           else act = '<button class="btn sm alt" data-rev="approved" data-id="' + p.id + '">다시 승인</button>';
+          var open = SHOW[p.id];
           h +=
-            "<tr><td>@" + esc(p.handle) + (p.is_demo ? ' <span class="tag">예시</span>' : "") + "</td><td>" + tag(p.status) + "</td><td>" + esc(p.country) + "</td><td>" + esc(p.platform) +
-            "</td><td class='n'>" + esc(p.clicks) + "</td><td class='n'>" + esc(p.bookings) + "</td><td class='n'>" + usd(p.earned_usd) + "</td><td>" + esc(p.email) + "</td><td>" + act +
+            "<tr><td><b>@" + esc(p.handle) + "</b>" + (p.is_demo ? ' <span class="tag">예시</span>' : "") + '<br /><span class="muted">' + esc(p.platform || "") + ", " + esc(p.country || "") + (p.audience_geo ? "<br />시청자: " + esc(p.audience_geo) : "") + "</span><br />" +
+            (w.length ? w.map(function (x) { return '<span class="tag wait" style="white-space: normal; margin-top: 4px">' + esc(x) + "</span>"; }).join("<br />") : '<span class="tag ok" style="margin-top: 4px">경고 없음</span>') +
+            "</td><td>" + tag(p.status) +
+            "</td><td class='n'>" + num(p.followers) + "</td><td class='n'>" + num(p.median_views) + "</td><td class='n'>" + esc(p.clicks) + "</td><td class='n'>" + esc(p.bookings) + "</td><td class='n'>" + usd(p.earned_usd) + "</td><td>" + esc(open ? p.email : mask(p.email)) +
+            ' <button class="btn sm alt" data-show="' + p.id + '">' + (open ? "가리기" : "보기") + "</button></td><td>" + act +
             ' <a class="btn sm alt" href="partner.html?t=' + esc(p.token) + '">Dashboard</a> <a class="btn sm alt" href="go.html?stay=1&amp;p=' + esc(p.code) + '">링크</a></td></tr>';
         });
+        if (!shown) h += '<tr><td colspan="9">조건에 맞는 파트너 없음</td></tr>';
         $("t-partners").innerHTML = h;
         var keep = $("b-code").value;
         $("b-code").innerHTML = S.partners
@@ -157,9 +209,19 @@
 
         h = "<tr><th>번호</th><th>파트너</th><th>예약</th><th>구분</th><th class='n'>금액</th><th>상태</th><th>확정 가능일</th><th>계산 근거</th></tr>";
         S.ledger.forEach(function (c) {
-          h += "<tr><td class='n'>" + c.id + "</td><td>@" + esc(c.handle) + "</td><td class='mono'>" + esc(c.order_ref) + "</td><td>" + esc(KO[c.kind]) + "</td><td class='n'>" + usd(c.amount_usd) + "</td><td>" + tag(c.status) + "</td><td>" + day(c.available_at) + "</td><td>" + esc(c.note) + "</td></tr>";
+          h += "<tr><td class='n'>" + c.id + "</td><td>@" + esc(c.handle) + "</td><td class='mono'>" + esc(c.order_ref || "") + "</td><td>" + esc(KO[c.kind] || c.kind) + "</td><td class='n'>" + usd(c.amount_usd) + "</td><td>" + tag(c.status) + "</td><td>" + day(c.available_at) + "</td><td>" + esc(c.note) + "</td></tr>";
         });
         $("t-ledger").innerHTML = h;
+
+        var AK = { apply: "신청 접수", review: "파트너 상태 변경", set_plan: "수수료 규칙 변경", booking_completed: "예약 완료, 수수료 적립", booking_cancelled: "예약 취소, 수수료 차감", booking_refunded: "예약 환불, 수수료 차감", booking_no_show: "노쇼, 수수료 차감", confirm_due: "수수료 확정", create_payouts: "정산 대기열 생성", mark_paid: "지급 완료 처리" };
+        var AA = { admin: "어드민", applicant: "신청자", webhook: "예약 시스템" };
+        h = "<tr><th>시각 (KST)</th><th>주체</th><th>내용</th><th>세부</th></tr>";
+        (S.audit || []).forEach(function (a) {
+          var dt = a.detail || {};
+          var det = Object.keys(dt).map(function (k) { return k + ": " + dt[k]; }).join(", ");
+          h += "<tr><td>" + new Date(a.created_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) + "</td><td>" + esc(AA[a.actor] || a.actor) + "</td><td>" + esc(AK[a.action] || a.action) + "</td><td class='mono'>" + esc(det) + "</td></tr>";
+        });
+        $("t-audit").innerHTML = h;
 
         h = "<tr><th>생성일</th><th>파트너</th><th>수단</th><th class='n'>금액</th><th>상태</th><th>처리</th></tr>";
         if (!S.payouts.length) h += '<tr><td colspan="6">정산 대기 없음. 확정 금액이 최소 정산 금액 이상인 파트너만 생성됨</td></tr>';
@@ -171,16 +233,24 @@
       document.addEventListener("click", function (e) {
         var b = e.target.closest("button");
         if (!b) return;
+        if (b.dataset.show) {
+          SHOW[b.dataset.show] = !SHOW[b.dataset.show];
+          render();
+          return;
+        }
         if (b.dataset.plan) call("admin_set_plan", { p_plan: b.dataset.plan }, "수수료 규칙 변경");
         else if (b.dataset.rev) call("admin_review", { p_partner: b.dataset.id, p_action: b.dataset.rev }, "파트너 상태 변경");
         else if (b.dataset.bst) call("admin_set_booking_status", { p_booking: b.dataset.id, p_status: b.dataset.bst }, "예약 상태 변경, 수수료 차감 반영");
         else if (b.dataset.pay) call("admin_mark_paid", { p_payout: b.dataset.pay }, "지급 완료 처리");
       });
+      ["q", "fst", "fwarn"].forEach(function (id) {
+        $(id).addEventListener("input", function () { if (S) render(); });
+      });
       $("b-add").onclick = function () {
         call(
           "admin_add_booking",
           { p_code: $("b-code").value, p_bags: Number($("b-bags").value), p_paid_krw: Number($("b-paid").value), p_market: $("b-market").value, p_source: $("b-src").value, p_days_ago: Number($("b-ago").value) },
-          function (r) { return "예약 " + r.order_ref + " 저장, 수수료 $" + Number(r.commission_usd).toFixed(2) + " 적립"; }
+          function (r) { return "예약 " + r.order_ref + " 저장, 수수료 $" + Number(r.commission_usd).toFixed(2) + " 적립" + (Number(r.bonus_usd) > 0 ? ", 보너스 $" + Number(r.bonus_usd).toFixed(2) + " 추가 (완료 " + r.completed + "건 달성)" : ""); }
         );
       };
       $("confirm").onclick = function () {

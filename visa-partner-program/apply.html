@@ -71,6 +71,7 @@
         <li>Your 10% counts everything the traveler pays: extra bags and storage for later-day delivery</li>
         <li>Travelers who store bags and get them delivered a few days later pay more, so you earn more</li>
         <li>Average across all bookings: about $7. 20 bookings a month is about $140</li>
+        <li>Bonus: $25 extra at 10 completed bookings, $75 extra at 25</li>
         <li>Counted when the delivery is completed, confirmed 7 days later</li>
         <li>Cancelled, refunded and no-show bookings are removed automatically</li>
         <li>Paid monthly by PayPal or Wise once your confirmed balance reaches $10</li>
@@ -98,15 +99,10 @@
                 <option>Host, guide or driver</option>
               </select>
             </div>
-            <div>
-              <label for="audience">Audience size</label>
-              <select id="audience">
-                <option>Under 10K</option>
-                <option>10K to 50K</option>
-                <option>50K to 100K</option>
-                <option>Over 100K</option>
-              </select>
-            </div>
+            <div><label for="followers">Followers or subscribers</label><input id="followers" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 25000" /></div>
+            <div><label for="views">Typical views per post</label><input id="views" type="number" min="0" step="1" inputmode="numeric" placeholder="your usual post, not your best" /></div>
+            <div><label for="geo">Where your viewers are</label><input id="geo" maxlength="120" placeholder="e.g. US 46%, Canada 12%, UK 9%" /></div>
+            <div><label for="url">Profile link</label><input id="url" type="url" maxlength="200" placeholder="https://" autocapitalize="off" /></div>
             <div>
               <label for="payout">Payout method</label>
               <select id="payout">
@@ -142,7 +138,11 @@
             p_country: $("country").value,
             p_platform: $("platform").value,
             p_payout: $("payout").value,
-            p_audience: $("audience").value,
+            p_audience: (function (n) { return !n ? "" : n < 10000 ? "Under 10K" : n < 50000 ? "10K to 50K" : n < 100000 ? "50K to 100K" : "Over 100K"; })(Number($("followers").value)),
+            p_followers: $("followers").value === "" ? null : Math.round(Number($("followers").value)),
+            p_views: $("views").value === "" ? null : Math.round(Number($("views").value)),
+            p_geo: $("geo").value,
+            p_url: $("url").value,
           });
           if (!r.ok) {
             $("out").innerHTML = '<div class="msg err">' + esc(ERR[r.error] || "Could not submit.") + "</div>";
