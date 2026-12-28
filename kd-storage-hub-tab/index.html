@@ -1834,17 +1834,12 @@
         c.beginPath(); c.moveTo(cx - s * 0.12, cy - s * 0.12); c.lineTo(cx - s * 0.12, cy + s * 0.28); c.moveTo(cx + s * 0.12, cy - s * 0.12); c.lineTo(cx + s * 0.12, cy + s * 0.28); c.stroke();
       }
       /* 카드 한 장을 (x, y) 에 그리고 높이를 돌려준다 */
-      const PCLB = 48;
-      function pcDraw(c, x, y, it, idx, total) {
+      function pcDraw(c, x, y, it) {
         const cv = cardCanvas(it), h = cv ? Math.round((cv.height * PCW) / cv.width) : 200;
-        c.fillStyle = "#2b1a45"; c.fillRect(x, y, PCW, PCLB);
-        c.textBaseline = "alphabetic"; c.textAlign = "left"; c.fillStyle = "#fff"; c.font = pcFont(700, 24);
-        c.fillText(`${idx}/${total}   ${it.svc} ${it.no}`, x + 16, y + 33);
-        c.textAlign = "right"; c.fillStyle = "#ffd43b"; c.font = pcFont(800, 24); c.fillText(`짐 ${pcQty(it)}개`, x + PCW - 16, y + 33); c.textAlign = "left";
-        c.fillStyle = "#fff"; c.fillRect(x, y + PCLB, PCW, h);
-        if (cv) c.drawImage(cv, x, y + PCLB, PCW, h);
-        c.strokeStyle = "#ced4da"; c.lineWidth = 2; c.strokeRect(x + 1, y + 1, PCW - 2, PCLB + h - 2);
-        return PCLB + h;
+        c.fillStyle = "#fff"; c.fillRect(x, y, PCW, h);
+        if (cv) c.drawImage(cv, x, y, PCW, h);
+        c.strokeStyle = "#ced4da"; c.lineWidth = 2; c.strokeRect(x + 1, y + 1, PCW - 2, h - 2);
+        return h;
       }
       const mgOn = () => mg.items.filter((it) => it.card && !mg.off.has(it.no));
       function paintMerge() {
