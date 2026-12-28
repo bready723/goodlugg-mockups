@@ -818,6 +818,8 @@
       /* ---------- 픽업카드 표시 / 합치기 ---------- */
       .pcchip { display: inline-flex; align-items: center; gap: 3px; border: 1px solid #9dbcf5; background: #e7f0ff; color: #1a48a8; border-radius: 999px; padding: 1px 7px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
       .pcchip.no { border-color: #dee2e6; background: #f1f3f5; color: #6c757d; }
+      button.pcchip { font-family: inherit; cursor: pointer; }
+      button.pcchip:hover { background: #d3e2ff; border-color: #1f55c4; }
       .btn:disabled { opacity: 0.5; cursor: default; }
       #mergeBtn b { margin-left: 2px; }
       #bundleTable td { vertical-align: top; }
@@ -1485,7 +1487,7 @@
             <td class="c-kind">${kinds}</td>
             <td class="c-time">${time}</td>
             <td class="c-hub">${state.mode === "asis" ? esc(hubName(r.hub)) : r.hub === "CALT" ? `<span class="nb"><span class="dir in">From</span> ${calt2(r)[0]}</span><span class="nb"><span class="dir out">To</span> ${calt2(r)[1]}</span>` : `<span class="nb"><span class="dir ${dirOf(r)}">${DIR[dirOf(r)]}</span> ${esc(shortHub(r.hub))}</span>`}</td>
-            <td class="c-no"><div class="bk"><span class="svc ${b.svc}">${b.svc}</span> <span class="no bkno">${b.no}</span> <span class="mqty">짐 ${b.qty}개</span>${state.mode === "v2" && b.card ? ` <span class="pcchip" title="저장 ${esc(b.card.at)}"><i class="bi bi-image"></i>픽업카드</span>` : ""}</div></td>
+            <td class="c-no"><div class="bk"><span class="svc ${b.svc}">${b.svc}</span> <span class="no bkno">${b.no}</span> <span class="mqty">짐 ${b.qty}개</span>${state.mode === "v2" && b.card ? ` <button type="button" class="pcchip" data-card="${b.no}" title="픽업카드 보기, 저장 ${esc(b.card.at)}"><i class="bi bi-image"></i>픽업카드</button>` : ""}</div></td>
             <td class="c-qty nowrap">${b.qty}개</td>
             <td class="c-from"><span class="lab">이전</span><div class="place${offCalt(r) && dirOf(r) === "to" ? " offp" : ""}">${from}</div></td>
             <td class="c-to"><span class="lab">다음</span><div class="place${offCalt(r) && dirOf(r) === "from" ? " offp" : ""}">${to}</div></td>
@@ -1656,7 +1658,7 @@
             <td class="bid" data-l="합배송 번호">${esc(g.id)}</td>
             <td data-l="출발지">${uniq(its.map((it) => it.from))}</td>
             <td data-l="도착지">${uniq(its.map((it) => it.to))}</td>
-            <td class="b-mem" data-l="포함 예약 / 구간">${its.map((it) => `<div class="bmem"><span class="svc ${it.svc}">${it.svc}</span> <span class="bkno">${it.no}</span> <small>짐 ${it.qty}개</small>${it.card ? `<span class="pcchip"><i class="bi bi-image"></i>픽업카드</span>` : `<span class="pcchip no">카드 없음</span>`}</div>`).join("")}</td>
+            <td class="b-mem" data-l="포함 예약 / 구간">${its.map((it) => `<div class="bmem"><span class="svc ${it.svc}">${it.svc}</span> <span class="bkno">${it.no}</span> <small>짐 ${it.qty}개</small>${it.card ? `<button type="button" class="pcchip" data-card="${it.no}" title="픽업카드 보기"><i class="bi bi-image"></i>픽업카드</button>` : `<span class="pcchip no">카드 없음</span>`}</div>`).join("")}</td>
             <td class="nowrap" data-l="짐">${g.bags}개</td>
             <td class="nowrap" data-l="픽업 희망 시간">${esc(g.wish || "즉시 배차")}</td>
             <td data-l="상태"><span class="kst ${st[1]}">${esc(st[0])}</span></td>
@@ -1766,6 +1768,8 @@
       $("#mergeBtn").addEventListener("click", mergeHub);
       $("#hubTotal").addEventListener("click", (e) => { if (e.target.closest("[data-merge]")) mergeHub(); });
       $("#bundleBody").addEventListener("click", (e) => { const b = e.target.closest("[data-bmerge]"); if (!b) return; const g = DATA.bundles[+b.dataset.bmerge]; openMerge(`${slash(TODAY)} (${day(TODAY)}) 합배송 ${g.id}`, bundleItems(g)); });
+      /* 픽업카드 표시를 누르면 그 예약의 카드 한 장만 본다 */
+      document.addEventListener("click", (e) => { const c = e.target.closest("[data-card]"); if (!c) return; const b = DATA.bookings.find((x) => x.no === c.dataset.card); if (b) openMerge(`${slash(TODAY)} (${day(TODAY)}) ${b.no}`, [{ no: b.no, svc: b.svc, qty: b.qty, from: b.dep_name, to: b.arr_name, card: b.card }]); });
       $("#mgX").addEventListener("click", closeMerge);
       $("#mg").addEventListener("click", (e) => { if (e.target.id === "mg") closeMerge(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#mg").classList.contains("hidden")) closeMerge(); });
