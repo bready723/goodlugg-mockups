@@ -1627,7 +1627,7 @@
       /* 저장된 픽업카드를 예약별로 한 장씩 나란히 붙여 이미지 한 장으로 만든다. 카드가 없는 예약은 빠지고 이름이 따로 표시된다.
          사진 자리는 짐 그림: 공개 목업이라 고객 사진은 넣지 않는다. 사진 장수, 수량, 차량 시각은 저장된 카드 그대로 */
       const mg = { title: "", items: [], off: new Set(), lay: "3" };
-      const PCTW = 1080, PCP = 20, PCG = 12, PCS = 76; /* 합친 이미지 폭은 실제 픽업카드와 같은 1080px 고정, 한 줄에 3장까지 */
+      const PCTW = 1080, PCP = 20, PCG = 12, PCS = 132; /* 합친 이미지 폭은 실제 픽업카드와 같은 1080px 고정, 한 줄에 3장까지 */
       const pcQty = (it) => Number(it.card && it.card.qty) || it.qty;
       const hubItems = () => {
         const sel = selRows(), rows = sel.length ? sel : hubRows();
@@ -1867,10 +1867,15 @@
         c.fillStyle = "#f1f3f5"; c.fillRect(0, 0, cw, ch);
         c.fillStyle = "#2b1a45"; c.fillRect(0, 0, cw, PCS);
         c.textBaseline = "alphabetic";
+        /* 맨 위 요약: 실제 카드의 "총 N개" 배지와 같은 글씨 (800 60px, 노란 칸에 보라 글씨) */
         const right = `총 ${its.length}건 / 짐 ${its.reduce((a, it) => a + pcQty(it), 0)}개`;
-        c.font = pcFont(800, 28); c.fillStyle = "#ffd43b"; c.textAlign = "right"; c.fillText(right, cw - PCP, 48);
-        const rw = c.measureText(right).width; c.textAlign = "left"; c.fillStyle = "#fff"; c.font = pcFont(700, 26);
-        c.fillText(pcWrap(c, mg.title, cw - PCP * 2 - rw - 24, 1)[0] || "", PCP, 48);
+        c.textAlign = "left"; c.font = pcFont(800, 60);
+        const bw = c.measureText(right).width + 44, bx = cw - PCP - bw;
+        c.fillStyle = "#ffd400"; rr(c, bx, 24, bw, 84, 18); c.fill();
+        c.fillStyle = "#512a72"; c.fillText(right, bx + 22, 87);
+        c.fillStyle = "#fff"; c.font = pcFont(800, 40);
+        const tl = pcWrap(c, mg.title, bx - PCP - 28, 2);
+        tl.forEach((t, n) => c.fillText(t, PCP, PCS / 2 - (tl.length * 50) / 2 + 38 + n * 50));
         let y = PCS + PCP;
         its.forEach((it, i) => { if (i && i % per === 0) y += lines[i / per - 1] + PCG; pcDraw(c, PCP + (i % per) * (w + PCG), y, it, w); });
         cv.style.width = "min(100%, 540px)";
