@@ -1796,7 +1796,11 @@
         const no = m[1], i = +m[2], b = bookingOf(no), h = pcHash(no), qty = Math.max(1, Math.min(Number(b && b.qty) || 1, 4));
         const set = Array.from({ length: qty }, (_, k) => (k === qty - 1 && qty > 2 && h % 5 === 0 ? ["pack", "box", "bpack"][h % 3] : CASES[(h + k * 3) % CASES.length]));
         const cv = document.createElement("canvas"); cv.width = 600; cv.height = 800;
-        bagScene(cv.getContext("2d"), 0, 0, 600, 800, { id: (h + i) % 97, bags: i === 0 ? set : [set[(i - 1) % set.length]] });
+        /* 짐이 모두 보이는 사진 = 저장된 카드가 실제로 쓰는 첫 사진 (없으면 첫 번째). 카드가 쓰는 사진 수가 짐 수 이상이면 사진마다 짐 1개 */
+        const cd = (b && b.card) || {}, used = (cd.ir || []).map((v, k) => (v || (cd.ig || [])[k] ? k : -1)).filter((k) => k >= 0);
+        const main = used.length ? used[0] : 0, each = used.length > 1 && used.length >= qty;
+        const bags = each && used.includes(i) ? [set[used.indexOf(i) % qty]] : i === main && !each ? set : [set[(i - (i > main ? 1 : 0)) % qty]];
+        bagScene(cv.getContext("2d"), 0, 0, 600, 800, { id: (h + i) % 97, bags });
         cv.naturalWidth = 600; cv.naturalHeight = 800;
         return (PHOTO[url] = cv);
       };
