@@ -1865,17 +1865,16 @@
         cv.width = cw; cv.height = ch;
         const c = cv.getContext("2d");
         c.fillStyle = "#f1f3f5"; c.fillRect(0, 0, cw, ch);
-        c.fillStyle = "#2b1a45"; c.fillRect(0, 0, cw, PCS);
+        c.fillStyle = "#ffd400"; c.fillRect(0, 0, cw, PCS);
         c.textBaseline = "alphabetic";
-        /* 맨 위 요약: 실제 카드의 "총 N개" 배지와 같은 글씨 (800 60px, 노란 칸에 보라 글씨) */
+        /* 맨 위 요약: 실제 카드의 "총 N개" 배지와 같은 색과 글씨 (노란 바탕, 보라 800 60px) */
         const right = `총 ${its.length}건 / 짐 ${its.reduce((a, it) => a + pcQty(it), 0)}개`;
-        c.textAlign = "left"; c.font = pcFont(800, 60);
-        const bw = c.measureText(right).width + 44, bx = cw - PCP - bw;
-        c.fillStyle = "#ffd400"; rr(c, bx, 24, bw, 84, 18); c.fill();
-        c.fillStyle = "#512a72"; c.fillText(right, bx + 22, 87);
-        c.fillStyle = "#fff"; c.font = pcFont(800, 40);
-        const tl = pcWrap(c, mg.title, bx - PCP - 28, 2);
-        tl.forEach((t, n) => c.fillText(t, PCP, PCS / 2 - (tl.length * 50) / 2 + 38 + n * 50));
+        c.textAlign = "left"; c.fillStyle = "#512a72"; c.font = pcFont(800, 60);
+        const bx = cw - PCP - 8 - c.measureText(right).width;
+        c.fillText(right, bx, 87);
+        c.font = pcFont(800, 40);
+        const tl = pcWrap(c, mg.title, bx - PCP - 36, 2);
+        tl.forEach((t, n) => c.fillText(t, PCP + 8, PCS / 2 - (tl.length * 50) / 2 + 38 + n * 50));
         let y = PCS + PCP;
         its.forEach((it, i) => { if (i && i % per === 0) y += lines[i / per - 1] + PCG; pcDraw(c, PCP + (i % per) * (w + PCG), y, it, w); });
         cv.style.width = "min(100%, 540px)";
