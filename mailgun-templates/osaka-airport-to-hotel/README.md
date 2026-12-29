@@ -5,11 +5,11 @@ Use the HTML files as Mailgun Handlebars templates for the evening before delive
 | Language | Suggested template name | Subject |
 |---|---|---|
 | Korean | [osaka_airport_to_hotel_ko](osaka_airport_to_hotel_ko.html) | [Goodlugg] 오사카 공항 → 호텔 짐배송 현지 예약번호 안내 |
-| English | [osaka_airport_to_hotel_en](osaka_airport_to_hotel_en.html) | [Goodlugg] Your Osaka Airport-to-Hotel Delivery Order Number |
+| English | [osaka_airport_to_hotel_en](osaka_airport_to_hotel_en.html) | [Goodlugg] Your Osaka Airport-to-Hotel Local Booking No. |
 
 ## Fields
 
-Use the exact capitalization below. Supply the local delivery order number in partnerBookingNo. The airport field should include the terminal when available.
+Use the exact capitalization below. Supply the local booking number in partnerBookingNo. The airport field should include the terminal when available.
 
 ```json
 {
