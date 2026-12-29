@@ -4,19 +4,14 @@
 <title>Osaka airport → hotel · Goodlugg email previews</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#27232b;font:16px Arial,sans-serif}main{max-width:1150px;margin:auto;padding:32px 20px}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}header{padding-bottom:20px;border-bottom:1px solid #ded7e4}h1{font-size:24px;margin:0;color:#512a72}nav{gap:4px}a{color:#512a72}nav a{padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600}nav a[aria-current]{background:#512a72;color:white}h2{font-size:17px;line-height:1.5;margin:24px 0 6px}p{color:#65606a;font-size:14px}section{display:grid;grid-template-columns:minmax(0,700px) minmax(0,359px);gap:28px}figure{margin:0}figcaption{margin:16px 0 12px;font-weight:bold;color:#512a72}img{display:block;width:100%;height:auto}figure:last-child{max-width:359px}footer{margin-top:24px;font-size:14px}@media(max-width:800px){section{display:flex;flex-direction:column-reverse;gap:12px}main{padding:20px 12px}h1{font-size:21px}}
-</style></head><body><main>
-<header><h1>Osaka airport → hotel</h1><nav aria-label="Email language"><a href="#ko">한국어</a><a href="#en">English</a></nav></header>
-<h2></h2><p>Email preview · Sample booking</p>
-<section><figure><figcaption>PC</figcaption><a><img alt="Desktop email"></a></figure><figure><figcaption>Mobile</figcaption><a><img alt="Mobile email"></a></figure></section>
-<footer><a id="source">View Mailgun HTML on GitHub ↗</a></footer></main>
-<script>
-function render(){
-const lang=location.hash==='#en'?'en':'ko';
-document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+lang));
-document.querySelector('nav a[aria-current]').setAttribute('aria-current','page');
-document.querySelector('h2').textContent='[Goodlugg] '+(lang==='ko'?'오사카 공항 → 호텔 짐배송 현지 예약번호 안내':'Your Osaka Airport-to-Hotel Delivery Order Number');
-document.querySelectorAll('img').forEach((img,i)=>{img.parentElement.href=img.src='previews/'+lang+(i?'-mobile':'-desktop')+'.png'});
-document.querySelector('#source').href='https://github.com/bready723/goodlugg-mockups/blob/main/mailgun-templates/osaka-airport-to-hotel/osaka_airport_to_hotel_'+lang+'.html'
-}
-window.onhashchange=render;render()
-</script></body></html>
+article{padding:8px 0 32px;border-bottom:1px solid #ded7e4}h2{color:#512a72;font-size:21px;margin-bottom:8px}h3{font-size:16px;font-weight:500;line-height:1.5;margin:0 0 6px}</style></head><body><main>
+<header><h1>Osaka airport → hotel</h1><nav aria-label="Jump to language"><a href="#ko">한국어 ↓</a><a href="#en">English ↓</a></nav></header>
+<article id="ko" lang="ko"><h2>한국어</h2><h3>[Goodlugg] 오사카 공항 → 호텔 짐배송 현지 예약번호 안내</h3><section>
+<figure><figcaption>PC</figcaption><a href="previews/ko-desktop.png"><img src="previews/ko-desktop.png" alt="한국어 PC"></a></figure>
+<figure><figcaption>Mobile</figcaption><a href="previews/ko-mobile.png"><img src="previews/ko-mobile.png" alt="한국어 Mobile"></a></figure>
+</section><footer><a href="https://github.com/bready723/goodlugg-mockups/blob/main/mailgun-templates/osaka-airport-to-hotel/osaka_airport_to_hotel_ko.html">Mailgun HTML · 한국어 ↗</a></footer></article>
+<article id="en" lang="en"><h2>English</h2><h3>[Goodlugg] Your Osaka Airport-to-Hotel Delivery Order Number</h3><section>
+<figure><figcaption>PC</figcaption><a href="previews/en-desktop.png"><img src="previews/en-desktop.png" alt="English PC"></a></figure>
+<figure><figcaption>Mobile</figcaption><a href="previews/en-mobile.png"><img src="previews/en-mobile.png" alt="English Mobile"></a></figure>
+</section><footer><a href="https://github.com/bready723/goodlugg-mockups/blob/main/mailgun-templates/osaka-airport-to-hotel/osaka_airport_to_hotel_en.html">Mailgun HTML · English ↗</a></footer></article>
+</main></body></html>
