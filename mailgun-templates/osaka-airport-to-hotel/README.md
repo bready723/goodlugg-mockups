@@ -26,10 +26,10 @@ The optional businessRegistrationNo and businessAddress fields follow the existi
 
 | Korean | English |
 |---|---|
-| ![Korean mobile](previews/ko-mobile.png) | ![English mobile](previews/en-mobile.png) |
+| ![Korean mobile](previews/ko-mobile.png?v=80c679e) | ![English mobile](previews/en-mobile.png?v=80c679e) |
 
 ## Desktop previews
 
-![Korean desktop](previews/ko-desktop.png)
+![Korean desktop](previews/ko-desktop.png?v=80c679e)
 
-![English desktop](previews/en-desktop.png)
+![English desktop](previews/en-desktop.png?v=80c679e)
