@@ -1565,7 +1565,9 @@ const titleOf=p=>p.type==='staff'?p.person:p.name
 const cash=p=>p.type!=='staff'
 const money=(p,x)=>cash(p)?K(x):N(x)+' P'
 const roleTerms=p=>cash(p)?T(`실결제액의 ${p.rate}% 수수료`,`${p.rate}% of net payment`):T(`할인 전 금액의 ${p.rate}% 포인트`,`${p.rate}% in points on original price`)
-const offer=p=>T(`고객 ${p.discount}% 할인 · ${roleTerms(p)}`,`${p.discount}% guest discount · ${roleTerms(p)}`)
+const undecided=(p,lang=T)=>cash(p)?lang('고객 할인과 파트너 수수료는 아직 정해지지 않았습니다.','Customer discounts and partner commissions have not been decided.'):lang('고객 할인과 임직원 포인트 적립 조건은 아직 정해지지 않았습니다.','Customer discounts and employee point rewards have not been decided.')
+const offer=p=>cash(p)?T('고객 할인 · 파트너 수수료 미정','Customer discount and commission pending'):T('고객 할인 · 포인트 적립 조건 미정','Customer discount and points pending')
+const simulation=()=>T('고객 할인과 파트너 보상은 미정입니다. 표시된 금액과 비율은 테스트용 예시입니다.','Customer discounts and rewards are undecided. Amounts and rates shown are examples for testing only.')
 const opts=(list,sel)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(t)}</option>`).join('')
 const btn=(a,t,c='btn',attr='')=>`<button type="button" data-act="${esc(a)}" class="${c}" ${attr}>${t}</button>`
 const submit=(t,c='btn')=>`<button type="submit" class="${c}">${t}</button>`
@@ -1725,9 +1727,9 @@ ${many(6,i=>`<path d="M${22+18*i} 21v113" stroke="#42165f" stroke-opacity=".35" 
 <rect x="17" y="59" width="77" height="64" rx="7" fill="#f0eaf8"/>
 <circle cx="55" cy="91" r="22" fill="#c7c22e"/><path d="m44 91 8 8 15-17" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="19" y="135" width="73" height="18" rx="5" fill="#512a72"/><path d="M37 144h36" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
-<g transform="translate(469 190) rotate(6)"><path d="M0 15Q0 0 16 0h69q16 0 16 15v27q0 15-16 15H40L22 72V57h-6Q0 57 0 42Z" fill="#63378c"/><text font-size="27" font-weight="800" text-anchor="middle" x="50" y="38" fill="#fff">5%</text></g>
+<g transform="translate(469 190) rotate(6)"><path d="M0 15Q0 0 16 0h69q16 0 16 15v27q0 15-16 15H40L22 72V57h-6Q0 57 0 42Z" fill="#63378c"/><text font-size="27" font-weight="800" text-anchor="middle" x="50" y="38" fill="#fff">✓</text></g>
 ${star(166,128,1.4)}${star(197,90,.84,'#9967bb')}${star(74,304,1.15,'#fff')}${star(559,84,1.25,'#ad87ce')}${star(349,294,.85,'#edd54a')}
-</svg>`.replace('>5%</text>',`>${db.policies.hotel.discount}%</text>`)}
+</svg>`}
 
 
 
@@ -1745,20 +1747,20 @@ function home(){
 calcType="hotel"
 return `<main><section class="hero"><div class="wrap heroin"><div class="herocopy">
 <div class="overline">GOODLUGG PARTNER PROGRAM</div>
-<h1>${T('여행자의 짐은 가볍게,<br><span class="purple">파트너에게는 수익을.</span>','Lighter trips for them.<br><span class="purple">Rewards for you.</span>')}</h1>
-<p>${T('고객에게 굿럭 짐 배송을 소개해 주세요.<br>전용 코드로 예약한 짐이 도착하면 보상을 드립니다.','Share your Goodlugg code with travelers.<br>Earn a reward when their luggage arrives.')}</p>
+<h1>${T('가벼운 여행을 만드는<br><span class="purple">굿럭 파트너가 되세요.</span>','Make travel lighter.<br><span class="purple">Partner with us.</span>')}</h1>
+<p>${T('고객에게 굿럭 짐 배송을 소개해 주세요.<br>전용 코드로 소개한 예약을 한눈에 확인할 수 있습니다.','Share your Goodlugg code with travelers.<br>Track your referrals in one place.')}</p>
 <div class="buttons">${btn('go:apply',T('파트너 신청하기','Apply now')+ico('arr'),'btn lg')}${btn('accounts',T('파트너 로그인','Partner sign in')+ico('chev'),'link')}</div></div>${scene()}</div></section>
-<section class="wrap section" id="types"><div class="between"><h2>${T('어떤 파트너로 시작하시나요?','Choose your partner type')}</h2>${btn('calc',T('예상 수익 계산하기','Calculate rewards')+ico('chev'),'link')}</div>
-<div class="cols3 choices">${types.map((t,i)=>btn('apply:'+t,art(t)+ico('arr')+`<b>${roleName(t)}</b><p>${[T('프런트에 호텔 전용 QR을 비치하고 지점별 소개 실적을 확인하세요.','Display a QR code at reception and track referrals for each property.'),T('투숙객에게 개인 코드를 안내하고 굿럭 회원 계정으로 포인트를 받으세요.','Give guests your personal code and earn points in your Goodlugg account.'),T('여행 콘텐츠에 전용 링크를 공유하고 게시물로 발생한 예약을 확인하세요.','Add a referral link to travel content and see the bookings it generates.')][i]}</p><div class="rates">${T(`고객 ${db.policies[t].discount}% 할인　·　${t==='staff'?'포인트':'수수료'} ${db.policies[t].rate}%`,`${db.policies[t].discount}% off   ·   ${db.policies[t].rate}% ${t==='staff'?'points':'commission'}`)}</div>`,'choice')).join('')}</div><p class="small muted mt">${T('데모 요율입니다. 호텔과 크리에이터는 실결제액, 임직원은 할인 전 금액을 기준으로 계산합니다.','Sample rates. Commission uses the net payment. Employee points use the original price.')}</p></section>
-<section class="wrap calc cols2" id="calculator"><div class="stack"><h2>${T('예상 수익 계산기','Estimate your earnings')}</h2>${tabs(selectRole(null,false),'hotel','calcRole')}<div class="between"><b>${T('예약 1건당 정가','Price per booking')}</b><b id="priceLabel"></b></div><input type="range" aria-label="Booking amount" id="price" value="50000" min="10000" max="250000" step="500"><div class="between"><b>${T('배송 완료 건수','Completed bookings')}</b><b id="nLabel"></b></div><input type="range" aria-label="Bookings" id="n" min="1" max="300" value="20"></div><div class="box stack" id="estimate"></div></section>
+<section class="wrap section" id="types"><div class="between"><h2>${T('어떤 파트너로 시작하시나요?','Choose your partner type')}</h2>${btn('calc',T('보상 계산 예시','Try sample calculations')+ico('chev'),'link')}</div>
+<div class="cols3 choices">${types.map((t,i)=>btn('apply:'+t,art(t)+ico('arr')+`<b>${roleName(t)}</b><p>${[T('프런트에 호텔 전용 QR을 비치하고 지점별 소개 실적을 확인하세요.','Display a QR code at reception and track referrals for each property.'),T('투숙객에게 개인 코드를 안내하고 내 계정에서 추천 예약을 확인하세요.','Share a personal code and track guest referrals in your account.'),T('여행 콘텐츠에 전용 링크를 공유하고 게시물로 발생한 예약을 확인하세요.','Add a referral link to travel content and see the bookings it generates.')][i]}</p><div class="rates">${T("신청하기","Apply now")}</div>`,'choice')).join('')}</div><p class="small muted mt">${T('고객 할인, 파트너 수수료, 임직원 포인트 적립 조건은 아직 정해지지 않았습니다.','Customer discounts, commissions and employee point rewards have not been decided.')}</p></section>
+<section class="wrap calc cols2" id="calculator" hidden><div class="stack"><h2>${T('보상 계산 예시','Sample reward calculation')}</h2><p class="small muted">${simulation()}</p>${tabs(selectRole(null,false),'hotel','calcRole')}<div class="between"><b>${T('예약 1건당 정가','Price per booking')}</b><b id="priceLabel"></b></div><input type="range" aria-label="Booking amount" id="price" value="50000" min="10000" max="250000" step="500"><div class="between"><b>${T('배송 완료 건수','Completed bookings')}</b><b id="nLabel"></b></div><input type="range" aria-label="Bookings" id="n" min="1" max="300" value="20"></div><div class="box stack" id="estimate"></div></section>
 <section class="wrap section faqs"><h2 class="mb">${T('자주 묻는 질문','Frequently asked questions')}</h2>
-${[[T('호텔에서 짐을 맡기면 모두 수익으로 인정되나요?','Does every pickup at a hotel earn commission?'),T('고객이 결제 단계에서 호텔 코드를 적용한 예약만 인정됩니다. 링크나 QR을 열면 코드가 입력되며, 적용 버튼을 눌러야 할인과 추천이 반영됩니다.','Only bookings with an applied code count. A link fills in the code. The traveler must select Apply at checkout.')],[T('다른 할인도 함께 쓸 수 있나요?','Can I combine discounts?'),T('쿠폰, 포인트, 결제사 혜택, 파트너 코드 중 하나만 선택할 수 있습니다. 호텔 코드와 직원 코드도 함께 사용할 수 없습니다.','Choose one coupon, points redemption, card offer or partner code. Only one partner earns per booking.')],[T('언제 보상을 받나요?','When will I get paid?'),T('배송 완료 후 확정됩니다. 현금 수수료는 등록한 정산 계좌로 다음 달 15일 지급하는 안이며, 직원은 굿럭 포인트로 받습니다. 취소·환불 금액은 정산에서 차감됩니다.','Rewards are confirmed on delivery. Proposed cash payments are due on the 15th of the following month. Employees get Goodlugg points. Refunds reduce rewards.')]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section></main>${footer()}`
+${[[T('호텔에서 짐을 맡기면 모두 수익으로 인정되나요?','Does every pickup at a hotel earn commission?'),T('고객이 결제 단계에서 호텔 코드를 적용한 예약만 인정됩니다. 링크나 QR을 열면 코드가 입력되며, 적용 버튼을 눌러야 할인과 추천이 반영됩니다.','Only bookings with an applied code count. A link fills in the code. The traveler must select Apply at checkout.')],[T('다른 할인도 함께 쓸 수 있나요?','Can I combine discounts?'),T('쿠폰, 포인트, 결제사 혜택, 파트너 코드 중 하나만 선택할 수 있습니다. 호텔 코드와 직원 코드도 함께 사용할 수 없습니다.','Choose one coupon, points redemption, card offer or partner code. Only one partner earns per booking.')],[T('할인과 보상 조건은 어떻게 되나요?','What are the discount and reward terms?'),T('고객 할인과 파트너 보상 조건은 아직 정해지지 않았습니다. 계산기에 표시되는 숫자는 작동 방식을 보여 주는 예시입니다.','Discounts and rewards have not been decided. The calculator uses illustrative figures only.')]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section></main>${footer()}`
 }
 let calcType='hotel'
 function estimate(){if(!$('#estimate'))return
  const p={...db.policies[calcType],type:calcType},price=+$('#price').value,n=+$('#n').value,paid=price-Math.floor(price*p.discount/100),per=Math.floor((cash(p)?paid:price)*p.rate/100)
  $('#priceLabel').textContent=K(price);$('#nLabel').textContent=n
- $('#estimate').innerHTML=`<div><small>${roleName(p.type)} · ${T('예상 보상','Estimated reward')}</small><div class="big purple">${money(p,per*n)}</div></div>${row(T('고객 결제액','Guest payment'),K(paid))}${row(roleTerms(p),money(p,per)+' × '+n)}${btn('apply:'+calcType,T('이 유형으로 신청하기','Apply as '+roleName(p.type)),'btn')}`
+ $('#estimate').innerHTML=`<div><small>${roleName(p.type)} · ${T('보상 예시','Sample reward')}</small><div class="big purple">${money(p,per*n)}</div></div>${row(T('고객 할인 예시','Example discount'),p.discount+'%')}${row(T('고객 결제액','Guest payment'),K(paid))}${row(roleTerms(p),money(p,per)+' × '+n)}${btn('apply:'+calcType,T('이 유형으로 신청하기','Apply as '+roleName(p.type)),'btn')}`
 }
 function registration(){
 const r=draft,t=role,hotel=t==='hotel',staff=t==='staff',creator=t==='creator',p={...db.policies[t],type:t}
@@ -1769,7 +1771,7 @@ return `<main class="stage"><div class="narrow paper stack">
 <h1 class="center">${T('파트너 신청하기','Partner application')}</h1>
 <div class="between"><b>${T('파트너 형태','Partner type')}</b>${btn('fill',ico('edit')+T('예시 정보 채우기','Fill sample details'),'link')}</div>
 <form id="register" autocomplete="off" class="stack">${tabs(selectRole(null,false),t,'role')}
-<div class="between notice"><strong>${offer(p)}</strong><span>${services(p)} · ${T('데모 요율','Demo terms')}</span></div>
+<div class="between notice"><strong>${undecided(p)}</strong><span>${services(p)}</span></div>
 <div class="cols2 register"><div class="stack">${inputs}</div>
 <div class="stack">${field('person',creator?T('성명','Full name'):T('담당자명','Contact name'),r.person,T('이름을 입력하세요','Name'))}
 ${field('email',T('이메일 (로그인 ID)','Email (login ID)'),r.email,'partner@example.com','email','required pattern=".+@.+[.].+"',T('데모입니다. 실제 개인정보 대신 예시 정보를 사용하세요.','Demo only. Use fictional information.'))}
@@ -1842,7 +1844,7 @@ function cartSummary(){
 const c=checkout,p=byCode(c.applied),amount=priceTotal(),discount=discountFor(c.applied)
 return `<h3>${T('예약 내용','Booking summary')}</h3><div class="route"><span>${esc(c.from)}</span><span>${esc(c.to)}</span></div>${row(c.service+' · '+T('가방','Bags')+' × '+c.qty,K(amount))}${row(T('할인 금액','Discount'),(discount?'− ':'')+K(discount))}${p?row(T('추천 코드','Referral'),codeFmt(c.applied)):''}<div class="line"></div><div class="between"><b>${T('최종 결제 금액','Total')}</b><span class="big purple">${K(amount-discount)}</span></div>
 ${btn('pay',K(amount-discount)+' '+T('결제하기','Pay now'),'btn full lg')}
-<small>${T('모의 결제입니다. 실제로 청구되지 않습니다.','Simulated payment. No charge will be made.')}</small>`
+<small>${T('테스트용 결제 금액입니다. 고객 할인은 미정이며 실제로 청구되지 않습니다.','Sample payment only. Customer discounts are undecided. No charge will be made.')}</small>`
 }
 function bookPage(){
 const c=checkout,p=byCode(c.applied),extra=extras()
@@ -1854,9 +1856,9 @@ ${choose('service',T('서비스','Service'),[['KD',T('한국 짐 배송 (KD)','K
 <datalist id="places">${['ICN T1','ICN T2','GMP',...db.accounts.filter(p=>p.type==='hotel'&&p.code).map(p=>p.name)].map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist>
 <div class="pair">${field('price',T('가방당 요금 (원)','Price per bag (KRW)'),c.price,'','number','required min="1000" max="5000000"')}${choose('qty',T('가방 수','Bags'),Array.from({length:20},(_,i)=>[i+1,i+1]),c.qty)}</div>
 ${field('email',T('예약자 이메일','Traveler email'),c.email,'guest@example.com','email','required pattern=".+@.+[.].+"')}</section>
-<section class="box stack"><h3>${T('쿠폰 / 파트너 코드','Coupon / Partner code')}</h3>
+<section class="box stack"><h3>${T('쿠폰 / 파트너 코드','Coupon / Partner code')}</h3><small>${simulation()}</small>
 <div class="row" style="flex-wrap:nowrap"><div class="grow"><input aria-label="Coupon or partner code" name="input" value="${esc(c.input)}" maxlength="30" placeholder="${T('코드를 입력하세요','Enter your code')}" style="text-transform:uppercase"></div>${submit(T('적용','Apply'),'btn out nowrap')}</div>
-${c.applied?`<div class="notice between"><b>${esc(extra[c.applied]||p?.code)} ${p?p.discount+'%':''} ${T('적용됨','applied')}</b>${btn('removeBenefit',T('해제','Remove'),'link')}</div>`:c.entry?`<div class="dangerbox">${T('아직 할인이 적용되지 않았습니다. 코드를 확인하고 적용을 눌러주세요.','Select Apply to activate your referral discount.')}</div>`:''}
+${c.applied?`<div class="notice between"><b>${esc(extra[c.applied]||p?.code)} ${p?T('테스트 할인','sample discount'):''} ${T('적용됨','applied')}</b>${btn('removeBenefit',T('해제','Remove'),'link')}</div>`:c.entry?`<div class="dangerbox">${T('아직 코드가 적용되지 않았습니다. 코드를 확인하고 적용을 눌러주세요.','Select Apply to use this referral code.')}</div>`:''}
 <small>${T('다른 쿠폰, 포인트, 카드 혜택과 중복 적용되지 않습니다.','Only one code, coupon, points redemption or card offer can be applied.')}</small>
 <div class="buttons">${Object.keys(extra).map(k=>btn('offer:'+k,extra[k],c.applied===k?'btn xs':'btn light xs')).join('')}</div>${errorArea}</section>
 <section class="box stack"><h3>${T('결제 방법','Payment method')}</h3>${tabs([['CARD',T('신용카드','Credit card')],['VISA','Visa 1 Bag Free'],['TOSS','Toss']],c.method,'method')}<small>${T('Visa와 토스는 혜택이 포함된 결제 예시입니다.','Visa and Toss include demo discounts.')}</small></section></form>
@@ -1887,7 +1889,7 @@ function orderDetails(o,privateView=false,guest=false){
 ${privateView?'':row(T('구간','Route'),esc(o.from)+' → '+esc(o.to))}
 ${row(T('정가','Original price'),K(o.gross))}${row(T('혜택','Offer'),esc(o.benefit||'—')+' · −'+K(o.gross-o.paid))}${row(T('환불','Refunded'),K(o.refund))}${row(T('실결제액','Net payment'),K(net(o)))}
 ${row(T('상태','Status'),statusLabel(o.state))}${o.done?row(T('완료일 (KST)','Delivery (KST)'),o.done):''}
-${guest?'':p?`${row(T('코드','Code'),codeFmt(o.code))}${row(T('경로','Source'),o.entry==='link'?T('링크 / QR + 코드','Link / QR + code'):T('직접 입력','Manual code'))}${row(T('보상','Reward'),money(p,earned(o))+' · '+statusLabel(rewardStatus(o)))}<small>${roleTerms({...p,rate:o.rate})} ${o.base==='original'&&o.refund?T(' · 환불 비율만큼 차감',' · Prorated after refund'):''}</small>`:`<div class="notice">${T('파트너 코드가 없어 추천 보상이 발생하지 않습니다.','No partner code, so no referral reward.')}</div>`}</div>`
+${guest?'':p?`${row(T('코드','Code'),codeFmt(o.code))}${row(T('경로','Source'),o.entry==='link'?T('링크 / QR + 코드','Link / QR + code'):T('직접 입력','Manual code'))}${row(T('보상 예시','Sample reward'),money(p,earned(o))+' · '+statusLabel(rewardStatus(o)))}<small>${T('계산 예시','Sample calculation')} · ${roleTerms({...p,rate:o.rate})} ${o.base==='original'&&o.refund?T(' · 환불 비율만큼 차감',' · Prorated after refund'):''}</small>`:`<div class="notice">${T('파트너 코드가 없어 추천 보상이 발생하지 않습니다.','No partner code, so no referral reward.')}</div>`}</div>`
 }
 function receipt(o){
 if(!o)return bookPage()
@@ -1913,6 +1915,7 @@ const title=items.find(x=>x[0]===active)[1]
 return `<div class="shell partner"><aside><div class="sideHead"><div><b>${esc(titleOf(p))}</b><small>${roleName(p.type)}　${statusLabel(effective(p))}</small></div>${btn('accounts',ico('user')+T('계정 전환','Switch account'),'btn light xs')}</div>${mobileMenu(items,active,false)}${side(items,active)}</aside>
 <main class="work">${heading(title,btn('inbox:'+p.id,ico('mail')+T('받은 메일','Inbox'),'btn light xs')+btn('portal:profile',ico('sliders')+' My Page','btn light xs'),esc(p.email)+' · KST')}
 <div class="stack">
+<div class="notice">${simulation()}</div>
 ${!canRefer(p)?`<div class="dangerbox">${T('코드가 정지·만료되었거나 소속 호텔에서 개인 추천을 허용하지 않습니다. 기존 정산 내역은 계속 조회할 수 있습니다.','This code is inactive, expired or blocked by the hotel. Past earnings remain available.')}</div>`:''}
 ${({overview:overview,bookings:partnerBookings,earnings:earnings,materials:materials,team:team,profile:profile})[active](p)}</div></main></div>`
 }
@@ -1949,7 +1952,7 @@ ${panel(T('미정산 내역','Unbilled rewards'),grid([T('항목','Item'),T('날
 }
 function profile(p){
 return `<form id="profile" class="stack"><div class="cols2 resp"><div class="box stack"><h3>${T('기본 정보','Profile')}</h3>${row(T('유형','Type'),roleName(p.type))}${row(T('소속 / 채널','Property or channel'),esc(p.name))}${row(T('이메일','Email'),esc(p.email))}${field('person',T('담당자명','Name'),p.person)}${field('phone',T('전화번호','Phone'),p.phone,'','tel','required minlength="7"')}${choose('lang',T('메일 언어','Email language'),[['ko','한국어'],['en','English']],p.lang)}</div>
-<div class="box stack"><h3>${T('정산 정보','Payout details')}</h3>${row(T('파트너 코드','Code'),codeFmt(p.code))}${row(T('지급 조건','Terms'),roleTerms(p))}
+<div class="box stack"><h3>${T('정산 정보','Payout details')}</h3>${row(T('파트너 코드','Code'),codeFmt(p.code))}${row(T('지급 조건','Terms'),T('미정','Undecided'))}
 ${cash(p)?`${choose('payout',T('입금 계좌 (데모 전용)','Demo account only'),[['',T('선택하세요','Select a payout method')],...[...new Set([p.payout,'Demo Bank •• 7211','Demo Bank •• 0824','Global Pay •• 1482'].filter(Boolean))].map(x=>[x,x])],p.payout)}<div class="notice">${T('예시 계좌만 사용할 수 있습니다. 실제 송금은 진행되지 않습니다.','Choose a fictional account. No funds are transferred.')}</div>`:`<div class="notice">${T('굿럭 포인트 적립 계정','Goodlugg points account')}<br>${esc(p.email)}</div>`}
 ${p.type==='hotel'?`${field('storage',T('짐 보관 위치 (선택)','Storage location (optional)'),p.storage,T('1층 프런트 옆','Lobby desk'),'text','')}${check('staffOK',T('임직원의 개인 코드 허용','Allow personal staff codes'),p.staffOK)}`:''}</div></div>
 ${errorArea}<div class="buttons">${submit(T('저장하기','Save changes'))}${btn('accounts',T('계정 전환','Switch account'),'btn light')}${btn('go:home',T('로그아웃','Log out'),'btn light')}</div></form>`
@@ -1958,7 +1961,7 @@ function team(p){
 const list=db.accounts.filter(x=>x.type==='staff'&&hotelFor(x)?.id===p.id&&x.code)
 return panel(T('소속 임직원','Hotel employees'),`<div class="stack"><div class="notice">${p.staffOK?T('개인 코드 사용이 허용됩니다. 직원의 포인트는 호텔 수수료에 포함되지 않습니다.','Individual codes are allowed. Employee rewards are separate.'):T('이 호텔은 개인 코드 사용을 허용하지 않습니다.','Staff codes disabled at this hotel.')}</div>${grid([T('이름','Name'),T('직책','Position'),T('코드 상태','Code status')],list.map(x=>[esc(x.person),esc(x.position),statusLabel(canRefer(x)?'active':'paused')]))}${btn('staffApply:'+p.id,T('임직원 신청 화면 열기','Open employee application'),'btn out')}</div>`,btn('portal:profile',T('참여 설정','Manage')+ico('chev'),'link'),true)}
 function materials(p){
-if(p.type==='creator')return panel(T('크리에이터 캠페인','Creator campaign'),`<div class="stack">${row(T('채널','Channel'),esc(p.channel)+' · '+esc(p.name))}${row(T('대상 시장','Market'),esc(p.market))}${row(T('유형','Type'),esc(p.campaign))}${row(T('커미션','Commission'),roleTerms(p))}
+if(p.type==='creator')return panel(T('크리에이터 캠페인','Creator campaign'),`<div class="stack">${row(T('채널','Channel'),esc(p.channel)+' · '+esc(p.name))}${row(T('대상 시장','Market'),esc(p.market))}${row(T('유형','Type'),esc(p.campaign))}${row(T('커미션','Commission'),T('미정','Undecided'))}
 ${p.campaign==='Open'?`<p>${T('전용 링크로 자유롭게 소개하세요. 선별 캠페인에 배정되면 이곳에서 게시물을 제출할 수 있습니다.','Use your referral link. If invited to a sponsored campaign, submit your content here.')}</p>`:`${row(T('제작비','Production fee'),K(p.bonus))}${row(T('게시 마감 (KST)','Deadline (KST)'),esc(p.deadline))}${row(T('요청 사항','Brief'),esc(p.brief))}${row(T('검수','Review'),statusLabel(p.stage))}${p.post?row(T('게시물','Post'),esc(p.post)):''}${p.feedback?`<div class="notice">${esc(p.feedback)}</div>`:''}
 ${p.stage==='open'?`<form id="post" class="stack">${field('post',T('게시물 링크','Post URL'),p.post,'https://example.com/post','url','required pattern="https?://.+"')}${check('disclose',T('광고 / 제휴 관계를 표시했습니다.','I disclosed the sponsorship.'),false,'required')}${submit(T('검수 요청','Submit for review'))}</form>`:''}`}
 ${btn('copyLink:'+p.id,T('전용 링크 복사','Copy referral link'),'btn out')}</div>`,'',true)
@@ -2003,10 +2006,10 @@ return `<article class="box stack"><div class="stack tight"><h3>[Goodlugg] ${sub
 <div class="mail full"><div class="mailLogo"><img src="${LOGO}" alt="Goodlugg"></div><div class="stripe">당신의 여행마다 Have a Goodlugg!</div>
 <div class="mailcopy stack"><p>${admin?'파트너 운영팀 담당자님,':u(`안녕하세요, ${esc(p.person)}님.\n글로벌 여행짐 서비스 플랫폼 굿럭(Goodlugg)입니다.`,`Hello ${esc(p.person)},`)}</p>
 <p>${body}</p>${admin?`<b>${esc(titleOf(p))} · ${roleName(p.type)} · ${esc(p.email)}</b>`:''}
-${m.detail?`<div class="notice">${esc(m.detail)}</div>`:''}
+${m.detail?`<div class="notice">${['booking','done','refund','paid','invoice','campaign'].includes(m.event)?u('테스트용 예시 금액 · 실제 지급 조건 미정','Sample amounts only · Payment terms undecided')+'<br>':''}${esc(m.detail)}</div>`:''}
 ${approval?`<div class="box stack tight"><b>${u('고객용 파트너 코드','Partner code')}　${codeFmt(m.code)}</b>
-<p>${services(m)} · ${m.until} (KST)<br>${u(`고객 ${m.discount}% 할인 · ${cash(p)?'실결제액':'할인 전 금액'}의 ${m.rate}% ${cash(p)?'수수료':'포인트'}`,`${m.discount}% guest discount · ${m.rate}% ${cash(p)?'commission on net payment':'points on original price'}`)}</p></div>
-<p>${u('고객이 결제 시 코드를 적용하고 배송을 완료한 경우에만 보상이 확정됩니다. 다른 할인과 중복 적용할 수 없습니다.','Rewards require an applied code and a completed delivery. Discounts cannot be combined.')}</p>
+<p>${services(m)} · ${m.until} (KST)<br>${undecided(p,u)}</p></div>
+<p>${u('고객이 결제 시 코드를 적용하고 배송이 완료된 예약만 추천 실적으로 인정됩니다. 다른 할인과 중복 적용할 수 없습니다.','Only completed deliveries with an applied code count as referrals. Discounts cannot be combined.')}</p>
 <p>${cash(p)?u('My Page에서 정산 정보를 등록해 주세요.','Add your payout details in My Page.'):u('포인트는 신청하신 굿럭 계정에 적립됩니다.','Points go to your registered Goodlugg account.')}</p>`:''}
 <div>${btn(admin?(m.event==='admin'?'review:'+p.id:m.event==='submission'?'campaign:'+p.id:'admin:requests'):'openMail:'+m.id,admin?'관리자 화면 열기':u('파트너 대시보드 열기','Open partner dashboard'),'btn')}</div>
 <p>${u('감사합니다.','Thank you.')}<br>Have a Goodlugg!</p></div>
@@ -2031,11 +2034,11 @@ ${panel(active==='bookings'?T('예약 관리','Manage bookings'):T('추천 보�
 if(active==='invoices')content=invoicePage()
 if(active==='requests')content=panel('Requests',requestsTable(db.requests),'',true)
 if(active==='activity')content=panel('Activity Log',grid(['KST','Activity'],db.logs.map(l=>[l.time,esc(l.message)])),'',true)
-if(active==='settings')content=panel(T('신규 신청 기본 요율','Default terms for new applications'),`<div class="stack"><div class="notice">${T('신규 신청과 소개 화면에 반영됩니다. 기존 파트너는 Approved Partners에서 개별 수정하세요. 입력한 요율은 데모에만 적용됩니다.','These rates apply to new applications and the overview. Edit existing terms under Approved Partners. All rates are illustrative.')}</div>${types.map(t=>`<form id="policy-${t}" class="box stack"><div class="between"><h3>${roleName(t)}</h3>${submit(T('저장','Save'),'btn xs')}</div>${termsFields({...db.policies[t],type:t})}<div class="error"></div></form>`).join('')}</div>`,'',true)
+if(active==='settings')content=panel(T('테스트용 예시 요율','Sample rates for testing'),`<div class="stack"><div class="notice">${T('입력한 비율은 데모 계산에만 사용됩니다. 실제 고객 할인과 파트너 수수료는 미정입니다.','These values are for simulation only. Actual discounts and commissions are undecided.')}</div>${types.map(t=>`<form id="policy-${t}" class="box stack"><div class="between"><h3>${roleName(t)}</h3>${submit(T('저장','Save'),'btn xs')}</div>${termsFields({...db.policies[t],type:t})}<div class="error"></div></form>`).join('')}</div>`,'',true)
 if(active==='campaigns')content=panel('Creator Campaigns',`<div class="stack">${filters('creators')}<div id="listed">${listed()}</div></div>`,'',true)
 return `<div class="shell admin"><aside>${mobileMenu(ads.concat(items),active,true)}<div class="adlabel">${ico('user')}goodlugg 관리자</div>${side(ads,active,true)}<div class="adlabel">${ico('users')}Partner ${ico('down')}</div>${side(items,active,true)}</aside>
 <main class="work">${heading(headerName,active==='applications'?btn('go:apply',ico('plus')+' Application','btn out xs'):active==='bookings'||active==='commissions'?btn('go:book',ico('plus')+T('예약 테스트','Test booking'),'btn xs'):active==='partners'?btn('admin:settings',ico('sliders')+T('기본 요율','Rate settings'),'btn out xs'):'')}
-<div class="stack">${content}</div></main></div>`
+<div class="stack">${['partners','bookings','commissions','invoices','campaigns'].includes(active)?'<div class="notice">'+simulation()+'</div>':''}${content}</div></main></div>`
 }
 let flags=['active','pending','expired','paused','rejected'],who=''
 function filters(category){
@@ -2062,12 +2065,12 @@ if(view==='portal'||['bookings','commissions'].includes(tab))return orderTable(o
 const list=partnerList()
 let out
 if(tab==='campaigns')out=grid(['Creator','Action','Channel','Market','Followers','Campaign','Status','Fee','Deadline (KST)'],list.map(p=>[esc(p.name),btn('campaign:'+p.id,T('관리','Manage'),'btn out xs'),esc(p.channel),esc(p.market),N(p.followers),esc(p.campaign),p.stage?statusLabel(p.stage):'—',K(p.bonus),p.deadline||'—']))
-else if(tab==='partners')out=grid(['Partner','Action','Status','Type','Code','Guest','Reward','Services','Expires (KST)','Bookings','Contact Email'],list.map(p=>[`<div class="name">${btn('review:'+p.id,esc(titleOf(p)),'link')}<small>${esc(p.person)}</small></div>`,`<div class="buttons nowrap">${btn('review:'+p.id,'Edit','btn light xs')}${btn('switch:'+p.id,'Dashboard','btn out xs')}</div>`,statusLabel(effective(p),true),typeCode(p),codeFmt(p.code),p.discount+'%',p.rate+'% '+(cash(p)?'KRW':'P'),services(p),p.until,mine(p).length,esc(p.email)]))
+else if(tab==='partners')out=grid(['Partner','Action','Status','Type','Code','Guest (demo)','Reward (demo)','Services','Expires (KST)','Bookings','Contact Email'],list.map(p=>[`<div class="name">${btn('review:'+p.id,esc(titleOf(p)),'link')}<small>${esc(p.person)}</small></div>`,`<div class="buttons nowrap">${btn('review:'+p.id,'Edit','btn light xs')}${btn('switch:'+p.id,'Dashboard','btn out xs')}</div>`,statusLabel(effective(p),true),typeCode(p),codeFmt(p.code),p.discount+'%',p.rate+'% '+(cash(p)?'KRW':'P'),services(p),p.until,mine(p).length,esc(p.email)]))
 else out=grid(['Action','Type','Business Name','Status','Contact Person Name','Contact Email','Applied (KST)','Address / Channel','Website','Phone','Referred By'],list.map(p=>[p.state==='pending'?`<div class="buttons nowrap">${btn('review:'+p.id,'Approve','btn approve xs')}${btn('reject:'+p.id,'Reject','btn danger xs')}</div>`:btn('review:'+p.id,'View','btn light xs'),typeCode(p),`<div class="name">${btn('review:'+p.id,esc(p.name),'link')}</div>`,statusLabel(p.code?'active':p.state,true),esc(p.person),esc(p.email),p.applied,esc(p.address||p.channel||p.position),esc(p.url||'—'),esc(p.phone),esc(p.source)]))
 return out+`<div class="mt muted small">Showing ${list.length} entries</div>`
 }
 function termsFields(p){
-return `<div class="cols2">${field('discount',T('고객 할인율 (%)','Guest discount (%)'),p.discount,'','number','required min="0" max="99" step="0.1"')}${field('rate',cash(p)?T('실결제액 수수료율 (%)','Net commission (%)'):T('할인 전 포인트율 (%)','Original price points (%)'),p.rate,'','number','required min="0" max="100" step="0.1"')}</div>
+return `<small>${simulation()}</small><div class="cols2">${field('discount',T('고객 할인율 (%)','Guest discount (%)'),p.discount,'','number','required min="0" max="99" step="0.1"')}${field('rate',cash(p)?T('실결제액 수수료율 (%)','Net commission (%)'):T('할인 전 포인트율 (%)','Original price points (%)'),p.rate,'','number','required min="0" max="100" step="0.1"')}</div>
 <div class="row"><b>${T('적용 서비스','Services')}</b>${check('kd','KD',p.kd)}${check('d2d','D2D',p.d2d)}</div>`
 }
 function review(p){
@@ -2092,7 +2095,7 @@ if(p.type==='staff'&&hotelFor(p)?.staffOK===false&&!p.code)return fail(T('소속
 const initial=!p.code
 if(!initial&&code!==p.code)db.retired.push(p.code)
 Object.assign(p,{code,discount:+r.discount,rate:+r.rate,until:r.until,kd:!!r.kd,d2d:!!r.d2d,staffOK:!!r.staffOK,state:initial?'active':p.state})
-log((initial?'Approved':'Terms changed')+' · '+titleOf(p)+' · '+p.code+' · '+p.discount+'% / '+p.rate+'% · '+services(p))
+log((initial?'Approved':'Demo rates changed')+' · '+titleOf(p)+' · '+p.code+' · '+p.discount+'% / '+p.rate+'% · '+services(p))
 mail(p,initial?'approval':'update')
 selected=p.id;save();closePop();render()
 pop(initial?T('파트너 승인 완료','Approved'):T('변경 완료','Updated'),`<div class="stack"><div class="notice"><h2>${codeFmt(code)}</h2><p>${esc(titleOf(p))} · ${offer(p)}</p></div><p>${T('데모 메일함에 안내 메일이 도착했습니다.','A notification is ready in the demo inbox.')}</p>${btn('inbox:'+p.id,ico('mail')+T('메일 확인','Open email'))}${btn('switch:'+p.id,T('파트너 대시보드','Partner dashboard'),'btn out')}${btn('admin:partners','Approved Partners','link')}</div>`)
@@ -2146,7 +2149,7 @@ ask(T('명세서 발행','Issue statements'),`<div class="stack">${eligibleList.
 }
 function billView(b){
 const p=person(b.pid)
-pop('GL-'+String(b.id).padStart(4,'0'),`<div class="stack">${word()}${row(T('수취인','Recipient'),esc(titleOf(p)))}${row(T('지급처','Payment to'),esc(b.account||p.payout))}${row(T('발행일 (KST)','Issued (KST)'),b.created)}${b.cutoff?row(T('마감일 (KST)','Cutoff (KST)'),b.cutoff):''}${!b.paid&&cash(p)?row(T('예정일 (KST)','Target date (KST)'),dueDay(b)):''}${row(T('지급 상태','Status'),statusLabel(b.paid?'sent':'ready'))}
+pop('GL-'+String(b.id).padStart(4,'0'),`<div class="stack">${word()}<small>${simulation()}</small>${row(T('수취인','Recipient'),esc(titleOf(p)))}${row(T('지급처','Payment to'),esc(b.account||p.payout))}${row(T('발행일 (KST)','Issued (KST)'),b.created)}${b.cutoff?row(T('마감일 (KST)','Cutoff (KST)'),b.cutoff):''}${!b.paid&&cash(p)?row(T('예정일 (KST)','Target date (KST)'),dueDay(b)):''}${row(T('지급 상태','Status'),statusLabel(b.paid?'sent':'ready'))}
 ${grid([T('내역','Item'),T('날짜','Date'),T('금액','Amount')],b.lines.map(l=>[l.key,l.date||b.created,money(p,l.amount)]))}
 ${row(T('지급 합계','Total'),money(p,b.total))}${b.paid?row(T('지급일 (KST)','Paid (KST)'),b.paid):''}
 <div class="buttons">${view==='admin'&&!b.paid?btn('payBill:'+b.id,cash(p)?T('지급 처리','Record payout'):T('포인트 적립','Credit points')):''}${btn('print',T('인쇄','Print'),'btn out')}${btn('billCsv:'+b.id,'CSV','btn light')}</div></div>`)
@@ -2205,7 +2208,7 @@ function copyString(text){
  navigator.clipboard.writeText(text).then(()=>{if(modal.open)closePop();toast(T('복사했습니다.','Copied.'))}).catch(fallback)
 }
 function csvFor(k){
-if(k==='partners')csv('Partners',[['ID','Partner','Type','Email','Code','Status','Discount %','Reward %','Services','Valid through KST'],...partnerList().map(p=>[p.id,titleOf(p),p.type,p.email,p.code,effective(p),p.discount,p.rate,services(p),p.until])])
+if(k==='partners')csv('Partners',[['ID','Partner','Type','Email','Code','Status','Example discount %','Example reward %','Services','Valid through KST'],...partnerList().map(p=>[p.id,titleOf(p),p.type,p.email,p.code,effective(p),p.discount,p.rate,services(p),p.until])])
 if(k==='orders')csv('Bookings',[['Booking','Date KST','Service','Code','Entry','Gross KRW','Payment KRW','Refund KRW','Net KRW','Delivery','Delivered KST','Reward','Unit','Status'],...orderList().map(o=>['B'+o.id,o.date,o.service,o.code,o.entry,o.gross,o.paid,o.refund,net(o),o.state,o.done,earned(o),o.pid&&!cash(person(o.pid))?'P':'KRW',rewardStatus(o)])])
 if(k==='bills')csv('Statements',[['ID','Partner','Date KST','Total','Unit','Paid KST'],...db.bills.filter(b=>view==='admin'||b.pid===current().id).map(b=>['GL-'+b.id,titleOf(person(b.pid)),b.created,b.total,cash(person(b.pid))?'KRW':'P',b.paid])])
 }
@@ -2217,12 +2220,12 @@ function action(a,id){
  case 'role':{let r=formData($('#register'));draft={person:r.person,email:r.email,phone:r.phone,source:r.source,lang:r.lang};go('apply',id);break}
  case 'fill':draft=sample(role,db.seq+1);render();break
  case 'calcRole':calcType=id;$$('#calculator .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.act==='calcRole:'+id));estimate();break
- case 'calc':$('#calculator').scrollIntoView({behavior:'smooth',block:'center'});break
+ case 'calc':$('#calculator').hidden=false;estimate();$('#calculator').scrollIntoView({behavior:'smooth',block:'center'});break
  case 'accounts':accounts();break
  case 'switch':openPartner(id);break
  case 'retry':draft={...p};editing=p.id;go('apply',p.type);break
  case 'staffApply':draft={name:p.name,eng:p.eng};editing=0;go('apply','staff');break
- case 'terms':pop(T('참여 조건 (데모)','Demo terms'),`<div class="stack"><p>${offer({...db.policies[role],type:role})}</p><p>${T('승인된 전용 코드가 결제 시 적용된 예약만 인정됩니다. 하나의 예약에는 한 명의 추천인만 지정할 수 있으며 본인 추천 및 추가 할인은 허용되지 않습니다. 취소·환불분은 차감됩니다.','Only applied codes earn credit. One partner per booking. No self-referral or combined discounts. Cancellations and refunds reduce earnings.')}</p><p>${T('이 화면은 모의 신청용입니다. 실제 계약, 회원 가입 또는 외부 발송은 발생하지 않습니다.','This is a simulation. No contract, real account or outgoing email is created.')}</p>${btn('close',T('확인','OK'))}</div>`);break
+ case 'terms':pop(T('참여 조건 (데모)','Demo terms'),`<div class="stack"><p class="notice">${undecided({type:role})}</p><p>${T('승인된 전용 코드가 결제 시 적용된 예약만 인정됩니다. 하나의 예약에는 한 명의 추천인만 지정할 수 있으며 본인 추천 및 추가 할인은 허용되지 않습니다. 취소·환불분은 차감됩니다.','Only applied codes earn credit. One partner per booking. No self-referral or combined discounts. Cancellations and refunds reduce earnings.')}</p><p>${T('이 화면은 모의 신청용입니다. 실제 계약, 회원 가입 또는 외부 발송은 발생하지 않습니다.','This is a simulation. No contract, real account or outgoing email is created.')}</p>${btn('close',T('확인','OK'))}</div>`);break
  case 'guide':guide();break
  case 'reset':ask(T('데모를 초기화할까요?','Reset this demo?'),`<p>${T('이 브라우저에서 입력한 데모 데이터만 지워집니다.','This removes your changes in this browser only.')}</p>`,T('초기화','Reset'),()=>{const rev=db.rev;db=seed();db.rev=rev;draft={};selected=1;editing=0;checkout=newCart();save();go('home')});break
  case 'lang':if(view==='apply'){draft=formData($('#register'));draft.staffOK=!!draft.staffOK;draft.lang=en?'ko':'en'}if(view==='book')readCart();en=!en;try{localStorage.setItem(KEY+'.lang',en?'en':'ko')}catch{}render();break
@@ -2237,7 +2240,7 @@ function action(a,id){
  case 'copy':copyString(p.code);break
  case 'copyLink':copyString(referral(p));break
  case 'visit':go('ref',p.code);break
- case 'qr':pop(T('추천 QR 코드','Referral QR'),`<div class="stack"><div class="cardprint stack tight">${word()}<h3>${esc(titleOf(p))}</h3><p>${T('짐 배송','Luggage delivery')} · ${p.discount}% OFF</p>${qr(p)}<div class="big mono">${esc(p.code)}</div><small>${T('결제 시 코드를 적용해 주세요.','Apply at checkout.')} · DEMO</small></div><small class="noprint">${location.protocol==='file:'?T('파일 버전 QR에는 코드만 담깁니다.','The local file QR contains the code only.'):T('새로 만든 코드는 같은 브라우저에서만 테스트할 수 있습니다.','New codes work only in the same browser.')}</small><div class="buttons">${btn('downloadQR:'+p.id,'QR · SVG')}${btn('print',T('안내판 인쇄','Print stand'),'btn out')}${btn('visit:'+p.id,T('링크 테스트','Test link'),'btn light')}</div></div>`);break
+ case 'qr':pop(T('추천 QR 코드','Referral QR'),`<div class="stack"><div class="cardprint stack tight">${word()}<h3>${esc(titleOf(p))}</h3><p>${T('짐 배송','Luggage delivery')}</p>${qr(p)}<div class="big mono">${esc(p.code)}</div><small>${T('결제 시 코드를 적용해 주세요.','Apply at checkout.')} · DEMO</small></div><small class="noprint">${location.protocol==='file:'?T('파일 버전 QR에는 코드만 담깁니다.','The local file QR contains the code only.'):T('새로 만든 코드는 같은 브라우저에서만 테스트할 수 있습니다.','New codes work only in the same browser.')}</small><div class="buttons">${btn('downloadQR:'+p.id,'QR · SVG')}${btn('print',T('안내판 인쇄','Print stand'),'btn out')}${btn('visit:'+p.id,T('링크 테스트','Test link'),'btn light')}</div></div>`);break
  case 'downloadQR':download(p.code+'.svg',qr(p),'image/svg+xml');break
  case 'print':window.print();break
  case 'testCodes':pop(T('테스트 코드','Demo codes'),`<div class="stack"><small>${T('코드 선택 후 적용 버튼을 누르세요.','Choose a code, then select Apply.')}</small>${db.accounts.filter(canRefer).map(p=>btn('prefill:'+p.id,`<span class="grow">${esc(titleOf(p))}<small>${roleName(p.type)} · ${services(p)}</small></span>${codeFmt(p.code)}`,'account')).join('')}</div>`);break
