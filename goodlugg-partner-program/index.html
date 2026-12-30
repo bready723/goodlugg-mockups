@@ -104,6 +104,126 @@ dialog{border:none;padding:0;border-radius:16px;background:white;color:var(--ink
  #mailFilter{max-width:100%}
 }
 @media print{.mailActions{display:none}}
+
+/* Demo inbox routing is outside the email templates. */
+.mailStage{padding-top:27px}
+.mailHeading h1{margin-bottom:3px}
+.mailboxTools{margin:12px 0 19px;border-bottom:1px solid #ddd9e2;gap:12px}
+.mailboxFilters{display:flex;align-items:stretch;gap:26px}
+.mailboxFilters button{font-size:15px;font-weight:600;color:#68626e;border-bottom:3px solid transparent;padding:13px 1px 12px;min-height:46px;margin-bottom:-1px}
+.mailboxFilters button:hover,.mailboxFilters .on{color:var(--p)}
+.mailboxFilters .on{border-color:var(--p);font-weight:800}
+.mailboxTools #mailFilter{margin:2px 0 7px;padding:8px 24px 8px 12px;min-height:36px}
+.letterPanel.box{padding:0;overflow:hidden}
+.letterPanel .letters{position:relative;overscroll-behavior:contain}
+.letterToggle{display:none}
+.letterInfo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.letterInfo>span+span{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#60566b}
+.letterPanel .letter{padding:14px 15px 11px}
+.letterPanel .letter:last-child{border:0}
+.letterPanel .letter:focus-visible{outline-offset:-3px}
+.letterPanel .letter small{font-size:12px;color:#746f79;margin-top:5px}
+.letterPanel .letter b{font-weight:600}
+.letterPanel .letter.unread b{font-weight:750}
+.letterPanel .letter.on,.letterPanel .letter:hover{background:#f8f5fb}
+.forStaff{--tone:#512a72;--wash:#f1eaf8}
+.forPartner{--tone:#006555;--wash:#e1f5ed}
+.recipientBadge,.flowAudience,.when{display:inline-flex;align-items:center;gap:5px;font-weight:700;line-height:1.35}
+.recipientBadge{color:var(--tone);background:var(--wash);padding:4px 8px;border-radius:5px;font-size:12px;flex:none}
+.recipientBadge .ic,.flowAudience .ic{width:15px;height:15px;stroke-width:2}
+.recipientLine{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;font-size:14px;color:#514859;margin-bottom:4px}
+.recipientLine .recipientBadge{background:var(--tone);color:white;padding:5px 10px;font-size:14px;border-radius:6px}
+.recipientLine>span+span{min-width:0}
+.mailHeader{row-gap:9px}
+.mailHeader h3{font-weight:650}
+.mailHeader .between small{font-size:13px}
+.mailHeader .between strong{font-weight:600}
+.mailFlow{display:grid;grid-template-columns:minmax(0,2fr) 34px minmax(0,1fr);margin:0 0 16px;align-items:stretch}
+.sendStage{min-width:0;display:grid;grid-template-rows:auto 1fr;gap:8px}
+.when{font-size:14px;color:#3b3244;gap:7px}
+.when span{display:grid;place-items:center;color:#fff;background:var(--p);width:19px;height:19px;border-radius:50%;font-size:12px}
+.when small{font-weight:500;font-size:13px}
+.flowArrow{color:#807889;display:grid;place-items:center;padding-top:27px}
+.flowPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.flowItem{position:relative;display:flex;flex-direction:column;text-align:left;align-items:flex-start;justify-content:center;gap:5px;padding:11px 24px 11px 15px;border-radius:10px;border:1px solid #dfdbe3;background:white;font-size:15px;color:var(--ink);line-height:1.35;min-width:0}
+.flowAudience{color:var(--tone);font-size:13px}
+.flowItem>.ic{position:absolute;right:11px;top:calc(50% - 8px);width:16px;height:16px;color:#837b8a}
+.flowItem.active,.flowItem:hover:not(.waiting){border-color:var(--tone);background:var(--wash)}
+.flowItem.active{box-shadow:inset 0 0 0 1px var(--tone)}
+.flowItem.active>.ic{color:var(--tone);stroke-width:2.6}
+.flowItem.waiting{background:#f5f4f6;color:#696472;border-style:dashed;padding-right:10px}
+.flowItem.waiting small{position:absolute;right:11px;top:11px;font-size:12px}
+.approvalNote{border-top:1px solid var(--border);padding-top:12px;font-size:13px}
+.approvalNote summary{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#64586c;font-weight:600}
+.approvalNote summary span{color:var(--p)}
+.approvalNote summary .ic{width:16px;height:16px;margin-left:4px}
+.approvalNote[open] summary .ic{transform:rotate(180deg)}
+.approvalNote p{padding:11px 14px;background:#f8f6fa;border-radius:6px;margin-top:10px;line-height:1.65}
+.approvalHint{line-height:1.55;overflow-wrap:anywhere}
+.approvalHint .ic{width:16px;height:16px;margin-right:4px}
+.approvalHint b{display:block;color:var(--ink);margin-top:3px}
+.approvedCopy{font-size:13px;line-height:1.65;word-break:keep-all;padding:15px 10px 10px}
+.approvedCopy p,.approvedCopy ol{margin-bottom:14px}
+.approvedCopy h4{font-size:14px;font-weight:700;margin:22px 0 6px;color:#302537}
+.approvedCopy ol{padding-left:20px;margin-top:0}
+.approvedCopy li{margin:4px 0}
+.issuedCode{text-align:center;background:#f6f3f8;padding:16px 10px;margin:16px 0;color:#4e4058}
+.issuedCode div:first-child{font-size:15px}
+.issuedCode strong{color:#512772;font-size:19px;letter-spacing:.03em;margin-left:3px}
+.submissionMails{display:grid;gap:9px;text-align:left;margin:4px 0}
+.submissionMails>b{font-size:15px}
+.submissionLink{display:grid;grid-template-columns:133px minmax(0,1fr) auto;gap:10px;align-items:center;justify-items:start;text-align:left;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px}
+.submissionLink:hover{background:#f9f8fa;border-color:var(--p)}
+.submissionLink>.ic{color:var(--p);width:16px;height:16px}
+@media(min-width:901px) and (max-width:1050px){
+ .flowItem{padding-left:10px;font-size:14px}
+ .flowItem.waiting small{font-size:11px;right:6px}
+ .flowItem>.ic{right:6px}
+}
+@media(max-width:900px){
+ .letterToggle{display:flex;width:100%;align-items:center;gap:9px;padding:11px 14px;text-align:left;font-weight:600;font-size:14px}
+ .letterToggle .ic:last-child{margin-left:auto}
+ .letterToggle[aria-expanded="true"] .ic:last-child{transform:rotate(180deg)}
+ .letterToggle[aria-expanded="false"]+.letters{display:none}
+ .letterPanel .letters{border-top:1px solid var(--border);max-height:284px}
+ .letterPanel .letter{padding:11px 14px 8px}
+ .mailStage #message{scroll-margin-top:14px}
+ .mailgrid{gap:14px}
+}
+@media(max-width:680px){
+ .mailStage{padding-top:20px}
+ .mailStage .mailHeading{flex-wrap:nowrap;align-items:flex-start;gap:6px}
+ .mailHeading .btn{flex:none}
+ .mailHeading p{margin-top:4px;font-size:12px}
+ .mailboxTools{margin:5px 0 12px;gap:6px;border:none}
+ .mailboxFilters{width:100%;gap:0;border-bottom:1px solid var(--border)}
+ .mailboxFilters button{font-size:14px;flex:1 auto;padding:8px 4px}
+ .mailboxTools #mailFilter{width:100%;max-width:100%;margin-bottom:0;min-height:40px}
+ .mailFlow{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:13px}
+ .flowArrow{display:none}
+ .sendStage{gap:6px}
+ .when{font-size:13px}
+ .when small{font-size:12px}
+ .flowPair{gap:7px}
+ .flowItem{padding:9px 20px 9px 10px;font-size:14px;gap:3px}
+ .flowItem>.ic{right:6px}
+ .flowAudience{font-size:12px}
+ .sendStage:last-child .flowItem{flex-direction:row;align-items:center;justify-content:flex-start;gap:13px;min-height:44px}
+ .flowItem.waiting small{position:static;margin-left:auto;white-space:nowrap}
+ .recipientLine{font-size:13px;gap:6px 8px}
+ .recipientLine .recipientBadge{font-size:13px}
+ .mailHeader .between small{font-size:12px}
+ .approvedCopy{padding:4px 1px}
+ .submissionLink{grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:10px 12px}
+ .submissionLink>.ic{grid-column:2;grid-row:1/3}
+ .approvalNote summary{font-size:12px}
+}
+@media(max-width:365px){
+ .mailboxFilters button{font-size:13px}
+ .flowItem{padding-left:8px;font-size:13px}
+ .sendStage:last-child .flowItem{gap:8px}
+}
+@media print{.letterPanel,.mailFlow,.mailboxTools,.approvalNote{display:none}}
 </style></head>
 <body><div id="app"></div><dialog id="modal" aria-labelledby="dialogTitle"></dialog><div id="toast" role="status"></div><noscript>Please enable JavaScript in Chrome.</noscript>
 <script>
@@ -1684,14 +1804,27 @@ for(let i=1;i<=6;i++){
 }
 s.requests.push({id:99,pid:1,what:'Front desk QR stand × 2',state:'open',date:today(-1),answer:''})
 s.orders.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)
-return s}
-function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||seed()}catch{memory=true;return seed()}}
-let db=loadDB()
-// Keep earlier demo inboxes intact after a version update.
-for(const m of db.letters)if(!m.application&&['admin','apply','approval'].includes(m.event)){
- const account=db.accounts.find(p=>p.id===m.pid)
- if(account)m.application=applicationSnapshot(account)
+return prepareInbox(s)}
+// Add the two original application messages for the three approved demo profiles.
+// The other profiles already have them. Never create approvals for pending accounts.
+function prepareInbox(s){
+ for(const m of s.letters)if(!m.application&&['admin','apply','approval'].includes(m.event)){
+  const account=s.accounts.find(p=>p.id===m.pid)
+  if(account)m.application=applicationSnapshot(account)
+ }
+ for(const id of [3,2,1]){
+  const approval=s.letters.find(l=>l.pid===id&&l.id===20+id&&l.event==='approval')
+  if(!approval)continue
+  const partner=s.accounts.find(p=>p.id===id)
+  for(const [event,offset] of [['admin',30],['apply',10]]){
+   if(s.letters.some(l=>l.pid===id&&l.event===event))continue
+   s.letters.push({application:approval.application,id:offset+id,pid:id,event,detail:'',time:partner.applied+approval.time.slice(10),read:true})
+  }
+ }
+ return s
 }
+function loadDB(){try{const saved=JSON.parse(localStorage.getItem(KEY));return saved?prepareInbox(saved):seed()}catch{memory=true;return seed()}}
+let db=loadDB()
 function save(){db.rev++;try{localStorage.setItem(KEY,JSON.stringify(db))}catch{memory=true;toast(T('저장 공간이 부족합니다. 이 탭에서만 유지됩니다.','Storage unavailable. Changes only last in this tab.'))}}
 function sync(){if(memory)return true;let s=loadDB();if(s.rev===db.rev)return true;db=s;closePop();render();toast(T('다른 탭에서 변경되어 새로 불러왔습니다. 다시 확인해 주세요.','Changes from another tab loaded. Please check again.'));return false}
 function log(s){db.logs.unshift({time:stamp(),message:s})}
@@ -1807,7 +1940,7 @@ ${star(166,128,1.4)}${star(197,90,.84,'#9967bb')}${star(74,304,1.15,'#fff')}${st
 
 function header(){
 const isOps=view==='admin'||view==='portal'
-const nUnread=db.letters.filter(x=>!x.read).length
+const nUnread=mailboxMessages(view==='admin'?'admin':view==='portal'?current().id:'').filter(x=>!x.read).length
 const nav=[['home',T('프로그램 소개','Overview')],['apply',T('파트너 신청','Apply')],['portal',T('대시보드','Dashboard')],['book',T('고객 예약','Checkout')],['admin',T('관리자','Admin')]]
 return `<header class="${isOps?'opshead':view==='apply'?'joinhead':''}"><div class="wrap nav">
 ${btn('go:home',isOps?'Goodlugg '+(view==='admin'?'Admin':'Partner'):word(view==='home'?'Partners':''),'brand')}
@@ -1865,19 +1998,33 @@ if(editing)db.accounts=db.accounts.filter(a=>a.id!==editing)
 db.accounts.unshift(p);log('Applied · '+titleOf(p));mail(p,'admin');mail(p,'apply')
 selected=p.id;editing=0;draft={};save();go('submitted',String(p.id))
 }
+
 function result(p){
 const rejected=p.state==='rejected'
-return `<main class="stage"><div class="narrow"><section class="paper result stack center"><div class="tick">${ico(rejected?'x':'ok')}</div><h1>${rejected?T('신청 내용을 확인해 주세요','Your application needs changes'):T('파트너 신청이 접수되었습니다','Application received')}</h1>
-<p>${esc(p.person)}${T('님, ',' · ')}${rejected?esc(p.reason):T('검토 결과는 신청한 이메일로 안내드립니다.','We will email you once we have reviewed your application.')}</p>
+const internal=db.letters.find(l=>l.pid===p.id&&l.event==='admin')
+const receipt=db.letters.find(l=>l.pid===p.id&&l.event==='apply')
+const approval=db.letters.find(l=>l.pid===p.id&&l.event==='approval')
+const title=rejected?T('신청 내용을 확인해 주세요','Your application needs changes'):approval?T('파트너 등록이 승인되었습니다','Partner registration approved'):T('파트너 신청이 접수되었습니다','Application received')
+const notice=rejected?esc(p.reason):approval?T('승인 메일에서 전용 코드와 유효기간을 확인하세요.','Check your approval email for the code and expiry date.'):T('검토 결과는 신청한 이메일로 안내드립니다.','We will email you once we have reviewed your application.')
+const preview=(letter,label)=>btn('related:'+letter.id,recipientBadge(internalMail(letter))+'<strong>'+label+'</strong>'+ico('chev'),'submissionLink')
+return `<main class="stage"><div class="narrow"><section class="paper result stack center"><div class="tick">${ico(rejected?'x':'ok')}</div><h1>${title}</h1>
+<p>${esc(p.person)}${T('님, ',' · ')}${notice}</p>
 <div class="box stack">${row(T('신청자','Applicant'),esc(titleOf(p)))}${row(T('형태','Type'),roleName(p.type))}${row(T('이메일','Email'),esc(p.email))}${row(T('상태','Status'),statusLabel(effective(p)))}</div>
-${rejected?btn('retry:'+p.id,T('수정 후 다시 신청','Revise and resubmit')):btn('inbox:'+p.id,ico('mail')+T('신청 메일 확인','View email'))}
-${p.state==='pending'?btn('review:'+p.id,T('관리자로 검토하기','Review as admin')+ico('arr'),'btn out'):btn('go:portal',T('대시보드','Dashboard'),'btn out')}${btn('go:home',T('프로그램 소개로','Back to overview'),'link')}</section></div></main>`
+${rejected?btn('retry:'+p.id,T('수정 후 다시 신청','Revise and resubmit')):receipt&&internal?`<div class="submissionMails">
+<b>${T('메일 미리보기 · 데모 전용','Email previews · Demo only')}</b>
+<small>${T('신청 시 굿럭 운영팀과 파트너가 각각 한 통씩 받습니다.','Goodlugg staff and the partner each receive one email at signup.')}</small>
+${preview(internal,T('신규 신청 알림','New application'))}
+${preview(receipt,T('신청 접수 확인','Application confirmation'))}
+<small>${T('관리자 승인 후에는 파트너만 승인 메일을 받습니다.','After approval in Admin, only the partner receives the approval email.')}</small>
+${approval?preview(approval,T('승인 안내','Approval email')):''}</div>`:btn('inbox:'+p.id,ico('mail')+T('파트너 수신 메일','Partner inbox'))}
+${p.state==='pending'?btn('review:'+p.id,T('관리자에서 신청서 검토','Review application in Admin')+ico('arr'),'btn out'):btn('go:portal',T('대시보드','Dashboard'),'btn out')}${btn('go:home',T('프로그램 소개로','Back to overview'),'link')}</section></div></main>`
 }
+
 function accounts(){pop(T('파트너 로그인','Partner sign in'),`<div class="stack"><form class="stack tight" id="signin">${field('email',T('신청한 이메일','Registered email'),'','partner@example.com','email')}${errorArea}${submit(T('데모 로그인','Sign in to demo'))}</form>
 <small>${T('아래 계정을 누르면 해당 화면으로 전환합니다. 실제 인증은 진행하지 않습니다.','Select a demo account below. No real authentication.')}</small>
 ${db.accounts.map(p=>btn('switch:'+p.id,art(p.type)+`<span class="grow"><b>${esc(titleOf(p))}</b><small>${roleName(p.type)} · ${esc(p.email)}</small></span>`+statusLabel(effective(p)),'account')).join('')}${btn('go:apply',T('파트너 신청하기','New application'),'link')}</div>`)}
 function guide(){pop(T('데모 사용 안내','Try the program'),`<div class="stack"><div class="notice">${T('이 기기의 같은 브라우저에만 저장됩니다. 신청, 인증, 이메일, 예약 결제와 지급은 모의 처리됩니다. 실제 개인정보를 입력하지 마세요.','This demo saves data in this browser only. Login, email, checkout and payouts are simulated. Use fictional information.')}</div>
-${[T('파트너 신청에서 예시 정보를 채우고 조건에 동의한 후 제출하세요.','Apply using sample details and accept the demo terms.'),T('관리자 → Applications에서 신청을 승인하고 메일함에서 코드를 확인하세요.','Approve under Admin → Applications. Check the inbox for the code.'),T('대시보드에서 고객 예약을 열고 코드를 적용한 뒤 결제하세요.','Open Checkout from the dashboard, apply the code and pay.'),T('관리자 → Booking List에서 배송 완료 또는 환불을 처리하세요.','Complete delivery or refund under Admin → Booking List.'),T('My Page에서 예시 계좌를 등록한 뒤 Partner Invoices에서 명세서를 만들고 지급하세요.','Set up a demo payout account in My Page, then issue and pay Partner Invoices.')].map((s,i)=>`<p><b class="purple">0${i+1}</b>　${s}</p>`).join('')}
+${[T('파트너 신청에서 예시 정보를 채우고 조건에 동의한 후 제출하세요.','Apply using sample details and accept the demo terms.'),T('신청하면 굿럭 운영팀에는 신규 신청 알림이, 파트너에게는 접수 확인 메일이 발송됩니다.','On application, Goodlugg staff receive a new application notice and the partner receives a confirmation.'),T('관리자 → Applications에서 승인한 다음 파트너가 받은 승인 메일에서 전용 코드를 확인하세요.','Approve in Admin → Applications. Open the partner’s approval email to see their code.'),T('대시보드에서 고객 예약을 열고 코드를 적용한 뒤 결제하세요.','Open Checkout from the dashboard, apply the code and pay.'),T('관리자 → Booking List에서 배송 완료 또는 환불을 처리하세요.','Complete delivery or refund under Admin → Booking List.'),T('My Page에서 예시 계좌를 등록한 뒤 Partner Invoices에서 명세서를 만들고 지급하세요.','Set up a demo payout account in My Page, then issue and pay Partner Invoices.')].map((s,i)=>`<p><b class="purple">0${i+1}</b>　${s}</p>`).join('')}
 <small>${T('모든 날짜·시간은 한국 시간 기준입니다. 초기화하면 이 데모의 변경 사항만 삭제됩니다.','All dates and times use KST. Reset clears only this demo’s changes.')}</small>
 ${btn('go:apply',T('시작하기','Start'))}${btn('reset',T('예시 데이터로 초기화','Reset demo data'),'btn danger')}</div>`)}
 
@@ -2008,112 +2155,8 @@ Have a Goodlugg!
 
 `
 }
-function hotelCopy(){
-return `안녕하세요,
-글로벌 여행짐 서비스 플랫폼 굿럭(Goodlugg) 입니다.
-귀하의 신청이 승인되어, 굿럭의 공식 파트너로 함께하게 되신 것을 진심으로 환영합니다.
-
-<span style="font-size: 14px;font-weight: bold">[파트너 대시보드 로그인]</span>
-아래 파트너 대시보드 링크를 통해 추가 정보를 입력해주세요:
-{{dashboard}}
-ID: {{email}}
-비밀번호: [신청 시 지정한 비밀번호]
-로그인 후  고객 예약 내역, 커미션 정산 내역 등을 실시간으로 확인할 수 있습니다.
-
-<span style="font-size: 14px;font-weight: bold">[추가 등록 요청 사항]</span>
-<span style="font-size: 14px;font-weight: bold">1. 짐보관 위치 등록</span> (Storage Location 메뉴 클릭)
-원활한 짐 픽업 및 배송을 위해 짐을 보관하는 상세위치와 사진을 등록해 주세요.
-(* 서울스테이는 필수)
-
-<span style="font-size: 14px;font-weight: bold">2. 정산 정보 등록</span> (My Page 메뉴 클릭)
-커미션 정산을 위해 입금계좌 및 사업자 정보를 등록해 주세요.
-❉ 커미션 정책
-Partner Code: <b>{{partnercode}}</b>
-고객이 결제 시 파트너 코드를 적용하고 배송이 완료된 예약만 추천 실적으로 인정됩니다.
-다른 할인과 중복 적용할 수 없습니다.
-{{terms}}
-
-<span style="font-size: 14px;font-weight: bold">3. 고객용 홍보물 신청</span> (Request PR Materials 메뉴 클릭)
-고객에게 굿럭 서비스를 홍보할 숙소에 비치하는 홍보물의 필요 수량을 신청해주세요.
-ex: 숙소 비치 홍보물(2개), 고객 배포용 리플렛(100장)
-
-굿럭의 파트너로 함께해 주셔서 다시 한 번 감사드리며, 추가 문의가 있으신 경우 답변 메일로 언제든 연락주세요.
-앞으로의 협력과 시너지를 기대하며, 굿럭의 글로벌 네트워크 속에서 함께 성장하길 바랍니다.
-
-감사합니다.
-Have a Goodlugg!
-`
-}
-function employeeCopy(){
-return `안녕하세요,
-글로벌 여행짐 서비스 플랫폼 굿럭(Goodlugg) 입니다.
-귀하의 신청이 승인되어, 굿럭의 공식 파트너로 함께하게 되신 것을 진심으로 환영합니다.
-아래의 고유 파트너코드를 굿럭을 이용하려는 고객에게 추천해 주세요.
-<b>{{terms}}</b>
-
-<div style='width: 100%;text-align: center;'>
-<div style='font-size: 15px;'>
-Partner Code: <span style="font-weight: bold;color: #511593">{{partnercode}}</span>
-유효기간: {{expiry}}
-</div>
-* 유효기간 만료 후 요청 시 연장 가능합니다.
-</div>
-
-
-<span style="font-size: 14px;font-weight: bold">[임직원 파트너코드 이용방법]</span>
-1. 신청하신 임직원파트너 ID는 굿럭의 개인회원 계정으로 동일하게 사용 가능합니다.
-{{dashboard}}
-ID: [신청 시 사용한 이메일]
-비밀번호: [신청 시 지정한 비밀번호]
-
-2. 고객은 굿럭 서비스 예약 시, <b>"결제" → "쿠폰/파트너 코드"</b>란에 해당 코드를 입력합니다. 다른 할인과 중복 적용할 수 없습니다.
-고객은 귀하의 소속 호텔 이외의 국내 다른 숙소에서도 해당코드 사용이 가능합니다.
-
-3. 고객이 파트너코드를 적용하고 <b>배송이 완료된 예약</b>만 추천 실적으로 인정됩니다.
-
-4. 귀하 계정의 <b>"마이페이지" → "포인트"</b>에서 적립포인트를 확인할 수 있습니다.
-
-굿럭의 파트너로 함께해 주셔서 다시 한 번 감사드리며, 추가 문의가 있으신 경우 답변 메일로 언제든 연락주세요.
-앞으로의 협력과 시너지를 기대하며, 굿럭의 글로벌 네트워크 속에서 함께 성장하길 바랍니다.
-
-감사합니다.
-Have a Goodlugg!
-`
-}
-function creatorCopy(){
-return `안녕하세요,
-글로벌 여행짐 서비스 플랫폼 굿럭(Goodlugg) 입니다.
-크리에이터 파트너 신청이 승인되었습니다. 굿럭과 함께해 주셔서 감사합니다.
-콘텐츠에 아래 파트너코드와 전용 예약 링크를 함께 안내해 주세요.
-<b>{{terms}}</b>
-
-<div style='width: 100%;text-align: center;'>
-<div style='font-size: 15px;'>
-Partner Code: <span style="font-weight: bold;color: #511593">{{partnercode}}</span>
-유효기간: {{expiry}}
-</div>
-</div>
-
-<span style="font-size: 14px;font-weight: bold">[크리에이터 파트너코드 이용방법]</span>
-1. 파트너 대시보드에서 전용 예약 링크와 캠페인 안내를 확인해 주세요.
-{{dashboard}}
-ID: {{email}}
-
-2. 고객이 결제 시 <b>"쿠폰/파트너 코드"</b>란에 코드를 적용하고 배송이 완료된 예약만 추천 실적으로 인정됩니다.
-다른 할인과 중복 적용할 수 없습니다.
-
-3. 게시물에 광고 또는 제휴 사실을 표시하고 대시보드에서 게시물 주소를 제출해 주세요.
-
-4. My Page에서 정산 정보를 등록하시면 대시보드에서 추천 예약과 정산 내역을 확인하실 수 있습니다.
-
-굿럭의 파트너로 함께해 주셔서 다시 한 번 감사드리며, 추가 문의가 있으신 경우 답변 메일로 언제든 연락주세요.
-
-감사합니다.
-Have a Goodlugg!
-`
-}
-function englishCopy(kind){
-if(kind==='apply')return `Hello,
+function englishCopy(){
+return `Hello,
 Thank you for applying to the Goodlugg Partner Program.
 
 Our team will review your application and get in touch by email.
@@ -2125,91 +2168,61 @@ We look forward to helping people travel lighter together.
 Have a Goodlugg!
 
 `
-const code=`<div style="width:100%;text-align:center">
-<div style="font-size:15px">
-Partner Code: <span style="font-weight:bold;color:#511593">{{partnercode}}</span>
-Valid through: {{expiry}} (KST)
-</div>
-</div>`
-const method=`Only bookings with your code applied at checkout count as referrals once delivery is complete. Customers cannot combine your code with any other discount.`
-const steps={
-hotel:`<b style="font-size:14px">[Partner dashboard login]</b>
-Sign in to complete your profile.
-{{dashboard}}
-ID: {{email}}
-Password: [The password you chose when applying]
-You can check bookings and commission statements in your dashboard.
-
-<b style="font-size:14px">[Next steps]</b>
-<b style="font-size:14px">1. Register the baggage storage location</b> (Storage Location)
-Add the exact location and a photo so our team can find and collect the bags.
-* Required for Seoul Stay properties.
-
-<b style="font-size:14px">2. Enter your payout details</b> (My Page)
-Add your bank account and business information for commission payments.
-❉ Commission policy
-Partner Code: <b>{{partnercode}}</b>
-${method}
-{{terms}}
-
-<b style="font-size:14px">3. Request promotional materials</b> (Request PR Materials)
-Tell us how many display stands and guest leaflets you need for your property.`,
-staff:`Share your personal partner code with guests who would like to use Goodlugg.
-<b>{{terms}}</b>
-
-${code}
-
-<b style="font-size:14px">[How to use your employee partner code]</b>
-1. You can also use your employee account as a personal Goodlugg account.
-{{dashboard}}
-ID: [The email you used when applying]
-Password: [The password you chose when applying]
-
-2. Ask guests to enter your code in the <b>Coupon / Partner code</b> field at checkout. They can use it at other properties in Korea, too.
-
-3. ${method}
-
-4. View your points balance under <b>My Page → Points</b>.`,
-creator:`Include your partner code and booking link in your content.
-<b>{{terms}}</b>
-
-${code}
-
-<b style="font-size:14px">[How to use your creator partner code]</b>
-1. Find your booking link and campaign details on your partner dashboard.
-{{dashboard}}
-ID: {{email}}
-
-2. Ask travelers to use the <b>Coupon / Partner code</b> field at checkout. ${method}
-
-3. Disclose the partnership in your post and submit the published link through the dashboard.
-
-4. Add your payout details in My Page and track referrals and commissions on your dashboard.`
 }
-return `Hello,
-Your application has been approved. Welcome to the Goodlugg Partner Program!
 
-${steps[kind]}
-
-If you have any questions, please reply to this email.
-
-Thank you.
-Have a Goodlugg!
-`
+// Display the demo proposal in the current branded email frame. The partner
+// gets one approval message, issued only when the admin approves the application.
+function approvalMessage(m,p,u){
+const isHotel=p.type==='hotel',isEmployee=p.type==='staff'
+const nickname=esc(p.person)
+const partnerType=isHotel?u('호텔 파트너','hotel partner'):isEmployee?u('임직원 파트너','employee partner'):u('크리에이터 파트너','creator partner')
+const welcome=u(`${nickname}님, 안녕하세요.<br>굿럭 ${partnerType} 등록이 승인되었습니다. 함께해 주셔서 감사합니다.`,`Hello ${nickname},<br>Welcome to Goodlugg! Your application to become a ${partnerType} has been approved.`)
+const intro=isHotel?u('프런트에서 고객에게 아래 코드나 대시보드의 QR 코드를 안내해 주세요.','Share this code or the QR code from your dashboard at the front desk.'):isEmployee?u('고객에게 아래 개인 코드를 안내해 주세요. 소속 호텔과 별도로 본인의 추천 실적을 확인할 수 있습니다.','Share your personal code with guests. You can track your referrals separately from your hotel’s bookings.'):u('게시물에 아래 코드와 대시보드의 전용 예약 링크를 함께 안내해 주세요.','Include your code and the booking link from your dashboard in your content.')
+const steps=isHotel?[
+ u('<b>짐보관 위치 등록</b>　My Page에서 짐을 맡기는 위치를 알려 주세요.','<b>Storage location</b>　Add your baggage drop-off location in My Page.'),
+ u('<b>정산 정보 등록</b>　My Page에서 정산 계좌를 등록해 주세요.','<b>Payouts</b>　Add your payout account in My Page.'),
+ u('<b>고객용 홍보물 신청</b>　홍보물 신청 메뉴에서 필요한 수량을 선택해 주세요.','<b>Promotional materials</b>　Select quantities under Request PR Materials.')
+]:isEmployee?[
+ u('신청한 이메일로 내 계정에 로그인해 주세요.','Sign in with the email you used to apply.'),
+ u('내 코드로 예약한 내역과 포인트 적립 내역을 대시보드에서 확인할 수 있습니다.','Check referrals and points earned with your personal code on the dashboard.')
+]:[
+ u('캠페인 관리에서 캠페인 내용과 일정을 확인해 주세요.','Check the brief and due date under Campaigns.'),
+ u('게시물에 제휴 사실을 표시하고, 게시 후 해당 주소를 제출해 주세요.','Disclose the partnership in your post and submit its link after publishing.'),
+ u('My Page에서 정산 계좌를 등록해 주세요.','Add your payout account in My Page.')
+]
+const referral=u('고객이 결제 시 <b>쿠폰/파트너 코드</b>란에 코드를 적용하고 배송이 완료된 예약만 추천 실적으로 인정됩니다. 다른 할인과 중복 적용할 수 없습니다.','Ask travelers to enter your code in the <b>Coupon / Partner code</b> field at checkout. Only bookings with your code count, and only after delivery. Customers cannot combine your code with another discount.')
+const title=isHotel?u('호텔 파트너 시작하기','Getting started'):isEmployee?u('임직원 파트너코드 이용방법','Using your employee partner code'):u('크리에이터 파트너코드 이용방법','Using your creator partner code')
+return `<div class="approvedCopy"><p>${welcome}</p><p>${intro}</p>
+<div class="issuedCode"><div>Partner Code: <strong>${esc(m.code)}</strong></div>
+<div>${u('유효기간','Valid through')}: ${esc(m.until)} (KST)</div></div>
+<p>${referral} ${isHotel?u('호텔이 출발지나 도착지로만 지정된 예약은 제외됩니다.','Selecting your hotel as a pickup or delivery address alone earns no credit.'):''}</p>
+<p>${undecided(p,u)}</p>
+<h4>${u('파트너 대시보드 로그인','Partner dashboard login')}</h4>
+<p>${u('로그인 ID','Login ID')}　${esc(p.email)}<br>${btn('openMail:'+m.id,u('파트너 대시보드 열기','Open partner dashboard'),'autoLink')}</p>
+<h4>${title}</h4><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+<p>${u('궁금한 점은 이 메일에 답장해 주세요.','If you have any questions, please reply to this email.')}</p>
+<p>${u('감사합니다.','Thank you.')}<br>Have a Goodlugg!</p></div>`
 }
+function approvalNote(p){
+const note={
+ hotel:T('현재 호텔 승인 메일은 로그인과 정산 방법을 안내합니다. 이 시안에는 전용 코드와 유효기간을 추가하고, 코드를 적용한 예약만 인정하는 기준을 반영했습니다.','The current hotel email covers login and payouts. This proposal adds a code, its expiry and the rule that only bookings with the code count.'),
+ staff:T('현재 임직원 승인 메일에는 개인 코드와 유효기간, 고정 할인율과 포인트 적립률이 있습니다. 이 시안은 코드와 유효기간을 유지하고 요율은 미정으로 표시합니다.','The current employee email gives a code, expiry and fixed rates. This proposal keeps the code and expiry and leaves the rates undecided.'),
+ creator:T('현재 별도 크리에이터 승인 메일이 없어 굿럭 양식에 전용 코드, 캠페인 참여 방법과 정산 안내를 담았습니다.','Goodlugg has no separate creator approval template yet. This proposal includes the code, campaign steps and payout instructions.')
+}
+return `<details class="approvalNote"><summary>${T('승인 메일 시안','Proposed approval email')}<span>${T('현재 방식과 비교','Compare with current process')}${ico('down')}</span></summary><p>${T('굿럭 관리자가 Admin → Applications에서 승인하면 파트너가 등록한 이메일로 한 통이 발송됩니다.','When staff approve the application in Admin → Applications, the partner receives one email at their registered address.')} ${note[p.type]}</p></details>`
+}
+
 function brandedMessage(m,p,u){
 const kind=m.event==='apply'?'apply':p.type
 const language=m.lang||p.lang||'ko'
-const copy=language==='en'?englishCopy(kind):({apply:applicationCopy,hotel:hotelCopy,staff:employeeCopy,creator:creatorCopy})[kind]()
-const content={email:esc(p.email),partnercode:esc(m.code),expiry:esc(m.until),terms:esc(undecided(p,u)),dashboard:btn('openMail:'+m.id,p.type==='staff'?'https://www.goodlugg.com':'https://admin.goodlugg.com','autoLink')}
-const message=copy.replace(/{{(\w+)}}/g,(_,key)=>content[key]??'')
+const message=kind==='apply'?`<pre>${language==='en'?englishCopy():applicationCopy()}</pre>`:approvalMessage(m,p,u)
 return `<div class="mail actual partnerMail" lang="${language}">
 <table align="center" role="presentation" class="outsideBorder" width="700" border="0" cellpadding="0" cellspacing="0">
 <tr><td class="mailInset">
 <table role="presentation" width="670" border="0" cellpadding="0" cellspacing="0">
 <tr><td class="letterhead"><a href="https://www.goodlugg.com" target="_blank" rel="noopener noreferrer"><img width="124" height="32" src="${mailLogo}" alt="Goodlugg"></a></td></tr>
 <tr><td class="mailSlogan">${u('당신의 여행마다 Have a Goodlugg!','Have a Goodlugg!')}</td></tr>
-<tr><td class="templateCopy ${kind==='apply'?'receiptCopy':''}"><pre>${message}</pre></td></tr>
+<tr><td class="templateCopy ${kind==='apply'?'receiptCopy':''}">${message}</td></tr>
 <tr><td class="companyInfo" lang="ko">
 <div>(주)굿럭컴퍼니 대표 윤소희</div>
 <div>사업자등록번호 240-81-01436</div>
@@ -2220,17 +2233,17 @@ return `<div class="mail actual partnerMail" lang="${language}">
 <a href="https://www.goodlugg.com" target="_blank" rel="noopener noreferrer">www.goodlugg.com</a>
 </td></tr></table></td></tr></table></div>`
 }
-function applicationEmail(m,{p,u,subject,to,admin}){
-const creator=m.event==='approval'&&p.type==='creator'
+function applicationEmail(m,data){
+const {p,u,admin}=data
 const translated=!admin&&(m.lang||p.lang)==='en'
-const note=creator?T('크리에이터 승인 메일 시안','Creator approval preview'):translated?T('영문 번역 시안','English translation preview'):''
+const note=m.event==='approval'?T('데모는 비밀번호 없이 열립니다.','The demo opens without a password.'):translated?T('영문 번역 시안','English translation preview'):''
 const nextView=admin?'review:'+p.id:'openMail:'+m.id
-const action=admin?'관리자 화면 열기':u('파트너 대시보드 열기','Open partner dashboard')
+const action=admin?T('관리자에서 신청서 보기','View application in Admin'):m.event==='apply'?T('신청 상태 확인','View application status'):T('파트너 대시보드 열기','Open partner dashboard')
 return `<article class="box stack emailPreview">
-<div class="stack tight mailHeader"><h3>${esc(subject)}</h3>
-<div class="between"><small><strong>GoodLugg</strong> &lt;have@goodlugg.com&gt;　→　${esc(to)}</small><small>${esc(m.time)} KST</small></div></div>
+${messageHeader(m,data)}
+${m.event==='approval'?approvalNote(p):''}
 ${admin?registrationNotice(p):brandedMessage(m,p,u)}
-<div class="between mailActions"><small>${[note,m.event==='approval'?T('데모는 비밀번호 없이 열립니다.','The demo opens without a password.'):''].filter(Boolean).join(' · ')}</small>${btn(nextView,action,'btn')}</div>
+<div class="between mailActions"><small>${note}</small>${btn(nextView,action,'btn')}</div>
 </article>`
 }
 
@@ -2249,7 +2262,7 @@ if(p.type==='hotel')items.splice(3,0,['team',T('임직원 관리','Employees'),'
 const active=items.some(x=>x[0]===tab)?tab:'overview'
 const title=items.find(x=>x[0]===active)[1]
 return `<div class="shell partner"><aside><div class="sideHead"><div><b>${esc(titleOf(p))}</b><small>${roleName(p.type)}　${statusLabel(effective(p))}</small></div>${btn('accounts',ico('user')+T('계정 전환','Switch account'),'btn light xs')}</div>${mobileMenu(items,active,false)}${side(items,active)}</aside>
-<main class="work">${heading(title,btn('inbox:'+p.id,ico('mail')+T('받은 메일','Inbox'),'btn light xs')+btn('portal:profile',ico('sliders')+' My Page','btn light xs'),esc(p.email)+' · KST')}
+<main class="work">${heading(title,btn('inbox:'+p.id,ico('mail')+T('파트너 수신 메일','Partner inbox'),'btn light xs')+btn('portal:profile',ico('sliders')+' My Page','btn light xs'),esc(p.email)+' · KST')}
 <div class="stack">
 <div class="notice">${simulation()}</div>
 ${!canRefer(p)?`<div class="dangerbox">${T('코드가 정지·만료되었거나 소속 호텔에서 개인 추천을 허용하지 않습니다. 기존 정산 내역은 계속 조회할 수 있습니다.','This code is inactive, expired or blocked by the hotel. Past earnings remain available.')}</div>`:''}
@@ -2307,7 +2320,7 @@ function requestsTable(req,admin=true){return grid([T('접수일','Date'),...(ad
 
 
 function letterData(m){
-const p=m.application||person(m.pid),admin=m.event==='admin'||m.event==='submission'||m.event==='support',u=(a,b)=>!admin&&(m.lang||p.lang)==='en'?b:a
+const p=m.application||person(m.pid),admin=internalMail(m),u=(a,b)=>!admin&&(m.lang||p.lang)==='en'?b:a
 const data={
 apply:[u('[Goodlugg] 굿럭파트너로 신청해주셔서 감사합니다.','[Goodlugg] Thank you for applying to the Goodlugg Partner Program.')],
 admin:['[파트너 가입신청] '+p.name],
@@ -2327,20 +2340,120 @@ paid:[u('파트너 보상 지급 완료','Your reward has been issued'),u('아�
 campaign:[u('크리에이터 캠페인 안내','Creator campaign update'),u('대시보드에서 진행 상황과 요청 사항을 확인해 주세요.','Check your dashboard for the campaign status and next steps.')],
 reply:[u('요청하신 사항에 대한 답변입니다','An update on your request'),u('문의해 주셔서 감사합니다.','Thank you for reaching out.')]
 }[m.event]
-return {p,admin,u,subject:data[0],body:data[1],to:admin?'Partner Operations':p.email}
+return {p,admin,u,subject:data[0],body:data[1],to:admin?T('굿럭 운영팀','Goodlugg staff'):p.email}
+}
+
+// All recipient labels, inbox filtering and read actions use the same routing rule.
+function internalMail(m){return ['admin','submission','support'].includes(m.event)}
+function mailboxMessages(filter){
+return db.letters.filter(m=>!filter||(filter==='admin'?internalMail(m):!internalMail(m)&&(filter==='partners'||m.pid==filter)))
+}
+function recipientName(admin){
+return admin?T('굿럭 운영팀 수신','To Goodlugg staff'):T('파트너 수신','To partner')
+}
+function recipientBadge(admin){
+return `<span class="recipientBadge ${admin?'forStaff':'forPartner'}">${ico(admin?'users':'user')}${recipientName(admin)}</span>`
+}
+function displayLetter(id,filter){
+const m=db.letters.find(l=>l.id===Number(id))
+if(!m)return
+const pos=$('.letters')?.scrollTop||0
+go('mail',String(m.id),filter)
+const box=$('.letters'),active=box.querySelector('.letter.on')
+if(active){
+ box.scrollTop=pos
+ const top=active.offsetTop, bottom=top+active.offsetHeight
+ if(top<box.scrollTop||bottom>box.scrollTop+box.clientHeight)box.scrollTop=Math.max(0,top-8)
+}
+if(innerWidth<=900)$('#message').scrollIntoView({block:'start'})
+}
+function viewRelated(id){
+const m=db.letters.find(l=>l.id===Number(id))
+if(!m)return
+displayLetter(m.id,internalMail(m)?'admin':String(m.pid))
+}
+function changeMailbox(filter){
+const messages=mailboxMessages(filter)
+const chosen=messages.find(m=>m.id===mailId)||messages[0]
+go('mail',String(chosen?.id||0),filter)
+if(innerWidth<=900)toggleLetters(true)
+}
+function toggleLetters(open){
+const el=$('#letterToggle')
+if(el)el.setAttribute('aria-expanded',String(open))
+}
+// Each resubmission starts a separate pair, even if the same account applies twice.
+function applicationThread(target){
+let group={}
+for(const m of db.letters.slice().reverse()){
+ if(m.pid!==target.pid||!['apply','admin','approval','reject'].includes(m.event))continue
+ if(group[m.event]||group.approval||group.reject){
+  if(Object.values(group).includes(target))break
+  group={}
+ }
+ group[m.event]=m
+}
+return group
+}
+function mailFlow(m){
+if(!['apply','admin','approval','reject'].includes(m.event))return ''
+const links=applicationThread(m)
+const node=(event,label)=>{
+ const letter=links[event],active=letter?.id===m.id,staff=event==='admin'
+ const recipient=staff?T('굿럭 운영팀','Goodlugg staff'):T('파트너','Partner')
+ const state=active?' active':''
+ const contents=`<span class="flowAudience">${ico(staff?'users':'user')}${recipient}</span><strong>${label}</strong>`
+ return letter?btn('related:'+letter.id,contents+(active?ico('ok'):ico('chev')),`flowItem ${staff?'forStaff':'forPartner'}${state}`,active?'aria-current="step"':''):`<div class="flowItem waiting">${contents}<small>${T('승인 대기','Pending')}</small></div>`
+}
+const rejected=!!links.reject
+return `<nav class="mailFlow" aria-label="${T('신청부터 승인까지의 메일','Application email flow')}">
+<div class="sendStage"><div class="when"><span>1</span>${T('신청 시','On application')}<small>${T('동시에 2통','Two emails at once')}</small></div>
+<div class="flowPair">${node('admin',T('신규 신청 알림','New application'))}${node('apply',T('신청 접수 확인','Confirmation'))}</div></div>
+<div class="flowArrow">${ico('arr')}</div>
+<div class="sendStage"><div class="when"><span>2</span>${rejected?T('관리자 반려 후','After admin rejection'):T('관리자 승인 후','After admin approval')}</div>
+${rejected?node('reject',T('반려 사유 안내','Review feedback')):node('approval',T('승인 안내','Approval email'))}</div>
+</nav>`
+}
+function messageHeader(m,d){
+const {p,subject,to,admin}=d
+const original=['apply','admin','approval'].includes(m.event)
+const from=original||!admin?'<strong>GoodLugg</strong> &lt;have@goodlugg.com&gt;':esc(p.email)
+const recipient=admin?T('굿럭 운영팀만 받는 내부 메일입니다.','Only Goodlugg staff receive this email.'):esc(to)
+return `<div class="stack tight mailHeader">
+<div class="recipientLine ${admin?'forStaff':'forPartner'}">${recipientBadge(admin)}<span>${recipient}</span></div>
+<h3>${original?'':'[Goodlugg] '}${esc(subject)}</h3>
+<div class="between"><small>${T('보낸 사람','From')}　${from}</small><small>${esc(m.time)} KST</small></div>
+</div>`
+}
+function mailboxItem(l,current){
+const d=letterData(l)
+return btn('letter:'+l.id,`<span class="letterInfo">${recipientBadge(d.admin)}<span>${esc(titleOf(d.p))}</span></span>
+<b>${esc(d.subject)}</b><small>${esc(l.time)} KST</small>`,`letter ${current===l?'on':''} ${!l.read?'unread':''}`,current===l?'aria-current="true"':'')
 }
 function mailView(){
-const list=db.letters.filter(m=>!mailFilter||(mailFilter==='admin'?letterData(m).admin:!letterData(m).admin&&m.pid==mailFilter))
-const m=list.find(m=>m.id===+mailId)||list[0]
-return `<main class="stage"><div class="wrap">${heading(T('메일함','Inbox'),`<select id="mailFilter" aria-label="Mailbox">${opts([['',T('전체 메일','All mail')],['admin','Goodlugg Admin'],...db.accounts.map(p=>[p.id,titleOf(p)])],mailFilter)}</select>`+btn('readall',T('모두 읽음','Mark all read'),'btn light xs'),T('데모용 메일입니다. 외부로 발송되지 않습니다.','Demo inbox. No external email is sent.'))}
-<div class="mailgrid"><div class="box letters" style="padding:0">${list.map(l=>{const d=letterData(l);return btn('letter:'+l.id,`<small>${esc(d.to)}</small><b>${esc(d.subject)}</b><small>${l.time} KST</small>`,`letter ${m===l?'on':''} ${!l.read?'unread':''}`)}).join('')||'<div class="empty">—</div>'}</div><div id="message">${m?emailBody(m):''}</div></div></div></main>`
+const list=mailboxMessages(mailFilter),m=list.find(m=>m.id===+mailId)||list[0]
+const group=mailFilter===''?'all':mailFilter==='admin'?'admin':'partners'
+const choices=[['all',T('전체 메일','All mail')],['admin',recipientName(true)],['partners',recipientName(false)]]
+const select=group==='partners'?`<select id="mailFilter" aria-label="${T('파트너 선택','Select partner')}">${opts([['partners',T('모든 파트너','All partners')],...db.accounts.map(p=>[p.id,titleOf(p)+' · '+roleName(p.type)])],mailFilter)}</select>`:''
+return `<main class="stage mailStage"><div class="wrap">
+<div class="between mailHeading"><div><h1>${T('메일함','Inbox')}</h1><p class="muted small">${T('데모용 메일입니다. 외부로 발송되지 않습니다.','Demo inbox. No external email is sent.')}</p></div>${btn('readall',T('모두 읽음','Mark all read'),'btn light xs')}</div>
+<div class="between mailboxTools">
+<div class="mailboxFilters" role="group" aria-label="${T('받는 사람별로 보기','Filter by recipient')}">${choices.map(([id,name])=>btn('mailbox:'+id,name,group===id?'on':'',`aria-pressed="${group===id}"`)).join('')}</div>${select}
+</div>
+<div class="mailgrid">
+<div class="letterPanel box">
+${btn('toggleLetters',ico('list')+`<span>${T('메일 목록','Messages')} (${list.length})</span>`+ico('down'),'letterToggle','id="letterToggle" aria-controls="mailList" aria-expanded="false"')}
+<div class="letters" id="mailList">${list.map(l=>mailboxItem(l,m)).join('')||'<div class="empty">—</div>'}</div></div>
+<div id="message">${m?mailFlow(m)+emailBody(m):''}</div>
+</div></div></main>`
 }
+
 function emailBody(m){
 const data=letterData(m)
 if(['admin','apply','approval'].includes(m.event))return applicationEmail(m,data)
 const {p,u,subject,body,to,admin}=data
 const approval=['update','active'].includes(m.event)
-return `<article class="box stack"><div class="stack tight"><h3>[Goodlugg] ${esc(subject)}</h3><small>${admin?esc(p.email):'Goodlugg · have@goodlugg.com'}　→　${esc(to)}　·　${m.time} KST</small></div>
+return `<article class="box stack emailPreview">${messageHeader(m,data)}
 <div class="mail full"><div class="mailLogo"><img src="${LOGO}" alt="Goodlugg"></div><div class="stripe">당신의 여행마다 Have a Goodlugg!</div>
 <div class="mailcopy stack"><p>${admin?'파트너 운영팀 담당자님,':u(`안녕하세요, ${esc(p.person)}님.\n글로벌 여행짐 서비스 플랫폼 굿럭(Goodlugg)입니다.`,`Hello ${esc(p.person)},`)}</p>
 <p>${body}</p>${admin?`<b>${esc(titleOf(p))} · ${roleName(p.type)} · ${esc(p.email)}</b>`:''}
@@ -2422,10 +2535,12 @@ ${field('until',T('유효기간 (KST)','Valid through (KST)'),pending?today(365)
 ${p.type==='hotel'?check('staffOK',T('임직원 개인 코드 허용','Enable employee referrals'),p.staffOK):''}
 ${!active?check('verified',p.type==='creator'?T('채널 소유 확인','Channel verified'):T('소속 및 신청 권한 확인','Affiliation and authority verified'),false,'required'):''}
 ${conflict?`<div class="dangerbox">${T('소속 호텔이 직원 추천을 허용하지 않습니다.','The hotel has disabled employee referrals.')}</div>`:''}
+${pending?`<small class="approvalHint">${ico('mail')} ${T('승인하면 파트너에게 전용 코드와 유효기간이 담긴 승인 메일이 발송됩니다.','Approving sends the partner an email with their code and expiry date.')} <b>${esc(p.email)}</b></small>`:''}
 ${errorArea}${submit(pending?T('승인 및 코드 발급','Approve and issue code'):T('변경 사항 저장','Save changes'))}${pending?btn('reject:'+p.id,'Reject','btn danger'):''}</form>`:''}</div>
 ${active?`<div class="buttons">${btn('switch:'+p.id,'Dashboard','btn out')}${btn('toggle:'+p.id,p.state==='paused'?'Activate':'Suspend','btn light')}${btn('filterPartner:'+p.id,'Bookings','btn light')}${p.type==='creator'?btn('campaign:'+p.id,'Campaign','btn light'):''}</div>`:''}</div>`,true)
 }
 function approve(p,r){
+if(view!=='admin'||(!p.code&&p.state!=='pending'))return fail(T('관리자에서 검토 중인 신청을 선택하세요.','Select a pending application in Admin.'))
 const code=r.code.toUpperCase()
 if(!r.kd&&!r.d2d)return fail(T('서비스를 선택하세요.','Select a service.'))
 if(!/^[A-Z0-9]{4,16}$/.test(code)||Object.hasOwn(extras(),code)||db.retired.includes(code)||db.accounts.some(a=>a.code===code&&a.id!==p.id))return fail(T('이미 사용 중이거나 사용할 수 없는 코드입니다.','Choose a different, unused code.'))
@@ -2436,7 +2551,7 @@ Object.assign(p,{code,discount:+r.discount,rate:+r.rate,until:r.until,kd:!!r.kd,
 log((initial?'Approved':'Demo rates changed')+' · '+titleOf(p)+' · '+p.code+' · '+p.discount+'% / '+p.rate+'% · '+services(p))
 mail(p,initial?'approval':'update')
 selected=p.id;save();closePop();render()
-pop(initial?T('파트너 승인 완료','Approved'):T('변경 완료','Updated'),`<div class="stack"><div class="notice"><h2>${codeFmt(code)}</h2><p>${esc(titleOf(p))} · ${offer(p)}</p></div><p>${T('데모 메일함에 안내 메일이 도착했습니다.','A notification is ready in the demo inbox.')}</p>${btn('inbox:'+p.id,ico('mail')+T('메일 확인','Open email'))}${btn('switch:'+p.id,T('파트너 대시보드','Partner dashboard'),'btn out')}${btn('admin:partners','Approved Partners','link')}</div>`)
+pop(initial?T('파트너 승인 완료','Approved'):T('변경 완료','Updated'),`<div class="stack"><div class="notice"><h2>${codeFmt(code)}</h2><p>${esc(titleOf(p))} · ${offer(p)}</p></div><p>${initial?T('파트너에게 승인 메일이 도착했습니다.','The partner received the approval email.'):T('파트너에게 변경 안내 메일이 도착했습니다.','The partner received the update.')}<br><b>${esc(p.email)}</b></p>${btn('inbox:'+p.id,ico('mail')+(initial?T('파트너 승인 메일 보기','View partner approval email'):T('파트너 변경 안내 보기','View partner update')))}${btn('switch:'+p.id,T('파트너 대시보드','Partner dashboard'),'btn out')}${btn('admin:partners','Approved Partners','link')}</div>`)
 }
 function campaign(p){
 const sponsored=p.campaign!=='Open'
@@ -2524,9 +2639,18 @@ if(view==='submitted'){if(person(s))selected=+s;else view='home'}
 if(view==='apply'){role=types.includes(s)?s:'hotel';if(!s){draft={};editing=0}}
 if(view==='admin'&&!['applications','partners','bookings','commissions','invoices','campaigns','activity','settings','requests'].includes(tab))tab='applications'
 if(view==='home'){draft={};editing=0}
-if(view==='mail'){mailId=Number(s)||0;mailFilter=id==='admin'||person(id)?id:'';const m=db.letters.find(x=>x.id===mailId);if(m&&!m.read){m.read=true;save()}}
+if(view==='mail'){
+ mailFilter=id==='admin'||id==='partners'||person(id)?id:''
+ const list=mailboxMessages(mailFilter),m=list.find(x=>x.id===Number(s))||list[0]
+ mailId=m?.id||0
+ if(m&&!m.read){m.read=true;save()}
+}
 query='';kind='';status='';who='';flags=['active','pending','expired','paused'];period=0
 render();window.scrollTo(0,0)
+if(view==='mail'){
+ const active=$('.letter.on')
+ if(active&&active.offsetTop+active.offsetHeight>$('.letters').clientHeight)$('.letters').scrollTop=Math.max(0,active.offsetTop-8)
+}
 }
 function go(v,s='',id=''){
 const dest='#'+v+(s?'/'+s:'')+(id?'/'+id:'')
@@ -2535,7 +2659,7 @@ route()
 }
 function openPartner(id,s='overview'){if(!person(id))return;selected=Number(id);go('portal',s,selected)}
 function inbox(id=''){
-const m=db.letters.find(m=>!id||m.pid==id&&!letterData(m).admin)
+const m=mailboxMessages(id)[0]
 go('mail',String(m?.id||0),id)
 }
 function reasonForm(action,id,t){pop(t,`<form id="note" data-id="${id}" data-action="${action}" class="stack"><label class="field">${T('내용','Message')}<textarea name="note" required maxlength="400"></textarea></label>${errorArea}${submit(T('확인','Confirm'))}</form>`)}
@@ -2553,7 +2677,7 @@ if(k==='bills')csv('Statements',[['ID','Partner','Date KST','Total','Unit','Paid
 function action(a,id){
  const p=person(id),o=db.orders.find(x=>x.id==id),b=db.bills.find(x=>x.id==id)
  switch(a){
- case 'go':if(id==='apply'){editing=0;draft={}}if(id==='mail')inbox();else if(id==='portal')openPartner(current().id);else go(id);break
+ case 'go':if(id==='apply'){editing=0;draft={}}if(id==='mail')inbox(view==='admin'?'admin':view==='portal'?current().id:'');else if(id==='portal')openPartner(current().id);else go(id);break
  case 'apply':editing=0;draft={};go('apply',id);break
  case 'role':{let r=formData($('#register'));draft={person:r.person,email:r.email,phone:r.phone,source:r.source,lang:r.lang};go('apply',id);break}
  case 'fill':draft=sample(role,db.seq+1);render();break
@@ -2601,8 +2725,11 @@ function action(a,id){
  case 'billCsv':csv('GL_'+id,[['ID','Date KST','Reward','Unit'],...b.lines.map(l=>[l.key,l.date||b.created,l.amount,cash(person(b.pid))?'KRW':'P'])]);break
  case 'csv':csvFor(id);break
  case 'inbox':inbox(id);break
- case 'readall':db.letters.filter(m=>!mailFilter||(mailFilter==='admin'?letterData(m).admin:m.pid==mailFilter&&!letterData(m).admin)).forEach(m=>m.read=true);notify();break
- case 'letter':{const pos=$('.letters').scrollTop;go('mail',id,mailFilter);$('.letters').scrollTop=pos;if(innerWidth<=900)$('#message').scrollIntoView();break}
+ case 'readall':mailboxMessages(mailFilter).forEach(m=>m.read=true);notify();break
+ case 'mailbox':changeMailbox(id==='all'?'':id);break
+ case 'toggleLetters':toggleLetters($('#letterToggle').getAttribute('aria-expanded')!=='true');break
+ case 'related':viewRelated(id);break
+ case 'letter':displayLetter(id,mailFilter);break
  case 'openMail':{const m=db.letters.find(x=>x.id==id);openPartner(m.pid,m.to||'overview');break}
  case 'campaign':if(view!=='admin')go('admin','campaigns');campaign(p);break
  case 'openCampaign':openPartner(id,'materials');break
@@ -2661,7 +2788,7 @@ document.addEventListener('change',e=>{
  if(x.id==='mobileMenu'){if(view==='admin')go('admin',x.value);else openPartner(selected,x.value);return}
  if(x.id==='cutoff'){if(x.value&&x.value<=today()){cutoff=x.value;render()}else{x.value=cutoff;toast(T('오늘까지 선택할 수 있습니다.','Choose today or a past date.'))}return}
  if(x.id==='period'){period=+x.value;render()}
- if(x.id==='mailFilter'){mailFilter=x.value;const m=db.letters.find(m=>!mailFilter||(mailFilter==='admin'?letterData(m).admin:m.pid==mailFilter&&!letterData(m).admin));go('mail',String(m?.id||0),mailFilter)}
+ if(x.id==='mailFilter')changeMailbox(x.value)
  if(x.id==='kind'||x.id==='status'||x.id==='who'||x.classList.contains('filterFlag')){
  if(x.id==='kind')kind=x.value;if(x.id==='status')status=x.value;if(x.id==='who')who=x.value
  if(x.classList.contains('filterFlag'))flags=$$('.filterFlag:checked').map(el=>el.name.slice(2))
