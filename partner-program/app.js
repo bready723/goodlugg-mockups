@@ -279,21 +279,32 @@ function setSide(html) {
 (function () {
   var SKIN = window.PP_SKIN || "site";
   document.body.classList.add(SKIN === "site" ? "skin-site" : "skin-app");
-  var pages = [
+  /* The public header only carries what the real partner site would show.
+     Everything that exists only for this model sits behind the demo guide page. */
+  var real = [
     ["index.html", "프로그램 소개", "Program"],
     ["join.html", "파트너 신청", "Apply"],
-    ["partner.html", "파트너 화면", "Partner portal"],
+    ["partner.html", "파트너 로그인", "Partner login"],
+  ];
+  var demo = [
+    ["demo.html", "데모 안내", "Demo guide"],
     ["book.html", "고객 예약", "Guest booking"],
     ["admin.html", "관리자", "Admin"],
     ["compare.html", "벤치마크", "Benchmark"],
     ["how.html", "달라지는 점", "What changes"],
   ];
   var here = location.pathname.split("/").pop() || "index.html";
-  var links = pages
-    .map(function (p) {
-      return '<a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a>";
-    })
-    .join("");
+  function mk(list) {
+    return list
+      .map(function (p) {
+        return '<a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a>";
+      })
+      .join("");
+  }
+  var links = mk(real);
+  var inDemo = demo.some(function (p) {
+    return p[0] === here;
+  });
   var lang = window.PP_KO_ONLY
     ? ""
     : '<div class="langwrap" id="langwrap"><button type="button" class="langbtn" id="langbtn" aria-haspopup="true" aria-label="' + T("언어", "Language") + '">' + ic("globe") + (LANG === "ko" ? "KOR" : "ENG") + '</button><div class="langmenu"><button type="button" data-l="ko"' + (LANG === "ko" ? ' class="on"' : "") + '>한국어</button><button type="button" data-l="en"' + (LANG === "en" ? ' class="on"' : "") + ">English</button></div></div>";
@@ -304,8 +315,9 @@ function setSide(html) {
   if (SKIN === "site") {
     top.innerHTML =
       '<header class="gh" id="gh"><div class="gh-in"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Goodlugg" width="105" height="24" /><span>Partners</span></a>' +
-      '<nav class="gh-nav">' + links + '</nav><div class="gh-right">' + lang + '<a class="demo" href="index.html#demo">DEMO</a>' + burger + "</div></div>" +
-      '<div class="gh-drop">' + links + '<a href="index.html#demo">' + T("데모 안내", "Demo guide") + "</a></div></header>";
+      '<nav class="gh-nav">' + links + '</nav><div class="gh-right">' + lang + '<a class="demo" href="demo.html">DEMO</a>' + burger + "</div></div>" +
+      '<div class="gh-drop">' + links + '<a class="dm" href="demo.html"><b>DEMO</b>' + T("데모 안내", "Demo guide") + "</a></div></header>" +
+      (inDemo ? '<div class="demobar"><div class="demobar-in"><b>DEMO</b>' + mk(demo) + "</div></div>" : "");
     foot.innerHTML =
       '<div class="gf-in"><div><img src="assets/logo-white.png" alt="Goodlugg" /><p>' + T("당신의 여행마다 Have a Goodlugg!", "Have a Goodlugg on every trip!") + "</p></div>" +
       "<div><h4>" + T("파트너 문의", "Partner inquiries") + '</h4><p>have@goodlugg.com</p><p><a href="https://www.goodlugg.com" target="_blank" rel="noopener">www.goodlugg.com</a></p></div>' +
@@ -313,9 +325,9 @@ function setSide(html) {
   } else {
     top.innerHTML =
       '<nav class="navbar"><div class="navbar-in">' + burger + '<a class="navbar-brand" href="' + (SKIN === "admin" ? "admin.html" : "partner.html") + '">' + (SKIN === "admin" ? "Goodlugg Admin" : "Goodlugg Partner") + "</a>" +
-      '<div class="navbar-links">' + links + '</div><div class="navbar-right">' + lang + '<a class="demo" href="index.html#demo">DEMO</a></div></div></nav>' +
+      '<div class="navbar-right">' + lang + '<a class="demo" href="demo.html">DEMO</a></div></div></nav>' +
       '<aside class="side" id="side"><div id="sidemenu"></div><div class="side-demo"><h6>' + T("데모 화면 이동", "Demo screens") + "</h6><ul>" +
-      pages.map(function (p) { return '<li><a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a></li>"; }).join("") + "</ul></div></aside>";
+      [demo[0], ["index.html", "파트너 사이트", "Partner site"], ["partner.html", "파트너 화면", "Partner portal"]].concat(demo.slice(1)).map(function (p) { return '<li><a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a></li>"; }).join("") + "</ul></div></aside>";
     foot.innerHTML = "<p>" + T("작동 모델: 예시 데이터이며 실제 굿럭 시스템과 연결되어 있지 않습니다.", "Working model on sample data. Not connected to the live Goodlugg system.") + "</p>";
   }
   while (top.lastChild) document.body.insertBefore(top.lastChild, document.body.firstChild);

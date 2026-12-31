@@ -12,7 +12,7 @@
     <main id="page"></main>
     <script src="app.js"></script>
     <script>
-      var CFG = { defaults: [], settings: {}, demo_partners: [] };
+      var CFG = { defaults: [], settings: {} };
       function def(t) {
         return (
           (CFG.defaults || []).filter(function (d) {
@@ -76,38 +76,6 @@
         h += "</div>";
         h += '<p style="margin-top:22px;text-align:center"><a class="btn" href="join.html">' + T("파트너 신청하기", "Apply to be a partner") + "</a></p>";
         h += "</div>";
-
-        h += '<section class="band" id="demo"><div class="wrap">';
-        h += '<div class="sec-h"><h2>' + T("데모 안내", "Demo guide") + '</h2><span class="tag pur">DEMO</span></div>';
-        h += '<div class="pin">📍 ' + T(
-          "지금 운영 중인 파트너 시스템에 4가지를 더한 작동 모델입니다. 신청, 승인, 파트너 화면, 안내 메일, 수수료 기록은 이미 있고, 보상 비율과 금액은 관리자 화면에서 바꿀 수 있는 현재 설정값입니다.",
-          "A working model that adds four things to the partner system Goodlugg already runs. Application, approval, the partner portal, emails and commission records already exist; rates and amounts are current settings that can be changed in the admin."
-        ) + ' <a href="how.html">' + T("달라지는 4가지 보기", "See the four changes") + "</a></div>";
-        h += "<h3 style=\"margin-top:22px\">" + T("직접 눌러 보는 순서", "Try it in this order") + "</h3>";
-        h += '<ul class="steps">';
-        [
-          ["join.html", T("파트너 신청", "Apply as a partner"), T("유형과 받는 방법을 고르고 신청합니다. 메일 2통이 만들어집니다.", "Choose a type and a payout route, then apply. Two emails are created.")],
-          ["admin.html", T("관리자 화면에서 승인", "Approve in the admin"), T("Applications 메뉴에서 조건을 확인하고 승인합니다. 승인 메일과 코드가 만들어집니다.", "Review the terms under Applications and approve. The approval email and code are created.")],
-          ["partner.html", T("파트너 화면", "Partner portal"), T("코드, 링크, QR, 받는 방법 체크리스트, 받은 메일을 봅니다.", "See the code, link, QR, the payout checklist and received emails.")],
-          ["r.html?c=LIMEMD&e=qr", T("파트너 QR로 방문", "Arrive through a partner QR"), T("방문이 기록되고 예약 화면으로 넘어갑니다.", "The visit is recorded and you are forwarded to booking.")],
-          ["book.html", T("고객 예약", "Guest booking"), T("Visa 혜택이나 쿠폰을 골라도 추천이 유지되는지 확인합니다.", "Check that the referral survives a Visa benefit or a coupon.")],
-          ["admin.html", T("배송 완료, 취소, 환불", "Deliver, cancel, refund"), T("Booking List 메뉴에서 처리하면 보상이 확정되거나 차감됩니다.", "Handle them under Booking List; the reward is confirmed or deducted.")],
-          ["admin.html", T("정산", "Settlement"), T("Partner Commissions 에서 포인트 적립, Partner Invoices 에서 월 현금 정산을 실행합니다.", "Run the points job under Partner Commissions and the monthly cash job under Partner Invoices.")],
-        ].forEach(function (x, i) {
-          h += "<li><i>" + (i + 1) + '</i><div><b><a href="' + x[0].replace(/&/g, "&amp;") + '">' + x[1] + "</a></b><span>" + x[2] + "</span></div></li>";
-        });
-        h += "</ul>";
-        h += '<h3 style="margin-top:26px" id="partners">' + T("예시 파트너 화면", "Sample partner portals") + "</h3>";
-        h += '<div class="grid g3" id="plist">';
-        (CFG.demo_partners || []).forEach(function (p) {
-          h += '<a class="card" href="partner.html?t=' + esc(p.token) + '"><h3>' + esc(p.name) + '</h3><p><span class="tag pur">' + esc(typeShort(p.type)) + '</span> <span class="tag">' + (p.reward_type === "POINT" ? T("포인트", "Points") : T("현금", "Cash")) + '</span> <span class="tag gray">' + (p.attribution === "LOCATION" ? T("장소 기준", "By place") : T("코드 기준", "By code")) + "</span></p></a>";
-        });
-        h += "</div>";
-        h += '<div class="note" style="margin-top:18px">' + T(
-          "모든 파트너와 예약은 가짜 예시입니다. 입력한 내용은 누구나 같은 화면에서 보게 되므로 실제 개인정보를 넣지 마세요.",
-          "All partners and bookings are made-up examples. Anything typed here is visible to everyone using this model, so please do not enter real personal details."
-        ) + "</div>";
-        h += "</div></section>";
         $("page").innerHTML = h;
       }
       render();
@@ -117,9 +85,8 @@
           var y = window.scrollY;
           render();
           window.scrollTo(0, y);
-          if (location.hash && document.querySelector(location.hash)) document.querySelector(location.hash).scrollIntoView();
         } catch (x) {
-          $("plist").innerHTML = '<div class="msg err">' + esc(x.message) + "</div>";
+          /* the page keeps its text; only the live terms on the cards are missing */
         }
       })();
     </script>
