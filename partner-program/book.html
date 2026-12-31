@@ -5,278 +5,293 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
-    <title>Goodlugg Partners: Booking test</title>
-    <link rel="stylesheet" href="app.css" />
+    <title>Goodlugg: Review and Payment</title>
+    <link rel="stylesheet" href="nav.css" />
+    <link rel="stylesheet" href="ui.css" />
   </head>
-  <body>
-    <div class="wrap" id="page"></div>
+  <body class="d2d-on">
+    <div class="demostrip" id="strip"></div>
+    <main class="d2d" id="app"></main>
     <script src="app.js"></script>
     <script>
-      var CFG = null;
-      var REF = getRef();
-      var Q = null;
-      var timer = null;
-      var AIR = ["인천공항 T1", "인천공항 T2", "김포공항", "김해공항", "제주공항", "서울역"];
+      var Q = new URLSearchParams(location.search);
+      var PUB = { demo_partners: [], coupons: [], discount_codes: [] };
+      var S = {
+        service: Q.get("service") === "KD" ? "KD" : "D2D", bags: 1, price: 50000, member: true,
+        email: "guest" + Math.floor(1000 + Math.random() * 9000) + "@traveler.example",
+        discount_code: "", coupon_code: "", points: 0, partner_code: "", pay: "card", ref: getRef(),
+      };
+      var QT = null;
+      var agreed = [false, false, false];
+      var POINTS_HAVE = 10000;
 
-      var PLACE_EN = { "인천공항 T1": "Incheon Airport T1", "인천공항 T2": "Incheon Airport T2", "김포공항": "Gimpo Airport", "김해공항": "Gimhae Airport (Busan)", "제주공항": "Jeju Airport", "서울역": "Seoul Station", "서울 시내 호텔": "Hotel in Seoul" };
-      function opt(list, sel) {
-        return list
-          .map(function (v) {
-            return '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(LANG === "en" && PLACE_EN[v] ? PLACE_EN[v] : v) + "</option>";
-          })
-          .join("");
+      var ERR = {
+        code_invalid: ["유효하지 않은 파트너코드입니다.", "This partner code is not valid."],
+        code_inactive: ["사용 기간이 지났거나 중지된 코드입니다.", "This code has expired or is inactive."],
+        code_service: ["이 서비스에는 사용할 수 없는 코드입니다.", "This code cannot be used for this service."],
+        code_self: ["본인의 파트너코드는 본인 예약에 사용할 수 없습니다.", "You cannot use your own partner code on your own booking."],
+        code_typed_off: ["이 코드는 파트너 전용 페이지에서 예약할 때만 적용됩니다.", "This code only applies when you book from the partner's dedicated page."],
+        discount_invalid: ["유효하지 않은 할인코드입니다.", "This discount code is not valid."],
+        discount_is_partner: ["파트너코드는 아래 파트너코드 란에 입력해 주세요.", "Please enter a partner code in the Partner code box below."],
+        discount_service: ["이 서비스에는 사용할 수 없는 할인코드입니다.", "This discount code cannot be used for this service."],
+        coupon_invalid: ["유효하지 않은 쿠폰 코드입니다.", "This coupon code is not valid."],
+        code_coupon: ["할인코드와 쿠폰은 함께 사용할 수 없습니다.", "A discount code and a coupon cannot be used together."],
+        points_unit: ["포인트는 10P 단위로 사용할 수 있습니다.", "Points can be used in units of 10."],
+        points_balance: ["보유 포인트를 초과했습니다.", "That is more than your points balance."],
+        input: ["입력 내용을 확인해 주세요.", "Please check your input."],
+        email: ["예약자 이메일을 확인해 주세요.", "Please check the booker's email."],
+        busy: ["요청이 많습니다. 잠시 후 다시 시도해 주세요.", "Too many requests. Please try again shortly."],
+      };
+      function errText(code) {
+        var m = ERR[code] || ERR.input;
+        return T(m[0], m[1]);
       }
-      function render() {
-        var places = AIR.concat(["서울 시내 호텔"]).concat(CFG.places || []);
-        var h = "<h1>" + T("예약 테스트", "Booking test") + "</h1>";
-        h += '<div class="pin">' + T(
-          "결제 화면의 혜택 규칙을 실제와 같게 옮긴 테스트입니다. 실제 결제는 일어나지 않습니다. 달라진 점은 하나입니다: 추천 기록이 할인과 따로 저장됩니다.",
-          "A test of the checkout benefit rules, matching the live site. No real payment happens. One thing is new: the referral is saved separately from discounts."
-        ) + "</div>";
-
-        h += '<div id="refbox"></div>';
-
-        h += "<h2>" + T("빠른 시나리오", "Quick scenarios") + "</h2>";
-        h += '<div class="row" id="sc">';
-        [
-          ["visa_creator", T("크리에이터 링크 + Visa 무료", "Creator link + Visa free bag")],
-          ["coupon_hotel", T("호텔 QR + 쿠폰", "Hotel QR + coupon")],
-          ["employee", T("임직원 코드 입력", "Typed employee code")],
-          ["employee_visa", T("임직원 코드 + Visa", "Employee code + Visa")],
-          ["place", T("코드 없이 호텔 도착", "No code, hotel drop-off")],
-        ].forEach(function (s) {
-          h += '<button type="button" class="btn alt sm" data-sc="' + s[0] + '">' + s[1] + "</button>";
-        });
-        h += "</div>";
-
-        h += "<h2>" + T("예약 내용", "Booking") + "</h2>";
-        h += '<div class="card"><div class="fgrid">';
-        h += "<div><label for=\"service\">" + T("서비스", "Service") + '</label><select id="service"><option value="KD">' + T("공항 배송 (KD)", "Airport delivery (KD)") + '</option><option value="D2D">' + T("도어투도어 (D2D)", "Door-to-door (D2D)") + "</option></select></div>";
-        h += "<div><label for=\"bags\">" + T("짐 개수", "Bags") + '</label><select id="bags">' + opt(["1", "2", "3", "4", "5"], "2") + "</select></div>";
-        h += "<div><label for=\"from\">" + T("출발", "From") + '</label><select id="from">' + opt(places, "인천공항 T1") + "</select></div>";
-        h += "<div><label for=\"to\">" + T("도착", "To") + '</label><select id="to">' + opt(places, "서울 시내 호텔") + "</select></div>";
-        h += "<div><label for=\"price\">" + T("짐 1개 가격", "Price per bag") + '</label><select id="price">' + ["25000", "30000", "35000"].map(function (v) {
-          return '<option value="' + v + '">' + num(v) + T("원", " KRW") + "</option>";
-        }).join("") + "</select></div>";
-        h += "<div><label for=\"email\">" + T("예약자 이메일", "Guest email") + '</label><input id="email" type="email" inputmode="email" maxlength="120" placeholder="guest@example.com" /></div>';
-        h += "</div></div>";
-
-        h += "<h2>" + T("혜택", "Benefits") + "</h2>";
-        h += '<div class="card">';
-        h += '<label class="check"><input type="checkbox" id="visa" /><span><b>' + T("Visa 카드: 짐 1개 무료", "Visa card: 1 bag free") + "</b><br />" + T("공항 배송만 가능. 쿠폰이나 코드 할인과 함께 쓸 수 없습니다. 파트너 코드의 추천 기록은 유지됩니다.", "Airport delivery only. Cannot be combined with a coupon or a code discount. A partner code still keeps its referral.") + "</span></label>";
-        h += '<label class="check"><input type="checkbox" id="coupon" /><span><b>' + T("웰컴 쿠폰 " + pct(CFG.settings.welcome_coupon_rate) + " 할인", "Welcome coupon " + pct(CFG.settings.welcome_coupon_rate) + " off") + "</b><br />" + T("할인코드와 함께 쓸 수 없습니다.", "Cannot be combined with a discount code.") + "</span></label>";
-        h += "<label for=\"points\">" + T("포인트 사용 (원)", "Use points (KRW)") + '</label><input id="points" type="number" inputmode="numeric" min="0" max="10000" step="1000" value="0" /><p class="muted" style="margin-top:4px">' + T("테스트에서는 10,000원까지 쓸 수 있습니다.", "Up to KRW 10,000 in this test.") + "</p>";
-        h += "<label for=\"code\">" + T("할인코드 / 파트너코드", "Discount code / partner code") + '</label><input id="code" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="' + T("예: JAMIEK", "e.g. JAMIEK") + '" />';
-        h += '<p class="muted">' + T("코드를 입력하면 링크로 들어온 추천보다 입력한 코드가 우선합니다.", "A typed code takes priority over a referral from a link.") + "</p>";
-        h += "</div>";
-
-        h += "<h2>" + T("결제 금액", "Amount to pay") + "</h2>";
-        h += '<div id="quote"></div>';
-        h += '<button class="btn" type="button" id="go" style="width:100%">' + T("예약하기 (테스트)", "Book (test)") + "</button>";
-        h += '<div id="m" class="msg hide"></div>';
-        h += '<div id="done" class="hide"></div>';
-
-        h += "<h2>" + T("오늘과 무엇이 다른가요", "What is different from today") + "</h2>";
-        h += '<div class="vs"><div><h3>' + T("오늘", "Today") + "</h3><ul><li>" + T("임직원 코드는 할인코드라서 Visa 무료나 쿠폰과 함께 쓸 수 없음", "An employee code is a discount code, so it cannot be used with the Visa free bag or a coupon") + "</li><li>" + T("손님이 Visa나 쿠폰을 고르면 코드가 빠지고 추천 실적도 사라짐", "If the guest picks Visa or a coupon, the code drops out and the referral credit is lost") + "</li><li>" + T("링크나 QR로 누가 보냈는지 예약에 남지 않음", "The booking does not record who sent the guest by link or QR") + "</li></ul></div>";
-        h += '<div class="to"><h3>' + T("제안", "Proposed") + "</h3><ul><li>" + T("추천 기록은 예약마다 따로 저장", "The referral is saved per booking, separately") + "</li><li>" + T("혜택 중복 규칙은 그대로: 코드에 딸린 손님 할인만 생략", "Benefit rules stay the same: only the guest discount attached to the code is skipped") + "</li><li>" + T("링크, QR, 코드 입력 중 무엇으로 들어왔는지 기록", "Records whether the guest came by link, QR or typed code") + "</li></ul></div></div>";
-
-        $("page").innerHTML = h;
-        ["service", "bags", "from", "to", "price", "visa", "coupon"].forEach(function (id) {
-          $(id).onchange = quote;
-        });
-        ["email", "points", "code"].forEach(function (id) {
-          $(id).oninput = function () {
-            clearTimeout(timer);
-            timer = setTimeout(quote, 350);
-          };
-        });
-        document.querySelectorAll("#sc button").forEach(function (b) {
-          b.onclick = function () {
-            scenario(b.getAttribute("data-sc"));
-          };
-        });
-        $("go").onclick = book;
-        refBox();
-        quote();
-      }
-      function refBox() {
-        var h = "";
-        if (REF) {
-          h = '<div class="note pur" style="margin-top:12px"><b>' + esc(REF.name) + "</b> " + T("추천으로 방문", "referred this visit") + ' <span class="tag pur">' + esc(entryName(REF.entry)) + "</span><br />" +
-            T("방문 후 " + CFG.settings.referral_days + "일 동안 유지됩니다.", "Kept for " + CFG.settings.referral_days + " days after the visit.") +
-            ' <a href="#" id="refx">' + T("추천 지우기", "Remove referral") + "</a></div>";
-        } else {
-          h = '<div class="note" style="margin-top:12px">' + T("추천 링크 없이 들어온 상태입니다. 아래 시나리오를 누르거나, 파트너 화면의 링크로 들어와 보세요.", "You arrived without a referral link. Try a scenario below, or open a link from a partner page.") + "</div>";
-        }
-        $("refbox").innerHTML = h;
-        if ($("refx")) {
-          $("refx").onclick = function (e) {
-            e.preventDefault();
-            setRef(null);
-            REF = null;
-            refBox();
-            quote();
-          };
-        }
-      }
-      function partner(type, attr) {
-        return (CFG.demo_partners || []).filter(function (p) {
-          return p.type === type && (!attr || p.attribution === attr);
-        })[0];
-      }
-      async function fakeVisit(p, entry) {
-        var r = await rpc("pp_click", { p_code: p.code, p_entry: entry });
-        if (r.ok) {
-          REF = { code: r.code, entry: entry, clicked_at: r.clicked_at, name: r.name, type: r.type, guest_discount_rate: r.guest_discount_rate, services: r.services };
-          setRef(REF);
-        }
-      }
-      async function scenario(k) {
-        var set = function (o) {
-          Object.keys(o).forEach(function (id) {
-            if ($(id).type === "checkbox") $(id).checked = o[id];
-            else $(id).value = o[id];
-          });
-        };
-        var base = { service: "KD", bags: "2", from: "인천공항 T1", to: "서울 시내 호텔", price: "25000", visa: false, coupon: false, points: "0", code: "" };
-        if (!$("email").value) $("email").value = "guest" + Math.floor(1000 + Math.random() * 9000) + "@example.com";
-        setRef(null);
-        REF = null;
-        try {
-          if (k === "visa_creator") {
-            await fakeVisit(partner("CREATOR"), "LINK");
-            set(Object.assign(base, { bags: "1", visa: true }));
-          } else if (k === "coupon_hotel") {
-            var hp = partner("HOTEL", "CODE");
-            await fakeVisit(hp, "QR");
-            set(Object.assign(base, { to: hp.name, coupon: true }));
-          } else if (k === "employee") {
-            set(Object.assign(base, { code: partner("EMPLOYEE").code }));
-          } else if (k === "employee_visa") {
-            set(Object.assign(base, { code: partner("EMPLOYEE").code, visa: true }));
-          } else if (k === "place") {
-            var lp = partner("HOTEL", "LOCATION");
-            set(Object.assign(base, { from: "김해공항", to: lp ? lp.name : "서울 시내 호텔" }));
-          }
-        } catch (x) {
-          msg("m", x.message, true);
-        }
-        refBox();
-        quote();
-        $("quote").scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      function payload() {
-        var p = {
-          service: $("service").value,
-          bags: $("bags").value,
-          price: $("price").value,
-          from: $("from").value,
-          to: $("to").value,
-          email: $("email").value.trim(),
-          visa: $("visa").checked ? "true" : "false",
-          coupon: $("coupon").checked ? "true" : "false",
-          points: String(Math.max(0, Math.floor(Number($("points").value) || 0))),
-          typed_code: $("code").value.trim(),
-        };
-        if (REF) {
-          p.ref_code = REF.code;
-          p.ref_entry = REF.entry;
-          p.ref_clicked_at = REF.clicked_at;
+      function params(o) {
+        var s = o || S;
+        var p = { service: s.service, bags: s.bags, price: s.price, email: s.email, from: fromName(), to: "ICN T1" };
+        if (s.discount_code) p.discount_code = s.discount_code;
+        if (s.coupon_code) p.coupon_code = s.coupon_code;
+        if (s.points) p.points = s.points;
+        if (s.partner_code) p.partner_code = s.partner_code;
+        else if (s.ref) {
+          p.ref_code = s.ref.code;
+          p.ref_entry = s.ref.entry || "LINK";
+          if (s.ref.clicked_at) p.ref_clicked_at = s.ref.clicked_at;
         }
         return p;
       }
-      var QERR = {
-        input: ["입력 값을 확인해 주세요.", "Please check the values."],
-        code_invalid: ["없는 코드입니다.", "This code does not exist."],
-        code_inactive: ["사용 기간이 아니거나 중지된 코드입니다.", "This code is not active."],
-        code_service: ["이 코드는 공항 배송(KD)에만 쓸 수 있습니다.", "This code works for airport delivery (KD) only."],
-        code_self: ["본인 코드는 본인 예약에 쓸 수 없습니다.", "You cannot use your own code on your own booking."],
-        visa_service: ["Visa 무료 혜택은 공항 배송(KD)에만 적용됩니다.", "The Visa free bag applies to airport delivery (KD) only."],
-        visa_coupon: ["Visa 무료 혜택과 쿠폰은 함께 쓸 수 없습니다. 하나만 선택해 주세요.", "The Visa free bag and a coupon cannot be combined. Please choose one."],
-        same_place: ["출발과 도착이 같습니다.", "From and To are the same."],
-        email: ["예약자 이메일을 입력해 주세요.", "Please enter the guest email."],
-        busy: ["지금은 테스트 예약이 많습니다. 잠시 후 다시 시도해 주세요.", "Too many test bookings right now. Please try again shortly."],
-      };
-      var QMSG = {
-        ref_invalid: ["링크의 추천 코드를 찾을 수 없어 추천 없이 진행합니다.", "The referral code from the link was not found, so there is no referral."],
-        ref_inactive: ["링크의 추천 코드가 중지되어 추천 없이 진행합니다.", "The referral code from the link is not active, so there is no referral."],
-        ref_service: ["이 추천 코드는 공항 배송(KD)에만 적용됩니다.", "This referral code applies to airport delivery (KD) only."],
-        ref_self: ["본인 추천은 인정되지 않습니다.", "Self-referral is not credited."],
-        ref_expired: ["링크 방문 후 기간이 지나 추천이 만료되었습니다.", "The referral expired because too many days passed since the visit."],
-        discount_skipped_visa: ["Visa 무료 혜택을 골라 코드의 손님 할인은 적용되지 않습니다. 추천 실적은 유지됩니다.", "You chose the Visa free bag, so the code's guest discount is not applied. The referral credit is kept."],
-        discount_skipped_coupon: ["쿠폰을 골라 코드의 손님 할인은 적용되지 않습니다. 추천 실적은 유지됩니다.", "You chose the coupon, so the code's guest discount is not applied. The referral credit is kept."],
-      };
-      var QSEQ = 0;
-      async function quote() {
-        var mine = ++QSEQ;
-        try {
-          var q = await rpc("pp_quote", { p: payload() });
-          /* Answers can come back out of order when two fields change quickly: only the newest one is shown. */
-          if (mine !== QSEQ) return;
-          Q = q;
+      function fromName() {
+        return S.ref && !S.partner_code && isBiz(S.ref.type) ? S.ref.name : "Seoul hotel";
+      }
+      function quote(o) {
+        return rpc("pp_quote", { p: params(o) });
+      }
+      function refresh() {
+        return quote().then(function (q) {
+          if (!q.ok) return;
+          QT = q;
+          if (S.ref && !S.partner_code && !q.referrer) {
+            S.ref = null;
+            setRef(null);
+          }
+          drawDiscounts();
+          drawPrice();
+        });
+      }
+      function tryApply(key, value, errId) {
+        var trial = Object.assign({}, S);
+        trial[key] = value;
+        $(errId).textContent = "";
+        return quote(trial).then(function (q) {
           if (!q.ok) {
-            var e = QERR[q.error] || [q.error, q.error];
-            $("quote").innerHTML = '<div class="msg err">' + esc(T(e[0], e[1])) + "</div>";
-            $("go").disabled = true;
-            return;
+            $(errId).textContent = errText(q.error);
+            return false;
           }
-          $("go").disabled = false;
-          var h = '<div class="sum"><div><span>' + T("예약 금액", "Booking price") + " (" + q.bags + " x " + num(q.price) + ")</span><b>" + won(q.original) + "</b></div>";
-          if (q.visa) h += '<div class="minus"><span>' + T("Visa 짐 1개 무료", "Visa 1 bag free") + "</span><b>-" + won(q.visa) + "</b></div>";
-          if (q.coupon) h += '<div class="minus"><span>' + T("웰컴 쿠폰", "Welcome coupon") + "</span><b>-" + won(q.coupon) + "</b></div>";
-          if (q.code_discount) h += '<div class="minus"><span>' + T("파트너코드 할인 ", "Partner code discount ") + pct(q.code_rate) + "</span><b>-" + won(q.code_discount) + "</b></div>";
-          if (q.points) h += '<div class="minus"><span>' + T("포인트 사용", "Points used") + "</span><b>-" + won(q.points) + "</b></div>";
-          h += '<div class="tot"><span>' + T("결제할 금액", "To pay") + "</span><b>" + won(q.pay) + "</b></div></div>";
-          if (q.referrer) {
-            h += '<div class="note ok"><b>' + T("추천 기록: ", "Referral: ") + esc(q.referrer.name) + '</b> <span class="tag ok">' + esc(entryName(q.referrer.entry)) + "</span><br />" + T("배송이 완료되면 이 파트너의 보상이 확정됩니다.", "This partner's reward is confirmed when the delivery is completed.") + "</div>";
-          } else {
-            h += '<div class="note">' + T("추천 기록 없음. 도착지나 출발지가 장소 기준 파트너인 경우에만 보상이 생깁니다.", "No referral. A reward is created only if the pickup or drop-off place is a partner credited by place.") + "</div>";
-          }
-          (q.msgs || []).forEach(function (k) {
-            var m = QMSG[k] || [k, k];
-            h += '<div class="note">' + esc(T(m[0], m[1])) + "</div>";
+          S = trial;
+          QT = q;
+          drawDiscounts();
+          drawPrice();
+          return true;
+        });
+      }
+
+      function applied(text, sub, key) {
+        return '<div class="d2d-applied-item"><div><b>' + esc(text) + "</b> <span>" + esc(sub) + '</span></div><button type="button" data-rm="' + key + '" aria-label="' + T("삭제", "Remove") + '">×</button></div>';
+      }
+      function item(key, label, ph, has, chip, o) {
+        o = o || {};
+        return (
+          '<div class="d2d-discount-item"><label for="in_' + key + '">' + label + "</label>" + (has ? chip : "") +
+          '<div class="d2d-discount-row"><input class="d2d-input discount-input" id="in_' + key + '" placeholder="' + esc(ph) + '"' + (o.mode ? ' inputmode="numeric"' : ' autocapitalize="characters" autocomplete="off"') + (o.disabled ? " disabled" : "") + (o.value ? ' value="' + esc(o.value) + '"' : "") + ' /><button type="button" class="d2d-btn d2d-btn-outline" data-apply="' + key + '"' + (o.disabled ? " disabled" : "") + ">" + T("적용", "Apply") + "</button></div>" +
+          (o.help ? '<p class="d2d-help">' + o.help + "</p>" : "") + '<p class="d2d-err" id="err_' + key + '"></p></div>'
+        );
+      }
+      function drawDiscounts() {
+        var q = QT || {};
+        var r = q.referrer;
+        var pchip = "";
+        if (r) {
+          var how = r.entry === "TYPED" ? T("코드 입력", "code") : r.entry === "QR" ? "QR" : r.entry === "PAGE" ? T("전용 페이지", "dedicated page") : T("전용 링크", "link");
+          pchip = applied(r.name, (Number(q.partner_rate) ? T(pct(q.partner_rate) + " 할인", pct(q.partner_rate) + " off") : T("추천 파트너", "Referring partner")) + " / " + how, "partner");
+        }
+        $("discountSection").innerHTML =
+          item("discount", T("할인코드", "Discount code"), T("예: WelcomeGoodlugg10", "e.g. WelcomeGoodlugg10"), !!S.discount_code, applied(S.discount_code, T("할인코드 적용", "Discount code applied"), "discount")) +
+          item("coupon", T("쿠폰", "Coupon"), T("쿠폰 코드 입력", "Enter coupon code"), !!S.coupon_code, applied(S.coupon_code, T("쿠폰 적용", "Coupon applied"), "coupon")) +
+          item("points", T("포인트", "Points"), S.member ? T("보유 " + num(POINTS_HAVE) + "P", num(POINTS_HAVE) + " P available") : T("로그인 후 이용 가능", "Available after login"), !!S.points, applied(num(S.points) + "P", T("포인트 사용", "Points used"), "points"), { mode: 1, disabled: !S.member }) +
+          item("partner", T("파트너코드", "Partner code"), T("호텔, 임직원, 크리에이터에게 받은 코드", "Code from a hotel, staff member or creator"), !!r, pchip, {
+            value: !r && Q.get("pc") ? Q.get("pc").toUpperCase() : "",
+            help: T("파트너코드는 다른 할인, 쿠폰, 포인트와 함께 사용할 수 있습니다. 다른 할인을 모두 적용한 뒤 남은 금액에서 할인됩니다.", "A partner code works together with other discounts, coupons and points. It is applied last, to the amount left after the others."),
           });
-          $("quote").innerHTML = h;
-        } catch (x) {
-          $("quote").innerHTML = '<div class="msg err">' + esc(x.message) + "</div>";
-        }
       }
-      async function book() {
-        msg("m", "");
-        $("go").disabled = true;
-        try {
-          var r = await rpc("pp_book", { p: payload() });
-          if (!r.ok) {
-            var e = QERR[r.error] || [r.error, r.error];
-            msg("m", T(e[0], e[1]), true);
-            $("go").disabled = false;
-            return;
+      function prow(label, value, cls) {
+        return '<div class="d2d-prow' + (cls ? " " + cls : "") + '"><span>' + label + "</span><b>" + value + "</b></div>";
+      }
+      function drawPrice() {
+        var q = QT;
+        if (!q) return;
+        var rows = prow(T("배송료", "Delivery fee") + (q.bags > 1 ? " (" + T(q.bags + "개", q.bags + " bags") + ")" : ""), won(q.original));
+        if (q.code_discount) rows += prow(T("할인코드 할인", "Discount code"), "-" + won(q.code_discount), "disc");
+        if (q.coupon) rows += prow(T("쿠폰 할인", "Coupon"), "-" + won(q.coupon), "disc");
+        if (q.points) rows += prow(T("포인트 할인", "Points"), "-" + won(q.points), "disc");
+        if (q.partner_discount) rows += prow(T("파트너 할인", "Partner discount") + " (" + pct(q.partner_rate) + ")", "-" + won(q.partner_discount), "disc partner");
+        var cut = q.original !== q.pay;
+        $("priceBox").innerHTML =
+          '<button type="button" class="d2d-price-handle" id="handle" aria-label="' + T("금액 상세", "Price details") + '">' + ic("chev") + "</button><h3>" + T("예상 금액", "Estimated price") + '</h3><div class="d2d-prows">' + rows + "</div>" +
+          '<div class="d2d-ptotal"><span>' + T("결제 금액", "Total") + "</span><div>" + (cut ? "<s>" + won(q.original) + "</s>" : "") + "<b>" + won(q.pay) + "</b></div></div>" +
+          (q.referrer && q.partner_discount ? '<p class="d2d-pnote">' + T("파트너 할인은 다른 할인 적용 후 금액 " + num(q.before_partner) + "원의 " + pct(q.partner_rate) + "입니다.", "The partner discount is " + pct(q.partner_rate) + " of " + num(q.before_partner) + " KRW, the amount left after other discounts.") + "</p>" : "");
+        $("handle").onclick = function () {
+          $("priceBox").classList.toggle("open");
+        };
+        var pb = $("payBtn");
+        if (pb) pb.textContent = T("결제하기", "Pay") + " " + won(q.pay);
+      }
+
+      function strip() {
+        $("strip").innerHTML =
+          '<div class="in"><b>DEMO</b><label>' + T("서비스", "Service") + '<select id="dService"><option value="D2D">Door2Door</option><option value="KD">Korea Delivery</option></select></label>' +
+          "<label>" + T("짐", "Bags") + '<select id="dBags">' + [1, 2, 3, 4, 5].map(function (n) { return "<option>" + n + "</option>"; }).join("") + "</select></label>" +
+          "<label>" + T("1개당", "Per bag") + '<input type="number" id="dPrice" min="10000" max="300000" step="1000" value="' + S.price + '" /></label>' +
+          '<label><input type="checkbox" id="dMember" checked />' + T("로그인 회원", "Logged in") + '</label><button type="button" class="btn sm line" id="dExample">' + T("예시 조합 적용", "Apply sample combination") + "</button></div>";
+        $("dService").value = S.service;
+        $("dService").onchange = function () { S.service = this.value; drawSummary(); refresh(); };
+        $("dBags").onchange = function () { S.bags = Number(this.value); drawSummary(); refresh(); };
+        $("dPrice").onchange = function () { S.price = Math.min(Math.max(Number(this.value) || 50000, 10000), 300000); this.value = S.price; refresh(); };
+        $("dMember").onchange = function () { S.member = this.checked; if (!S.member) S.points = 0; refresh(); };
+        $("dExample").onclick = function () {
+          var coupon = (PUB.coupons[0] || {}).code || "WELCOME5000";
+          var emp = PUB.demo_partners.filter(function (x) { return x.type === "EMPLOYEE"; })[0];
+          S.service = "D2D"; S.bags = 1; S.price = 50000; S.member = true; S.discount_code = ""; S.coupon_code = coupon; S.points = 3000; S.partner_code = emp ? emp.code : "JAMIEK";
+          $("dService").value = "D2D"; $("dBags").value = "1"; $("dPrice").value = "50000"; $("dMember").checked = true;
+          drawSummary();
+          refresh().then(function () { toast(T("쿠폰 5,000원 + 포인트 3,000P + 임직원 파트너코드를 적용했습니다.", "Applied a 5,000 KRW coupon, 3,000 points and a staff partner code.")); });
+        };
+      }
+      function drawSummary() {
+        var biz = S.ref && !S.partner_code && isBiz(S.ref.type);
+        $("summary").innerHTML =
+          '<div class="d2d-sgroup dep"><small>' + T("출발", "From") + "</small><b>" + esc(biz ? S.ref.name : T("서울 시내 호텔", "Hotel in Seoul")) + "</b><span>" + T("호텔 프런트에 맡기기", "Drop off at the front desk") + "</span></div>" +
+          '<div class="d2d-sgroup arr"><small>' + T("도착", "To") + "</small><b>" + T("인천공항 제1터미널", "Incheon Airport Terminal 1") + "</b><span>" + T("굿럭 카운터에서 찾기", "Pick up at the Goodlugg counter") + "</span></div>" +
+          '<div class="d2d-srow"><span>' + T("서비스", "Service") + "</span><b>" + (S.service === "D2D" ? "Door2Door" : "Korea Delivery") + "</b></div>" +
+          '<div class="d2d-srow"><span>' + T("짐 개수", "Bags") + "</span><b>" + T(S.bags + "개", S.bags + "") + "</b></div>" +
+          '<div class="d2d-srow"><span>' + T("예약자", "Booker") + "</span><b>" + esc(S.email.replace(/^(.).*(@.*)$/, "$1***$2")) + "</b></div>";
+      }
+
+      function render() {
+        var pays = LANG === "en" ? [["card", "International card"], ["paypal", "PayPal"], ["union", "UnionPay"], ["wechat", "WeChat Pay"], ["alipay", "Alipay+"]] : [["card", "신용카드"], ["easy", "간편결제"], ["vbank", "가상계좌"]];
+        var terms = [
+          [T("[필수] 서비스 이용약관 동의", "[Required] Terms of service"), ""],
+          [T("[필수] 개인정보 수집 및 이용 동의", "[Required] Collection and use of personal data"), ""],
+          [T("[필수] 취소 및 환불 규정 동의", "[Required] Cancellation and refund policy"), ""],
+        ];
+        $("app").innerHTML =
+          '<div class="d2d-layout"><div class="d2d-main"><div class="d2d-progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="active"></i></div>' +
+          '<h1 class="d2d-title">' + T("예약 확인 & 결제", "Review & Payment") + '</h1><p class="d2d-sub">' + T("예약 내용을 확인해주세요!", "Please review your booking!") + "</p>" +
+          '<div class="d2d-section-label" style="margin-top: 0">' + T("예약 요약", "Booking summary") + '</div><div class="d2d-summary" id="summary"></div>' +
+          '<div class="d2d-section-label">' + T("결제 방법", "Payment method") + '</div><div class="d2d-payopts" id="payopts">' +
+          pays.map(function (p) { return '<label class="d2d-pay-opt' + (S.pay === p[0] ? " on" : "") + '"><input type="radio" name="pay" value="' + p[0] + '"' + (S.pay === p[0] ? " checked" : "") + " />" + p[1] + "</label>"; }).join("") + "</div>" +
+          '<div class="d2d-section-label">' + T("할인 혜택", "Discount benefits") + '</div><div class="d2d-divider"></div><div id="discountSection"></div>' +
+          '<div class="d2d-terms-section" id="terms"><label class="d2d-agree-box all"><input type="checkbox" id="agAll" />' + T("전체 동의", "Agree to all") + "</label>" +
+          terms.map(function (t, i) { return '<label class="d2d-agree-box"><input type="checkbox" data-ag="' + i + '" /><span>' + t[0] + (t[1] ? "<small>" + t[1] + "</small>" : "") + "</span></label>"; }).join("") + "</div>" +
+          '<p class="d2d-err" id="payErr"></p><div class="d2d-buttons"><a class="d2d-btn d2d-btn-prev" href="' + (S.ref ? "r.html?c=" + encodeURIComponent(S.ref.code) : "index.html") + '" style="text-align: center; text-decoration: none">' + T("이전", "Back") + '</a><button type="button" class="d2d-btn d2d-btn-pay" id="payBtn">' + T("결제하기", "Pay") + "</button></div></div>" +
+          '<aside class="d2d-price" id="priceBox"></aside></div>';
+        drawSummary();
+        drawDiscounts();
+        $("payopts").onchange = function (e) {
+          S.pay = e.target.value;
+          this.querySelectorAll(".d2d-pay-opt").forEach(function (l) { l.classList.toggle("on", l.querySelector("input").checked); });
+        };
+        $("terms").onchange = function (e) {
+          var boxes = this.querySelectorAll("[data-ag]");
+          if (e.target.id === "agAll") boxes.forEach(function (b, i) { b.checked = e.target.checked; agreed[i] = e.target.checked; });
+          else agreed[Number(e.target.getAttribute("data-ag"))] = e.target.checked;
+          $("agAll").checked = agreed.every(Boolean);
+        };
+        $("discountSection").onclick = function (e) {
+          var ap = e.target.closest("[data-apply]");
+          var rm = e.target.closest("[data-rm]");
+          if (ap) {
+            var k = ap.getAttribute("data-apply");
+            var v = $("in_" + k).value.trim();
+            if (!v) return;
+            if (k === "discount") tryApply("discount_code", v.toUpperCase(), "err_discount");
+            if (k === "coupon") tryApply("coupon_code", v.toUpperCase(), "err_coupon");
+            if (k === "points") {
+              var n = Number(v.replace(/[^0-9]/g, ""));
+              if (!n) return;
+              if (n > POINTS_HAVE) { $("err_points").textContent = errText("points_balance"); return; }
+              tryApply("points", n, "err_points");
+            }
+            if (k === "partner") tryApply("partner_code", v.toUpperCase().replace(/[^A-Z0-9]/g, ""), "err_partner").then(function (ok) { if (ok) drawSummary(); });
           }
-          var h = '<div class="note ok" style="margin-top:14px"><b>' + T("테스트 예약이 만들어졌습니다: ", "Test booking created: ") + esc(r.booking_no) + "</b><br />" + T("결제 금액 ", "Amount paid ") + won(r.pay) + (r.referrer ? T(" / 추천: ", " / referral: ") + esc(r.referrer.name) : "") + "</div>";
-          h += '<ul class="steps"><li class="done"><i>1</i><div><b>' + T("예약 완료", "Booked") + "</b><span>" + T("추천 기록이 예약과 함께 저장되었습니다.", "The referral was saved with the booking.") + "</span></div></li>";
-          h += '<li class="todo"><i>2</i><div><b>' + T("배송 완료 처리", "Mark as delivered") + "</b><span>" + T("관리자 화면의 Booking List 에서 배송 완료를 누르면 보상이 확정됩니다.", "In the admin, open Booking List and press Delivered to confirm the reward.") + ' <a href="admin.html">' + T("어드민 열기", "Open admin") + "</a></span></div></li>";
-          var dp = r.referrer && (CFG.demo_partners || []).filter(function (p) {
-            return p.code === r.referrer.code;
-          })[0];
-          h += '<li class="todo"><i>3</i><div><b>' + T("파트너 화면에서 확인", "Check the partner page") + "</b><span>" + (dp ? '<a href="partner.html?t=' + esc(dp.token) + '">' + esc(dp.name) + T(" 화면 열기", ": open page") + "</a>" : T("추천한 파트너의 화면에 예상 보상으로 표시됩니다.", "It appears as an expected reward on the referring partner's page.")) + "</span></div></li></ul>";
-          $("done").innerHTML = h;
-          show("done", true);
-          $("done").scrollIntoView({ behavior: "smooth", block: "center" });
-          $("go").disabled = false;
-        } catch (x) {
-          msg("m", x.message, true);
-          $("go").disabled = false;
-        }
+          if (rm) {
+            var key = rm.getAttribute("data-rm");
+            if (key === "discount") S.discount_code = "";
+            if (key === "coupon") S.coupon_code = "";
+            if (key === "points") S.points = 0;
+            if (key === "partner") {
+              if (S.partner_code) S.partner_code = "";
+              else { S.ref = null; setRef(null); }
+              drawSummary();
+            }
+            refresh();
+          }
+        };
+        $("discountSection").addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" || !e.target.classList.contains("d2d-input")) return;
+          e.preventDefault();
+          e.target.parentNode.querySelector("[data-apply]").click();
+        });
+        $("payBtn").onclick = pay;
       }
-      (async function () {
-        $("page").innerHTML = '<p class="muted" style="margin-top:24px">' + T("불러오는 중입니다.", "Loading.") + "</p>";
-        try {
-          CFG = await rpc("pp_public", {});
-          render();
-        } catch (x) {
-          $("page").innerHTML = '<div class="msg err" style="margin-top:24px">' + esc(x.message) + "</div>";
+
+      function pay() {
+        $("payErr").textContent = "";
+        var typed = $("in_partner") && $("in_partner").value.trim();
+        if (typed && !(QT && QT.referrer)) {
+          $("err_partner").textContent = T("파트너코드를 입력하셨습니다. [적용]을 눌러 주세요.", "You entered a partner code. Please press Apply.");
+          $("in_partner").scrollIntoView({ block: "center" });
+          return;
         }
-      })();
+        if (!agreed.every(Boolean)) { $("payErr").textContent = T("필수 약관에 모두 동의해 주세요.", "Please agree to all required terms."); return; }
+        $("payBtn").disabled = true;
+        rpc("pp_book", { p: params() })
+          .then(function (r) {
+            $("payBtn").disabled = false;
+            if (!r.ok) { $("payErr").textContent = errText(r.error); return; }
+            receipt(r);
+          })
+          .catch(function (e) { $("payBtn").disabled = false; $("payErr").textContent = e.message; });
+      }
+      function receipt(r) {
+        var ref = r.referrer;
+        var tok = null;
+        if (ref) {
+          var hit = PUB.demo_partners.filter(function (x) { return x.code === ref.code; })[0];
+          if (hit) tok = hit.token;
+          try { tok = tok || JSON.parse(localStorage.getItem("pp_code_tokens") || "{}")[ref.code] || null; } catch (e) {}
+        }
+        var rows = [[T("예약 번호", "Booking number"), r.booking_no], [T("서비스", "Service"), r.service === "D2D" ? "Door2Door" : "Korea Delivery"], [T("배송료", "Delivery fee"), won(r.original)]];
+        if (r.code_discount) rows.push([T("할인코드 할인", "Discount code"), "-" + won(r.code_discount)]);
+        if (r.coupon) rows.push([T("쿠폰 할인", "Coupon"), "-" + won(r.coupon)]);
+        if (r.points) rows.push([T("포인트 할인", "Points"), "-" + won(r.points)]);
+        if (r.partner_discount) rows.push([T("파트너 할인", "Partner discount") + " (" + pct(r.partner_rate) + ")", "-" + won(r.partner_discount)]);
+        rows.push([T("결제 금액", "Total paid"), won(r.pay)]);
+        if (ref) rows.push([T("추천 파트너", "Referring partner"), ref.name + " (" + entryName(ref.entry) + ")"]);
+        $("strip").classList.add("hide");
+        document.body.classList.remove("d2d-on");
+        $("app").className = "";
+        $("app").innerHTML =
+          '<div class="stage"><div class="receipt"><div class="result" style="margin-top: 0"><div class="tick">' + ic("check") + "</div><h1>" + T("결제가 완료되었습니다", "Payment complete") + '</h1><p class="sub">' + T("예약 확인 메일을 보내 드렸습니다.", "We have emailed your booking confirmation.") + "</p></div>" +
+          '<div class="paper"><div class="infolist">' + rows.map(function (x) { return "<div><span>" + x[0] + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div>" +
+          '<div class="fsection"><h3>' + T("다음 단계", "Next step") + "</h3><p>" + (ref ? T("배송이 완료되면 파트너 보상이 확정됩니다.", "The partner reward is confirmed when the delivery is completed.") : T("파트너 없이 예약되었습니다.", "Booked without a partner.")) + '</p><div class="twobtn"><a class="btn" href="admin.html?booking=' + r.booking_no + '">' + T("관리자에서 배송 완료 처리", "Mark delivered in admin") + "</a>" +
+          (tok ? '<a class="btn gray" href="partner.html?t=' + tok + '">' + T("파트너 대시보드 확인", "Open partner dashboard") + "</a>" : '<a class="btn gray" href="book.html">' + T("새 예약", "New booking") + "</a>") + "</div></div></div></div></div>";
+        window.scrollTo(0, 0);
+      }
+
+      strip();
+      render();
+      refresh();
+      rpc("pp_public").then(function (d) { PUB = d; }).catch(function () {});
     </script>
   </body>
 </html>

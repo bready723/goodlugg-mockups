@@ -86,29 +86,36 @@ function msg(id, text, isErr) {
 }
 
 var TYPE_NAME = {
-  HOTEL: ["호텔/비즈니스", "Hotel / Business"],
-  STAY: ["스테이 (게스트하우스, 단기 숙소)", "Stay (guesthouse, short stay)"],
+  HOTEL: ["호텔/사업자", "Hotel / Business"],
+  STAY: ["호텔/사업자", "Hotel / Business"],
   EMPLOYEE: ["호텔 임직원", "Hotel employee"],
   CREATOR: ["크리에이터", "Creator"],
+  TOUR_GUIDE: ["투어가이드", "Tour guide"],
 };
 function typeName(t) {
   var v = TYPE_NAME[t] || [t, t];
   return T(v[0], v[1]);
 }
-var TYPE_SHORT = { HOTEL: ["호텔", "Hotel"], STAY: ["스테이", "Stay"], EMPLOYEE: ["임직원", "Employee"], CREATOR: ["크리에이터", "Creator"] };
+var TYPE_SHORT = { HOTEL: ["사업자", "Business"], STAY: ["사업자", "Business"], EMPLOYEE: ["임직원", "Employee"], CREATOR: ["크리에이터", "Creator"], TOUR_GUIDE: ["투어가이드", "Tour guide"] };
 function typeShort(t) {
   var v = TYPE_SHORT[t] || [t, t];
   return T(v[0], v[1]);
 }
+var KIND_NAME = { HOTEL: ["호텔", "Hotel"], STAY: ["스테이, 게스트하우스", "Stay, guesthouse"], AIRBNB: ["에어비앤비 호스트", "Airbnb host"], OTHER: ["기타 사업자", "Other business"] };
+function kindName(k) {
+  var v = KIND_NAME[k];
+  return v ? T(v[0], v[1]) : "";
+}
+function isBiz(t) {
+  return t === "HOTEL" || t === "STAY";
+}
 function termsText(c) {
   var rate = Number(c.commission_rate || 0);
-  var fee = Number(c.commission_fee || 0);
-  var base = c.commission_base === "PAID" ? T("고객 결제 금액", "amount the guest pays") : T("예약 원래 금액", "original booking price");
-  var parts = [];
-  if (fee > 0) parts.push(T("배송 완료 1건당 " + num(fee) + "원", num(fee) + " KRW per completed booking"));
-  if (rate > 0) parts.push(T(base + "의 " + pct(rate), pct(rate) + " of the " + base));
-  if (!parts.length) return T("보상 없음", "No reward");
-  return parts.join(" + ");
+  var gd = Number(c.guest_discount_rate || 0);
+  if (!rate && !gd) return T("조건 준비 중", "Terms being prepared");
+  if (isBiz(c.type)) return T("손님 할인 " + pct(gd) + " + 파트너 현금 " + pct(rate), "Guest discount " + pct(gd) + " + your cash " + pct(rate));
+  if (c.type === "EMPLOYEE") return T("손님 " + pct(gd) + " 할인, 결제 금액의 " + pct(rate) + " 포인트", "Guest " + pct(gd) + " off, " + pct(rate) + " of the amount paid in points");
+  return T("결제 금액의 " + pct(rate), pct(rate) + " of the amount paid") + (gd ? T(", 손님 " + pct(gd) + " 할인", ", guest " + pct(gd) + " off") : "");
 }
 function rewardStatus(s, method) {
   var m = {
@@ -116,6 +123,7 @@ function rewardStatus(s, method) {
     CREATED: [method === "POINT" ? T("확정: 내일 적립", "Confirmed: points tomorrow") : T("확정: 정산 대기", "Confirmed: awaiting statement"), "wait"],
     PENDING: [T("명세서 발행", "On a statement"), "pur"],
     PAID: [method === "POINT" ? T("포인트 적립 완료", "Points added") : T("지급 완료", "Paid"), "ok"],
+    HOLD: [T("보류", "On hold"), "bad"],
     CANCELLED: [T("취소", "Cancelled"), "bad"],
     NONE: [T("보상 없음", "No reward"), "gray"],
   }[s] || [s, "gray"];
@@ -124,13 +132,33 @@ function rewardStatus(s, method) {
 function entryName(e) {
   return (
     {
+      PAGE: T("전용 페이지", "Dedicated page"),
       LINK: T("링크", "Link"),
       QR: "QR",
       TYPED: T("코드 입력", "Typed code"),
-      LOCATION: T("장소 일치", "Place match"),
       CODE: T("코드", "Code"),
     }[e] || e || ""
   );
+}
+
+/* Applications sent from this browser, so the mailbox and the dashboard menu can find them. */
+function myTokens() {
+  try {
+    var v = JSON.parse(localStorage.getItem("pp_my_tokens") || "[]");
+    return Array.isArray(v) ? v.slice(0, 40) : [];
+  } catch (e) {
+    return [];
+  }
+}
+function addToken(t) {
+  if (!t) return;
+  var v = myTokens().filter(function (x) {
+    return x !== t;
+  });
+  v.unshift(t);
+  try {
+    localStorage.setItem("pp_my_tokens", JSON.stringify(v.slice(0, 40)));
+  } catch (e) {}
 }
 
 /* Referral kept in this browser after a link or QR visit. */
@@ -243,116 +271,180 @@ var ICONS = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   bag: '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/>',
   link: '<path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.9.6-1.500 1.200-1.500 2.300M12 17v.100"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  arr: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+  pin: '<path d="M12 21s7-6.200 7-11a7 7 0 10-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  qr: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM20 14v6h-3M14 20h.100"/>',
+  card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  truck: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7.500" cy="17.500" r="1.500"/><circle cx="17.500" cy="17.500" r="1.500"/>',
   out: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/>',
 };
 function ic(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "").replace(/(\d)\.(\d)00/g, "$1.$2") + "</svg>";
 }
 
-/* One email, drawn like the live Mailgun templates: logo box, purple slogan line, text, company footer. */
-function mailCard(m, o) {
-  o = o || {};
-  var ko = /[가-힣]/.test(m.body || "");
-  var to = o.to || T("파트너", "Partner");
+/* One email, drawn like the live Mailgun templates: logo box, purple slogan line, text, company footer.
+   lang picks the saved language or the other one when both were kept. */
+function mailView(m, lang) {
+  var useAlt = lang && m.lang && lang !== m.lang && m.body_alt;
+  var subject = useAlt ? m.subject_alt : m.subject;
+  var text = useAlt ? m.body_alt : m.body;
+  var ko = /[가-힣]/.test(text || "");
+  var to = m.to || (m.to_role === "STAFF" ? T("굿럭 운영팀", "Goodlugg team") : T("파트너", "Partner"));
   /* The slogan and the company lines are drawn by the template, so drop the copies inside the saved text. Section titles in [brackets] are bold, as in the live emails. */
-  var body = String(m.body || "")
+  var body = String(text || "")
     .replace(/^\s*(당신의 여행마다 Have a Goodlugg!|Have a Goodlugg on every trip!)\s*\n+/, "")
     .replace(/\n(\(주\)굿럭컴퍼니\n문의: have@goodlugg\.com|Goodlugg Company Inc\.\nhave@goodlugg\.com)\nwww\.goodlugg\.com\s*$/, "");
   body = linkify(body).replace(/^(\[[^\]\n]{2,40}\])$/gm, "<b>$1</b>");
   return (
-    '<details class="mail"' + (o.open ? " open" : "") + "><summary><b>" + esc(m.subject) + "</b><span>" + esc(to) + " / " + dayTime(m.created_at) + (o.tag ? " " + o.tag : "") + "</span></summary>" +
-    '<div class="emlwrap"><div class="mailmeta"><div><span>From</span>Goodlugg</div><div><span>To</span>' + esc(to) + "</div><div><span>Subject</span>" + esc(m.subject) + "</div></div>" +
+    '<div class="emlwrap"><div class="mailmeta"><div><span>From</span>Goodlugg</div><div><span>To</span>' + esc(to) + "</div><div><span>Subject</span>" + esc(subject) + "</div></div>" +
     '<div class="eml"><div class="eml-logo"><img src="assets/logo.svg" alt="Goodlugg" /></div><div class="eml-band">' + (ko ? "당신의 여행마다 Have a Goodlugg!" : "Have a Goodlugg on every trip!") + "</div>" +
     "<pre>" + body + "</pre>" +
-    '<div class="eml-foot">' + (ko ? "(주)굿럭컴퍼니<br />문의: have@goodlugg.com" : "Goodlugg Company<br />Contact: have@goodlugg.com") + '<br /><a href="https://www.goodlugg.com" target="_blank" rel="noopener">www.goodlugg.com</a></div></div></div></details>'
+    '<div class="eml-foot">' + (ko ? "(주)굿럭컴퍼니<br />문의: have@goodlugg.com" : "Goodlugg Company<br />Contact: have@goodlugg.com") + '<br /><a href="https://www.goodlugg.com" target="_blank" rel="noopener">www.goodlugg.com</a></div></div></div>'
+  );
+}
+function mailCard(m, o) {
+  o = o || {};
+  var to = o.to || m.to || (m.to_role === "STAFF" ? T("굿럭 운영팀", "Goodlugg team") : T("파트너", "Partner"));
+  return (
+    '<details class="mail"' + (o.open ? " open" : "") + "><summary><b>" + esc(m.subject) + "</b><span>" + esc(to) + " / " + dayTime(m.created_at) + (o.tag ? " " + o.tag : "") + "</span></summary>" +
+    mailView(Object.assign({}, m, { to: to }), o.lang) + "</details>"
   );
 }
 
-/* Left menu of the admin and partner portal. */
-function setSide(html) {
-  var el = $("sidemenu");
-  if (!el) return;
-  el.innerHTML = html;
-  document.body.classList.toggle("has-side", !!html);
+/* Popups and short notices. */
+function closeModal() {
+  var el = $("pnModal");
+  if (el) el.remove();
+  document.body.style.overflow = "";
+}
+function modal(title, bodyHtml, footHtml, wide) {
+  closeModal();
+  var el = document.createElement("div");
+  el.className = "pn-back";
+  el.id = "pnModal";
+  el.innerHTML =
+    '<div class="pn-dialog' + (wide ? " wide" : "") + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="pn-dhead"><h2>' + esc(title) + '</h2><button type="button" class="pn-x" data-close aria-label="' + T("닫기", "Close") + '">×</button></div>' +
+    '<div class="pn-dbody">' + bodyHtml + "</div>" + (footHtml ? '<div class="pn-dfoot">' + footHtml + "</div>" : "") + "</div>";
+  el.addEventListener("click", function (e) {
+    if (e.target === el || e.target.closest("[data-close]")) closeModal();
+  });
+  document.body.appendChild(el);
+  document.body.style.overflow = "hidden";
+  return el;
+}
+function toast(text) {
+  var old = document.querySelector(".pn-toast");
+  if (old) old.remove();
+  var el = document.createElement("div");
+  el.className = "pn-toast";
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(function () {
+    el.remove();
+  }, 2600);
+}
+function demoGuide() {
+  var steps = [
+    ["join.html", "파트너 신청", "Apply", "유형을 고르고 [예시 정보 채우기]를 누른 뒤 신청합니다.", "Pick a type, press Fill with sample details, then apply."],
+    ["mail.html", "메일함", "Inbox", "굿럭 운영팀과 파트너가 받는 메일을 확인합니다.", "See the emails the Goodlugg team and the partner receive."],
+    ["admin.html", "관리자: 신청 승인", "Admin: approve", "신청서를 승인하면 파트너 코드가 발급되고 승인 메일이 나갑니다.", "Approving issues the partner code and sends the approval email."],
+    ["partner.html", "파트너 대시보드", "Partner dashboard", "전용 페이지, QR, 코드, 혜택 나누기, 실적을 확인합니다.", "Dedicated page, QR, code, the 10% split and results."],
+    ["book.html", "고객 예약", "Guest booking", "실제 결제 화면과 같은 화면에서 파트너코드를 넣고 결제합니다.", "Pay on a screen like the real checkout, with the partner code box."],
+    ["admin.html", "관리자: 배송 완료", "Admin: delivered", "배송 완료 처리하면 보상이 확정되고 대시보드에 반영됩니다.", "Marking delivery complete confirms the reward on the dashboard."],
+  ];
+  modal(
+    T("데모 사용 안내", "Demo guide"),
+    '<ol class="pn-steps">' +
+      steps
+        .map(function (s) {
+          return '<li><div><b><a href="' + s[0] + '">' + T(s[1], s[2]) + "</a></b><span>" + T(s[3], s[4]) + "</span></div></li>";
+        })
+        .join("") +
+      '</ol><p class="pn-note">' +
+      T(
+        "예시 데이터로 움직이는 작동 모델입니다. 실제 굿럭 사이트, 데이터베이스와 연결되어 있지 않고 메일은 발송되지 않습니다. 중복 알림을 보려면 상호를 라임호텔 명동으로 신청해 보세요. 관리자 화면은 비밀번호가 필요합니다.",
+        "A working model on sample data. It is not connected to the live Goodlugg site or database, and no email is sent. To see the duplicate alert, apply with the name Lime Hotel Myeongdong. The admin screen needs a passcode."
+      ) +
+      "</p>",
+    '<a class="pn-btn line" href="how.html">' + T("달라지는 점", "What changes") + '</a><a class="pn-btn" href="join.html">' + T("시작하기", "Start") + "</a>"
+  );
 }
 
 (function () {
-  var SKIN = window.PP_SKIN || "site";
-  document.body.classList.add(SKIN === "site" ? "skin-site" : "skin-app");
-  /* The public header only carries what the real partner site would show.
-     Everything that exists only for this model sits behind the demo guide page. */
-  var real = [
+  document.body.classList.add((window.PP_SKIN || "site") === "site" ? "skin-site" : "skin-app");
+  var nav = [
     ["index.html", "프로그램 소개", "Program"],
     ["join.html", "파트너 신청", "Apply"],
-    ["partner.html", "파트너 로그인", "Partner login"],
-  ];
-  var demo = [
-    ["demo.html", "데모 안내", "Demo guide"],
+    ["partner.html", "대시보드", "Dashboard"],
     ["book.html", "고객 예약", "Guest booking"],
     ["admin.html", "관리자", "Admin"],
     ["compare.html", "벤치마크", "Benchmark"],
-    ["how.html", "달라지는 점", "What changes"],
   ];
   var here = location.pathname.split("/").pop() || "index.html";
-  function mk(list) {
-    return list
+  var on = { "r.html": "book.html", "how.html": "", "demo.html": "" }[here];
+  if (on === undefined) on = here;
+  var brand = function () {
+    return '<a class="pn-brand" href="index.html"><img src="assets/logo.svg" alt="Goodlugg" width="117" height="27" /><span>Partners</span></a>';
+  };
+  var head = document.createElement("header");
+  head.className = "pn-head";
+  head.innerHTML =
+    '<div class="pn-in">' + brand() + '<nav class="pn-links">' +
+    nav
       .map(function (p) {
-        return '<a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a>";
+        return '<a href="' + p[0] + '"' + (p[0] === on ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a>";
       })
-      .join("");
+      .join("") +
+    '</nav><div class="pn-util">' +
+    (window.PP_KO_ONLY ? "" : '<button type="button" id="pnLang" title="' + T("영어로 전환", "Switch to Korean") + '">' + ic("globe") + T("KOR", "ENG") + "</button>") +
+    '<a href="mail.html" id="pnMail"' + (here === "mail.html" ? ' class="on"' : "") + ">" + ic("mail") + '<span class="pn-hidemob">' + T("메일함", "Inbox") + "</span></a>" +
+    '<button type="button" class="pn-demo" id="pnDemo">' + ic("help") + " DEMO</button></div></div>";
+  document.body.insertBefore(head, document.body.firstChild);
+  // phones: the menu scrolls sideways, so bring the current page's item into view
+  var pnLinks = head.querySelector(".pn-links"), pnOn = head.querySelector(".pn-links a.on");
+  if (pnLinks && pnOn && pnLinks.scrollWidth > pnLinks.clientWidth + 1) {
+    var lr = pnLinks.getBoundingClientRect(), ar = pnOn.getBoundingClientRect();
+    pnLinks.scrollLeft = Math.max(0, ar.left - lr.left - (lr.width - ar.width) / 2);
   }
-  var links = mk(real);
-  var inDemo = demo.some(function (p) {
-    return p[0] === here;
-  });
-  var lang = window.PP_KO_ONLY
-    ? ""
-    : '<div class="langwrap" id="langwrap"><button type="button" class="langbtn" id="langbtn" aria-haspopup="true" aria-label="' + T("언어", "Language") + '">' + ic("globe") + (LANG === "ko" ? "KOR" : "ENG") + '</button><div class="langmenu"><button type="button" data-l="ko"' + (LANG === "ko" ? ' class="on"' : "") + '>한국어</button><button type="button" data-l="en"' + (LANG === "en" ? ' class="on"' : "") + ">English</button></div></div>";
-  var burger = '<button type="button" class="burger" id="burger" aria-label="' + T("메뉴", "Menu") + '">' + ic("menu") + "</button>";
-  var top = document.createElement("div");
+
   var foot = document.createElement("footer");
-  foot.className = "gf";
-  if (SKIN === "site") {
-    top.innerHTML =
-      '<header class="gh" id="gh"><div class="gh-in"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Goodlugg" width="105" height="24" /><span>Partners</span></a>' +
-      '<nav class="gh-nav">' + links + '</nav><div class="gh-right">' + lang + '<a class="demo" href="demo.html">DEMO</a>' + burger + "</div></div>" +
-      '<div class="gh-drop">' + links + '<a class="dm" href="demo.html"><b>DEMO</b>' + T("데모 안내", "Demo guide") + "</a></div></header>" +
-      (inDemo ? '<div class="demobar"><div class="demobar-in"><b>DEMO</b>' + mk(demo) + "</div></div>" : "");
-    foot.innerHTML =
-      '<div class="gf-in"><div><img src="assets/logo-white.png" alt="Goodlugg" /><p>' + T("당신의 여행마다 Have a Goodlugg!", "Have a Goodlugg on every trip!") + "</p></div>" +
-      "<div><h4>" + T("파트너 문의", "Partner inquiries") + '</h4><p>have@goodlugg.com</p><p><a href="https://www.goodlugg.com" target="_blank" rel="noopener">www.goodlugg.com</a></p></div>' +
-      "<div><h4>" + T("작동 모델 안내", "About this model") + "</h4><p>" + T("예시 데이터로 움직이는 모델입니다. 실제 굿럭 사이트, 데이터베이스와 연결되어 있지 않고 메일은 발송되지 않습니다.", "A working model on sample data. It is not connected to the live Goodlugg site or database, and no email is sent.") + "</p></div></div>";
-  } else {
-    top.innerHTML =
-      '<nav class="navbar"><div class="navbar-in">' + burger + '<a class="navbar-brand" href="' + (SKIN === "admin" ? "admin.html" : "partner.html") + '">' + (SKIN === "admin" ? "Goodlugg Admin" : "Goodlugg Partner") + "</a>" +
-      '<div class="navbar-right">' + lang + '<a class="demo" href="demo.html">DEMO</a></div></div></nav>' +
-      '<aside class="side" id="side"><div id="sidemenu"></div><div class="side-demo"><h6>' + T("데모 화면 이동", "Demo screens") + "</h6><ul>" +
-      [demo[0], ["index.html", "파트너 사이트", "Partner site"], ["partner.html", "파트너 화면", "Partner portal"]].concat(demo.slice(1)).map(function (p) { return '<li><a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a></li>"; }).join("") + "</ul></div></aside>";
-    foot.innerHTML = "<p>" + T("작동 모델: 예시 데이터이며 실제 굿럭 시스템과 연결되어 있지 않습니다.", "Working model on sample data. Not connected to the live Goodlugg system.") + "</p>";
-  }
-  while (top.lastChild) document.body.insertBefore(top.lastChild, document.body.firstChild);
+  foot.className = "pn-foot";
+  foot.innerHTML =
+    '<div class="pn-foot-in">' + brand() + "<p>" + T("(주)굿럭컴퍼니", "Goodlugg") + " &nbsp; have@goodlugg.com</p><nav>" +
+    '<a href="how.html">' + T("달라지는 점", "What changes") + '</a><button type="button" id="pnDemo2">' + T("데모 사용 안내", "Demo guide") + "</button></nav></div>";
   document.body.appendChild(foot);
 
-  document.querySelectorAll(".langmenu button").forEach(function (b) {
-    b.onclick = function () {
-      localStorage.setItem("pp_lang", b.getAttribute("data-l"));
+  $("pnDemo").onclick = demoGuide;
+  $("pnDemo2").onclick = demoGuide;
+  if (/[?&]guide=1/.test(location.search)) demoGuide();
+  var lb = $("pnLang");
+  if (lb)
+    lb.onclick = function () {
+      localStorage.setItem("pp_lang", LANG === "ko" ? "en" : "ko");
       var u = new URL(location.href);
       u.searchParams.delete("lang");
       location.replace(u.toString());
     };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
   });
-  document.addEventListener("click", function (e) {
-    var lw = $("langwrap");
-    if (lw) lw.classList.toggle("open", !!e.target.closest("#langbtn") && !lw.classList.contains("open"));
-    var gh = $("gh");
-    if (e.target.closest("#burger")) {
-      if (gh) gh.classList.toggle("open");
-      else document.body.classList.toggle("menu-open");
-    } else if (!e.target.closest(".langwrap")) {
-      if (gh && !e.target.closest(".gh-drop")) gh.classList.remove("open");
-      if (!gh && (!e.target.closest("#side") || e.target.closest("#side a, #side button"))) document.body.classList.remove("menu-open");
-    }
-  });
+
+  /* Red dot on the inbox when an application from this browser has a newer email than the last one opened. */
+  var mine = myTokens();
+  if (mine.length && here !== "mail.html") {
+    rpc("pp_mailbox", { p_tokens: mine })
+      .then(function (list) {
+        var seen = Number(localStorage.getItem("pp_mail_seen") || 0);
+        var fresh = (list || []).some(function (m) {
+          return m.mine && m.id > seen;
+        });
+        if (fresh) $("pnMail").insertAdjacentHTML("beforeend", '<i class="pn-dot"></i>');
+      })
+      .catch(function () {});
+  }
 
   var b = document.createElement("button");
   b.id = "top";

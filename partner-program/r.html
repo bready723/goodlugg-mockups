@@ -5,51 +5,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
-    <title>Goodlugg Partners: Referral link</title>
-    <link rel="stylesheet" href="app.css" />
+    <title>Goodlugg: Luggage Delivery</title>
+    <link rel="stylesheet" href="nav.css" />
+    <link rel="stylesheet" href="ui.css" />
   </head>
   <body>
-    <div class="wrap"><div id="page" style="margin-top:28px"></div></div>
+    <main id="app" style="background: #f3f2f5"></main>
     <script src="app.js"></script>
     <script>
-      (async function () {
-        var q = new URLSearchParams(location.search);
-        var code = (q.get("c") || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
-        var entry = (q.get("e") || "").toLowerCase() === "qr" ? "QR" : "LINK";
-        var next = "book.html";
-        if (!code) {
-          $("page").innerHTML =
-            '<div class="card"><h3>' + T("추천 링크가 아닙니다", "This is not a referral link") + "</h3><p>" +
-            T("파트너 코드가 없는 주소입니다. 예약은 그대로 진행할 수 있습니다.", "The address has no partner code. You can still book.") +
-            '</p><p><a class="btn" href="' + next + '">' + T("예약 테스트로 이동", "Go to the booking test") + "</a></p></div>";
+      var Q = new URLSearchParams(location.search);
+      var code = (Q.get("c") || Q.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      var wantQr = (Q.get("e") || "").toUpperCase() === "QR";
+      var P = null;
+      var bags = 1;
+      var PRICE = 50000;
+
+      function fail(title, text) {
+        $("app").innerHTML = '<div class="ql"><div class="ql-msg"><h1 style="font-size: 21px">' + title + '</h1><p class="muted" style="margin: 8px 0 20px">' + text + '</p><a class="btn" href="book.html">' + T("예약하러 가기", "Go to booking") + "</a></div></div>";
+      }
+      function steps() {
+        var s = [
+          ["STEP 1", T("온라인으로 예약하고 결제합니다.", "Book and pay online.")],
+          ["STEP 2", isBiz(P.type) ? T("체크아웃할 때 프런트에 짐을 맡깁니다.", "Leave your bags at the front desk when you check out.") : T("호텔 프런트에 짐을 맡깁니다.", "Leave your bags at your hotel front desk.")],
+          ["STEP 3", T("가볍게 여행을 즐깁니다.", "Enjoy your day without bags.")],
+          ["STEP 4", T("공항 또는 다음 숙소에서 짐을 찾습니다.", "Collect your bags at the airport or your next stay.")],
+        ];
+        return '<div class="ql-steps"><h2>' + T("이용 방법", "How it works") + "</h2>" + s.map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("") + "</div>";
+      }
+      function calc() {
+        var gd = Number(P.guest_discount_rate || 0);
+        var orig = PRICE * bags;
+        var off = Math.round((orig * gd) / 100);
+        return (
+          '<div class="ql-calc"><h3>' + T("예상 금액", "Estimated price") + '</h3><div class="d2d-srow"><span>' + T("짐 개수", "Bags") + '</span><b><select id="bags" aria-label="' + T("짐 개수", "Bags") + '" style="min-height: 34px; border: 1px solid #ddd; border-radius: 8px; padding: 2px 8px; font: inherit">' +
+          [1, 2, 3, 4, 5].map(function (n) { return "<option" + (n === bags ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></b></div>" +
+          '<div class="d2d-srow"><span>' + T("배송료", "Delivery fee") + "</span><b>" + won(orig) + "</b></div>" +
+          (gd ? '<div class="d2d-srow"><span style="color: #e74c3c">' + T("파트너 할인", "Partner discount") + " (" + pct(gd) + ')</span><b style="color: #e74c3c">-' + won(off) + "</b></div>" : "") +
+          '<div class="d2d-srow"><span>' + T("결제 예상 금액", "You pay") + '</span><b style="font-size: 19px; color: #512772">' + won(orig - off) + "</b></div>" +
+          '<p class="d2d-help" style="margin-top: 6px">' + T("예시 요금입니다. 실제 요금은 출발지와 도착지에 따라 달라집니다.", "Sample price. The actual price depends on your route.") + "</p></div>"
+        );
+      }
+      function render() {
+        var gd = Number(P.guest_discount_rate || 0);
+        var biz = isBiz(P.type);
+        var name = LANG === "en" && P.name_en ? P.name_en : P.name;
+        if (P.typed_only) {
+          $("app").innerHTML =
+            '<div class="ql"><div class="ql-banner"><img src="assets/logo-white.png" alt="Goodlugg" /><div><small>PARTNER CODE</small><b>' + esc(P.code) + '</b></div></div><div class="ql-body"><div class="ql-over">HOTEL-AIRPORT LUGGAGE DELIVERY</div><h1>' +
+            T("결제 화면에서 파트너코드를 입력해 주세요", "Enter the partner code at checkout") + "</h1><p>" + T("이 코드는 결제 화면의 [파트너코드] 란에 직접 입력해야 적용됩니다.", "This code applies when you type it into the Partner code box at checkout.") + "</p>" +
+            (gd ? '<div class="ql-badge"><b>' + pct(gd) + "</b><span>" + T("파트너코드를 입력하면 할인됩니다. 다른 할인과 함께 사용할 수 있습니다.", "Off when you enter the partner code. Works together with other discounts.") + "</span></div>" : "") +
+            '<a class="ql-cta" href="book.html?pc=' + encodeURIComponent(P.code) + '">' + T("예약하러 가기", "Go to booking") + "</a>" + steps() + "</div></div>";
           return;
         }
-        $("page").innerHTML = '<p class="muted">' + T("추천 링크를 확인하는 중입니다.", "Checking the referral link.") + "</p>";
-        try {
-          var r = await rpc("pp_click", { p_code: code, p_entry: entry });
-          if (!r.ok) {
-            $("page").innerHTML =
-              '<div class="card"><h3>' + T("사용할 수 없는 추천 링크입니다", "This referral link cannot be used") + "</h3><p>" +
-              T("코드가 없거나 기간이 끝났습니다. 예약은 그대로 진행할 수 있습니다.", "The code does not exist or has ended. You can still book.") +
-              '</p><p><a class="btn" href="' + next + '">' + T("예약 테스트로 이동", "Go to the booking test") + "</a></p></div>";
-            return;
-          }
-          setRef({ code: r.code, entry: entry, clicked_at: r.clicked_at, name: r.name, type: r.type, guest_discount_rate: r.guest_discount_rate, services: r.services });
-          $("page").innerHTML =
-            '<div class="card" style="border:2px solid var(--purple)"><p><span class="tag pur">' + esc(entry === "QR" ? "QR" : T("링크", "Link")) + "</span></p><h3>" +
-            esc(r.name) + T(" 추천으로 방문하셨습니다", " referred you") + "</h3><p>" +
-            T("방문이 기록되었습니다. 이 브라우저에서 예약하면 추천 실적으로 인정됩니다.", "Your visit was recorded. A booking from this browser will be credited to this partner.") +
-            '</p><p><a class="btn" href="' + next + '">' + T("예약 테스트로 이동", "Go to the booking test") + "</a></p>" +
-            '<p class="muted">' + T("잠시 후 자동으로 이동합니다.", "You will be forwarded in a moment.") + "</p></div>";
-          if (q.get("stay") !== "1") {
-            setTimeout(function () {
-              location.href = next;
-            }, 1800);
-          }
-        } catch (x) {
-          $("page").innerHTML = '<div class="msg err">' + esc(x.message) + '</div><p><a class="btn" href="' + next + '">' + T("예약 테스트로 이동", "Go to the booking test") + "</a></p>";
-        }
-      })();
+        $("app").innerHTML =
+          '<div class="ql"><div class="ql-banner"><img src="assets/logo-white.png" alt="Goodlugg" /><div><small>' + (biz ? "OFFICIAL PARTNER" : "RECOMMENDED BY") + "</small><b>" + esc(name) + "</b></div></div>" +
+          '<div class="ql-body"><div class="ql-over">HOTEL-AIRPORT LUGGAGE DELIVERY</div><h1>' + (biz ? T("체크아웃 후에도 가볍게,<br />짐은 굿럭이 옮겨 드립니다", "Check out and travel light.<br />Goodlugg moves your bags.") : T("짐 없이 가볍게 여행하세요", "Travel light, without your bags")) + "</h1>" +
+          "<p>" + (biz ? T(esc(name) + " 투숙객을 위한 전용 예약 페이지입니다. 프런트에 짐을 맡기면 공항이나 다음 숙소로 배송해 드립니다.", "A booking page for guests of " + esc(name) + ". Leave your bags at the front desk and we deliver them to the airport or your next stay.") : T(esc(name) + " 님이 추천한 굿럭 짐 배송입니다.", "Goodlugg luggage delivery, recommended by " + esc(name) + ".")) + "</p>" +
+          (gd ? '<div class="ql-badge"><b>' + pct(gd) + "</b><span>" + T("이 페이지에서 예약하면 자동으로 할인됩니다. 다른 할인, 쿠폰, 포인트와 함께 사용할 수 있습니다.", "Applied automatically when you book from this page. Works together with other discounts, coupons and points.") + "</span></div>" : "") +
+          '<div id="calc">' + calc() + '</div><a class="ql-cta" href="book.html?service=D2D">' + T("지금 예약하기", "Book now") + "</a>" + steps() +
+          '<div class="ql-notice"><h2>' + T("안내", "Good to know") + "</h2><ul><li>" + T("취소와 환불 규정은 결제 화면에서 확인하실 수 있습니다.", "See the cancellation and refund policy at checkout.") + "</li><li>" + T("귀중품, 깨지기 쉬운 물품은 맡기실 수 없습니다.", "Valuables and fragile items cannot be accepted.") + "</li><li>" + T("문의: have@goodlugg.com", "Questions: have@goodlugg.com") + "</li></ul></div></div></div>";
+        $("calc").onchange = function (e) {
+          if (e.target.id !== "bags") return;
+          bags = Number(e.target.value);
+          $("calc").innerHTML = calc();
+        };
+      }
+
+      if (!code) fail(T("파트너 정보를 찾을 수 없습니다", "Partner not found"), T("링크를 다시 확인해 주세요.", "Please check the link."));
+      else {
+        $("app").innerHTML = '<div class="ql"><div class="ql-msg muted">' + T("불러오는 중입니다.", "Loading.") + "</div></div>";
+        rpc("pp_click", { p_code: code, p_entry: wantQr ? "QR" : "LINK" })
+          .then(function (r) {
+            if (!r.ok) return fail(T("지금은 사용할 수 없는 링크입니다", "This link is not available right now"), T("파트너 없이 예약하실 수 있습니다.", "You can still book without a partner."));
+            P = r;
+            if (!r.typed_only) setRef({ code: r.code, entry: r.entry, name: r.name, type: r.type, clicked_at: r.clicked_at, guest_discount_rate: r.guest_discount_rate });
+            document.title = "Goodlugg: " + r.name;
+            render();
+          })
+          .catch(function (e) {
+            fail(T("잠시 후 다시 시도해 주세요", "Please try again shortly"), esc(e.message));
+          });
+      }
     </script>
   </body>
 </html>

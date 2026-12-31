@@ -6,312 +6,284 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners: Apply</title>
-    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="nav.css" />
+    <link rel="stylesheet" href="ui.css" />
   </head>
   <body>
-    <div class="wrap narrow" id="page"></div>
+    <main class="stage"><div class="narrow" id="app"></div></main>
     <script src="app.js"></script>
     <script>
-      var CFG = null;
-      var S = { type: "HOTEL", reward: "POINT", acct: "own" };
+      var Q = new URLSearchParams(location.search);
+      var TYPES = ["BUSINESS", "EMPLOYEE", "CREATOR", "TOUR_GUIDE"];
+      var TNAME = { BUSINESS: ["호텔/사업자", "Hotel / Business"], EMPLOYEE: ["호텔 임직원", "Hotel employee"], CREATOR: ["크리에이터", "Creator"], TOUR_GUIDE: ["투어가이드", "Tour guide"] };
+      var D = { total: 10, bizGuest: 5, empGuest: 5, empRate: 5, crRate: 10, min: 50000 };
+      var type = TYPES.indexOf((Q.get("type") || "").toUpperCase()) >= 0 ? Q.get("type").toUpperCase() : "BUSINESS";
+      var F = { business_kind: "HOTEL", country: "KR", calling_code: "+82", email_lang: LANG, guest_split: Q.get("split") !== null && /^\d+$/.test(Q.get("split")) ? Math.min(Number(Q.get("split")), 10) : 5, channel_platform: "YouTube" };
+      var dup = null;
+      var dupTimer = null;
 
-      function def(t) {
-        return (CFG.defaults || []).filter(function (d) {
-          return d.type === t;
-        })[0];
+      function f(id, label, o) {
+        o = o || {};
+        var v = F[id] === undefined || F[id] === null ? "" : F[id];
+        var req = o.req ? "<i>*</i>" : "";
+        var inner;
+        if (o.options) {
+          inner = '<select id="f_' + id + '" data-k="' + id + '">' + o.options.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (String(v) === x[0] ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("") + "</select>";
+        } else if (o.area) {
+          inner = '<textarea id="f_' + id + '" data-k="' + id + '" maxlength="300" placeholder="' + esc(o.ph || "") + '">' + esc(v) + "</textarea>";
+        } else {
+          inner = '<input id="f_' + id + '" data-k="' + id + '" type="' + (o.type || "text") + '" value="' + esc(v) + '" placeholder="' + esc(o.ph || "") + '"' + (o.mode ? ' inputmode="' + o.mode + '"' : "") + (o.auto ? ' autocomplete="' + o.auto + '"' : "") + ' maxlength="' + (o.max || 120) + '" />';
+        }
+        return '<div class="field' + (o.full ? " full" : "") + '" id="w_' + id + '"><label for="f_' + id + '">' + label + req + "</label>" + inner + (o.hint ? '<p class="hint">' + o.hint + "</p>" : "") + "</div>";
       }
-      function typeCard(t, title, who, how) {
-        var d = def(t);
-        var extra = Number(d.guest_discount_rate) > 0 ? T(" / 고객 " + pct(d.guest_discount_rate) + " 할인", " / guest gets " + pct(d.guest_discount_rate) + " off") : "";
+      function contactFields(nameLabel) {
         return (
-          '<label class="' + (S.type === t ? "on" : "") + '"><input type="radio" name="ptype" value="' + t + '"' + (S.type === t ? " checked" : "") + " />" +
-          "<b>" + title + "</b><small>" + who + "</small>" +
-          '<small style="color:var(--purple);font-weight:700;margin-top:6px">' + esc(termsText(d)) + extra + "</small>" +
-          "<small>" + how + "</small></label>"
+          f("contact_name", nameLabel, { req: 1, auto: "name", max: 60 }) +
+          f("contact_email", T("이메일", "Email"), { req: 1, type: "email", auto: "email", mode: "email", hint: type === "EMPLOYEE" ? T("굿럭 회원 이메일을 적어 주세요. 이 계정으로 포인트가 적립됩니다.", "Use your Goodlugg account email. Points are added to this account.") : "" }) +
+          f("phone", T("연락처", "Phone"), { mode: "tel", auto: "tel", max: 24, ph: "010-0000-0000" }) +
+          f("email_lang", T("안내 메일 언어", "Email language"), { options: [["ko", "한국어"], ["en", "English"]] })
         );
       }
+      function splitBox() {
+        var g = Number(F.guest_split);
+        var eg = 50000;
+        var pay = Math.round((eg * (100 - g)) / 100);
+        var cash = Math.round((pay * (D.total - g)) / 100);
+        return (
+          '<div class="fsection"><h3>' + T("혜택 나누기", "Share the benefit") + "</h3><p>" + T("총 " + pct(D.total) + "를 손님 할인과 내 현금으로 나눕니다. 승인 후 대시보드에서 언제든 바꿀 수 있습니다.", "Split the total " + pct(D.total) + " between a guest discount and your cash. You can change it later in your dashboard.") + "</p>" +
+          '<div class="splitbox"><div class="splitnums"><div><span>' + T("손님 할인", "Guest discount") + "</span><b>" + pct(g) + "</b></div><em>+</em><div><span>" + T("내 현금", "My cash") + "</span><b>" + pct(D.total - g) + "</b></div></div>" +
+          '<input type="range" id="f_guest_split" min="0" max="' + D.total + '" step="1" value="' + g + '" aria-label="' + T("손님 할인 비율", "Guest discount rate") + '" />' +
+          '<div class="splitbar"><i style="width: ' + (g / D.total) * 100 + '%"></i><u></u></div>' +
+          '<p class="eg">' + T("예: " + num(eg) + "원 예약이면 손님은 " + num(pay) + "원을 결제하고, 파트너는 현금 " + num(cash) + "원을 받습니다.", "Example: on a " + num(eg) + " KRW booking the guest pays " + num(pay) + " KRW and you receive " + num(cash) + " KRW in cash.") + "</p></div>" +
+          '<p class="hint" style="margin-top: 10px; color: var(--muted); font-size: 13.5px">' + T("현금은 누적 " + num(D.min) + "원 이상인 달에 사업자 계좌로 지급됩니다. 사업자 정보와 계좌는 승인 후 한 번만 등록하시면 됩니다.", "Cash is paid to your business account in any month the balance reaches " + num(D.min) + " KRW. You register your business details and account once, after approval.") + "</p></div>"
+        );
+      }
+      function dupBox() {
+        if (!dup || !dup.dup) return "";
+        var what = dup.field === "address" ? T("같은 주소", "the same address") : T("같은 상호", "the same name");
+        var who = dup.existing === "EMPLOYEE" ? T("임직원 파트너", "a staff partner") : T("사업자 파트너", "a business partner");
+        return '<div class="alertbox" id="dupBox"><b>' + T("이미 등록된 호텔입니다", "This hotel is already registered") + "</b>" + T(what + "로 " + who + "가 등록되어 있습니다. 한 호텔은 사업자 또는 임직원 한 가지로만 등록할 수 있습니다.", "There is already " + who + " with " + what + ". One hotel can register either as a business or through one staff member.") + "</div>";
+      }
+
       function render() {
-        var s = CFG.settings;
-        var h = "";
-        h += '<h1 class="page-title">' + T("파트너 신청하기", "Create a partner account") + "</h1>";
-        h += '<p class="page-sub">' + T("유형을 고르고 신청서를 작성해 주세요. 약 2분이면 됩니다.", "Choose your type and fill in the form. It takes about 2 minutes.") + "</p>";
-        h += '<div class="note" style="text-align:center">' + T(
-          "작동 모델입니다. 실제 개인정보를 입력하지 마세요. 입력한 내용은 데모용 데이터베이스에 저장되고, 메일은 실제로 발송되지 않습니다.",
-          "This is a working model. Please do not enter real personal details. What you type is saved in a demo database and no real email is sent."
-        ) + "</div>";
-        h += '<h2 id="apply" style="margin-top:26px">' + T("파트너 유형", "Partner type") + "</h2>";
-        h += '<div class="choice c4" id="types">';
-        h += typeCard("HOTEL", T("호텔 / 비즈니스", "Hotel / Business"), T("호텔, 리조트, 레지던스, 매장", "Hotels, resorts, residences, shops"), T("데스크 QR과 전용 링크 제공", "Desk QR and your own link"));
-        h += typeCard("STAY", T("스테이", "Stay"), T("게스트하우스, 한옥, 단기 숙소 호스트", "Guesthouses, hanok stays, short-stay hosts"), T("체크인 안내문에 넣는 링크", "A link for your check-in guide"));
-        h += typeCard("EMPLOYEE", T("호텔 임직원", "Hotel employee"), T("컨시어지, 프런트, 벨 데스크 직원 개인", "Concierge, front desk and bell staff, as individuals"), T("개인 코드, 본인 굿럭 계정으로 포인트", "A personal code, points to your own Goodlugg account"));
-        h += typeCard("CREATOR", T("크리에이터", "Creator"), T("여행 콘텐츠를 만드는 인스타그램, 유튜브, 틱톡, 블로그 운영자", "Travel creators on Instagram, YouTube, TikTok or blogs"), T("팔로워 수 최소 기준 없음", "No minimum follower count"));
-        h += "</div>";
-
-        h += "<h2>" + T("신청서", "Application") + "</h2>";
-        h += '<form id="f" class="card formbox" novalidate></form>';
-        h += '<div id="done" class="hide"></div>';
-
-        h += '<details class="fold" style="margin-top:18px"><summary>' + T("예상 보상 계산해 보기", "Estimate your reward") + '</summary><div id="calc"></div></details>';
-
-        h += "<h2>" + T("자주 묻는 질문", "Questions") + "</h2>";
-        [
-          [T("어떤 예약이 제 실적으로 인정되나요?", "Which bookings count as mine?"), T(
-            "손님이 전용 링크나 QR로 들어와 " + s.referral_days + "일 안에 예약하거나, 결제 화면에 코드를 직접 입력한 예약입니다. 예약 1건에는 파트너 1곳만 인정됩니다.",
-            "Bookings where the guest came through your link or QR and booked within " + s.referral_days + " days, or typed your code at checkout. One booking credits one partner."
-          )],
-          [T("손님이 Visa 혜택이나 쿠폰을 쓰면 실적이 사라지나요?", "Do I lose credit if the guest uses a Visa benefit or a coupon?"), T(
-            "아니요. 추천 기록은 할인과 따로 저장되므로 손님이 다른 혜택을 써도 실적은 유지됩니다. 다만 혜택끼리는 중복되지 않아, 코드에 딸린 손님 할인은 생략될 수 있습니다.",
-            "No. The referral is saved separately from discounts, so you keep the credit even when the guest uses another benefit. Benefits do not stack, so a guest discount attached to your code may be skipped."
-          )],
-          [T("보상은 언제 확정되나요?", "When is a reward confirmed?"), T(
-            "배송이 완료된 시점에 확정됩니다. 예약이 취소되거나 일부 환불되면 그만큼 자동으로 줄어듭니다.",
-            "When the delivery is completed. If the booking is cancelled or partly refunded, the reward is reduced automatically."
-          )],
-          [T("본인 예약에 제 코드를 써도 되나요?", "Can I use my own code on my own booking?"), T(
-            "안 됩니다. 본인 또는 수령 계정으로 한 예약은 결제 화면에서 자동으로 막힙니다.",
-            "No. Bookings made with your own or your reward account are blocked at checkout."
-          )],
-          [T("현금과 포인트를 나중에 바꿀 수 있나요?", "Can I switch between cash and points later?"), T(
-            "네. 호텔, 스테이, 크리에이터는 파트너 화면에서 바꿀 수 있고, 아직 정산되지 않은 보상부터 새 방식이 적용됩니다. 임직원 개인 코드는 포인트로만 받습니다.",
-            "Yes. Hotels, stays and creators can switch in the dashboard; the new route applies to rewards not yet settled. A staff personal code is rewarded in points only."
-          )],
-        ].forEach(function (q) {
-          h += '<details class="fold"><summary>' + q[0] + "</summary><div>" + q[1] + "</div></details>";
-        });
-        $("page").innerHTML = h;
-        document.querySelectorAll("#types input").forEach(function (i) {
-          i.onchange = function () {
-            S.type = i.value;
-            S.reward = def(S.type).reward_type;
-            S.acct = "own";
-            syncTypes();
-            renderCalc();
-            renderForm();
-          };
-        });
-        renderCalc();
-        renderForm();
-      }
-      function syncTypes() {
-        document.querySelectorAll("#types label").forEach(function (l) {
-          l.classList.toggle("on", l.querySelector("input").value === S.type);
-        });
-      }
-      function renderCalc() {
-        var d = def(S.type);
-        var h = '<p class="muted">' + T("현재 설정 기준의 예시이며, 확정 조건은 승인 메일에 안내됩니다.", "An example using current settings. Your confirmed terms come in the approval email.") + "</p>";
-        h += '<div class="fgrid f3">';
-        h += "<div><label>" + T("월 예약 수", "Bookings per month") + '</label><input id="c_n" type="number" inputmode="numeric" min="1" max="999" value="20" /></div>';
-        h += "<div><label>" + T("예약당 짐 개수", "Bags per booking") + '</label><input id="c_b" type="number" inputmode="numeric" min="1" max="10" value="2" /></div>';
-        h += "<div><label>" + T("짐 1개 가격 (원)", "Price per bag (KRW)") + '</label><input id="c_p" type="number" inputmode="numeric" min="1000" step="1000" value="25000" /></div>';
-        h += "</div>";
-        h += '<div class="sum" id="c_out"></div>';
-        $("calc").innerHTML = h;
-        var go = function () {
-          var n = Math.max(0, Number($("c_n").value) || 0);
-          var b = Math.max(0, Number($("c_b").value) || 0);
-          var p = Math.max(0, Number($("c_p").value) || 0);
-          var per = Number(d.commission_fee) + Math.round((b * p * Number(d.commission_rate)) / 100);
-          $("c_out").innerHTML =
-            "<div><span>" + T("예약 1건 금액", "One booking") + "</span><b>" + won(b * p) + "</b></div>" +
-            "<div><span>" + T("예약 1건당 보상", "Reward per booking") + " (" + esc(termsText(d)) + ")</span><b>" + won(per) + "</b></div>" +
-            '<div class="tot"><span>' + T("월 예상 보상", "Per month") + "</span><b>" + won(per * n) + "</b></div>";
-        };
-        ["c_n", "c_b", "c_p"].forEach(function (id) {
-          $(id).oninput = go;
-        });
-        go();
-      }
-      function fld(id, label, attrs, hint) {
-        return "<div><label for=\"" + id + '">' + label + "</label><input id=\"" + id + '" ' + (attrs || "") + " />" + (hint ? '<p class="muted">' + hint + "</p>" : "") + "</div>";
-      }
-      function renderForm() {
-        var t = S.type;
-        var s = CFG.settings;
-        var h = '<p><span class="tag pur">' + esc(typeName(t)) + "</span></p>";
-        h += '<div class="fgrid">';
-        if (t === "HOTEL") h += fld("business_name", T("호텔 / 업체명", "Hotel / business name"), 'maxlength="80" autocomplete="organization"');
-        if (t === "STAY") h += fld("business_name", T("숙소명", "Stay name"), 'maxlength="80" autocomplete="organization"');
-        if (t === "EMPLOYEE") h += fld("business_name", T("근무 호텔과 부서", "Hotel and department you work at"), 'maxlength="80" placeholder="' + T("예: 라임호텔 프런트", "e.g. Lime Hotel front desk") + '"');
-        if (t === "CREATOR") h += fld("business_name", T("채널 이름", "Channel name"), 'maxlength="80"');
-        h += fld("contact_name", T("담당자 이름", "Contact name"), 'maxlength="60" autocomplete="name"');
-        h += fld("contact_email", T("이메일", "Email"), 'type="email" maxlength="120" autocomplete="email" inputmode="email"', t === "EMPLOYEE" ? T("굿럭 회원 가입에 쓰는 이메일. 포인트가 이 계정에 적립됩니다.", "The email of your Goodlugg account. Points go to this account.") : "");
-        h += fld("phone", T("전화번호 (선택)", "Phone (optional)"), 'type="tel" maxlength="24" autocomplete="tel" inputmode="tel"');
-        if (t === "HOTEL" || t === "STAY") {
-          h += fld("address", T("주소", "Address"), 'maxlength="160" autocomplete="street-address"');
-          h += fld("website", T("웹사이트 (선택)", "Website (optional)"), 'type="url" maxlength="200" placeholder="https://" inputmode="url"');
-        }
-        if (t === "CREATOR") {
-          h += fld("website", T("채널 주소", "Channel URL"), 'type="url" maxlength="200" placeholder="https://" inputmode="url"');
-          h += "<div><label for=\"channel_platform\">" + T("주 플랫폼", "Main platform") + '</label><select id="channel_platform"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Blog</option><option>' + T("기타", "Other") + "</option></select></div>";
-          h += fld("channel_followers", T("팔로워 / 구독자 수", "Followers / subscribers"), 'type="number" inputmode="numeric" min="0"');
-          h += fld("channel_avg_views", T("콘텐츠 평균 조회수", "Average views per post"), 'type="number" inputmode="numeric" min="0"');
-          h += fld("audience_country", T("주 시청자 국가", "Main audience countries"), 'maxlength="60" placeholder="' + T("예: 싱가포르, 미국", "e.g. Singapore, United States") + '"');
-        }
-        h += "</div>";
-        if (t === "CREATOR") {
-          h += "<label for=\"content_plan\">" + T("콘텐츠 계획 (선택)", "Content plan (optional)") + '</label><textarea id="content_plan" maxlength="200"></textarea>';
-        }
-
-        h += "<label>" + T("보상 받는 방법", "How you want to be paid") + "</label>";
-        if (t === "EMPLOYEE") {
-          h += '<div class="note ok">' + T("임직원 코드는 포인트로만 지급됩니다. 제출 서류가 없고, 배송 완료 다음 날 본인 굿럭 계정에 자동 적립됩니다.", "Employee codes are paid in points only. No documents needed; points are added to your own Goodlugg account the day after delivery.") + "</div>";
-          h += '<label class="check"><input type="checkbox" id="reward_consent" /><span>' + T("소속 호텔이 임직원 개인 코드 사용을 허용했습니다. 굿럭이 호텔에 확인할 수 있습니다.", "My hotel allows staff to use a personal code. Goodlugg may confirm this with the hotel.") + "</span></label>";
+        var body = "";
+        if (type === "BUSINESS") {
+          body =
+            '<div class="formgrid">' +
+            f("business_kind", T("사업자 유형", "Business type"), { req: 1, options: ["HOTEL", "STAY", "AIRBNB", "OTHER"].map(function (k) { return [k, kindName(k)]; }) }) +
+            f("city", T("도시", "City"), { ph: "Seoul", max: 40 }) +
+            f("business_name", T("상호", "Business name"), { req: 1, max: 80, ph: T("예: 라임호텔 명동", "e.g. Lime Hotel Myeongdong") }) +
+            f("business_name_en", T("영문 상호", "Business name in English"), { max: 80, ph: "Lime Hotel Myeongdong" }) +
+            f("address", T("주소", "Address"), { req: 1, full: 1, max: 160, auto: "street-address", ph: T("도로명 주소", "Street address") }) +
+            '<div class="full" id="dupSlot">' + dupBox() + "</div>" +
+            f("website", T("웹사이트", "Website"), { max: 200, mode: "url", ph: "https://" }) +
+            f("referred_by", T("추천인", "Referred by"), { max: 40 }) +
+            "</div>" + splitBox() +
+            '<div class="fsection"><h3>' + T("담당자", "Contact") + '</h3><div class="formgrid">' + contactFields(T("담당자 이름", "Contact name")) + "</div></div>";
+        } else if (type === "EMPLOYEE") {
+          body =
+            '<p class="pinline">' + T("손님은 " + pct(D.empGuest) + " 할인을 받고, 임직원은 손님 결제 금액의 " + pct(D.empRate) + "를 포인트로 받습니다. 한 호텔에는 임직원 한 분만 등록할 수 있습니다.", "The guest gets " + pct(D.empGuest) + " off and you earn " + pct(D.empRate) + " of what the guest pays, in points. One staff member can register per hotel.") + "</p>" +
+            '<div class="formgrid">' +
+            f("business_name", T("소속 호텔", "Your hotel"), { req: 1, max: 80, ph: T("예: 오렌지 호텔 강남", "e.g. Orange Hotel Gangnam") }) +
+            f("business_name_en", T("호텔 영문명", "Hotel name in English"), { max: 80 }) +
+            f("address", T("호텔 주소", "Hotel address"), { req: 1, full: 1, max: 160, ph: T("도로명 주소", "Street address") }) +
+            '<div class="full" id="dupSlot">' + dupBox() + "</div>" +
+            f("city", T("도시", "City"), { ph: "Seoul", max: 40 }) +
+            f("department", T("부서", "Department"), { max: 60, ph: T("예: 프런트 데스크", "e.g. Front desk") }) +
+            "</div>" +
+            '<div class="fsection"><h3>' + T("신청자", "Applicant") + '</h3><div class="formgrid">' + contactFields(T("이름", "Name")) + "</div></div>";
+        } else if (type === "CREATOR") {
+          body =
+            '<p class="pinline">' + T("손님 결제 금액의 " + pct(D.crRate) + "를 현금으로 받습니다. 전용 링크, QR, 코드가 발급됩니다.", "You earn " + pct(D.crRate) + " of what the guest pays, in cash. You get your own link, QR and code.") + "</p>" +
+            '<div class="formgrid">' +
+            f("business_name", T("채널 이름", "Channel name"), { req: 1, max: 80 }) +
+            f("channel_platform", T("플랫폼", "Platform"), { options: ["YouTube", "Instagram", "TikTok", "Blog", "Other"].map(function (x) { return [x, x]; }) }) +
+            f("website", T("채널 주소", "Channel link"), { req: 1, full: 1, max: 200, mode: "url", ph: "https://" }) +
+            f("channel_followers", T("구독자 또는 팔로워 수", "Subscribers or followers"), { mode: "numeric", max: 9 }) +
+            f("channel_avg_views", T("평균 조회 수", "Average views"), { mode: "numeric", max: 9 }) +
+            f("audience_country", T("주요 시청 국가", "Main audience countries"), { max: 60 }) +
+            f("country", T("거주 국가", "Country of residence"), { max: 40 }) +
+            f("content_plan", T("콘텐츠 계획", "Content plan"), { full: 1, area: 1 }) +
+            "</div>" +
+            '<div class="fsection"><h3>' + T("신청자", "Applicant") + '</h3><div class="formgrid">' + contactFields(T("이름", "Name")) + "</div></div>";
         } else {
-          h += '<div class="choice c2" id="rw">';
-          h += '<label class="' + (S.reward === "POINT" ? "on" : "") + '"><input type="radio" name="rw" value="POINT"' + (S.reward === "POINT" ? " checked" : "") + " /><b>" + T("포인트", "Points") + "</b><small>" + T("제출 서류 없음. 배송 완료 다음 날 자동 적립.", "No documents. Added the day after delivery.") + "</small></label>";
-          h += '<label class="' + (S.reward === "CASH" ? "on" : "") + '"><input type="radio" name="rw" value="CASH"' + (S.reward === "CASH" ? " checked" : "") + " /><b>" + T("현금", "Cash") + "</b><small>" + (t === "CREATOR"
-            ? T("PayPal 이메일 1회 등록. 잔액 " + num(s.cash_min_krw) + "원부터 월 정산.", "Add your PayPal email once. Paid monthly from " + num(s.cash_min_krw) + " KRW.")
-            : T("사업자 정보와 계좌 1회 등록. 세금계산서는 굿럭이 작성, 파트너는 승인만.", "Register business details and bank account once. Goodlugg prepares the tax invoice; you approve.")) + "</small></label>";
-          h += "</div>";
-          if (S.reward === "POINT" && (t === "HOTEL" || t === "STAY")) {
-            h += "<label>" + T("포인트 받을 계정", "Account that receives the points") + "</label>";
-            h += '<div class="choice c2" id="acct">';
-            h += '<label class="' + (S.acct === "own" ? "on" : "") + '"><input type="radio" name="acct" value="own"' + (S.acct === "own" ? " checked" : "") + " /><b>" + T("업체 계정", "Business account") + "</b><small>" + T("위에 적은 이메일의 굿럭 계정", "The Goodlugg account of the email above") + "</small></label>";
-            h += '<label class="' + (S.acct === "named" ? "on" : "") + '"><input type="radio" name="acct" value="named"' + (S.acct === "named" ? " checked" : "") + " /><b>" + T("지정한 임직원 계정", "A named employee account") + "</b><small>" + T("업체가 지정한 임직원 1명의 굿럭 계정", "One employee account the business names") + "</small></label>";
-            h += "</div>";
-            if (S.acct === "named") {
-              h += fld("reward_account_email", T("지정 임직원의 굿럭 계정 이메일", "Goodlugg account email of the named employee"), 'type="email" maxlength="120" inputmode="email"');
-              h += '<label class="check"><input type="checkbox" id="reward_consent" /><span>' + T(
-                "업체를 대표하여, 이 업체의 추천 보상을 위 임직원 계정으로 지급하는 데 동의합니다.",
-                "On behalf of the business, I agree that referral rewards for this business are paid to the employee account above."
-              ) + "</span></label>";
-            }
-          }
-          if (S.reward === "CASH") {
-            h += '<div class="note pur">' + T("정산 정보는 승인 후 파트너 화면에서 등록합니다. 지금은 아무것도 제출하지 않습니다.", "You add payout details in your dashboard after approval. Nothing to submit now.") + "</div>";
-          }
+          body =
+            '<p class="pinline">' + T("투어가이드 조건은 준비 중입니다. 지금 신청해 두시면 조건이 확정되는 대로 가장 먼저 안내드립니다.", "Tour guide terms are being prepared. Apply now and you will be the first to hear once they are set.") + "</p>" +
+            '<div class="formgrid">' +
+            f("business_name", T("이름 또는 투어 브랜드", "Name or tour brand"), { req: 1, max: 80 }) +
+            f("city", T("활동 지역", "Where you guide"), { ph: "Seoul", max: 40 }) +
+            f("website", T("웹사이트 또는 프로필 주소", "Website or profile link"), { full: 1, max: 200, mode: "url", ph: "https://" }) +
+            f("message", T("소개", "About you"), { full: 1, area: 1 }) +
+            "</div>" +
+            '<div class="fsection"><h3>' + T("신청자", "Applicant") + '</h3><div class="formgrid">' + contactFields(T("이름", "Name")) + "</div></div>";
         }
+        $("app").innerHTML =
+          "<h1>" + T("굿럭 파트너 신청", "Apply to be a Goodlugg partner") + '</h1><div class="paper">' +
+          '<div class="tabs" id="typeTabs">' + TYPES.map(function (t) { return '<button type="button" data-t="' + t + '"' + (t === type ? ' class="on"' : "") + ">" + T(TNAME[t][0], TNAME[t][1]) + "</button>"; }).join("") + "</div>" +
+          '<div class="formhead"><h2>' + T(TNAME[type][0], TNAME[type][1]) + " " + T("신청서", "application") + '</h2><button type="button" class="btn line sm" id="sample">' + T("예시 정보 채우기", "Fill with sample details") + "</button></div>" +
+          '<form id="form" novalidate>' + body +
+          '<div class="fsection">' +
+          (type === "BUSINESS" ? '<label class="check"><input type="checkbox" id="c_pop"' + (F.c_pop ? " checked" : "") + " /><span>" + T("굿럭 POP와 러기지 태그를 프런트 또는 로비에 비치합니다. (무료 제공)", "We will display the Goodlugg POP and luggage tags at the front desk or lobby. (Provided free)") + "</span></label>" : "") +
+          '<label class="check"><input type="checkbox" id="c_agree"' + (F.c_agree ? " checked" : "") + " /><span>" + T("파트너 프로그램 약관과 개인정보 수집, 이용에 동의합니다.", "I agree to the partner program terms and to the collection and use of my personal data.") + "</span></label></div>" +
+          '<div class="msg err hide" id="msg"></div><div class="formfoot"><a class="btn gray" href="index.html">' + T("취소", "Cancel") + '</a><button type="submit" class="btn" id="send">' + T("파트너 신청하기", "Send application") + "</button></div></form></div>";
+        wire();
+      }
 
-        h += "<label>" + T("안내 메일 언어", "Email language") + "</label>";
-        h += '<select id="email_lang"><option value="ko"' + (LANG === "ko" ? " selected" : "") + ">한국어</option><option value=\"en\"" + (LANG === "en" ? " selected" : "") + ">English</option></select>";
-
-        h += '<details class="fold" style="margin-top:14px"><summary>' + T("파트너 운영 규칙 보기", "Read the partner rules") + "</summary><div><ul>";
-        [
-          T("본인, 가족, 소속 업체 명의의 예약은 실적으로 인정되지 않습니다.", "Bookings by yourself, your family or your own business do not count."),
-          T("쿠폰 모음 사이트 게시, 굿럭 상표를 키워드로 한 광고는 할 수 없습니다.", "No posting on coupon sites and no ads bidding on the Goodlugg brand name."),
-          T("보상은 배송이 완료된 예약에만 지급되고, 취소나 환불 시 차감됩니다.", "Rewards are paid on completed deliveries only and are deducted on cancellation or refund."),
-          T("부정 사용이 확인되면 코드가 중지되고 미지급 보상은 취소될 수 있습니다.", "If misuse is confirmed, the code is stopped and unpaid rewards may be cancelled."),
-        ].forEach(function (x) {
-          h += "<li>" + x + "</li>";
-        });
-        if (t === "CREATOR") {
-          h += "<li>" + T("모든 게시물에 굿럭과의 경제적 관계를 분명히 표시합니다. 예: 광고, 제휴 링크 포함.", "Every post clearly discloses the commercial relationship with Goodlugg, for example: ad, affiliate link.") + "</li>";
-        }
-        h += "</ul></div></details>";
-        h += '<label class="check"><input type="checkbox" id="agree" /><span>' + T("파트너 운영 규칙에 동의합니다.", "I agree to the partner rules.") + "</span></label>";
-        h += '<button class="btn" type="submit" id="sub" style="width:100%">' + T("신청하기", "Submit application") + "</button>";
-        h += '<div id="m" class="msg hide"></div>';
-        var keep = {};
-        document.querySelectorAll("#f input, #f textarea, #f select").forEach(function (el) {
-          if (el.id && el.type !== "radio" && el.type !== "checkbox") keep[el.id] = el.value;
-        });
-        $("f").innerHTML = h;
-        Object.keys(keep).forEach(function (k) {
-          if ($(k)) $(k).value = keep[k];
-        });
-        document.querySelectorAll("#rw input").forEach(function (i) {
-          i.onchange = function () {
-            S.reward = i.value;
-            renderForm();
-          };
-        });
-        document.querySelectorAll("#acct input").forEach(function (i) {
-          i.onchange = function () {
-            S.acct = i.value;
-            renderForm();
-          };
-        });
-      }
-      var ERR = {
-        business_name: ["이름을 2자 이상 입력해 주세요.", "Please enter a name of at least 2 characters."],
-        contact_name: ["담당자 이름을 입력해 주세요.", "Please enter a contact name."],
-        email: ["이메일 형식을 확인해 주세요.", "Please check the email address."],
-        address: ["주소를 입력해 주세요.", "Please enter an address."],
-        agree: ["운영 규칙에 동의해 주세요.", "Please agree to the partner rules."],
-        reward_account: ["지정 임직원 이메일 형식을 확인해 주세요.", "Please check the employee account email."],
-        reward_consent: ["임직원 계정 지급 동의에 체크해 주세요.", "Please tick the consent for the employee account."],
-        numbers: ["숫자 항목을 확인해 주세요.", "Please check the number fields."],
-        channel_url: ["채널 주소를 https:// 로 시작하게 입력해 주세요.", "Please enter the channel URL starting with https://"],
-        dup_email: ["이 이메일로 이미 신청이 접수되어 있습니다.", "An application with this email already exists."],
-        dup_business: ["같은 이름의 업체가 이미 신청되어 있습니다.", "A business with this name has already applied."],
-        busy: ["지금은 신청이 많습니다. 잠시 후 다시 시도해 주세요.", "Too many applications right now. Please try again shortly."],
-      };
-      function val(id) {
-        return $(id) ? $(id).value.trim() : "";
-      }
-      async function submit(e) {
-        e.preventDefault();
-        var p = {
-          type: S.type,
-          business_name: val("business_name"),
-          contact_name: val("contact_name"),
-          contact_email: val("contact_email"),
-          phone: val("phone"),
-          address: val("address"),
-          website: val("website"),
-          channel_platform: val("channel_platform"),
-          channel_followers: val("channel_followers"),
-          channel_avg_views: val("channel_avg_views"),
-          audience_country: val("audience_country"),
-          content_plan: val("content_plan"),
-          reward_type: S.type === "EMPLOYEE" ? "POINT" : S.reward,
-          reward_account_email: S.reward === "POINT" && S.acct === "named" ? val("reward_account_email") : "",
-          reward_consent: $("reward_consent") && $("reward_consent").checked ? "true" : "false",
-          email_lang: val("email_lang"),
-          agree: $("agree").checked ? "true" : "false",
-        };
-        if (S.type === "EMPLOYEE" && p.reward_consent !== "true") {
-          msg("m", T("소속 호텔의 허용 여부에 체크해 주세요.", "Please tick that your hotel allows a personal code."), true);
-          return;
-        }
-        $("sub").disabled = true;
-        msg("m", T("접수 중입니다.", "Submitting."));
-        try {
-          var r = await rpc("pp_apply", { p: p, p_base: baseUrl() });
-          if (!r.ok) {
-            var em = ERR[r.error] || ["접수하지 못했습니다: " + r.error, "Could not submit: " + r.error];
-            msg("m", T(em[0], em[1]), true);
-            $("sub").disabled = false;
-            return;
-          }
-          msg("m", "");
-          var d = await rpc("pp_partner", { p_token: r.token });
-          var link = baseUrl() + "partner.html?t=" + r.token;
-          var h = '<div class="note ok"><b>' + T("신청이 접수되었습니다.", "Your application was received.") + "</b><br />" + T(
-            "아래 주소가 내 파트너 화면입니다. 승인 여부와 받은 메일을 여기서 확인할 수 있습니다. 실제 서비스에서는 메일로 안내되고 로그인으로 들어갑니다.",
-            "The address below is your partner page, where you can follow the approval and see your emails. In the real service you would get this by email and sign in."
-          ) + "</div>";
-          h += '<p><a class="btn" href="' + esc(link) + '">' + T("내 파트너 화면 열기", "Open my partner page") + "</a></p>";
-          h += "<h3>" + T("방금 만들어진 메일 2통", "Two emails were just created") + "</h3>";
-          h += '<ul class="steps"><li class="done"><i>1</i><div><b>' + T("신청자에게: 접수 확인", "To you: confirmation") + "</b><span>" + esc((d.mails[0] || {}).subject || "") + "</span></div></li>";
-          h += '<li class="done"><i>2</i><div><b>' + T("굿럭 운영팀에게: 신규 신청 알림", "To the Goodlugg team: new application notice") + "</b><span>" + T("관리자 화면의 Sent Emails 메뉴에서 확인할 수 있습니다.", "Visible under Sent Emails in the admin.") + "</span></div></li></ul>";
-          (d.mails || []).forEach(function (m, i) {
-            h += mailCard(m, { open: i === 0, to: val("contact_email") || T("신청자", "Applicant") });
-          });
-          h += '<p class="muted">' + T("다음 단계: 관리자 화면에서 이 신청을 승인하면 승인 메일과 코드가 만들어집니다.", "Next: when the admin approves this application, the approval email and your code are created.") + ' <a href="admin.html">' + T("관리자 화면 열기", "Open admin") + "</a></p>";
-          $("done").innerHTML = h;
-          show("done", true);
-          $("f").classList.add("hide");
-          $("done").scrollIntoView({ behavior: "smooth", block: "start" });
-        } catch (x) {
-          msg("m", x.message, true);
-          $("sub").disabled = false;
-        }
-      }
-      (async function () {
-        $("page").innerHTML = '<p class="muted" style="margin-top:24px">' + T("불러오는 중입니다.", "Loading.") + "</p>";
-        try {
-          CFG = await rpc("pp_public", {});
-          var q = new URLSearchParams(location.search).get("type");
-          if (q && def(q.toUpperCase())) S.type = q.toUpperCase();
-          S.reward = def(S.type).reward_type;
+      function wire() {
+        $("typeTabs").onclick = function (e) {
+          var b = e.target.closest("button");
+          if (!b || b.getAttribute("data-t") === type) return;
+          type = b.getAttribute("data-t");
+          dup = null;
           render();
-          $("f").addEventListener("submit", submit);
-        } catch (x) {
-          $("page").innerHTML = '<div class="msg err" style="margin-top:24px">' + esc(x.message) + "</div>";
+          checkDup();
+        };
+        $("form").oninput = function (e) {
+          var k = e.target.getAttribute("data-k");
+          if (k) F[k] = e.target.value;
+          if (e.target.id === "c_pop") F.c_pop = e.target.checked;
+          if (e.target.id === "c_agree") F.c_agree = e.target.checked;
+          if (e.target.id === "f_guest_split") {
+            F.guest_split = Number(e.target.value);
+            var box = e.target.closest(".fsection");
+            var tmp = document.createElement("div");
+            tmp.innerHTML = splitBox();
+            box.querySelector(".splitnums").innerHTML = tmp.querySelector(".splitnums").innerHTML;
+            box.querySelector(".splitbar").innerHTML = tmp.querySelector(".splitbar").innerHTML;
+            box.querySelector(".eg").innerHTML = tmp.querySelector(".eg").innerHTML;
+          }
+          if (k === "business_name" || k === "business_name_en" || k === "address") {
+            clearTimeout(dupTimer);
+            dupTimer = setTimeout(checkDup, 500);
+          }
+        };
+        $("sample").onclick = sample;
+        $("form").onsubmit = submit;
+      }
+
+      function checkDup() {
+        if (type !== "BUSINESS" && type !== "EMPLOYEE") return Promise.resolve();
+        if ((F.business_name || "").trim().length < 2 && (F.address || "").trim().length < 6) {
+          dup = null;
+          if ($("dupSlot")) $("dupSlot").innerHTML = "";
+          return Promise.resolve();
         }
-      })();
+        return rpc("pp_check_dup", { p: { type: type, business_name: F.business_name || "", business_name_en: F.business_name_en || "", address: F.address || "" } })
+          .then(function (r) {
+            dup = r;
+            if ($("dupSlot")) $("dupSlot").innerHTML = dupBox();
+          })
+          .catch(function () {});
+      }
+      function dupAlert() {
+        modal(
+          T("이미 등록된 호텔입니다", "This hotel is already registered"),
+          "<p>" + T("같은 상호 또는 주소로 등록된 파트너가 있어 신청할 수 없습니다. 한 호텔은 사업자 또는 임직원 한 가지로만 등록할 수 있습니다.", "A partner with the same name or address already exists, so this application cannot be sent. One hotel can register either as a business or through one staff member.") + '</p><p class="pn-note">' + T("등록 내용을 확인하시려면 have@goodlugg.com 으로 문의해 주세요.", "To check the existing registration, contact have@goodlugg.com.") + "</p>",
+          '<button type="button" class="pn-btn" data-close>' + T("확인", "OK") + "</button>"
+        );
+      }
+
+      function sample() {
+        var n = String(Math.floor(100 + Math.random() * 900));
+        var keep = { email_lang: F.email_lang, guest_split: F.guest_split };
+        if (type === "BUSINESS") {
+          F = { business_kind: "HOTEL", business_name: "서울 가든호텔 " + n, business_name_en: "Seoul Garden Hotel " + n, country: "KR", city: "Seoul", address: "서울 중구 예시로 " + n, website: "https://gardenhotel" + n + ".example", contact_name: "김하늘", contact_email: "frontdesk" + n + "@gardenhotel.example", calling_code: "+82", phone: "010-0000-0" + n, referred_by: "", c_pop: true };
+        } else if (type === "EMPLOYEE") {
+          F = { business_name: "한강뷰 호텔 " + n, business_name_en: "Hangang View Hotel " + n, country: "KR", city: "Seoul", address: "서울 용산구 예시대로 " + n, department: T("프런트 데스크", "Front desk"), contact_name: "이서준", contact_email: "seojun" + n + "@hangangview.example", calling_code: "+82", phone: "010-0000-1" + n };
+        } else if (type === "CREATOR") {
+          F = { business_name: "Korea Slow Trip " + n, channel_platform: "YouTube", website: "https://video.example/@koreaslowtrip" + n, channel_followers: "32000", channel_avg_views: "9000", audience_country: "US, Singapore", country: "KR", content_plan: T("한국 도착 첫날 가이드 영상, 월 1회", "Arrival day guide videos, once a month"), contact_name: "Yuna", contact_email: "yuna" + n + "@creator.example", calling_code: "+82", phone: "010-0000-2" + n };
+        } else {
+          F = { business_name: "Seoul Night Walks " + n, city: "Seoul", country: "KR", website: "https://nightwalks" + n + ".example", message: T("서울 야경 워킹 투어, 주 4회", "Seoul night walking tours, four times a week"), contact_name: "Daniel", contact_email: "daniel" + n + "@nightwalks.example", calling_code: "+82", phone: "010-0000-3" + n };
+        }
+        F.email_lang = keep.email_lang;
+        F.guest_split = keep.guest_split;
+        F.c_agree = true;
+        dup = null;
+        render();
+        toast(T("예시 정보를 채웠습니다. [파트너 신청하기]를 눌러 주세요.", "Sample details filled in. Press Send application."));
+      }
+
+      var ERR = {
+        business_name: ["상호 또는 이름을 2자 이상 입력해 주세요.", "Enter a name of at least 2 characters."],
+        contact_name: ["이름을 입력해 주세요.", "Enter the contact name."],
+        email: ["이메일 주소를 확인해 주세요.", "Check the email address."],
+        address: ["주소를 입력해 주세요.", "Enter the address."],
+        agree: ["약관에 동의해 주세요.", "Please agree to the terms."],
+        pop: ["POP와 태그 비치에 동의해 주세요.", "Please agree to display the POP and tags."],
+        split: ["혜택 나누기 비율을 다시 선택해 주세요.", "Choose the split again."],
+        numbers: ["숫자 항목을 확인해 주세요.", "Check the number fields."],
+        channel_url: ["채널 주소는 https:// 로 시작해야 합니다.", "The channel link must start with https://."],
+        busy: ["신청이 많아 잠시 후 다시 시도해 주세요.", "Too many applications right now. Please try again shortly."],
+        dup_email: ["이 이메일로 이미 신청하셨습니다.", "An application with this email already exists."],
+      };
+      function submit(e) {
+        e.preventDefault();
+        msg("msg", "");
+        if (type === "BUSINESS" && !F.c_pop) return msg("msg", T(ERR.pop[0], ERR.pop[1]), true);
+        if (!F.c_agree) return msg("msg", T(ERR.agree[0], ERR.agree[1]), true);
+        var p = Object.assign({}, F, { type: type, agree: "true", email_lang: F.email_lang || LANG });
+        delete p.c_pop;
+        delete p.c_agree;
+        if (type !== "BUSINESS") delete p.guest_split;
+        $("send").disabled = true;
+        rpc("pp_apply", { p: p, p_base: baseUrl() })
+          .then(function (r) {
+            $("send").disabled = false;
+            if (!r.ok) {
+              if (r.error === "dup_hotel") {
+                dup = { dup: true, field: r.field, existing: r.existing };
+                if ($("dupSlot")) $("dupSlot").innerHTML = dupBox();
+                return dupAlert();
+              }
+              var m = ERR[r.error] || ["신청을 처리하지 못했습니다. 입력 내용을 확인해 주세요.", "We could not process the application. Please check your details."];
+              return msg("msg", T(m[0], m[1]), true);
+            }
+            addToken(r.token);
+            localStorage.setItem("pp_last_token", r.token);
+            done(r, p);
+          })
+          .catch(function (err) {
+            $("send").disabled = false;
+            msg("msg", err.message, true);
+          });
+      }
+
+      function done(r, p) {
+        var rows = [
+          [T("신청 번호", "Application"), "#" + r.id],
+          [T("유형", "Type"), T(TNAME[type][0], TNAME[type][1]) + (type === "BUSINESS" ? " (" + kindName(p.business_kind) + ")" : "")],
+          [type === "EMPLOYEE" ? T("소속 호텔", "Hotel") : T("이름", "Name"), p.business_name],
+          [T("신청자", "Applicant"), p.contact_name],
+        ];
+        if (type === "BUSINESS") rows.push([T("혜택 나누기", "Split"), T("손님 할인 " + pct(p.guest_split) + " + 내 현금 " + pct(D.total - p.guest_split), "Guest discount " + pct(p.guest_split) + " + my cash " + pct(D.total - p.guest_split))]);
+        if (type === "EMPLOYEE") rows.push([T("보상", "Reward"), T("손님 " + pct(D.empGuest) + " 할인, 결제 금액의 " + pct(D.empRate) + " 포인트", "Guest " + pct(D.empGuest) + " off, " + pct(D.empRate) + " of the amount paid in points")]);
+        if (type === "CREATOR") rows.push([T("보상", "Reward"), T("결제 금액의 " + pct(D.crRate) + " 현금", pct(D.crRate) + " of the amount paid, in cash")]);
+        if (type === "TOUR_GUIDE") rows.push([T("보상", "Reward"), T("조건 준비 중", "Terms being prepared")]);
+        rows.push([T("상태", "Status"), T("검토 대기", "Waiting for review")]);
+        $("app").innerHTML =
+          '<div class="result"><div class="tick">' + ic("check") + "</div><h1>" + T("신청이 접수되었습니다", "Your application is in") + '</h1><p class="sub">' + T("담당팀이 검토한 뒤 이메일로 안내드립니다.", "Our team will review it and email you.") + "</p>" +
+          '<div class="paper"><div class="infolist">' + rows.map(function (x) { return "<div><span>" + x[0] + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div>" +
+          '<div class="fsection"><h3>' + T("발송된 메일", "Emails sent") + '</h3><div class="twobtn"><a class="btn line" href="mail.html?t=' + r.token + "&amp;app=" + r.id + '&amp;role=STAFF">' + ic("mail") + T("굿럭 운영팀 수신", "To the Goodlugg team") + '</a><a class="btn line" href="mail.html?t=' + r.token + "&amp;app=" + r.id + '&amp;role=PARTNER">' + ic("mail") + T("파트너 수신", "To the partner") + "</a></div></div>" +
+          '<div class="fsection"><h3>' + T("다음 단계", "Next step") + '</h3><div class="twobtn"><a class="btn" href="admin.html?app=' + r.id + '">' + T("관리자에서 신청서 검토", "Review in admin") + '</a><a class="btn gray" href="partner.html?t=' + r.token + '">' + T("신청 현황 보기", "View my application") + "</a></div></div></div></div>";
+        window.scrollTo(0, 0);
+      }
+
+      render();
+      rpc("pp_public")
+        .then(function (d) {
+          var by = {};
+          (d.defaults || []).forEach(function (x) { by[x.type] = x; });
+          if (by.HOTEL) { D.total = Number(by.HOTEL.total_rate) || 10; D.bizGuest = Number(by.HOTEL.guest_discount_rate); }
+          if (by.EMPLOYEE) { D.empGuest = Number(by.EMPLOYEE.guest_discount_rate); D.empRate = Number(by.EMPLOYEE.commission_rate); }
+          if (by.CREATOR) D.crRate = Number(by.CREATOR.commission_rate);
+          if (d.settings) D.min = Number(d.settings.cash_min_krw);
+          if (D.total !== 10 || D.empGuest !== 5 || D.empRate !== 5 || D.crRate !== 10 || D.min !== 50000) {
+            if (Q.get("split") === null) F.guest_split = Math.min(D.bizGuest, D.total);
+            F.guest_split = Math.min(F.guest_split, D.total);
+            if (document.getElementById("form") && !Object.keys(F).some(function (k) { return k === "business_name" && F[k]; })) render();
+          }
+        })
+        .catch(function () {});
     </script>
   </body>
 </html>

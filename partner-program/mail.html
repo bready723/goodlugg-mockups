@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <meta name="robots" content="noindex" />
+    <title>Goodlugg Partners: Inbox</title>
+    <link rel="stylesheet" href="nav.css" />
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main class="stage"><div class="wrap" id="app"></div></main>
+    <script src="app.js"></script>
+    <script>
+      var Q = new URLSearchParams(location.search);
+      if (/^[0-9a-f-]{36}$/i.test(Q.get("t") || "")) addToken(Q.get("t"));
+      var LIST = [];
+      var role = Q.get("role") === "STAFF" || Q.get("role") === "PARTNER" ? Q.get("role") : "ALL";
+      var cur = null;
+      var mlang = null;
+      var seen = Number(localStorage.getItem("pp_mail_seen") || 0);
+
+      var STAGE = {
+        admin_partner_application_submitted: 0, admin_partner_application_received: 0,
+        admin_partner_application_approved: 1, admin_employee_application_approved: 1, partner_application_rejected: 1,
+        partner_documents_needed: 2, partner_monthly_statement: 2, partner_payment_sent: 3,
+      };
+      function shown() {
+        return LIST.filter(function (m) { return role === "ALL" || m.to_role === role; });
+      }
+      function toName(m) {
+        return m.to_role === "STAFF" ? T("굿럭 운영팀", "Goodlugg team") : T("파트너", "Partner");
+      }
+      function listHtml() {
+        var rows = shown();
+        if (!rows.length) return '<div class="empty">' + T("메일이 없습니다.", "No emails.") + "</div>";
+        return rows
+          .map(function (m) {
+            return (
+              '<button type="button" class="letter' + (cur && cur.id === m.id ? " on" : "") + '" data-id="' + m.id + '"><b>' + (m.mine && m.id > seen ? '<i class="new"></i>' : "") + esc(m.subject) + "</b><span>" +
+              '<span class="tag ' + (m.to_role === "STAFF" ? "blue" : "pur") + '">' + toName(m) + "</span>" + esc(m.partner) + " / " + dayTime(m.created_at) + "</span></button>"
+            );
+          })
+          .join("");
+      }
+      function paneHtml() {
+        if (!cur) return '<div class="empty">' + T("왼쪽에서 메일을 선택해 주세요.", "Pick an email on the left.") + "</div>";
+        var hasAlt = !!cur.body_alt;
+        var lang = mlang || cur.lang;
+        var st = STAGE[cur.template];
+        var flow = [T("신청 접수", "Application"), T("승인과 코드 발급", "Approval and code"), T("정산 명세서", "Statement"), T("지급 완료", "Payment")];
+        return (
+          '<div class="mailbar"><div class="row"><span class="tag ' + (cur.to_role === "STAFF" ? "blue" : "pur") + '">' + toName(cur) + '</span><span class="small muted">' + esc(cur.to) + "</span></div>" +
+          (hasAlt ? '<div class="seg" id="mlang"><button type="button" data-l="ko"' + (lang === "ko" ? ' class="on"' : "") + '>KOR</button><button type="button" data-l="en"' + (lang === "en" ? ' class="on"' : "") + ">ENG</button></div>" : '<span class="small muted">' + T("운영팀 메일은 한 가지 언어입니다", "Team emails are in one language") + "</span>") +
+          "</div>" + mailView(cur, lang) +
+          '<div class="flow">' + flow.map(function (x, i) { return (i ? "<span>›</span>" : "") + (i === st ? "<b>" + x + "</b>" : "<span>" + x + "</span>"); }).join("") + "</div>" +
+          (cur.to_role === "STAFF" ? '<div class="pad"><a class="btn" href="admin.html?app=' + cur.app_id + '">' + T("관리자에서 신청서 검토", "Review in admin") + "</a></div>" : "")
+        );
+      }
+      function render() {
+        $("app").innerHTML =
+          '<div class="between"><h1>' + T("메일함", "Inbox") + '</h1><div class="tabs" id="roleTabs" style="min-width: min(100%, 420px)">' +
+          [["ALL", T("전체 메일", "All")], ["STAFF", T("굿럭 운영팀 수신", "To the Goodlugg team")], ["PARTNER", T("파트너 수신", "To the partner")]].map(function (x) { return '<button type="button" data-r="' + x[0] + '"' + (role === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>"; }).join("") +
+          '</div></div><p class="sub">' + T("신청, 승인, 정산 때마다 실제로 발송될 메일입니다. 이 모델에서는 발송하지 않고 여기에 모아 보여 드립니다.", "These are the emails that would be sent on application, approval and payout. This model does not send them. It collects them here.") + "</p>" +
+          '<div class="mailgrid"><div class="letters" id="letters">' + listHtml() + '</div><div class="mailpane" id="pane">' + paneHtml() + "</div></div>";
+        $("roleTabs").onclick = function (e) {
+          var b = e.target.closest("button");
+          if (!b) return;
+          role = b.getAttribute("data-r");
+          if (cur && role !== "ALL" && cur.to_role !== role) pick(shown()[0] || null);
+          else render();
+        };
+        $("letters").onclick = function (e) {
+          var b = e.target.closest(".letter");
+          if (!b) return;
+          var id = Number(b.getAttribute("data-id"));
+          pick(LIST.filter(function (m) { return m.id === id; })[0]);
+          if (window.innerWidth < 900) $("pane").scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        var seg = $("mlang");
+        if (seg)
+          seg.onclick = function (e) {
+            var b = e.target.closest("button");
+            if (!b) return;
+            mlang = b.getAttribute("data-l");
+            render();
+          };
+      }
+      function pick(m) {
+        cur = m;
+        mlang = null;
+        render();
+      }
+
+      $("app").innerHTML = '<h1>' + T("메일함", "Inbox") + '</h1><div class="empty">' + T("불러오는 중입니다.", "Loading.") + "</div>";
+      var tq = /^[0-9a-f-]{36}$/i.test(Q.get("t") || "") ? Q.get("t") : null;
+      Promise.all([rpc("pp_mailbox", { p_tokens: myTokens() }), tq && !Q.get("app") ? rpc("pp_partner", { p_token: tq }).catch(function () { return null; }) : null])
+        .then(function (res) {
+          var list = res[0];
+          LIST = list || [];
+          var app = Number(Q.get("app") || 0) || (res[1] && res[1].ok ? res[1].application.id : 0);
+          var first = shown().filter(function (m) { return app ? m.app_id === app : m.mine; })[0] || shown()[0] || null;
+          cur = first;
+          render();
+          var top = LIST.reduce(function (a, m) { return m.mine ? Math.max(a, m.id) : a; }, seen);
+          localStorage.setItem("pp_mail_seen", String(top));
+        })
+        .catch(function (e) {
+          $("app").innerHTML = "<h1>" + T("메일함", "Inbox") + '</h1><div class="msg err">' + esc(e.message) + "</div>";
+        });
+    </script>
+  </body>
+</html>
