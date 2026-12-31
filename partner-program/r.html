@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <meta name="robots" content="noindex" />
+    <title>Goodlugg Partner Program: Referral link</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="wrap"><div id="page" style="margin-top:28px"></div></div>
+    <script src="app.js"></script>
+    <script>
+      (async function () {
+        var q = new URLSearchParams(location.search);
+        var code = (q.get("c") || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+        var entry = (q.get("e") || "").toLowerCase() === "qr" ? "QR" : "LINK";
+        var next = "book.html";
+        if (!code) {
+          $("page").innerHTML =
+            '<div class="card"><h3>' + T("추천 링크가 아닙니다", "This is not a referral link") + "</h3><p>" +
+            T("파트너 코드가 없는 주소입니다. 예약은 그대로 진행할 수 있습니다.", "The address has no partner code. You can still book.") +
+            '</p><p><a class="btn" href="' + next + '">' + T("예약 테스트로 이동", "Go to the booking test") + "</a></p></div>";
+          return;
+        }
+        $("page").innerHTML = '<p class="muted">' + T("추천 링크를 확인하는 중입니다.", "Checking the referral link.") + "</p>";
+        try {
+          var r = await rpc("pp_click", { p_code: code, p_entry: entry });
+          if (!r.ok) {
+            $("page").innerHTML =
+              '<div class="card"><h3>' + T("사용할 수 없는 추천 링크입니다", "This referral link cannot be used") + "</h3><p>" +
+              T("코드가 없거나 기간이 끝났습니다. 예약은 그대로 진행할 수 있습니다.", "The code does not exist or has ended. You can still book.") +
+              '</p><p><a class="btn" href="' + next + '">' + T("예약 테스트로 이동", "Go to the booking test") + "</a></p></div>";
+            return;
+          }
+          setRef({ code: r.code, entry: entry, clicked_at: r.clicked_at, name: r.name, type: r.type, guest_discount_rate: r.guest_discount_rate, services: r.services });
+          $("page").innerHTML =
+            '<div class="card" style="border:2px solid var(--purple)"><p><span class="tag pur">' + esc(entry === "QR" ? "QR" : T("링크", "Link")) + "</span></p><h3>" +
+            esc(r.name) + T(" 추천으로 방문하셨습니다", " referred you") + "</h3><p>" +
+            T("방문이 기록되었습니다. 이 브라우저에서 예약하면 추천 실적으로 인정됩니다.", "Your visit was recorded. A booking from this browser will be credited to this partner.") +
+            '</p><p><a class="btn" href="' + next + '">' + T("예약 테스트로 이동", "Go to the booking test") + "</a></p>" +
+            '<p class="muted">' + T("잠시 후 자동으로 이동합니다.", "You will be forwarded in a moment.") + "</p></div>";
+          if (q.get("stay") !== "1") {
+            setTimeout(function () {
+              location.href = next;
+            }, 1800);
+          }
+        } catch (x) {
+          $("page").innerHTML = '<div class="msg err">' + esc(x.message) + '</div><p><a class="btn" href="' + next + '">' + T("예약 테스트로 이동", "Go to the booking test") + "</a></p>";
+        }
+      })();
+    </script>
+  </body>
+</html>

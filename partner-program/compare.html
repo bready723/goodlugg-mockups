@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+<title>Partner Program: Benchmark</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.pin .tag { margin: 0 1px; }
+.grid .card { margin: 0; min-width: 0; }
+.panel { margin-top: 12px; }
+.card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 8px; font-size: 16.5px; }
+.card h3 small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.ln { margin: 5px 0; font-size: 14px; overflow-wrap: anywhere; }
+.ln b { color: var(--purple); margin-right: 7px; white-space: nowrap; }
+.take { margin: 10px 0 6px; padding: 8px 10px; border: 1px solid #e2d8ec; border-radius: 10px; background: var(--tint); font-size: 14px; overflow-wrap: anywhere; }
+.take b { margin-right: 7px; white-space: nowrap; }
+.src { margin: 8px 0 0; overflow-wrap: anywhere; word-break: normal; }
+.note .src { margin-top: 6px; }
+.wrap { word-break: keep-all; }
+#cmpTabs button { padding: 0 10px; font-size: 13px; }
+table.cmp td, table.cmp th { white-space: normal; vertical-align: top; overflow-wrap: anywhere; }
+table.cmp td:nth-child(1) { font-weight: 600; }
+@media (min-width: 620px) {
+  table.cmp { table-layout: fixed; }
+  table.cmp th:nth-child(1) { width: 40%; }
+  table.cmp th:nth-child(2) { width: 27%; }
+}
+@media (max-width: 619px) {
+  table.cmp thead { display: none; }
+  table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: 100%; }
+  table.cmp tr { padding: 11px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp tr:last-child { border-bottom: 0; }
+  table.cmp td { padding: 2px 0; border: 0; font-size: 14px; }
+  table.cmp td:nth-child(1) { font-size: 14.5px; font-weight: 700; padding-bottom: 5px; }
+  table.cmp td[data-ko]::before { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-right: 7px; }
+  html[data-lang="ko"] table.cmp td[data-ko]::before { content: attr(data-ko); }
+  html[data-lang="en"] table.cmp td[data-en]::before { content: attr(data-en); }
+  table.cmp td:nth-child(3) { color: var(--purple); font-weight: 600; }
+  table.cmp td:nth-child(3)::before { color: var(--purple) !important; }
+}
+.nv { columns: 2; column-gap: 24px; }
+@media (min-width: 760px) { .nv { columns: 4; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1><span class="ko">타사 파트너 프로그램 비교</span><span class="en">How other companies run partner programs</span></h1>
+<div class="pin"><span class="ko">📍 카드마다 출처 링크와 확인 수준 표시: <span class="tag ok">공식 페이지</span> <span class="tag wait">제3자 자료</span> <span class="tag gray">미확인</span>. '검색 요약'은 공식 페이지를 검색 결과 요약으로만 확인한 경우, 미확인 회사는 맨 아래 목록에만 기재.</span><span class="en">📍 Every card carries a source link and a label for how it was checked: <span class="tag ok">Official page</span> <span class="tag wait">Third party</span> <span class="tag gray">Not verified</span>. "Snippet" means the official page was seen only as a search-result summary; companies that could not be verified are only named in the list at the bottom.</span></div>
+<h2><span class="ko">굿럭이 가져올 수 있는 것</span><span class="en">What Goodlugg can take</span></h2>
+<div class="tw"><table class="cmp">
+<thead><tr><th><span class="ko">운영 방식</span><span class="en">Practice</span></th><th><span class="ko">확인된 회사</span><span class="en">Seen at</span></th><th><span class="ko">이 모델에서는</span><span class="en">In this model</span></th></tr></thead>
+<tbody>
+<tr><td><span class="ko">예약 1건에 수령처 1곳: 사업체가 받고 직원 몫은 호텔이 처리</span><span class="en">One payee per booking; the business earns and any staff share is handled by the hotel</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Welcome Pickups, Viator</span><span class="en">Welcome Pickups, Viator</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">예약 1건에 보상 1개, 받을 계정은 호텔이 지정</span><span class="en">One reward per booking; the hotel names the receiving account</span></td></tr>
+<tr><td><span class="ko">직원 보상은 계좌 이체가 아님 (기프트카드, 계정 적립). 개인 지급은 호텔 승인 시에만</span><span class="en">Staff rewards are not bank transfers (gift cards, account credit); individuals only with hotel approval</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Welcome Pickups, The Guestbook</span><span class="en">Welcome Pickups, The Guestbook</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">포인트 경로, 호텔 동의 체크 포함</span><span class="en">Points route with a hotel consent tick</span></td></tr>
+<tr><td><span class="ko">호텔마다 전용 예약 링크와 데스크 QR, 코드 입력은 보조 수단</span><span class="en">Each hotel gets its own booking link and desk QR; typed code is the backup</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Welcome Pickups (전용 페이지 링크), LUGGit, Luggage Forward, LuggageHero</span><span class="en">Welcome Pickups (landing page link only), LUGGit, Luggage Forward, LuggageHero</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">파트너별 링크와 QR, 코드 입력도 인정</span><span class="en">Link and QR per partner, typed code accepted</span></td></tr>
+<tr><td><span class="ko">서비스가 완료됐을 때만 지급, 대기와 확정을 따로 표시</span><span class="en">Pay only when the service is completed; show pending and confirmed separately</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Creatrip (대기와 확정을 화면에 따로 표시), Viator, Bounce, Klook (완료 후 지급)</span><span class="en">Creatrip (shows pending and confirmed separately), Viator, Bounce, Klook (pay after completion)</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">배송 완료 시 보상 생성, 환불 시 차감, 대시보드에 두 가지 상태</span><span class="en">Reward created at delivery, deducted on refund, two statuses on the dashboard</span></td></tr>
+<tr><td><span class="ko">추천 인정 기간 30일</span><span class="en">30-day referral window</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Creatrip, Viator, Stasher, Klook, KKday</span><span class="en">Creatrip, Viator, Stasher, Klook, KKday</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">30일, 어드민 설정값</span><span class="en">30 days as an admin setting</span></td></tr>
+<tr><td><span class="ko">게스트가 온라인으로 결제하는 금액이 없는 예약에는 건당 정액</span><span class="en">Flat amount per booking where the guest pays nothing online</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Creatrip</span><span class="en">Creatrip</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">크리에이터는 정액 + 비율 (무료 짐 예약도 보상)</span><span class="en">Fixed amount + percentage for creators (covers a free-bag booking)</span></td></tr>
+<tr><td><span class="ko">게스트 할인과 파트너 보상을 하나의 비용으로 표시</span><span class="en">Guest discount and partner reward shown as one cost</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Bounce, Stasher</span><span class="en">Bounce, Stasher</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">어드민에 파트너별 할인 + 보상 = 총비용 표시</span><span class="en">Admin shows discount + reward = total cost per partner</span></td></tr>
+<tr><td><span class="ko">월 1회 지급, 낮은 최소 금액, 잔액 이월</span><span class="en">Monthly payout, low minimum, balance rolls over</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Bounce, Stasher, Creatrip (월 지급), Radical Storage (이월 명시), Welcome Pickups (요청 시 지급)</span><span class="en">Bounce, Stasher, Creatrip (monthly), Radical Storage (states rollover), Welcome Pickups (pays on request)</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">현금 명세서는 최소 금액 이상일 때만, 미만은 이월</span><span class="en">Cash statement only above a minimum, rollover</span></td></tr>
+<tr><td><span class="ko">회사가 파트너 대신 인보이스 작성</span><span class="en">Company prepares the invoice for the partner</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Welcome Pickups (셀프 인보이스 옵션)</span><span class="en">Welcome Pickups (self-invoice option)</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">세금계산서 초안은 굿럭이 작성, 파트너가 승인</span><span class="en">Tax invoice drafted by Goodlugg, partner approves</span></td></tr>
+<tr><td><span class="ko">현금 대신 포인트 선택 가능</span><span class="en">Points offered instead of cash</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Creatrip</span><span class="en">Creatrip</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">포인트 경로</span><span class="en">Points route</span></td></tr>
+<tr><td><span class="ko">낮은 가입 문턱, 팔로워 수보다 오디언스 국가</span><span class="en">Low bar to join; audience country matters more than follower count</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Creatrip, Holafly</span><span class="en">Creatrip, Holafly</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">도달 범위 질문은 유지, 팔로워 최소 기준 없음</span><span class="en">Reach questions kept, no follower minimum</span></td></tr>
+<tr><td><span class="ko">작은 회사는 자체 포털, 큰 회사는 제휴 네트워크</span><span class="en">Small companies run it in their own portal, large ones use networks</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">자체 포털: Creatrip, Bounce. 네트워크: Klook, Trip.com</span><span class="en">Own portal: Creatrip, Bounce. Networks: Klook, Trip.com</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">기존 어드민 확장, 네트워크 미사용</span><span class="en">Extend the existing admin, no network</span></td></tr>
+<tr><td><span class="ko">남용 방지 규칙 공개: 본인 및 자기 사업체 추천 금지, 쿠폰 사이트 금지, 브랜드 키워드 광고 금지</span><span class="en">Published abuse rules: no self or own-business referral, no coupon sites, no brand-keyword ads</span></td><td data-ko="확인된 회사" data-en="Seen at"><span class="ko">Welcome Pickups (본인 사업체 소개 제외), Luggage Forward (수수료와 할인 나눠 주기 금지), Send My Bag (쿠폰 사이트 제외), Stasher (제3자 자료: 브랜드 키워드 광고 금지)</span><span class="en">Welcome Pickups (no own-business referrals), Luggage Forward (no sharing commission or discounts), Send My Bag (no coupon sites), Stasher (third party: no brand-keyword ads)</span></td><td data-ko="이 모델" data-en="This model"><span class="ko">파트너 약관에 명시, 결제 단계에서 본인 추천 차단</span><span class="en">Listed in partner terms; self-referral blocked at checkout</span></td></tr>
+</tbody></table></div>
+<div class="note"><p><span class="ko">알아둘 반대 선례: Klook은 게스트가 은행, 결제사, 로열티 프로그램 프로모션을 쓰면 대체로 수수료 대상에서 제외하고 (제3자: Cuelinks), 승인되지 않은 프로모 코드를 쓰면 0%로 처리 (공식 페이지 검색 요약, 제3자: Involve Asia). 반대로 Creatrip은 일부 상품에 예약 1건당 2,000~4,000원을 정액 지급하며, 고객의 온라인 결제가 0원인 예약도 일부 포함 (공식 페이지).</span><span class="en">An opposite precedent worth knowing: at Klook, promotions involving banks, payment gateways or loyalty programs are usually not eligible for commission (third party: Cuelinks), and a non-approved promo code means 0% (official page snippet; third party: Involve Asia). Creatrip goes the other way: a flat 2,000 to 4,000 KRW per booking on selected products, including some where the customer pays nothing online (official page).</span></p><p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://www.cuelinks.com/campaigns/klook-affiliate-program" target="_blank" rel="noopener">cuelinks.com</a> (<span class="ko">제3자</span><span class="en">third party</span>), <a href="https://involve.asia/blog/klook-affiliate-program/" target="_blank" rel="noopener">involve.asia</a> (<span class="ko">제3자</span><span class="en">third party</span>), <a href="https://www.klook.com/en-US/blog/partner/tracking-your-performance" target="_blank" rel="noopener">klook.com</a> (<span class="ko">검색 요약</span><span class="en">snippet</span>), <a href="https://creatrip.com/en/blog/14690" target="_blank" rel="noopener">creatrip.com</a></p></div>
+<section id="companies">
+<h2><span class="ko">회사별 운영 방식</span><span class="en">How each company runs it</span></h2>
+<div class="tabs fit" id="cmpTabs">
+<button type="button" data-p="p-hotel" class="on"><span class="ko">호텔, 임직원</span><span class="en">Hotels, staff</span><em>11</em></button>
+<button type="button" data-p="p-creator"><span class="ko">크리에이터</span><span class="en">Creators</span><em>13</em></button>
+<button type="button" data-p="p-storage"><span class="ko">보관, 배송</span><span class="en">Storage, delivery</span><em>7</em></button>
+</div>
+<div class="panel" id="p-hotel">
+<div class="grid g2">
+<div class="card">
+<h3>Welcome Pickups <small><span class="ko">호텔</span><span class="en">hotels</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">호텔 전용 게스트 랜딩 페이지 링크, PMS/채널 매니저 연동</span><span class="en">Hotel's own guest landing page link; PMS or channel manager integration</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">호텔이 비율 또는 정액으로 직접 설정, 첫 예약 후 고정. 요율은 비공개</span><span class="en">Hotel sets a percentage or a fixed amount, locked after the first booking. Rate not published</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">요청 시 지급, 잔액 50유로 초과부터. 은행, PayPal, 기프트카드 중 선택. 기프트카드는 구성원끼리 비율로 분배 가능. 셀프 인보이스 옵션</span><span class="en">On request once the balance is over 50 EUR; bank, PayPal or gift card. A gift-card payout can be split among members by share. Self-invoice option</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">취소된 이동 건은 수수료 없음</span><span class="en">No commission on cancelled transfers</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">호텔이 직접 가입, 가입 즉시 대시보드 이용</span><span class="en">Hotel signs up by itself and gets the dashboard right away</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">호텔 계정 1곳에 지급, 직원 몫은 호텔이 분배</span><span class="en">Pay the hotel account once; the hotel splits any staff share</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://help.partners.welcomepickups.com/en/help-center/hotels/commissions-setup" target="_blank" rel="noopener">help.partners.welcomepickups.com</a> (<span class="ko">수수료 설정</span><span class="en">commission setup</span>), <a href="https://help.partners.welcomepickups.com/en/help-center/hotels/collect-commissions" target="_blank" rel="noopener">help.partners.welcomepickups.com</a> (<span class="ko">수수료 수령</span><span class="en">collecting commissions</span>), <a href="https://help.partners.welcomepickups.com/en/help-center/hotels/add-remove-members" target="_blank" rel="noopener">help.partners.welcomepickups.com</a> (<span class="ko">기프트카드 구성원</span><span class="en">gift-card members</span>), <a href="https://help.partners.welcomepickups.com/en/help-center/hotels/guests-page" target="_blank" rel="noopener">help.partners.welcomepickups.com</a> (<span class="ko">게스트 페이지</span><span class="en">guests page</span>), <a href="https://go.partner.welcomepickups.com/en/ppc/hotels/conversion-general" target="_blank" rel="noopener">go.partner.welcomepickups.com</a></p>
+</div>
+<div class="card">
+<h3>Welcome Pickups Ambassador <small><span class="ko">사업체 소개</span><span class="en">refers businesses</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">게스트가 아니라 사업체를 소개하는 프로그램. 먼저 접수된 유효 소개만 인정</span><span class="en">Refers businesses, not guests. The first valid referral wins</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">첫 이동 시 100/50유로, 다섯 번째 이동 시 200/100유로, 이후 3년간 이동 1건당 1유로</span><span class="en">100/50 EUR at the first transfer, 200/100 EUR at the fifth, then 1 EUR per transfer for 3 years</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">30일간 대기 상태, 이동이 취소되거나 환불되면 차감</span><span class="en">Pending for 30 days; reduced if transfers are cancelled or refunded</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">본인, 본인이 소유하거나 운영하는 사업체는 소개 대상에서 제외</span><span class="en">You and any business you own or run cannot be referred</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">30일 대기 후 확정, 본인 사업체 소개 금지 문구 참고</span><span class="en">Borrow the 30-day pending period and the no-own-business wording</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://help.partners.welcomepickups.com/en/help-center/ambassador-program/how-commissions-work" target="_blank" rel="noopener">help.partners.welcomepickups.com</a> (<span class="ko">수수료 방식</span><span class="en">how commissions work</span>), <a href="https://help.partners.welcomepickups.com/en/help-center/ambassador-program/who-to-refer" target="_blank" rel="noopener">help.partners.welcomepickups.com</a> (<span class="ko">소개 대상</span><span class="en">who to refer</span>)</p>
+</div>
+<div class="card">
+<h3>The Guestbook <small><span class="ko">호텔 로열티, 직원 모델</span><span class="en">hotel loyalty, staff model</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">직원 각자의 로그인에서 초대 발송, 중복 등록은 거부</span><span class="en">Invites sent from each employee's own login; duplicate entries rejected</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">소개한 게스트 숙박액의 1% 캐시백, 직원 개인 회원 계정에 적립</span><span class="en">1% cash back on the referred guest's stays, credited to the employee's personal member account</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">적립분을 사용하는 방식, 세부 내용은 미공개</span><span class="en">Taken by redemption; details not stated</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">게스트가 조건에 맞는 숙박을 마친 뒤 지급</span><span class="en">Paid after the guest completes a qualifying stay</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">호텔이 승인한 직원 개인만 참여</span><span class="en">Only individual employees the hotel approves</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">개인 보상은 호텔 승인 전제, 계좌 이체 대신 계정 적립</span><span class="en">Individual rewards only with hotel approval, as account credit and not a bank transfer</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://hotelhelp.theguestbook.com/en/how-does-the-guestbooks-referral-program-works" target="_blank" rel="noopener">hotelhelp.theguestbook.com</a> (<span class="ko">추천 프로그램</span><span class="en">referral program</span>), <a href="https://hotelhelp.theguestbook.com/en/guest-agent-referral-program" target="_blank" rel="noopener">hotelhelp.theguestbook.com</a> (<span class="ko">직원 추천</span><span class="en">guest agent referrals</span>)</p>
+</div>
+<div class="card">
+<h3>Viator <small><span class="ko">여행 에이전트</span><span class="en">travel agents</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">전용 에이전트 사이트에서 직접 예약, 고객에게 보내는 공유 링크</span><span class="en">Agent books on a dedicated agent site; a share-with-client link</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">8%. 호스트 에이전시가 받아 소속 에이전트에게 분배</span><span class="en">8%. The host agency is paid, then pays its member agents</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">은행 이체 월 1회 (최소 50달러), PayPal 주 1회 (최소 없음)</span><span class="en">Bank monthly with a 50 USD minimum; PayPal weekly with no minimum</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">취소 예약은 수수료 없음, 여행일 이후 지급</span><span class="en">No commission on cancelled bookings; paid after the travel date</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">회사 단위로 지급하고 내부 분배는 회사에 맡기는 선례</span><span class="en">Precedent for paying the business and leaving the internal split to it</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://agentcenter.viator.com/resources/commission-and-payments/" target="_blank" rel="noopener">agentcenter.viator.com</a> (<span class="ko">수수료와 지급</span><span class="en">commission and payments</span>), <a href="https://agentcenter.viator.com/join-today/" target="_blank" rel="noopener">agentcenter.viator.com</a> (<span class="ko">가입</span><span class="en">join page</span>)</p>
+</div>
+<div class="card">
+<h3>Mozio <small><span class="ko">호텔</span><span class="en">hotels</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">직원이 포털에서 대신 예약. 위젯, 화이트 라벨, API 제공</span><span class="en">Staff book in a portal; widget, white label and API also offered</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">호텔이 수수료 또는 마크업을 비율이나 정액으로 설정</span><span class="en">Hotel sets a commission or markup, as a percentage or a fixed amount</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">직원이 포털에서 직접 취소 가능</span><span class="en">Staff can cancel in the portal</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">직원 대리 예약 화면은 다음 단계 후보</span><span class="en">Staff booking for a guest is a later-phase option</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://www.mozio.com/hotels" target="_blank" rel="noopener">mozio.com</a></p>
+</div>
+<div class="card">
+<h3>LUGGit <small><span class="ko">호텔</span><span class="en">hotels</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">호텔 전용 예약 페이지, 직원 대리 예약, 리셉션 스탠드</span><span class="en">Custom hotel booking page; staff can book for guests; reception stands</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">서비스 1건당 정액 수수료. 2020년 코드 방식에서는 게스트 약 3유로 할인</span><span class="en">Fixed commission per service. The 2020 code model gave guests about 3 EUR off</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">영업팀을 통해 가입</span><span class="en">Joined through the sales team</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">호텔별 예약 페이지와 데스크 비치물</span><span class="en">Per-hotel booking page plus a desk stand</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://luggit.app/partnerships/luggage-storage-for-hotels" target="_blank" rel="noopener">luggit.app</a> (<span class="ko">호텔</span><span class="en">hotels</span>), <a href="https://luggit.app/blog/what-to-expect-as-a-luggit-partner" target="_blank" rel="noopener">luggit.app</a> (<span class="ko">파트너 안내 글</span><span class="en">partner blog post</span>)</p>
+</div>
+<div class="card">
+<h3>Luggage Forward <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">고유 URL, 직접 입력하는 제휴 코드, 전용 전화번호. QR과 프로모 코드도 제공</span><span class="en">Unique URL, typed affiliate code or a unique phone number; QR and promo codes offered</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">실수령 금액의 8%, 할인 적용 판매는 대상 제외</span><span class="en">8% of money received; discounted sales not eligible</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">분기별, 30일 이내. 최소 25달러. 달러 수표, 100달러 초과 시 송금</span><span class="en">Quarterly, within 30 days; 25 USD minimum; USD check, wire over 100 USD</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">최종 배송이 끝난 분기 기준으로 정산</span><span class="en">Tied to the quarter of final delivery</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">제휴사, 에이전시, 호텔 대상. 소개 통화 후 진행</span><span class="en">Affiliates, agencies and hotels; starts with an intro call</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">수수료나 할인 나눠 주기 금지, 코드는 비공개 유지</span><span class="en">No sharing of commission or discounts; codes kept non-public</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">링크, 코드, QR 병행은 채택. 할인 건 무보상은 반대 사례</span><span class="en">Take link, code and QR together; zero reward on discounted sales is the opposite example</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://www.luggageforward.com/legal/affiliate-terms/" target="_blank" rel="noopener">luggageforward.com</a> (<span class="ko">제휴 약관</span><span class="en">affiliate terms</span>), <a href="https://www.luggageforward.com/partners/" target="_blank" rel="noopener">luggageforward.com</a> (<span class="ko">파트너</span><span class="en">partners</span>)</p>
+</div>
+<div class="card">
+<h3>LuggageHero <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span> <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">링크와 프로모 코드. 쿠키 기간은 Awin에 30일과 180일이 함께 표기 (제3자, 자체 불일치)</span><span class="en">Link and promo code. Awin lists both 30 and 180 days for the cookie (third party, self-contradictory)</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">공식 페이지에 요율 없음, Awin 기준 10% (제3자). 게스트 할인 코드를 써도 보상 발생</span><span class="en">No rate on the official page; 10% per Awin (third party). Guest discount codes still earn</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">예약이 완료된 뒤 적립</span><span class="en">Earned once the booking has been completed</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">호텔, 컨시어지 서비스, 호스트 대상. 신청 양식</span><span class="en">Hotels, concierge services and hosts; signup form</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">쿠폰, 캐시백, 검색 광고 퍼블리셔 제외 (제3자)</span><span class="en">Coupon, cashback and paid-search publishers excluded (third party)</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">할인과 보상을 함께 주는 선례</span><span class="en">Precedent for giving the discount and the reward together</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://luggagehero.com/affiliate-program" target="_blank" rel="noopener">luggagehero.com</a>, <a href="https://ui.awin.com/merchant-profile/37952" target="_blank" rel="noopener">ui.awin.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>Bounce <small><span class="ko">제휴, 호텔</span><span class="en">affiliate, hotels</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">고유 추천 링크. 호텔 리셉션용 맞춤 QR 안내물</span><span class="en">Unique referral link; custom QR signage for the reception desk</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">수수료 10%, 게스트 할인 10%, 또는 둘로 나누기 중 선택. 호텔 페이지의 수익 배분율은 미공개</span><span class="en">10% commission, 10% guest discount, or a bit of both. Revenue share on the hotel page not stated</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">매월 첫 주, Stripe, 최소 금액 없음</span><span class="en">Monthly in the first week, by Stripe, no minimum</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">완료된 예약에만 지급</span><span class="en">Paid on completed bookings</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">호텔 포함 누구나 신청, 승인 후 시작</span><span class="en">Anyone including hotels; form, then approval</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">스팸, 오해 소지 표현 금지. 위반 시 해지</span><span class="en">No spam or misleading claims; termination</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">데스크 QR, 최소 금액 없는 월 지급</span><span class="en">Desk QR and a monthly payout with no minimum</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://bounce.com/ls/affiliates" target="_blank" rel="noopener">bounce.com</a> (<span class="ko">제휴</span><span class="en">affiliates</span>), <a href="https://bounce.com/partner/hotels" target="_blank" rel="noopener">bounce.com</a> (<span class="ko">호텔</span><span class="en">hotels</span>)</p>
+</div>
+<div class="card">
+<h3>Kiwitaxi <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">프로모 코드 또는 링크</span><span class="en">Promo code or link</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">프로모 코드는 주문 금액의 10%, 링크는 10~15%</span><span class="en">A promo code pays 10% of the order price; a link pays 10 to 15%</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">코드와 링크 모두 인정</span><span class="en">Accept both a code and a link</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://kiwitaxi.com/en/kiwitaxibusiness/" target="_blank" rel="noopener">kiwitaxi.com</a></p>
+</div>
+<div class="card">
+<h3>FareHarbor <small><span class="ko">투어 예약 시스템의 제휴 프로그램</span><span class="en">affiliate program of a tour booking system</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">제휴사 대시보드에서 오프라인 예약 또는 웹사이트 링크 추가. API 연동도 가능</span><span class="en">Affiliate dashboard to book offline or add links to a website; API connection also possible</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">판매분에 대한 월 단위 수수료, 요율은 페이지에 없음</span><span class="en">Monthly commission on sales generated; no rate on the page</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">신청 양식에서 업종 선택: 숙박, 인플루언서, 여행 블로거, 온라인 여행사 등</span><span class="en">Signup form asks for a business type: accommodation, influencer, travel blogger, online travel agency and others</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">신청서 하나에서 업종으로 파트너 유형 구분</span><span class="en">One signup form that sorts partners by business type</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://fareharbor.com/become-an-affiliate" target="_blank" rel="noopener">fareharbor.com</a></p>
+</div>
+</div>
+</div>
+<div class="panel hide" id="p-creator">
+<div class="grid g2">
+<div class="card">
+<h3>Creatrip <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">?utm_source=CODE 링크. 첫 클릭부터 30일, 같은 기기와 브라우저</span><span class="en">Link with ?utm_source=CODE; 30 days from the first click; same device and browser</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">결제 금액의 6~8%, 예약금의 40%. 일부 상품은 예약 1건당 2,000~4,000원 정액 (온라인 결제가 0원인 예약 포함)</span><span class="en">6 to 8% of the amount paid; 40% of a deposit. Flat 2,000 to 4,000 KRW per booking on selected products, including some where the customer pays nothing online</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">최소 50,000원. 10일 안내, 20일까지 신청, 다음 달 5일 지급. 은행 이체. 첫 지급 시 계약서와 신분증. 한국 거주자 3.3% 원천징수, 해외는 송금 수수료와 환전 수수료 부담. 포인트 1:1 전환도 가능</span><span class="en">Minimum 50,000 KRW. Notice on the 10th, request by the 20th, paid on the 5th of the next month. Bank. Contract and ID at the first payout. 3.3% withheld for Korea residents; overseas transfer and FX fees apply. Or points at 1:1</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">서비스 이용일에 확정. 취소 시 무효, 부분 환불분은 제외. 예상 수익과 확정 수익을 따로 표시</span><span class="en">Confirmed on the day the service is used. Cancellation voids it; partial refunds excluded. Estimated and confirmed earnings shown separately</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">팔로워 최소 기준 없음, 심사 5영업일</span><span class="en">No follower minimum; review within 5 business days</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">가장 가까운 선례: 건당 정액, 포인트 선택, 낮은 가입 문턱</span><span class="en">Closest precedent: flat fee per booking, points option, low entry bar</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://creatrip.com/en/blog/14690" target="_blank" rel="noopener">creatrip.com</a></p>
+</div>
+<div class="card">
+<h3>Klook Affiliate <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span> <span class="tag ok"><span class="ko">공식 페이지 (검색 요약)</span><span class="en">Official page (snippet)</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">링크. 30일, 호텔과 렌터카는 7일 (제3자: Involve Asia)</span><span class="en">Link; 30 days, 7 for hotels and cars (third party: Involve Asia)</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">카테고리별 2~6.5%, eSIM 20% (제3자). 승인되지 않은 프로모 코드를 쓰면 0%, 대시보드에 promo_unsuitable로 표시 (공식 페이지 검색 요약, 제3자)</span><span class="en">2 to 6.5% by category, eSIM 20% (third party). 0% when a non-approved promo code is used, shown as promo_unsuitable in the dashboard (official page snippet; third party)</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">제휴 네트워크를 통해 지급 (제3자)</span><span class="en">Through the network (third party)</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">이용 완료 건에 지급, 검증 60일. 은행, 결제사, 로열티 프로그램 프로모션은 대체로 대상 제외. 네트워크 발급 코드나 사이트 전체 코드만 인정, 친구 추천 코드는 제휴 추적보다 우선 (제3자: Cuelinks)</span><span class="en">Paid on consumed bookings; 60-day validation. Promotions involving banks, payment gateways or loyalty programs are usually not eligible. Only network-issued or site-wide codes are payable, and a refer-a-friend code overrides affiliate tracking (third party: Cuelinks)</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">브랜드 키워드 입찰 금지 (제3자)</span><span class="en">No brand bidding (third party)</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">반대 선례: 다른 프로모션을 쓰면 보상 없음</span><span class="en">Opposite precedent: no reward when another promotion is used</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://www.klook.com/en-US/blog/partner/tracking-your-performance" target="_blank" rel="noopener">klook.com</a> (<span class="ko">검색 요약</span><span class="en">snippet</span>), <a href="https://involve.asia/blog/klook-affiliate-program/" target="_blank" rel="noopener">involve.asia</a> (<span class="ko">제3자</span><span class="en">third party</span>), <a href="https://www.cuelinks.com/campaigns/klook-affiliate-program" target="_blank" rel="noopener">cuelinks.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>Klook Kreator <span class="tag ok"><span class="ko">공식 페이지 (검색 요약)</span><span class="en">Official page (snippet)</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">고유 프로모 코드, 팔로워 할인 겸용</span><span class="en">Unique promo code that also gives followers a discount</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">요율 비공개</span><span class="en">Rate not published</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">최소 150달러, 은행 이체. 15일까지 계산, 월말 지급</span><span class="en">Minimum 150 USD; bank transfer; calculated by the 15th, paid at month end</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">완료된 예약 기준, 지급까지 최대 3개월</span><span class="en">Per completed booking; payout can take up to 3 months</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">팔로워 1,000명, 공개 계정</span><span class="en">1,000 followers and a public account</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">높은 최소 지급액과 긴 대기는 피할 것</span><span class="en">Avoid a high payout floor and a long wait</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://klook.com/en-SG/blog/klook-kreator-program-singapore" target="_blank" rel="noopener">klook.com</a> (<span class="ko">검색 요약</span><span class="en">snippet</span>)</p>
+</div>
+<div class="card">
+<h3>Viator <small><span class="ko">크리에이터</span><span class="en">creators</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">링크, 30일 쿠키. 어떤 상품을 예약해도 인정</span><span class="en">Link; 30-day cookie; any experience booked counts</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">8%</span><span class="en">8%</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">PayPal 주 1회 (최소 없음), 은행 이체 월 1회 (최소 50달러). 지급 통화 선택 가능</span><span class="en">PayPal weekly with no minimum; bank monthly with a 50 USD minimum; payout currency selectable</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">체험이 끝난 뒤 확정, 취소 예약은 수수료 없음</span><span class="en">Confirmed after the experience is completed; no commission on cancelled bookings</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">완료 후 지급, 30일 기준</span><span class="en">Pay after completion; 30-day window</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://partnerresources.viator.com/creator/" target="_blank" rel="noopener">partnerresources.viator.com</a> (<span class="ko">크리에이터</span><span class="en">creator</span>), <a href="https://partnerresources.viator.com/?p=209" target="_blank" rel="noopener">partnerresources.viator.com</a> (<span class="ko">안내</span><span class="en">resources</span>)</p>
+</div>
+<div class="card">
+<h3>Bounce <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">고유 추천 링크, 쿠키 기간은 미공개</span><span class="en">Unique referral link; cookie window not stated</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">완료 예약의 10%. 수수료 10%, 고객 할인 10%, 또는 둘로 나누기 중 파트너가 선택</span><span class="en">10% on completed bookings. The partner picks 10% commission, 10% customer discount, or a bit of both</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">매월 Stripe, 최소 금액 없음</span><span class="en">Monthly by Stripe, no minimum</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">완료된 예약만 대상</span><span class="en">Completed bookings only</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">할인과 보상을 하나의 비용으로 관리</span><span class="en">Treat the discount and the reward as one cost</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://bounce.com/ls/affiliates" target="_blank" rel="noopener">bounce.com</a></p>
+</div>
+<div class="card">
+<h3>Stasher <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span> <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">링크와 할인 코드. 쿠키 30일 (제3자: Tapfiliate)</span><span class="en">Referral link plus a discount code; 30-day cookie (third party: Tapfiliate)</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">예약당 10%, 순매출 기준. 또는 수수료 대신 게스트 10% 할인 코드</span><span class="en">10% per booking on a net revenue basis, or a 10% guest code instead</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">월 1회 은행 이체, 최소 10 EUR/GBP/USD (공식). Tapfiliate에는 50파운드로 표기 (제3자, 불일치). 월간 리포트는 7영업일까지</span><span class="en">Monthly by bank; minimum 10 EUR/GBP/USD (official). The Tapfiliate listing says 50 GBP (third party, conflicts). Monthly report by the 7th business day</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">별도 기준 없음, 몇 시간에서 1일 안에 승인</span><span class="en">No specific criteria; approved in hours to 1 day</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">링크 변형 금지, 허위 예약 금지, 브랜드 키워드 입찰 금지 (제3자)</span><span class="en">No modified links, no fraudulent bookings, no brand bidding (third party)</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">낮은 최소 지급액, 대시보드에 클릭과 전환 표시</span><span class="en">Low minimum; dashboard shows clicks and conversions</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://partners.stasher.com" target="_blank" rel="noopener">partners.stasher.com</a>, <a href="https://tapfiliate.com/offers/stasher-affiliate-program/" target="_blank" rel="noopener">tapfiliate.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>Holafly <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">개인 할인 쿠폰, 링크 추적은 설명 없음</span><span class="en">Personal discount coupon; no link tracking described</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">제휴 요율 비공개. 인플루언서 프로그램은 코드와 수수료 없이 캠페인당 고정 금액</span><span class="en">Affiliate rate not published. The Influencers track has no codes and no commission: a fixed fee per campaign</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">인플루언서 프로그램은 팔로워 수보다 오디언스 지역을 중시</span><span class="en">The Influencers track weighs audience location over follower count</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">팔로워 수 대신 오디언스 국가를 질문</span><span class="en">Ask about audience country, not follower count</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://esim.holafly.com/affiliate-program/" target="_blank" rel="noopener">esim.holafly.com</a> (<span class="ko">제휴</span><span class="en">affiliate</span>), <a href="https://esim.holafly.com/influencers-program/" target="_blank" rel="noopener">esim.holafly.com</a> (<span class="ko">인플루언서</span><span class="en">influencers</span>)</p>
+</div>
+<div class="card">
+<h3>Trip.com <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span> <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">링크. 웹 30일, 앱 7일 (제3자: Awin)</span><span class="en">Link; 30 days on web, 7 days in the app (third party: Awin)</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">최대 7% (공식), 상품별 1~5.5% (제3자)</span><span class="en">Up to 7% (official); 1 to 5.5% by product (third party)</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">최소 200달러, 은행 이체 (공식 페이지 검색 요약)</span><span class="en">Minimum 200 USD, bank (official page snippet)</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">브랜드 키워드 입찰 금지 (제3자)</span><span class="en">No brand bidding (third party)</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">네트워크 방식과 높은 최소 지급액은 소규모에 맞지 않음</span><span class="en">Network route and a high payout floor do not fit a small program</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://www.trip.com/partners/index" target="_blank" rel="noopener">trip.com</a>, <a href="https://ui.awin.com/merchant-profile/22405" target="_blank" rel="noopener">ui.awin.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>GetYourGuide <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">30일</span><span class="en">30 days</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">Awin 기준 기본 7%</span><span class="en">7% base on Awin</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">제휴 네트워크를 통해 지급</span><span class="en">Through the network</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">실제로 진행된 액티비티에 지급</span><span class="en">Paid for conducted activities</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">완료 건 지급이 업계 표준임을 확인</span><span class="en">Confirms that paying on completed service is the norm</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://ui.awin.com/merchant-profile/18925" target="_blank" rel="noopener">ui.awin.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>KKday <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">30일</span><span class="en">30 days</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">카테고리별 1~5%</span><span class="en">1 to 5% by category</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">제휴 네트워크를 통해 지급</span><span class="en">Through the network</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">30일 기준 확인</span><span class="en">Confirms the 30-day norm</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://www.travelpayouts.com/en/offers/kkday-affiliate-program" target="_blank" rel="noopener">travelpayouts.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>Airalo <span class="tag ok"><span class="ko">공식 페이지 (검색 요약)</span><span class="en">Official page (snippet)</span></span> <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">Impact 링크, 앱은 Adjust로 추적. 30일 (제3자)</span><span class="en">Link on Impact, app tracked through Adjust; 30 days (third party)</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">10%부터 (공식 페이지 검색 요약), Travelpayouts에서는 12% (제3자)</span><span class="en">From 10% (official page snippet); 12% on Travelpayouts (third party)</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">Impact 지급 수단 (은행, PayPal)</span><span class="en">Impact methods (bank, PayPal)</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">다음 달 7일 검증, 월말 지급</span><span class="en">Validated on the 7th of the next month, paid at month end</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">월 단위 검증 후 확정 표시</span><span class="en">Monthly validation before earnings show as confirmed</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://www.airalo.com/blog/airalo-affiliate-program-faqs" target="_blank" rel="noopener">airalo.com</a> (<span class="ko">검색 요약</span><span class="en">snippet</span>), <a href="https://www.travelpayouts.com/en/offers/airalo-partner-program/" target="_blank" rel="noopener">travelpayouts.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>Agoda <span class="tag ok"><span class="ko">공식 페이지 (검색 요약)</span><span class="en">Official page (snippet)</span></span></h3>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">마진의 최대 60%</span><span class="en">Up to 60% of margin</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">최소 200달러. 1일 계산, 15일까지 지급</span><span class="en">Minimum 200 USD; calculated on the 1st, paid by the 15th</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">높은 최소 지급액은 대형 플랫폼 방식</span><span class="en">A high payout floor is a big-platform habit</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://partners.agoda.com/en-us/faq.html" target="_blank" rel="noopener">partners.agoda.com</a> (<span class="ko">검색 요약</span><span class="en">snippet</span>)</p>
+</div>
+<div class="card">
+<h3>Modash <small><span class="ko">크리에이터 제휴 운영 도구, 여행사 아님</span><span class="en">creator affiliate tool, not a travel company</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">마지막 클릭 기준, 30일. 제휴 할인 코드가 제휴 링크보다 우선. 제휴와 무관한 전체 프로모 코드는 링크 인정을 막지 않음</span><span class="en">Last-touch attribution with a 30-day window. An affiliate discount code takes priority over an affiliate link. A non-affiliate sitewide code does not block link credit</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">판매액의 비율 또는 주문당 정액, 브랜드가 등급별로 설정</span><span class="en">A percentage of each sale or a fixed amount per order, set by the brand in tiers</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">매월 1일, 최소 지급액을 넘은 수수료를 지급 대기열에 등록. 은행 계좌</span><span class="en">On the 1st of each month, commissions above the minimum threshold are queued; bank details</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">보류 기간은 보통 30~60일. 이 기간의 반품과 취소는 수수료 자동 삭제</span><span class="en">Hold period typically 30 to 60 days; returns and cancellations inside it remove the commission</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">코드와 링크가 겹칠 때의 우선순위 규칙 참고</span><span class="en">Borrow the rule for when a code and a link collide</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://help.modash.io/en/articles/13715380-setting-up-affiliate-programs" target="_blank" rel="noopener">help.modash.io</a></p>
+</div>
+</div>
+</div>
+<div class="panel hide" id="p-storage">
+<div class="grid g2">
+<div class="card">
+<h3>Bounce <small><span class="ko">제휴, 호텔, 보관 파트너</span><span class="en">affiliate, hotels, store partners</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">고유 추천 링크. 호텔 리셉션용 맞춤 QR 안내물</span><span class="en">Unique referral link; custom QR signage for the reception desk</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">수수료 10%, 게스트 할인 10%, 또는 둘로 나누기 중 선택</span><span class="en">10% commission, 10% guest discount, or a bit of both</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">매월 첫 주, Stripe, 최소 금액 없음. 보관 파트너는 Stripe Connect로 매월</span><span class="en">Monthly in the first week, by Stripe, no minimum. Store partners monthly through Stripe Connect</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">완료된 예약에만 지급. 보관 파트너 계약: 고객 결제와 서비스 수행 후 발생, 차지백 시 회수</span><span class="en">Paid on completed bookings. Store-partner agreement: earned after the customer pays and the service is performed; chargebacks reverse it</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">스팸, 오해 소지 표현 금지. 보관 파트너 계약은 현금 거래, 플랫폼 밖 예약, 가짜 계정 금지</span><span class="en">No spam or misleading claims. The store-partner agreement bans cash, off-platform bookings and dummy accounts</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">플랫폼 밖 거래와 가짜 계정 금지 문구 참고</span><span class="en">Borrow the ban on off-platform deals and dummy accounts</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://bounce.com/ls/affiliates" target="_blank" rel="noopener">bounce.com</a> (<span class="ko">제휴</span><span class="en">affiliates</span>), <a href="https://bounce.com/partner/hotels" target="_blank" rel="noopener">bounce.com</a> (<span class="ko">호텔</span><span class="en">hotels</span>), <a href="https://bounce.com/legal/store-partner-agreement" target="_blank" rel="noopener">bounce.com</a> (<span class="ko">보관 파트너 계약</span><span class="en">store-partner agreement</span>)</p>
+</div>
+<div class="card">
+<h3>Stasher <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span> <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">링크와 할인 코드. 쿠키 30일 (제3자: Tapfiliate)</span><span class="en">Referral link plus a discount code; 30-day cookie (third party: Tapfiliate)</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">예약당 10%, 순매출 기준. 또는 수수료 대신 게스트 10% 할인 코드</span><span class="en">10% per booking on a net revenue basis, or a 10% guest code instead</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">월 1회 은행 이체, 최소 10 EUR/GBP/USD (공식). Tapfiliate에는 50파운드로 표기 (제3자, 불일치). 월간 리포트는 7영업일까지</span><span class="en">Monthly by bank; minimum 10 EUR/GBP/USD (official). The Tapfiliate listing says 50 GBP (third party, conflicts). Monthly report by the 7th business day</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">별도 기준 없음, 몇 시간에서 1일 안에 승인</span><span class="en">No specific criteria; approved in hours to 1 day</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">링크 변형 금지, 허위 예약 금지, 브랜드 키워드 입찰 금지 (제3자)</span><span class="en">No modified links, no fraudulent bookings, no brand bidding (third party)</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">낮은 최소 지급액, 대시보드에 클릭과 전환 표시</span><span class="en">Low minimum; dashboard shows clicks and conversions</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://partners.stasher.com" target="_blank" rel="noopener">partners.stasher.com</a>, <a href="https://tapfiliate.com/offers/stasher-affiliate-program/" target="_blank" rel="noopener">tapfiliate.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>LuggageHero <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span> <span class="tag wait"><span class="ko">제3자 자료</span><span class="en">Third party</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">링크와 프로모 코드. 쿠키 기간은 Awin에 30일과 180일이 함께 표기 (제3자, 자체 불일치)</span><span class="en">Link and promo code. Awin lists both 30 and 180 days for the cookie (third party, self-contradictory)</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">공식 페이지에 요율 없음, Awin 기준 10% (제3자). 게스트 할인 코드를 써도 보상 발생</span><span class="en">No rate on the official page; 10% per Awin (third party). Guest discount codes still earn</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">예약이 완료된 뒤 적립</span><span class="en">Earned once the booking has been completed</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">호텔, 컨시어지 서비스, 호스트 대상. 신청 양식</span><span class="en">Hotels, concierge services and hosts; signup form</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">쿠폰, 캐시백, 검색 광고 퍼블리셔 제외 (제3자)</span><span class="en">Coupon, cashback and paid-search publishers excluded (third party)</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">할인과 보상을 함께 주는 선례</span><span class="en">Precedent for giving the discount and the reward together</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://luggagehero.com/affiliate-program" target="_blank" rel="noopener">luggagehero.com</a>, <a href="https://ui.awin.com/merchant-profile/37952" target="_blank" rel="noopener">ui.awin.com</a> (<span class="ko">제3자</span><span class="en">third party</span>)</p>
+</div>
+<div class="card">
+<h3>Radical Storage <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">추적 링크</span><span class="en">Tracking link</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">공식 페이지에 요율 없음</span><span class="en">No rate on the official page</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">보관 파트너는 다음 달 은행 이체, 최소 금액 미만은 이월</span><span class="en">Storage partners are paid the following month by bank transfer; a balance under the minimum rolls over</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">제휴 신청은 담당자가 2영업일 안에 검토</span><span class="en">Affiliate requests reviewed by a person within two working days</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">최소 금액 미만 잔액 이월</span><span class="en">Roll over a balance below the minimum</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://radicalstorage.com/affiliates" target="_blank" rel="noopener">radicalstorage.com</a> (<span class="ko">제휴</span><span class="en">affiliates</span>), <a href="https://radicalstorage.com/help/en/articles/6935109-when-will-my-commissions-be-transferred" target="_blank" rel="noopener">radicalstorage.com</a> (<span class="ko">지급</span><span class="en">payouts</span>)</p>
+</div>
+<div class="card">
+<h3>Luggage Forward <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">고유 URL, 직접 입력하는 제휴 코드, 전용 전화번호. QR과 프로모 코드도 제공</span><span class="en">Unique URL, typed affiliate code or a unique phone number; QR and promo codes offered</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">실수령 금액의 8%, 할인 적용 판매는 대상 제외</span><span class="en">8% of money received; discounted sales not eligible</span></p>
+<p class="ln"><b><span class="ko">지급</span><span class="en">Payout</span></b><span class="ko">분기별, 30일 이내. 최소 25달러. 달러 수표, 100달러 초과 시 송금</span><span class="en">Quarterly, within 30 days; 25 USD minimum; USD check, wire over 100 USD</span></p>
+<p class="ln"><b><span class="ko">취소, 환불</span><span class="en">Cancellations</span></b><span class="ko">최종 배송이 끝난 분기 기준으로 정산</span><span class="en">Tied to the quarter of final delivery</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">제휴사, 에이전시, 호텔 대상. 소개 통화 후 진행</span><span class="en">Affiliates, agencies and hotels; starts with an intro call</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">수수료나 할인 나눠 주기 금지, 코드는 비공개 유지</span><span class="en">No sharing of commission or discounts; codes kept non-public</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">링크, 코드, QR 병행은 채택. 할인 건 무보상은 반대 사례</span><span class="en">Take link, code and QR together; zero reward on discounted sales is the opposite example</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://www.luggageforward.com/legal/affiliate-terms/" target="_blank" rel="noopener">luggageforward.com</a> (<span class="ko">제휴 약관</span><span class="en">affiliate terms</span>), <a href="https://www.luggageforward.com/partners/" target="_blank" rel="noopener">luggageforward.com</a> (<span class="ko">파트너</span><span class="en">partners</span>)</p>
+</div>
+<div class="card">
+<h3>Send My Bag <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">5~10%, 수수료 인정 기간 12개월. 소개받은 고객은 5% 할인</span><span class="en">5 to 10% with a 12-month commission window; referred users get 5% off</span></p>
+<p class="ln"><b><span class="ko">규칙</span><span class="en">Rules</span></b><span class="ko">캐시백 사이트, 할인 사이트 제외</span><span class="en">Cashback and discount sites excluded</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">할인 사이트 제외 조항 참고</span><span class="en">Borrow the exclusion of discount sites</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://sendmybag.com/affiliate-program" target="_blank" rel="noopener">sendmybag.com</a></p>
+</div>
+<div class="card">
+<h3>LUGGit <small><span class="ko">호텔</span><span class="en">hotels</span></small> <span class="tag ok"><span class="ko">공식 페이지</span><span class="en">Official page</span></span></h3>
+<p class="ln"><b><span class="ko">추적</span><span class="en">Tracking</span></b><span class="ko">호텔 전용 예약 페이지, 직원 대리 예약, 리셉션 스탠드</span><span class="en">Custom hotel booking page; staff can book for guests; reception stands</span></p>
+<p class="ln"><b><span class="ko">보상</span><span class="en">Reward</span></b><span class="ko">서비스 1건당 정액 수수료. 2020년 코드 방식에서는 게스트 약 3유로 할인</span><span class="en">Fixed commission per service. The 2020 code model gave guests about 3 EUR off</span></p>
+<p class="ln"><b><span class="ko">가입</span><span class="en">Joining</span></b><span class="ko">영업팀을 통해 가입</span><span class="en">Joined through the sales team</span></p>
+<p class="take"><b><span class="ko">굿럭 적용</span><span class="en">For Goodlugg</span></b><span class="ko">호텔별 예약 페이지와 데스크 비치물</span><span class="en">Per-hotel booking page plus a desk stand</span></p>
+<p class="src"><span class="ko">출처:</span><span class="en">Source:</span> <a href="https://luggit.app/partnerships/luggage-storage-for-hotels" target="_blank" rel="noopener">luggit.app</a> (<span class="ko">호텔</span><span class="en">hotels</span>), <a href="https://luggit.app/blog/what-to-expect-as-a-luggit-partner" target="_blank" rel="noopener">luggit.app</a> (<span class="ko">파트너 안내 글</span><span class="en">partner blog post</span>)</p>
+</div>
+</div>
+</div>
+</section>
+<h2><span class="ko">확인하지 못한 곳</span><span class="en">Not verified</span></h2>
+<p class="muted"><span class="ko">공식 페이지에서 프로그램 조건을 확인하지 못한 회사. 이 페이지 어디에도 이 회사들의 조건은 인용하지 않음.</span><span class="en">Companies whose program terms could not be confirmed on an official page. None of their terms are used anywhere on this page.</span></p>
+<ul class="nv">
+<li>LuggAgent</li>
+<li>TransBaggage</li>
+<li>Transfeero</li>
+<li>Nannybag</li>
+<li>Airporter</li>
+<li>Yamato</li>
+<li>Starscapes</li>
+<li>Booking.com</li>
+<li>Casetify</li>
+<li>Trazy</li>
+</ul>
+<p class="muted"><span class="ko">Klook, GetYourGuide, KKday: 호텔, 컨시어지 대상 프로그램은 확인하지 못함. 크리에이터 탭의 내용은 표시된 출처 기준.</span><span class="en">Klook, GetYourGuide, KKday: a hotel or concierge program could not be confirmed. Their entries in the Creators tab rest on the sources shown there.</span></p>
+</div>
+<script src="app.js"></script>
+<script>
+(function () {
+  var btns = document.querySelectorAll("#cmpTabs button");
+  var panels = document.querySelectorAll("#companies .panel");
+  var sec = document.getElementById("companies");
+  btns.forEach(function (b) {
+    b.onclick = function () {
+      var id = b.getAttribute("data-p");
+      btns.forEach(function (x) {
+        x.classList.toggle("on", x === b);
+      });
+      panels.forEach(function (p) {
+        p.classList.toggle("hide", p.id !== id);
+      });
+      if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView();
+    };
+  });
+  var want = location.hash.replace("#", "");
+  btns.forEach(function (b) {
+    if (want && b.getAttribute("data-p") === want) b.onclick();
+  });
+})();
+</script>
+</body>
+</html>
