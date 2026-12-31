@@ -223,36 +223,105 @@ function csvDownload(filename, rows) {
   a.remove();
 }
 
+/* Small line icons, drawn inline so no icon font is needed. */
+var ICONS = {
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  hotel: '<path d="M5 21V4h14v17M3 21h18M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>',
+  home: '<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>',
+  badge: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2"/><circle cx="9" cy="12" r="2"/><path d="M6 17c.6-1.6 5.4-1.6 6 0M15 11h3M15 14h3"/>',
+  play: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10.5 9.5v5l4-2.5z"/>',
+  grid: '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+  table: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 14.5h18M9 5v14"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c.5-4 11.500-4 12 0M16 5.500a3 3 0 010 5.500M18 20c0-2-.6-3.400-1.700-4.300"/>',
+  user: '<circle cx="12" cy="8" r="3.500"/><path d="M5 20c.8-5 13.200-5 14 0"/>',
+  won: '<circle cx="12" cy="12" r="9"/><path d="M7.500 9l2 6 2.500-6 2.500 6 2-6M7 11.500h10"/>',
+  file: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>',
+  gift: '<rect x="4" y="9" width="16" height="11"/><path d="M3 9h18V6H3zM12 6v14M12 6c-1-3-5-3-4 0M12 6c1-3 5-3 4 0"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>',
+  sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bag: '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/>',
+  link: '<path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/>',
+  out: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/>',
+};
+function ic(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "").replace(/(\d)\.(\d)00/g, "$1.$2") + "</svg>";
+}
+
+/* One email, drawn like the live Mailgun templates: logo box, purple slogan line, text, company footer. */
+function mailCard(m, o) {
+  o = o || {};
+  var ko = /[가-힣]/.test(m.body || "");
+  var to = o.to || T("파트너", "Partner");
+  /* The slogan and the company lines are drawn by the template, so drop the copies inside the saved text. Section titles in [brackets] are bold, as in the live emails. */
+  var body = String(m.body || "")
+    .replace(/^\s*(당신의 여행마다 Have a Goodlugg!|Have a Goodlugg on every trip!)\s*\n+/, "")
+    .replace(/\n(\(주\)굿럭컴퍼니\n문의: have@goodlugg\.com|Goodlugg Company Inc\.\nhave@goodlugg\.com)\nwww\.goodlugg\.com\s*$/, "");
+  body = linkify(body).replace(/^(\[[^\]\n]{2,40}\])$/gm, "<b>$1</b>");
+  return (
+    '<details class="mail"' + (o.open ? " open" : "") + "><summary><b>" + esc(m.subject) + "</b><span>" + esc(to) + " / " + dayTime(m.created_at) + (o.tag ? " " + o.tag : "") + "</span></summary>" +
+    '<div class="emlwrap"><div class="mailmeta"><div><span>From</span>Goodlugg</div><div><span>To</span>' + esc(to) + "</div><div><span>Subject</span>" + esc(m.subject) + "</div></div>" +
+    '<div class="eml"><div class="eml-logo"><img src="assets/logo.svg" alt="Goodlugg" /></div><div class="eml-band">' + (ko ? "당신의 여행마다 Have a Goodlugg!" : "Have a Goodlugg on every trip!") + "</div>" +
+    "<pre>" + body + "</pre>" +
+    '<div class="eml-foot">' + (ko ? "(주)굿럭컴퍼니<br />문의: have@goodlugg.com" : "Goodlugg Company<br />Contact: have@goodlugg.com") + '<br /><a href="https://www.goodlugg.com" target="_blank" rel="noopener">www.goodlugg.com</a></div></div></div></details>'
+  );
+}
+
+/* Left menu of the admin and partner portal. */
+function setSide(html) {
+  var el = $("sidemenu");
+  if (!el) return;
+  el.innerHTML = html;
+  document.body.classList.toggle("has-side", !!html);
+}
+
 (function () {
+  var SKIN = window.PP_SKIN || "site";
+  document.body.classList.add(SKIN === "site" ? "skin-site" : "skin-app");
   var pages = [
-    ["index.html", "홈", "Home"],
-    ["how.html", "무엇이 달라지나", "What changes"],
-    ["join.html", "파트너 신청", "Join"],
-    ["book.html", "예약 테스트", "Booking test"],
-    ["partner.html", "파트너 화면", "Partner"],
-    ["admin.html", "어드민", "Admin"],
-    ["compare.html", "타사 비교", "Benchmark"],
+    ["index.html", "프로그램 소개", "Program"],
+    ["join.html", "파트너 신청", "Apply"],
+    ["partner.html", "파트너 화면", "Partner portal"],
+    ["book.html", "고객 예약", "Guest booking"],
+    ["admin.html", "관리자", "Admin"],
+    ["compare.html", "벤치마크", "Benchmark"],
+    ["how.html", "달라지는 점", "What changes"],
   ];
   var here = location.pathname.split("/").pop() || "index.html";
-  var nav = document.createElement("nav");
-  nav.className = "nav";
-  var html = pages
+  var links = pages
     .map(function (p) {
       return '<a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a>";
     })
     .join("");
-  html = '<div class="nav-links">' + html + "</div>";
-  if (!window.PP_KO_ONLY) {
-    html +=
-      '<span class="lang"><button type="button" data-l="ko"' +
-      (LANG === "ko" ? ' class="on"' : "") +
-      '>한국어</button><button type="button" data-l="en"' +
-      (LANG === "en" ? ' class="on"' : "") +
-      ">EN</button></span>";
+  var lang = window.PP_KO_ONLY
+    ? ""
+    : '<div class="langwrap" id="langwrap"><button type="button" class="langbtn" id="langbtn" aria-haspopup="true" aria-label="' + T("언어", "Language") + '">' + ic("globe") + (LANG === "ko" ? "KOR" : "ENG") + '</button><div class="langmenu"><button type="button" data-l="ko"' + (LANG === "ko" ? ' class="on"' : "") + '>한국어</button><button type="button" data-l="en"' + (LANG === "en" ? ' class="on"' : "") + ">English</button></div></div>";
+  var burger = '<button type="button" class="burger" id="burger" aria-label="' + T("메뉴", "Menu") + '">' + ic("menu") + "</button>";
+  var top = document.createElement("div");
+  var foot = document.createElement("footer");
+  foot.className = "gf";
+  if (SKIN === "site") {
+    top.innerHTML =
+      '<header class="gh" id="gh"><div class="gh-in"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Goodlugg" width="105" height="24" /><span>Partners</span></a>' +
+      '<nav class="gh-nav">' + links + '</nav><div class="gh-right">' + lang + '<a class="demo" href="index.html#demo">DEMO</a>' + burger + "</div></div>" +
+      '<div class="gh-drop">' + links + '<a href="index.html#demo">' + T("데모 안내", "Demo guide") + "</a></div></header>";
+    foot.innerHTML =
+      '<div class="gf-in"><div><img src="assets/logo-white.png" alt="Goodlugg" /><p>' + T("당신의 여행마다 Have a Goodlugg!", "Have a Goodlugg on every trip!") + "</p></div>" +
+      "<div><h4>" + T("파트너 문의", "Partner inquiries") + '</h4><p>have@goodlugg.com</p><p><a href="https://www.goodlugg.com" target="_blank" rel="noopener">www.goodlugg.com</a></p></div>' +
+      "<div><h4>" + T("작동 모델 안내", "About this model") + "</h4><p>" + T("예시 데이터로 움직이는 모델입니다. 실제 굿럭 사이트, 데이터베이스와 연결되어 있지 않고 메일은 발송되지 않습니다.", "A working model on sample data. It is not connected to the live Goodlugg site or database, and no email is sent.") + "</p></div></div>";
+  } else {
+    top.innerHTML =
+      '<nav class="navbar"><div class="navbar-in">' + burger + '<a class="navbar-brand" href="' + (SKIN === "admin" ? "admin.html" : "partner.html") + '">' + (SKIN === "admin" ? "Goodlugg Admin" : "Goodlugg Partner") + "</a>" +
+      '<div class="navbar-links">' + links + '</div><div class="navbar-right">' + lang + '<a class="demo" href="index.html#demo">DEMO</a></div></div></nav>' +
+      '<aside class="side" id="side"><div id="sidemenu"></div><div class="side-demo"><h6>' + T("데모 화면 이동", "Demo screens") + "</h6><ul>" +
+      pages.map(function (p) { return '<li><a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : "") + ">" + T(p[1], p[2]) + "</a></li>"; }).join("") + "</ul></div></aside>";
+    foot.innerHTML = "<p>" + T("작동 모델: 예시 데이터이며 실제 굿럭 시스템과 연결되어 있지 않습니다.", "Working model on sample data. Not connected to the live Goodlugg system.") + "</p>";
   }
-  nav.innerHTML = '<div class="nav-in">' + html + "</div>";
-  document.body.insertBefore(nav, document.body.firstChild);
-  nav.querySelectorAll(".lang button").forEach(function (b) {
+  while (top.lastChild) document.body.insertBefore(top.lastChild, document.body.firstChild);
+  document.body.appendChild(foot);
+
+  document.querySelectorAll(".langmenu button").forEach(function (b) {
     b.onclick = function () {
       localStorage.setItem("pp_lang", b.getAttribute("data-l"));
       var u = new URL(location.href);
@@ -260,8 +329,19 @@ function csvDownload(filename, rows) {
       location.replace(u.toString());
     };
   });
-  var on = nav.querySelector("a.on");
-  if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
+  document.addEventListener("click", function (e) {
+    var lw = $("langwrap");
+    if (lw) lw.classList.toggle("open", !!e.target.closest("#langbtn") && !lw.classList.contains("open"));
+    var gh = $("gh");
+    if (e.target.closest("#burger")) {
+      if (gh) gh.classList.toggle("open");
+      else document.body.classList.toggle("menu-open");
+    } else if (!e.target.closest(".langwrap")) {
+      if (gh && !e.target.closest(".gh-drop")) gh.classList.remove("open");
+      if (!gh && (!e.target.closest("#side") || e.target.closest("#side a, #side button"))) document.body.classList.remove("menu-open");
+    }
+  });
+
   var b = document.createElement("button");
   b.id = "top";
   b.type = "button";

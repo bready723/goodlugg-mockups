@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
-    <title>Goodlugg Partner Program: Booking test</title>
+    <title>Goodlugg Partners: Booking test</title>
     <link rel="stylesheet" href="app.css" />
   </head>
   <body>
@@ -206,9 +206,13 @@
         discount_skipped_visa: ["Visa 무료 혜택을 골라 코드의 손님 할인은 적용되지 않습니다. 추천 실적은 유지됩니다.", "You chose the Visa free bag, so the code's guest discount is not applied. The referral credit is kept."],
         discount_skipped_coupon: ["쿠폰을 골라 코드의 손님 할인은 적용되지 않습니다. 추천 실적은 유지됩니다.", "You chose the coupon, so the code's guest discount is not applied. The referral credit is kept."],
       };
+      var QSEQ = 0;
       async function quote() {
+        var mine = ++QSEQ;
         try {
           var q = await rpc("pp_quote", { p: payload() });
+          /* Answers can come back out of order when two fields change quickly: only the newest one is shown. */
+          if (mine !== QSEQ) return;
           Q = q;
           if (!q.ok) {
             var e = QERR[q.error] || [q.error, q.error];
@@ -250,7 +254,7 @@
           }
           var h = '<div class="note ok" style="margin-top:14px"><b>' + T("테스트 예약이 만들어졌습니다: ", "Test booking created: ") + esc(r.booking_no) + "</b><br />" + T("결제 금액 ", "Amount paid ") + won(r.pay) + (r.referrer ? T(" / 추천: ", " / referral: ") + esc(r.referrer.name) : "") + "</div>";
           h += '<ul class="steps"><li class="done"><i>1</i><div><b>' + T("예약 완료", "Booked") + "</b><span>" + T("추천 기록이 예약과 함께 저장되었습니다.", "The referral was saved with the booking.") + "</span></div></li>";
-          h += '<li class="todo"><i>2</i><div><b>' + T("배송 완료 처리", "Mark as delivered") + "</b><span>" + T("어드민의 예약 탭에서 배송 완료를 누르면 보상이 확정됩니다.", "In the admin Bookings tab, press Delivered to confirm the reward.") + ' <a href="admin.html">' + T("어드민 열기", "Open admin") + "</a></span></div></li>";
+          h += '<li class="todo"><i>2</i><div><b>' + T("배송 완료 처리", "Mark as delivered") + "</b><span>" + T("관리자 화면의 Booking List 에서 배송 완료를 누르면 보상이 확정됩니다.", "In the admin, open Booking List and press Delivered to confirm the reward.") + ' <a href="admin.html">' + T("어드민 열기", "Open admin") + "</a></span></div></li>";
           var dp = r.referrer && (CFG.demo_partners || []).filter(function (p) {
             return p.code === r.referrer.code;
           })[0];

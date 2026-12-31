@@ -5,12 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
-    <title>Goodlugg Partner Program: Partner page</title>
+    <title>Goodlugg Partner</title>
     <link rel="stylesheet" href="app.css" />
   </head>
   <body>
     <div class="wrap" id="page"></div>
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+    <script>
+      window.PP_SKIN = "portal";
+    </script>
     <script src="app.js"></script>
     <script>
       var TOKEN = new URLSearchParams(location.search).get("t") || "";
@@ -29,30 +32,54 @@
         return list
           .map(function (m) {
             var tag = m.variant === "new" ? '<span class="tag new">' + T("신규 메일", "New email") + "</span>" : m.variant === "changed" ? '<span class="tag wait">' + T("기존 메일 수정", "Existing email, changed") + "</span>" : '<span class="tag gray">' + T("기존 메일", "Existing email") + "</span>";
-            return '<details class="mail"><summary><b>' + esc(m.subject) + "</b><span>" + dayTime(m.created_at) + " " + tag + "</span></summary><pre>" + linkify(m.body) + "</pre></details>";
+            return mailCard(m, { tag: tag, to: (D.application || {}).contact_email || T("파트너", "Partner") });
           })
           .join("");
       }
+      /* Sections are drawn as panels, the way the live partner pages are. */
+      var OPEN = false;
+      function sec(id, title, extra) {
+        var h = (OPEN ? "</div></section>" : "") + '<section class="pnl" id="' + id + '"><div class="pnl-h"><b>' + title + "</b>" + (extra || "") + '</div><div class="pnl-b">';
+        OPEN = true;
+        return h;
+      }
+      function secEnd() {
+        var h = OPEN ? "</div></section>" : "";
+        OPEN = false;
+        return h;
+      }
+      function side(items) {
+        var a = D && D.application;
+        var h = "";
+        if (a) h += '<div class="who"><b>' + esc(a.business_name) + "</b>" + esc(typeName(a.type)) + "</div>";
+        h += "<ul>";
+        items.forEach(function (x) {
+          h += '<li><a href="' + x[0] + '">' + ic(x[1]) + x[2] + "</a></li>";
+        });
+        h += '<li><a href="partner.html">' + ic("out") + T("로그아웃", "Logout") + "</a></li></ul>";
+        setSide(h);
+      }
       async function chooser() {
-        var h = "<h1>" + T("파트너 화면", "Partner page") + "</h1>";
+        setSide("");
+        var h = "<h1>" + T("파트너 로그인", "Partner Sign In") + "</h1>";
         h += '<div class="pin">' + T(
-          "파트너가 로그인하면 보는 화면입니다. 데모에서는 로그인 대신 개인 링크로 들어갑니다. 아래 예시 파트너를 눌러 보세요.",
-          "This is what a partner sees after signing in. In the demo a private link replaces the login. Open one of the sample partners below."
+          "파트너가 로그인하면 보는 화면입니다. 데모에서는 아이디와 비밀번호 대신 아래 예시 계정을 눌러 들어갑니다.",
+          "This is what a partner sees after signing in. In the demo, open one of the sample accounts below instead of typing an ID and password."
         ) + "</div>";
         try {
           var c = await rpc("pp_public", {});
-          h += "<h2>" + T("예시 파트너", "Sample partners") + "</h2><div class=\"grid g2\">";
+          h += sec("accounts", T("예시 계정", "Sample accounts")) + '<div class="grid g3">';
           (c.demo_partners || []).forEach(function (p) {
             var how = p.reward_type === "POINT" ? T("포인트", "Points") : T("현금", "Cash");
             h += '<a class="card" href="partner.html?t=' + esc(p.token) + '"><h3>' + esc(p.name) + '</h3><p><span class="tag pur">' + esc(typeShort(p.type)) + '</span> <span class="tag">' + how + '</span> <span class="tag gray">' + esc(p.attribution === "LOCATION" ? T("장소 기준", "By place") : T("코드 기준", "By code")) + "</span></p></a>";
           });
           h += "</div>";
-          h += "<h2>" + T("승인 전 화면 예시", "Before approval") + "</h2><div class=\"grid g2\">";
+          h += sec("before", T("승인 전 계정", "Accounts before approval")) + '<div class="grid g3">';
           h += '<a class="card" href="partner.html?t=00000000-0000-4000-8000-000000000007"><h3>' + T("승인 대기 중인 호텔", "A hotel waiting for approval") + "</h3></a>";
           h += '<a class="card" href="partner.html?t=00000000-0000-4000-8000-000000000009"><h3>' + T("반려된 신청", "A declined application") + "</h3></a>";
-          h += "</div>";
+          h += "</div>" + secEnd();
         } catch (x) {
-          h += '<div class="msg err">' + esc(x.message) + "</div>";
+          h += secEnd() + '<div class="msg err">' + esc(x.message) + "</div>";
         }
         h += '<p style="margin-top:16px"><a class="btn alt" href="join.html">' + T("새로 신청해 보기", "Apply as a new partner") + "</a></p>";
         $("page").innerHTML = h;
@@ -60,7 +87,8 @@
       function pending() {
         var a = D.application;
         var rej = a.status === "REJECTED";
-        var h = "<h1>" + esc(a.business_name) + '</h1><p><span class="tag pur">' + esc(typeName(a.type)) + "</span> " + (rej ? '<span class="tag bad">' + T("반려", "Declined") + "</span>" : '<span class="tag wait">' + T("검토 중", "Under review") + "</span>") + "</p>";
+        side([["#top0", "grid", T("신청 현황", "Application status")], ["#mails", "mail", T("받은 메일", "Emails")]]);
+        var h = '<h1 id="top0">' + esc(a.business_name) + '</h1><p><span class="tag pur">' + esc(typeName(a.type)) + "</span> " + (rej ? '<span class="tag bad">' + T("반려", "Declined") + "</span>" : '<span class="tag wait">' + T("검토 중", "Under review") + "</span>") + "</p>";
         h += '<ul class="steps"><li class="done"><i>1</i><div><b>' + T("신청 접수", "Application received") + "</b><span>" + dayTime(a.created_at) + "</span></div></li>";
         if (rej) {
           h += '<li class="todo"><i>2</i><div><b>' + T("승인되지 않았습니다", "Not approved") + "</b><span>" + T("사유: ", "Reason: ") + esc(a.reject_reason || "") + "</span></div></li></ul>";
@@ -68,9 +96,9 @@
         } else {
           h += '<li class="todo"><i>2</i><div><b>' + T("굿럭 검토 중", "Goodlugg is reviewing") + "</b><span>" + T("승인되면 이 화면에 코드, 링크, QR이 나타납니다.", "Once approved, your code, link and QR appear on this page.") + "</span></div></li>";
           h += "<li><i>3</i><div><b>" + T("보상 받는 방법: ", "Payout route: ") + (a.reward_type === "POINT" ? T("포인트", "Points") + " (" + esc(a.reward_account) + ")" : T("현금", "Cash")) + "</b><span>" + (a.type === "EMPLOYEE" ? T("임직원 개인 코드는 포인트로만 받습니다.", "A staff personal code is rewarded in points only.") : T("승인 후 이 화면에서 바꿀 수 있습니다.", "You can change this here after approval.")) + "</span></div></li></ul>";
-          h += '<div class="note">' + T("데모 안내: 어드민의 신청 탭에서 승인하면 이 화면이 바뀝니다.", "Demo note: approve this in the admin Applications tab and this page changes.") + ' <a href="admin.html">' + T("어드민 열기", "Open admin") + "</a></div>";
+          h += '<div class="note">' + T("데모 안내: 관리자 화면의 Applications 메뉴에서 승인하면 이 화면이 바뀝니다.", "Demo note: approve this under Applications in the admin and this page changes.") + ' <a href="admin.html">' + T("관리자 화면 열기", "Open admin") + "</a></div>";
         }
-        h += "<h2>" + T("받은 메일", "Emails received") + "</h2>" + mails(D.mails);
+        h += sec("mails", T("받은 메일", "Emails received")) + mails(D.mails) + secEnd();
         $("page").innerHTML = h;
       }
       function sumBy(list, f) {
@@ -91,7 +119,13 @@
         var open = created + Number(D.adjustments_open || 0);
         var min = Number(D.settings.cash_min_krw);
 
-        var h = "<h1>" + esc(a.business_name) + "</h1>";
+        var menu = [["#top0", "grid", T("대시보드", "Dashboard")], ["#share", "link", T("내 코드와 QR", "My code and QR")], ["#bookings", "table", T("예약", "Bookings")], ["#pay", "won", T("수수료와 지급", "Commissions")]];
+        if (!isPoint || (D.invoices || []).length) menu.push(["#statements", "file", T("정산 명세서", "Statements")]);
+        if ((D.points.events || []).length) menu.push(["#points", "clock", T("포인트 내역", "Point history")]);
+        if (c.type === "CREATOR") menu.push(["#posts", "play", T("내 게시물", "My posts")]);
+        menu.push(["#requests", "gift", T("홍보물 요청", "Request PR Materials")], ["#mails", "mail", T("받은 메일", "Emails")]);
+        side(menu);
+        var h = '<h1 id="top0">' + esc(a.business_name) + "</h1>";
         h += '<p><span class="tag pur">' + esc(typeName(a.type)) + '</span> <span class="tag ok">' + (isPoint ? T("포인트로 받기", "Paid in points") : T("현금으로 받기", "Paid in cash")) + "</span> " + (c.is_active ? "" : '<span class="tag bad">' + T("중지됨", "Stopped") + "</span>") + "</p>";
         h += '<div class="pin">' + T("내 보상 조건: ", "Your reward: ") + esc(LANG === "en" ? c.terms_en : c.terms_ko) + (Number(c.guest_discount_rate) > 0 ? T(" / 손님 할인 ", " / guest discount ") + pct(c.guest_discount_rate) : "") + "</div>";
 
@@ -102,7 +136,7 @@
         h += '<a class="kpi" href="#pay"><b>' + num(paid) + "</b><span>" + (isPoint ? T("적립된 보상 (P)", "Added so far (points)") : T("지급된 보상 (원)", "Paid so far (KRW)")) + "</span><i>↓</i></a>";
         h += "</div>";
 
-        h += '<h2 id="share">' + T("내 코드와 링크", "Your code and link") + "</h2>";
+        h += sec("share", T("내 코드와 링크", "Your code and link"));
         h += '<div class="codebox"><div><div class="muted">' + T("파트너 코드", "Partner code") + '</div><div class="big">' + esc(code.code) + '</div><div class="url">' + esc(link) + "</div>";
         h += '<div class="row"><button class="btn sm" type="button" id="cp_link">' + T("링크 복사", "Copy link") + '</button><button class="btn alt sm" type="button" id="cp_code">' + T("코드 복사", "Copy code") + '</button><button class="btn alt sm" type="button" id="dl_qr">' + T("QR 내려받기", "Download QR") + '</button><a class="btn alt sm" href="' + esc(link) + '">' + T("내 링크 테스트", "Test my link") + "</a></div>";
         h += '<p class="muted" style="margin-top:8px">' + T("유효기간 ", "Valid through ") + esc(code.end_at) + T(" / 적용 서비스 ", " / services ") + esc(String(code.services || "").replace(/,/g, ", ")) + "<br />" + T("방문 " + num(D.clicks.total) + "회 중 QR " + num(D.clicks.qr) + "회, 링크 " + num(D.clicks.link) + "회. 최근 7일 " + num(D.clicks.last7) + "회.", num(D.clicks.total) + " visits: " + num(D.clicks.qr) + " by QR, " + num(D.clicks.link) + " by link. Last 7 days: " + num(D.clicks.last7) + ".") + "</p></div>";
@@ -118,7 +152,7 @@
           h += '<div class="note">' + T("이 파트너는 기존 방식(출발지나 도착지가 이 숙소인 예약)으로도 실적이 인정됩니다.", "This partner is also credited the existing way: bookings picked up from or delivered to this property.") + "</div>";
         }
 
-        h += '<h2 id="pay">' + T("보상 받는 방법", "Getting paid") + "</h2>";
+        h += sec("pay", T("보상 받는 방법", "Getting paid"));
         if (isPoint) {
           h += '<ul class="steps">';
           h += '<li class="done"><i>✓</i><div><b>' + T("포인트 받을 계정: ", "Account receiving points: ") + esc(c.reward_account || "") + "</b><span>" + T("굿럭 회원 계정 한 곳으로 적립됩니다.", "Points go to this one Goodlugg account.") + "</span></div></li>";
@@ -165,7 +199,7 @@
         h += '<div id="sw_m" class="msg hide"></div>';
 
         if (!isPoint || (D.invoices || []).length) {
-          h += '<h2 id="statements">' + T("정산 명세서", "Statements") + "</h2>";
+          h += sec("statements", T("정산 명세서", "Statements"));
           if (!(D.invoices || []).length) {
             h += '<p class="muted">' + T("아직 발행된 명세서가 없습니다.", "No statements yet.") + "</p>";
           } else {
@@ -181,10 +215,11 @@
           }
         }
 
-        h += '<h2 id="bookings">' + T("추천 예약", "Referred bookings") + "</h2>";
+        h += sec("bookings", T("추천 예약", "Referred bookings"));
         if (!bk.length) {
           h += '<p class="muted">' + T("아직 추천 예약이 없습니다. 위의 링크나 QR을 손님에게 알려 주세요.", "No referred bookings yet. Share the link or QR above with your guests.") + "</p>";
         } else {
+          h += '<div class="tw"><table><thead><tr><th>' + T("예약일", "Date") + "</th><th>" + T("예약번호", "Booking No") + "</th><th>" + T("서비스", "Service") + "</th><th>" + T("경로", "Via") + '</th><th class="n">' + T("손님 결제", "Guest paid") + '</th><th class="n">' + T("보상", "Reward") + "</th><th>" + T("상태", "Status") + "</th></tr></thead><tbody>";
           bk.forEach(function (b) {
             var ben = [];
             if (Number(b.visa)) ben.push("Visa");
@@ -192,12 +227,13 @@
             if (Number(b.code_discount)) ben.push(T("코드 할인", "code discount"));
             if (Number(b.refund) && b.status !== "CANCELLED") ben.push(T("일부 환불", "part refund"));
             var st = b.status === "CANCELLED" ? '<span class="tag bad">' + T("예약 취소", "Booking cancelled") + "</span>" : rewardStatus(b.reward_status, b.payout_method);
-            h += '<div class="li"><div><b>' + day(b.created_at) + '</b> <span class="tag gray">' + esc(entryName(b.entry)) + "</span><small>" + esc(b.booking_no) + " / " + esc(b.service) + " / " + b.bags + T("개", Number(b.bags) === 1 ? " bag" : " bags") + "</small><small>" + T("손님 결제 ", "Guest paid ") + won(Number(b.pay) - Number(b.refund || 0)) + (ben.length ? " (" + esc(ben.join(", ")) + ")" : "") + '</small></div><div class="r"><b>' + (isPoint ? num(b.reward) + " P" : won(b.reward)) + "</b>" + (b.formula && b.status !== "CANCELLED" ? "<small>" + esc(b.formula) + (Number(b.refund) ? T(", 환불 차감 반영", ", less refund") : "") + "</small>" : "") + '</div><div class="full">' + st + "</div></div>";
+            h += "<tr><td>" + day(b.created_at) + "</td><td>" + esc(b.booking_no) + "</td><td>" + esc(b.service) + " / " + b.bags + T("개", Number(b.bags) === 1 ? " bag" : " bags") + "</td><td>" + esc(entryName(b.entry)) + '</td><td class="n">' + won(Number(b.pay) - Number(b.refund || 0)) + (ben.length ? "<small>" + esc(ben.join(", ")) + "</small>" : "") + '</td><td class="n"><b>' + (isPoint ? num(b.reward) + " P" : won(b.reward)) + "</b>" + (b.formula && b.status !== "CANCELLED" ? "<small>" + esc(b.formula) + (Number(b.refund) ? T(", 환불 차감 반영", ", less refund") : "") + "</small>" : "") + "</td><td>" + st + "</td></tr>";
           });
+          h += "</tbody></table></div>";
         }
 
         if ((D.points.events || []).length) {
-          h += '<h2 id="points">' + T("포인트 내역", "Point history") + '</h2><div class="tw"><table><thead><tr><th>' + T("날짜", "Date") + "</th><th>" + T("내용", "What") + '</th><th class="n">' + T("포인트", "Points") + "</th></tr></thead><tbody>";
+          h += sec("points", T("포인트 내역", "Point history")) + '<div class="tw"><table><thead><tr><th>' + T("날짜", "Date") + "</th><th>" + T("내용", "What") + '</th><th class="n">' + T("포인트", "Points") + "</th></tr></thead><tbody>";
           D.points.events.forEach(function (e) {
             h += "<tr><td>" + day(e.created_at) + "</td><td>" + (e.kind === "REVOKE" ? T("취소/환불 차감", "Deducted: cancel or refund") : T("추천 보상", "Referral reward")) + "<small>" + esc(e.booking_no || "") + '</small></td><td class="n">' + (e.amount > 0 ? "+" : "") + num(e.amount) + "</td></tr>";
           });
@@ -205,8 +241,8 @@
         }
 
         if (c.type === "CREATOR") {
-          h += '<h2 id="posts">' + T("내 게시물과 광고 표시", "Your posts and ad disclosure") + "</h2>";
-          h += '<div class="card"><p>' + T("게시물을 올리면 주소를 등록해 주세요. 모든 게시물에는 굿럭과의 제휴 관계를 분명히 표시해야 합니다. 예: 광고, 제휴 링크 포함, Paid partnership.", "Register each post after you publish it. Every post must clearly show the commercial relationship with Goodlugg, for example: ad, affiliate link, paid partnership.") + "</p>";
+          h += sec("posts", T("내 게시물과 광고 표시", "Your posts and ad disclosure"));
+          h += '<div><p>' + T("게시물을 올리면 주소를 등록해 주세요. 모든 게시물에는 굿럭과의 제휴 관계를 분명히 표시해야 합니다. 예: 광고, 제휴 링크 포함, Paid partnership.", "Register each post after you publish it. Every post must clearly show the commercial relationship with Goodlugg, for example: ad, affiliate link, paid partnership.") + "</p>";
           h += '<label for="po_url">' + T("게시물 주소", "Post URL") + '</label><input id="po_url" type="url" inputmode="url" maxlength="300" placeholder="https://" />';
           h += '<p style="margin-top:10px"><button class="btn sm" type="button" id="po_go">' + T("게시물 등록", "Register post") + '</button></p><div id="po_m" class="msg hide"></div>';
           (X.posts || []).forEach(function (p) {
@@ -215,8 +251,8 @@
           });
           h += "</div>";
         }
-        h += '<h2 id="requests">' + T("홍보물과 요청", "Materials and requests") + "</h2>";
-        h += '<div class="card"><div class="fgrid f3"><div><label for="rq_t">' + T("요청", "Request") + '</label><select id="rq_t">' + Object.keys(REQ).map(function (k) {
+        h += sec("requests", T("홍보물과 요청", "Materials and requests"));
+        h += '<div><div class="fgrid f3"><div><label for="rq_t">' + T("요청", "Request") + '</label><select id="rq_t">' + Object.keys(REQ).map(function (k) {
           return '<option value="' + k + '">' + T(REQ[k][0], REQ[k][1]) + "</option>";
         }).join("") + '</select></div><div><label for="rq_q">' + T("수량", "Quantity") + '</label><input id="rq_q" type="number" inputmode="numeric" min="1" max="500" value="1" /></div><div><label for="rq_n">' + T("메모 (선택)", "Note (optional)") + '</label><input id="rq_n" maxlength="200" /></div></div>';
         h += '<p style="margin-top:10px"><button class="btn sm" type="button" id="rq_go">' + T("요청 보내기", "Send request") + '</button></p><div id="rq_m" class="msg hide"></div>';
@@ -225,7 +261,7 @@
         });
         h += "</div>";
 
-        h += '<h2 id="mails">' + T("받은 메일", "Emails received") + "</h2>" + mails(D.mails);
+        h += sec("mails", T("받은 메일", "Emails received")) + mails(D.mails) + secEnd();
         $("page").innerHTML = h;
 
         stackTables($("page"));
