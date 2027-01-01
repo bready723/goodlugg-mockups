@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Hotel Lost Item Delivery: Goodlugg Shipping</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/ship.css?v=g1" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+<div class="demo" id="demo">
+  <span class="demo-tag">DEMO</span>
+  <span class="demo-lbl">Entry</span>
+  <span class="seg" id="entrySeg"><button type="button" class="on" data-e="web">Website</button><button type="button" data-e="qr">Hotel QR</button></span>
+  <span class="demo-lbl">Hotel answer</span>
+  <span class="seg" id="ansSeg"><button type="button" data-a="found">Has it</button><button type="button" data-a="notfound">Not found</button></span>
+  <button type="button" class="demo-btn" id="nextStatus" hidden>Next status</button>
+  <a href="hotel.html">Hotel side</a>
+</div>
+<div class="app">
+  <header class="hdr">
+    <button type="button" id="hdrBack" aria-label="Back" data-home="hub.html">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <a class="logo" href="index.html" style="padding-left:44px"><img alt="Goodlugg" src="assets/img/logo.png" /></a>
+    <button type="button" aria-label="Language">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><line x1="4" y1="12" x2="20" y2="12"></line><path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path></svg>
+    </button>
+    <button type="button" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+    </button>
+  </header>
+
+  <div class="prog" id="prog" hidden></div>
+  <div class="prog-lbl" id="progLbl" hidden></div>
+
+  <!-- landing -->
+  <section class="scr" id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="overline">Goodlugg <i></i><span>Hotel Lost Item Delivery</span></div>
+        <h1>Left something at<br /><span class="purple">a hotel in Korea?</span></h1>
+        <p>We check with the hotel, pack it and ship it home. You pay only once the hotel has it.</p>
+        <div class="buttons"><button type="button" class="btn pill" data-go="r1">Start my request</button><button type="button" class="link" style="border:0;background:none" data-sheet="shCan">What can be shipped <i class="ph ph-caret-right"></i></button></div>
+      </div>
+      <img class="hero-photo" src="assets/img/hero-suitcase.jpg" width="1536" height="1024" alt="Silver suitcase with a Goodlugg tag" />
+    </section>
+    <div class="wrap">
+      <div class="info" id="qrNote" hidden><b>Requesting from <span class="hotelName"></span></b><br />You scanned this hotel's Goodlugg code, so the hotel is already filled in.</div>
+      <div class="tags" style="margin-top:0"><span class="tag">Free to ask</span><span class="tag">We contact the hotel</span><span class="tag">Real people</span></div>
+      <h2 class="h2">How it works</h2>
+      <div class="card">
+        <ol class="steps">
+          <li><b>Tell us where and what</b><span>Hotel, stay dates and the item. It takes about 2 minutes.</span></li>
+          <li><b>We ask the hotel for you</b><span>No need to call. We email you the answer.</span></li>
+          <li><b>Add your address and pay the estimate</b><span>Only after the hotel confirms it has your item.</span></li>
+          <li><b>We collect, pack and ship</b><span>You and the hotel follow the same tracking page.</span></li>
+        </ol>
+      </div>
+      <h2 class="h2">Good to know</h2>
+      <div class="card">
+        <div class="kv"><span>Asking the hotel</span><span class="free">Free</span></div>
+        <div class="kv"><span>Pickup from the hotel</span><span class="free">Free</span></div>
+        <div class="kv"><span>Packing</span><span>Materials at cost</span></div>
+        <div class="kv"><span>If the hotel cannot find it</span><span>No charge</span></div>
+      </div>
+      <div class="note">Hotels keep lost items for a limited time. The sooner you ask, the better the chance.</div>
+    </div>
+    <div class="bar"><button type="button" class="btn" data-go="r1">Start my request</button></div>
+  </section>
+
+  <!-- request 1 -->
+  <section class="scr" id="r1" data-flow="Request" data-step="1" data-of="3">
+    <div class="wrap">
+      <h1 class="ttl">Where did you stay?</h1>
+      <p class="sub">We use this to ask the right front desk.</p>
+      <label class="lbl" for="fHotel">Hotel name<span class="req">*</span></label>
+      <input class="inp" id="fHotel" placeholder="Search hotel name" autocomplete="off" />
+      <div class="card" id="hotelSug" hidden style="padding:4px 14px;margin-top:6px"></div>
+      <div class="row2">
+        <div><label class="lbl" for="fIn">Check-in<span class="req">*</span></label><input class="inp" id="fIn" type="date" /></div>
+        <div><label class="lbl" for="fOut">Check-out<span class="req">*</span></label><input class="inp" id="fOut" type="date" /></div>
+      </div>
+      <label class="lbl" for="fName">Name on the booking<span class="req">*</span></label>
+      <input class="inp" id="fName" placeholder="As on your reservation" />
+      <label class="lbl" for="fRoom">Room number <span class="opt-t">(optional)</span></label>
+      <input class="inp" id="fRoom" placeholder="e.g. 1204" inputmode="numeric" />
+      <p class="hint">No need to call the hotel. We find their contact and ask for you.</p>
+    </div>
+    <div class="bar"><button type="button" class="btn" id="r1Next">Next: describe your item</button></div>
+  </section>
+
+  <!-- request 2 -->
+  <section class="scr" id="r2" data-flow="Request" data-step="2" data-of="3">
+    <div class="wrap">
+      <h1 class="ttl">What did you leave behind?</h1>
+      <p class="sub">Pick the closest type.</p>
+      <div class="chips" id="typeChips">
+        <button type="button" class="chip on" data-g="type" data-v="charger">Charger / cable</button>
+        <button type="button" class="chip" data-g="type" data-v="clothing">Clothing</button>
+        <button type="button" class="chip" data-g="type" data-v="electronics">Electronics</button>
+        <button type="button" class="chip" data-g="type" data-v="cosmetics">Cosmetics</button>
+        <button type="button" class="chip" data-g="type" data-v="documents">Documents</button>
+        <button type="button" class="chip" data-g="type" data-v="other">Other</button>
+      </div>
+      <div class="card flat mt" id="shipCheck"></div>
+      <label class="lbl" for="fDesc">Describe it (colour, brand, where you left it)<span class="req">*</span></label>
+      <textarea class="inp" id="fDesc" placeholder="e.g. Black charger with white cable, left on the desk by the window"></textarea>
+      <button type="button" class="upl" id="uplPhoto"><i class="ph ph-camera"></i><span>Add a photo (optional)</span></button>
+      <div class="note"><b>Cannot be shipped:</b> cash, bank cards, power banks on their own, perfume, liquids and sprays. We tell you before anything is sent.</div>
+    </div>
+    <div class="bar"><button type="button" class="btn back" data-go="r1">Back</button><button type="button" class="btn" id="r2Next">Next: your contact</button></div>
+  </section>
+
+  <!-- request 3 -->
+  <section class="scr" id="r3" data-flow="Request" data-step="3" data-of="3">
+    <div class="wrap">
+      <h1 class="ttl">How can we reach you?</h1>
+      <label class="lbl" style="margin-top:8px">Has the hotel already confirmed they have your item?</label>
+      <button type="button" class="opt on" data-g="conf" data-v="no"><span class="dot"></span><span><b>No, please check for me</b><span class="d">Goodlugg contacts the hotel and emails you the answer.</span></span></button>
+      <button type="button" class="opt" data-g="conf" data-v="yes"><span class="dot"></span><span><b>Yes, the hotel has it</b><span class="d">Go straight to shipping and payment.</span></span></button>
+      <label class="lbl" for="fEmail">Email<span class="req">*</span></label>
+      <input class="inp" id="fEmail" type="email" placeholder="you@email.com" />
+      <label class="lbl">Messenger <span class="opt-t">(optional)</span></label>
+      <div class="row-m">
+        <select class="inp" id="fMsg" aria-label="Messenger"><option>WhatsApp</option><option>LINE</option><option>WeChat</option><option>KakaoTalk</option></select>
+        <input class="inp" id="fMsgId" placeholder="ID or phone number" />
+      </div>
+      <div class="card mt">
+        <label class="chk"><input type="checkbox" id="cAuth" /><span>I authorize the hotel to tell Goodlugg about my item and to hand it to Goodlugg (e-signature).</span></label>
+        <label class="chk"><input type="checkbox" id="cTerms" /><span>I agree to the terms and privacy policy.</span></label>
+      </div>
+    </div>
+    <div class="bar"><button type="button" class="btn back" data-go="r2">Back</button><button type="button" class="btn" id="r3Next">Send my request</button></div>
+  </section>
+
+  <!-- waiting -->
+  <section class="scr" id="wait">
+    <div class="wrap">
+      <span class="badge cond">Request <span class="rhNo"></span></span>
+      <h1 class="ttl">We are asking the hotel</h1>
+      <p class="sub">We contacted <b class="hotelName"></b> about your <span class="itemShort"></span>. You do not need to do anything now.</p>
+      <div class="card">
+        <ol class="tl">
+          <li class="done"><b>Request received</b><span>Your authorization was sent to the hotel.</span></li>
+          <li class="now"><b>Hotel is checking</b><span>Most hotels answer within 1 business day. <em>Sample time</em></span></li>
+          <li><b>Answer by email</b><span>Found: add your address and pay. Not found: no charge.</span></li>
+        </ol>
+      </div>
+      <div class="info">Nothing to pay yet. You only pay once the hotel has your item.</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <button type="button" class="linkbtn" data-go="r2">Edit details</button>
+        <button type="button" class="linkbtn" data-go="dispose">Cancel my request</button>
+      </div>
+      <p class="small mt">Demo: use "Hotel answer" in the dark bar at the top to see each email.</p>
+    </div>
+  </section>
+
+  <!-- email: found -->
+  <section class="scr" id="found">
+    <div class="mail">
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;noreply@goodlugg.com&gt;<br /><b>Subject</b> Good news: the hotel has your item (<span class="rhNo"></span>)</div>
+      <div class="mail-card">
+        <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
+        <div class="mail-body">
+          <span class="badge ok">Found</span>
+          <h3 style="margin-top:10px">The hotel has your item</h3>
+          <p>Hi <span class="firstName"></span>, the front desk of <b class="hotelName"></b> confirmed they have your <span class="itemShort"></span><span class="roomTxt"></span>. Add your address and pay the estimate to ship it home.</p>
+          <button type="button" class="btn" data-go="s0">Continue to shipping</button>
+          <div class="note">The hotel keeps it until <b class="keepUntil"></b>. Please continue before then.</div>
+          <p class="small">This link opens goodlugg.com. We never ask you to pay on another website.</p>
+        </div>
+      </div>
+      <div class="mail-foot">Questions? Reply to this email and a person from our team will help.</div>
+    </div>
+  </section>
+
+  <!-- email: not found -->
+  <section class="scr" id="notfound">
+    <div class="mail">
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;noreply@goodlugg.com&gt;<br /><b>Subject</b> The hotel has not found your item yet (<span class="rhNo"></span>)</div>
+      <div class="mail-card">
+        <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
+        <div class="mail-body">
+          <span class="badge cond">Not found yet</span>
+          <h3 style="margin-top:10px">The hotel could not find your item</h3>
+          <p>Hi <span class="firstName"></span>, we asked the front desk of <b class="hotelName"></b> about your <span class="itemShort"></span><span class="roomTxt"></span>. It is not in their lost and found right now. You have not been charged.</p>
+          <div class="card flat">
+            <b>What happens next</b>
+            <ol class="steps" style="margin-top:10px">
+              <li><b>Your request stays open for 14 days</b><span>We ask the hotel again, and they can answer any time with one tap.</span></li>
+              <li><b>More details help</b><span>A photo, the exact spot or the time you left can make the difference.</span></li>
+            </ol>
+          </div>
+          <button type="button" class="btn" data-go="r2">Add more details</button>
+          <button type="button" class="btn grey mt" data-go="dispose">Close my request</button>
+        </div>
+      </div>
+      <div class="mail-foot">Questions? Reply to this email and a person from our team will help.</div>
+    </div>
+  </section>
+
+  <!-- shipping overview -->
+  <section class="scr" id="s0">
+    <div class="wrap">
+      <span class="badge ok">Found at <span class="hotelName"></span></span>
+      <h1 class="ttl">Ship your item home</h1>
+      <p class="sub">Tell us where it goes and pay the estimate. We take care of the rest.</p>
+      <div class="card">
+        <ol class="steps">
+          <li><b>Add your address</b><span>Ask AI answers customs questions for your country.</span></li>
+          <li><b>Tell us about tax-free items</b><span>We prepare export papers if needed.</span></li>
+          <li><b>Approve the customs form</b><span>We fill it in from your description.</span></li>
+          <li><b>Check size and pay the estimate</b><span>Final weight is checked at pickup.</span></li>
+        </ol>
+      </div>
+      <div class="note">The hotel keeps it until <b class="keepUntil"></b>.</div>
+    </div>
+    <div class="bar"><button type="button" class="btn" data-go="s1">Add shipping address</button></div>
+  </section>
+
+  <!-- shipping 1: address -->
+  <section class="scr" id="s1" data-flow="Shipping" data-step="1" data-of="4">
+    <div class="wrap">
+      <h1 class="ttl">Where should we send it?</h1>
+      <label class="lbl" for="aName">Full name (in English)<span class="req">*</span></label>
+      <input class="inp" id="aName" placeholder="e.g. John Smith" />
+      <div class="row2">
+        <div><label class="lbl" for="aCountry">Country<span class="req">*</span></label>
+          <select class="inp" id="aCountry"><option>Japan</option><option>United States</option><option>Singapore</option><option>Taiwan</option><option>Hong Kong</option><option>Australia</option><option>United Kingdom</option><option>Germany</option></select></div>
+        <div><label class="lbl" for="aZip">Postal code<span class="req">*</span></label><input class="inp" id="aZip" placeholder="Postal code" /></div>
+      </div>
+      <label class="lbl" for="aAddr">Address<span class="req">*</span></label>
+      <input class="inp" id="aAddr" placeholder="Street, building, unit" />
+      <label class="lbl" for="aCity">City<span class="req">*</span></label>
+      <input class="inp" id="aCity" placeholder="City" />
+      <label class="lbl" for="aPhone">Phone<span class="req">*</span></label>
+      <input class="inp" id="aPhone" placeholder="With country code" inputmode="tel" />
+      <div class="ai">
+        <div class="ai-h"><i class="ph ph-sparkle" style="color:var(--purple)"></i>Ask AI: customs for <span class="countryName">Japan</span></div>
+        <div class="ai-q">
+          <button type="button" data-q="tax">Will I pay import tax?</button>
+          <button type="button" data-q="battery">Can you ship earbuds?</button>
+          <button type="button" data-q="days">How long does it take?</button>
+        </div>
+        <div class="ai-a" id="aiA" hidden></div>
+      </div>
+    </div>
+    <div class="bar"><button type="button" class="btn back" data-go="s0">Back</button><button type="button" class="btn" id="s1Next">Next: tax-free items</button></div>
+  </section>
+
+  <!-- shipping 2: tax-free -->
+  <section class="scr" id="s2" data-flow="Shipping" data-step="2" data-of="4">
+    <div class="wrap">
+      <h1 class="ttl">Did you buy this item tax-free in Korea?</h1>
+      <p class="sub">Items with an instant tax refund at the store need export papers when they leave Korea.</p>
+      <button type="button" class="opt on" data-g="tax" data-v="no"><span class="dot"></span><span><b>No tax-free items</b><span class="d">Go straight to the customs form.</span></span></button>
+      <button type="button" class="opt" data-g="tax" data-v="yes"><span class="dot"></span><span><b>Yes, it was tax-free</b><span class="d">We add your receipt to the export record and send you the papers.</span></span></button>
+      <div id="taxYes" hidden>
+        <div class="card">
+          <span class="badge cond">Instant refund at the store</span>
+          <ol class="steps" style="margin-top:12px">
+            <li><b>Upload your tax-free receipt</b><span>The receipt or refund slip from the store.</span></li>
+            <li><b>We declare it as an export</b><span>Your receipt goes with the export record when the carrier ships it.</span></li>
+            <li><b>Keep your export papers</b><span>We email one PDF with the export record, invoice and tracking number. Show it if you are asked about your refund.</span></li>
+          </ol>
+          <button type="button" class="upl" id="uplTax"><i class="ph ph-receipt"></i><span>Upload receipt</span></button>
+        </div>
+        <div class="note"><b>Downtown or airport refund?</b> Ask our team before you continue. The steps are different.</div>
+      </div>
+      <div class="info">Not sure? Check your receipt for "Tax Free" or "Tax Refund", or ask our team.</div>
+    </div>
+    <div class="bar"><button type="button" class="btn back" data-go="s1">Back</button><button type="button" class="btn" id="s2Next">Next: customs form</button></div>
+  </section>
+
+  <!-- shipping 3: customs -->
+  <section class="scr" id="s3" data-flow="Shipping" data-step="3" data-of="4">
+    <div class="wrap">
+      <h1 class="ttl">Approve the customs form</h1>
+      <p class="sub">Every parcel leaving Korea needs one. We filled it in from your description.</p>
+      <label class="lbl" for="cWhat">What is in the parcel<span class="req">*</span></label>
+      <input class="inp" id="cWhat" />
+      <p class="hint">Be specific: "Black USB-C phone charger", not "Accessories".</p>
+      <div class="row2">
+        <div><label class="lbl" for="cQty">Quantity</label><input class="inp" id="cQty" value="1" inputmode="numeric" /></div>
+        <div><label class="lbl" for="cVal">Value now (USD)<span class="req">*</span></label><input class="inp" id="cVal" placeholder="e.g. 20" inputmode="decimal" /></div>
+      </div>
+      <p class="hint">What the item is worth today as a used item, not the price when new.</p>
+      <div class="card mt">
+        <div class="kv"><span>Type</span><span>Returned personal item</span></div>
+        <div class="kv"><span>From</span><span>Korea</span></div>
+        <div class="kv"><span>To</span><span class="countryName">Japan</span></div>
+        <label class="chk"><input type="checkbox" id="cOwn" /><span>This is my own used item, and the description and value are correct.</span></label>
+      </div>
+      <div class="info">Import duty, if any, is decided and charged by customs in <span class="countryName">Japan</span> on arrival.</div>
+    </div>
+    <div class="bar"><button type="button" class="btn back" data-go="s2">Back</button><button type="button" class="btn" id="s3Next">Next: size and price</button></div>
+  </section>
+
+  <!-- shipping 4: size -->
+  <section class="scr" id="s4" data-flow="Shipping" data-step="4" data-of="4">
+    <div class="wrap">
+      <h1 class="ttl">Check size and price</h1>
+      <p class="sub">Estimated shipping to <span class="countryName">Japan</span>. Pay the estimate now; we confirm the weight at pickup.</p>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <b>Number of items</b>
+        <span class="stepper"><button type="button" id="qMinus" aria-label="Fewer">&minus;</button><b id="qVal">1</b><button type="button" id="qPlus" aria-label="More">+</button></span>
+      </div>
+      <label class="lbl">Size</label>
+      <div class="chips grid3">
+        <button type="button" class="chip on" data-g="size" data-v="S"><b>Small</b><br /><span class="small">Charger, glasses</span></button>
+        <button type="button" class="chip" data-g="size" data-v="M"><b>Medium</b><br /><span class="small">Clothes, shoes</span></button>
+        <button type="button" class="chip" data-g="size" data-v="L"><b>Large</b><br /><span class="small">Bag, coat</span></button>
+      </div>
+      <label class="lbl">Shipping</label>
+      <button type="button" class="opt on" data-g="speed" data-v="eco"><span class="dot"></span><span><b>Economy</b><span class="d">Lowest price, 7 to 14 business days</span></span><span class="price" id="pEco"></span></button>
+      <button type="button" class="opt" data-g="speed" data-v="exp"><span class="dot"></span><span><b>Express</b><span class="d">For urgent items, 3 to 5 business days</span></span><span class="price" id="pExp"></span></button>
+      <div class="kv"><span>Pickup from the hotel</span><span class="free">Free</span></div>
+      <div class="kv"><span>Packing materials (pouch, bubble wrap)</span><span>At cost, included</span></div>
+      <div class="okbox"><b>You pay the estimate now.</b> We weigh it at pickup: if it differs, we refund or charge the difference.</div>
+      <p class="small">Sample prices and delivery times.</p>
+    </div>
+    <div class="bar col"><button type="button" class="btn" data-go="pay">Next: pay the estimate</button><button type="button" class="btn grey" data-go="dispose">Not worth it: let the hotel dispose of it</button></div>
+  </section>
+
+  <!-- pay -->
+  <section class="scr" id="pay">
+    <div class="wrap">
+      <span class="badge ok">Estimate: final weight checked at pickup</span>
+      <h1 class="ttl">Pay your estimate</h1>
+      <div class="card" style="display:flex;gap:12px;align-items:center">
+        <div class="ic" style="width:44px;height:44px;border-radius:12px;background:var(--purple-soft);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none"><i class="ph ph-package"></i></div>
+        <div><b id="paySum"></b><div class="small" id="payRoute"></div></div>
+      </div>
+      <div class="card">
+        <div class="kv"><span>International shipping</span><span id="kShip"></span></div>
+        <div class="kv"><span>Fuel surcharge</span><span id="kFuel"></span></div>
+        <div class="kv"><span>Goodlugg service fee</span><span id="kFee"></span></div>
+        <div class="kv"><span>Pickup from the hotel</span><span class="free">Free</span></div>
+        <div class="kv"><span>Packing materials</span><span id="kPack"></span></div>
+        <div class="kv total"><span>Estimated total</span><span id="kTotal"></span></div>
+        <p class="small" style="margin:10px 0 0">If the final weight differs, we refund or charge the difference. Import duty, if any, is charged by <span class="countryName">Japan</span> on arrival. Sample prices.</p>
+      </div>
+      <div class="card flat" style="display:flex;gap:12px;align-items:center">
+        <img alt="" src="assets/img/whatsapp.png" width="36" height="36" />
+        <div><b>Questions? Talk to our team</b><div class="small">Real people, on WhatsApp, LINE or email.</div></div>
+      </div>
+      <p class="small">You are paying on goodlugg.com. Card or PayPal.</p>
+    </div>
+    <div class="bar"><button type="button" class="btn back" data-go="s4">Back</button><button type="button" class="btn" id="payBtn">Pay</button></div>
+  </section>
+
+  <!-- tracking -->
+  <section class="scr" id="track">
+    <div class="wrap">
+      <span class="badge grey"><span class="rhNo"></span></span>
+      <h1 class="ttl" id="trTitle">Track your item</h1>
+      <div class="info" id="shareNote"><b>Shared page.</b> You and the hotel see the same status. The hotel cannot see your address or payment.</div>
+      <div class="card">
+        <b id="trItem"></b>
+        <div class="small" id="trRoute"></div>
+        <div class="kv guestOnly" style="margin-top:8px"><span>Ship to</span><span id="trTo"></span></div>
+        <div class="kv guestOnly"><span>Paid</span><span id="trPaid"></span></div>
+        <div class="kv hotelOnly" hidden style="margin-top:8px"><span>Hand over at</span><span>Front desk, as stored</span></div>
+      </div>
+      <div class="card"><ol class="tl" id="trTl"></ol></div>
+      <button type="button" class="btn grey">Talk to our team</button>
+      <p class="small mt guestOnly">Demo: tap "Next status" in the dark bar at the top.</p>
+    </div>
+  </section>
+
+  <!-- dispose -->
+  <section class="scr" id="dispose">
+    <div class="wrap">
+      <span class="badge grey"><span class="rhNo"></span></span>
+      <h1 class="ttl">Let the hotel dispose of your item?</h1>
+      <p class="sub">We tell the hotel you do not need it back. They handle it under their own lost and found policy. You will not be charged.</p>
+      <div class="card"><b class="itemShortCap"></b><div class="small"><span class="hotelName"></span><span class="roomTxt"></span></div></div>
+      <label class="chk"><input type="checkbox" id="cDisp" /><span>I understand the item cannot be returned after this.</span></label>
+      <div class="note">Changed your mind? You can go back and ship it until the hotel is notified.</div>
+    </div>
+    <div class="bar col"><button type="button" class="btn" id="dispBtn">Yes, close my request</button><button type="button" class="btn grey" id="dispBack">Go back</button></div>
+  </section>
+
+  <section class="scr" id="closed">
+    <div class="wrap">
+      <span class="badge grey">Closed</span>
+      <h1 class="ttl">Your request is closed</h1>
+      <p class="sub">We told the hotel. You were not charged. We emailed you a confirmation.</p>
+      <a class="btn ghost" href="hub.html">Back to Goodlugg Shipping</a>
+    </div>
+  </section>
+</div>
+
+<button type="button" id="toTop" class="totop" aria-label="Back to top"><i class="ph ph-arrow-up"></i></button>
+<div class="ov" id="ov"></div>
+<div class="sheet" id="shCan">
+  <button type="button" class="x" data-close aria-label="Close">&times;</button>
+  <h3>What can be shipped</h3>
+  <p><span class="badge ok">Can ship</span></p>
+  <ul><li>Chargers and cables, clothing, shoes, glasses, books, souvenirs</li></ul>
+  <p><span class="badge cond">We check first</span></p>
+  <ul><li>Phones, earbuds, laptops and other devices with a built-in battery</li><li>Cosmetics and creams</li><li>Passports and ID documents</li></ul>
+  <p><span class="badge no">Cannot ship</span></p>
+  <ul><li>Cash, bank cards, jewellery and precious metals</li><li>Power banks and loose batteries</li><li>Perfume, liquids and sprays</li></ul>
+  <p class="small">We always tell you before anything is sent. If it cannot be shipped, you are not charged.</p>
+</div>
+
+<script src="assets/ship.js?v=g1"></script>
+<script>
+(function () {
+  var S = Ship, $ = S.$, $$ = S.$$;
+  var HOTELS = ["Sample Hotel Seoul Myeongdong", "Sample Hotel Gangnam", "Sample Stay Hongdae", "Sample Hotel Busan Haeundae", "Sample Residence Jeju"];
+  var TYPES = {
+    charger: { b: "ok", t: "Can ship", d: "Chargers and cables ship without a battery check.", s: "charger" },
+    clothing: { b: "ok", t: "Can ship", d: "Clothing, shoes and accessories are fine.", s: "clothing" },
+    electronics: { b: "cond", t: "We check first", d: "Phones, earbuds, laptops and other devices with a built-in battery need a carrier check. We confirm before you pay.", s: "device" },
+    cosmetics: { b: "cond", t: "We check first", d: "Creams are usually fine. Perfume, sprays and nail polish cannot be shipped.", s: "cosmetics" },
+    documents: { b: "cond", t: "We check first", d: "Passports, ID and bank cards follow special rules. We tell you the options before anything is sent.", s: "documents" },
+    other: { b: "cond", t: "We check first", d: "Tell us what it is and we confirm before you pay.", s: "item" }
+  };
+  var PRICE = { eco: { S: 17, M: 29, L: 48 }, exp: { S: 35, M: 54, L: 86 } };
+  function range(speed) { var p = PRICE[speed][L.size] * (1 + (L.qty - 1) * 0.5); return "$" + Math.round(p * 0.86) + " to $" + Math.round(p * 1.15); }
+  var view = /[?&]view=hotel/.test(location.search) ? "hotel" : "guest";
+  var L = S.load("gls_lost", null) || { hotel: "", name: "", room: "", type: "charger", desc: "", conf: "no", country: "Japan", city: "", qty: 1, size: "S", speed: "eco", tax: "no", status: 0, paid: 0, no: "RH-240117" };
+  if (view === "hotel" && !L.hotel) { L.hotel = HOTELS[0]; L.name = "John Smith"; L.room = "1204"; L.desc = "Black charger with white cable"; L.status = Math.max(L.status, 1); }
+  function save() { S.save("gls_lost", L); }
+
+  function itemShort() {
+    var d = (L.desc || "").trim();
+    if (!d) return TYPES[L.type].s;
+    d = d.split(/[,.]/)[0]; return d.charAt(0).toLowerCase() + d.slice(1);
+  }
+  function fill() {
+    var short = itemShort();
+    $$(".hotelName").forEach(function (e) { e.textContent = L.hotel || "your hotel"; });
+    $$(".rhNo").forEach(function (e) { e.textContent = L.no; });
+    $$(".firstName").forEach(function (e) { e.textContent = (L.name || "there").split(" ")[0]; });
+    $$(".itemShort").forEach(function (e) { e.textContent = short; });
+    $$(".itemShortCap").forEach(function (e) { e.textContent = short.charAt(0).toUpperCase() + short.slice(1); });
+    $$(".roomTxt").forEach(function (e) { e.textContent = L.room ? " (room " + L.room + ")" : ""; });
+    $$(".keepUntil").forEach(function (e) { e.textContent = S.dateAdd(21); });
+    $$(".countryName").forEach(function (e) { e.textContent = L.country; });
+  }
+  function total() {
+    var ship = PRICE[L.speed][L.size] * (1 + (L.qty - 1) * 0.5), fuel = ship * 0.08, fee = 5, pack = 2;
+    return { ship: ship, fuel: fuel, fee: fee, pack: pack, all: ship + fuel + fee + pack };
+  }
+  function renderCheck() {
+    var t = TYPES[L.type];
+    $("#shipCheck").innerHTML = '<span class="badge ' + t.b + '">' + t.t + '</span><div class="small" style="margin-top:6px;color:#333">' + t.d + "</div>";
+  }
+  function renderPrices() {
+    $("#pEco").textContent = range("eco"); $("#pExp").textContent = range("exp"); $("#qVal").textContent = L.qty;
+  }
+  var STEPS = [
+    ["Booking confirmed", "Estimate paid. Pickup is being scheduled with the hotel."],
+    ["Picked up from the hotel", "Received as stored, then weighed and packed at the Goodlugg hub."],
+    ["Shipped from Korea", "Tracking number sent by email."],
+    ["Arrived in {c}", "Customs and local carrier."],
+    ["Delivered", "Handed over at the delivery address. The hotel's case closes automatically."]
+  ];
+  function renderTrack() {
+    var hotel = view === "hotel", short = itemShort(), h = "";
+    $("#trItem").textContent = short.charAt(0).toUpperCase() + short.slice(1) + ", " + L.qty + (L.qty > 1 ? " items" : " item");
+    $("#trRoute").textContent = (L.hotel || "Hotel") + (L.room ? ", room " + L.room : "") + " to " + L.country + ", " + (L.speed === "exp" ? "Express" : "Economy");
+    $("#trTo").textContent = (L.city ? L.city + ", " : "") + L.country;
+    $("#trPaid").textContent = S.money(L.paid || total().all);
+    $("#trTitle").textContent = hotel ? "Track the guest's item" : "Track your item";
+    $$(".guestOnly").forEach(function (e) { e.hidden = hotel; });
+    $$(".hotelOnly").forEach(function (e) { e.hidden = !hotel; });
+    $("#shareNote").innerHTML = hotel
+      ? "<b>Hotel view.</b> You see the same status as the guest. The guest's address and payment are hidden."
+      : "<b>Shared page.</b> You and the hotel see the same status. The hotel cannot see your address or payment.";
+    STEPS.forEach(function (s, i) {
+      var cls = i < L.status ? "done" : i === L.status ? (i === STEPS.length - 1 ? "done" : "now") : "";
+      if (L.status >= STEPS.length - 1) cls = "done";
+      h += '<li class="' + cls + '"><b>' + s[0].replace("{c}", L.country) + "</b><span>" + s[1] + "</span>" +
+        (i === 1 && L.status >= 1 ? '<div class="photos"><div><i class="ph ph-image"></i></div><div><i class="ph ph-image"></i></div></div><em>Photos taken at handover</em>' : "") +
+        (i < L.status || L.status >= STEPS.length - 1 ? "<em>" + S.dateAdd(i * 2 - L.status * 2) + "</em>" : "") + "</li>";
+    });
+    $("#trTl").innerHTML = h;
+    $("#nextStatus").hidden = false;
+  }
+
+  S.onShow.r1 = function () {
+    $("#fHotel").value = L.hotel; $("#fName").value = L.name; $("#fRoom").value = L.room;
+  };
+  S.onShow.r2 = function () {
+    $$('[data-g="type"]').forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-v") === L.type); });
+    $("#fDesc").value = L.desc; renderCheck();
+  };
+  S.onShow.s1 = function () { $("#aName").value = $("#aName").value || L.name; $("#aCountry").value = L.country; $("#aiA").hidden = true; };
+  S.onShow.s3 = function () { if (!$("#cWhat").value) $("#cWhat").value = (L.desc || "").split(/[,.]/)[0]; $("#cQty").value = L.qty; };
+  S.onShow.s4 = renderPrices;
+  S.onShow.pay = function () {
+    var t = total(), short = itemShort();
+    $("#paySum").textContent = short.charAt(0).toUpperCase() + short.slice(1) + ", " + L.qty + (L.qty > 1 ? " items, " : " item, ") + ({ S: "Small", M: "Medium", L: "Large" })[L.size];
+    $("#payRoute").textContent = "From " + L.hotel + " to " + L.country + ", " + (L.speed === "exp" ? "Express" : "Economy");
+    $("#kShip").textContent = S.money(t.ship); $("#kFuel").textContent = S.money(t.fuel); $("#kFee").textContent = S.money(t.fee); $("#kPack").textContent = S.money(t.pack);
+    $("#kTotal").textContent = S.money(t.all); $("#payBtn").textContent = "Pay " + S.money(t.all);
+  };
+  S.onShow.track = renderTrack;
+  S.afterShow = function (id) { fill(); if (id !== "track") $("#nextStatus").hidden = true; };
+  S.onPick = function (g, v) {
+    if (g === "type") { L.type = v; renderCheck(); }
+    if (g === "conf") { L.conf = v; $("#r3Next").textContent = v === "yes" ? "Next: ship it home" : "Send my request"; }
+    if (g === "tax") { L.tax = v; $("#taxYes").hidden = v !== "yes"; }
+    if (g === "size") { L.size = v; renderPrices(); }
+    if (g === "speed") { L.speed = v; }
+    save();
+  };
+
+  /* hotel search */
+  var sug = $("#hotelSug");
+  $("#fHotel").addEventListener("input", function () {
+    var q = this.value.trim().toLowerCase();
+    var list = HOTELS.filter(function (h) { return q && h.toLowerCase().indexOf(q) >= 0; });
+    sug.hidden = !q;
+    sug.innerHTML = list.map(function (h) { return '<button type="button" class="linkbtn" style="display:block;text-decoration:none;color:#222;font-weight:500" data-h="' + h + '">' + h + "</button>"; }).join("") +
+      (q ? '<button type="button" class="linkbtn" style="display:block" data-h="' + this.value.replace(/"/g, "") + '">Use "' + this.value.replace(/[<>"]/g, "") + '"</button>' : "");
+  });
+  sug.addEventListener("click", function (e) { var b = e.target.closest("[data-h]"); if (!b) return; $("#fHotel").value = b.getAttribute("data-h"); sug.hidden = true; });
+
+  $("#r1Next").addEventListener("click", function () {
+    if (!S.need(["fHotel", "fIn", "fOut", "fName"])) return;
+    L.hotel = $("#fHotel").value.trim(); L.name = $("#fName").value.trim(); L.room = $("#fRoom").value.trim(); save(); S.go("r2");
+  });
+  $("#r2Next").addEventListener("click", function () {
+    if (!S.need(["fDesc"])) return; L.desc = $("#fDesc").value.trim(); save(); S.go("r3");
+  });
+  $("#r3Next").addEventListener("click", function () {
+    if (!S.need(["fEmail"])) return;
+    if (!$("#cAuth").checked || !$("#cTerms").checked) return S.toast("Please tick both boxes");
+    L.status = 0; save(); S.go(L.conf === "yes" ? "s0" : "wait");
+  });
+  $("#s1Next").addEventListener("click", function () {
+    if (!S.need(["aName", "aZip", "aAddr", "aCity", "aPhone"])) return;
+    L.country = $("#aCountry").value; L.city = $("#aCity").value.trim(); save(); S.go("s2");
+  });
+  $("#aCountry").addEventListener("change", function () { L.country = this.value; fill(); $("#aiA").hidden = true; });
+  $("#s2Next").addEventListener("click", function () {
+    if (L.tax === "yes" && !$("#uplTax").classList.contains("done")) return S.toast("Please upload your tax-free receipt");
+    S.go("s3");
+  });
+  $("#s3Next").addEventListener("click", function () {
+    if (!S.need(["cWhat", "cVal"])) return;
+    if (!$("#cOwn").checked) return S.toast("Please confirm the form is correct");
+    S.go("s4");
+  });
+  $("#qMinus").addEventListener("click", function () { L.qty = Math.max(1, L.qty - 1); renderPrices(); save(); });
+  $("#qPlus").addEventListener("click", function () { L.qty = Math.min(5, L.qty + 1); renderPrices(); save(); });
+  $("#payBtn").addEventListener("click", function () { L.paid = total().all; L.status = 0; save(); S.toast("Payment received"); S.go("track"); });
+  $("#dispBtn").addEventListener("click", function () { if (!$("#cDisp").checked) return S.toast("Please tick the box first"); S.go("closed"); });
+  $("#dispBack").addEventListener("click", function () { history.back(); });
+  ["uplPhoto", "uplTax"].forEach(function (id) {
+    $("#" + id).addEventListener("click", function () { this.classList.add("done"); $("span", this).textContent = id === "uplTax" ? "Receipt added" : "Photo added"; });
+  });
+  var AI = {
+    tax: ["Will I pay import tax?", "Import duty, if any, is decided and charged by customs in {c} when the parcel arrives. Goodlugg does not collect it. We declare the parcel as a returned personal item with the value you approve."],
+    battery: ["Can you ship earbuds?", "Devices with a built-in battery need a carrier check first. Tell us the exact model in your request and we confirm before you pay. Power banks and loose batteries cannot be shipped."],
+    days: ["How long does it take?", "After pickup from the hotel: Economy 7 to 14 business days, Express 3 to 5 business days to {c}. These are sample times."]
+  };
+  $(".ai-q").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-q]"); if (!b) return; var a = AI[b.getAttribute("data-q")], box = $("#aiA");
+    box.innerHTML = '<b class="q">' + a[0] + "</b>" + a[1].replace("{c}", L.country); box.hidden = false;
+  });
+
+  /* demo controls */
+  $("#entrySeg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    $$("button", this).forEach(function (x) { x.classList.toggle("on", x === b); });
+    var qr = b.getAttribute("data-e") === "qr";
+    L.hotel = qr ? HOTELS[0] : ""; save(); $("#qrNote").hidden = !qr; fill(); S.go("home");
+  });
+  $("#ansSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    $$("button", this).forEach(function (x) { x.classList.toggle("on", x === b); });
+    if (!L.hotel) { L.hotel = HOTELS[0]; L.name = L.name || "John Smith"; L.room = L.room || "1204"; L.desc = L.desc || "Black charger with white cable"; save(); }
+    S.go(b.getAttribute("data-a"));
+  });
+  $("#nextStatus").addEventListener("click", function () { L.status = (L.status + 1) % STEPS.length; save(); renderTrack(); });
+  if (view === "hotel") { $("#entrySeg").hidden = true; $("#ansSeg").hidden = true; $$("#demo .demo-lbl").forEach(function (e) { e.hidden = true; }); }
+
+  S.first = "home";
+  S.start();
+})();
+</script>
+</body>
+</html>

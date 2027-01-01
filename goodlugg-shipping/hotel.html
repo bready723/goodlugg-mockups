@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Hotel side: Hotel Lost Item Delivery</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/ship.css?v=g1" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+<div class="demo" id="demo">
+  <span class="demo-tag">DEMO</span>
+  <span class="demo-lbl">Hotel side</span>
+  <span class="seg" id="stepSeg">
+    <button type="button" class="on" data-s="h1">1 Confirm</button>
+    <button type="button" data-s="h2">2 Pickup</button>
+    <button type="button" data-s="h3">3 Handover</button>
+    <button type="button" data-s="h4">4 Done</button>
+    <button type="button" data-s="h5">Disposal</button>
+  </span>
+  <span class="demo-lbl">Ask by</span>
+  <span class="seg" id="askSeg"><button type="button" class="on" data-m="link">Link</button><button type="button" data-m="call">AI call</button></span>
+  <a href="lost-item.html">Guest side</a>
+</div>
+<div class="app">
+
+  <!-- 1 confirm: one-tap link -->
+  <section class="scr" id="h1">
+    <div class="mail">
+      <span class="eyebrow">STEP 1: THE HOTEL ANSWERS "YES" OR "NO"</span>
+      <h1 class="ttl">A confirmation request with one button</h1>
+      <p class="sub">Sent by email and KakaoTalk to the front desk. No login, nothing to install.</p>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span>: is this guest item with you? (<span class="guest"></span>, checked out <span class="outDate"></span>)</div>
+      <div class="mail-card">
+        <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
+        <div class="mail-body">
+          <p style="margin-top:0">Hello, front desk team. The guest below says they left an item in the room and asked Goodlugg to ship it to them overseas.</p>
+          <div class="card flat">
+            <div class="kv"><span>Guest</span><span class="guest"></span></div>
+            <div class="kv"><span>Room / check-out</span><span><span class="room"></span> / <span class="outDate"></span></span></div>
+            <div class="kv"><span>Item</span><span class="item"></span></div>
+          </div>
+          <b>Do you have this item?</b>
+          <div class="row2 mt">
+            <button type="button" class="btn" data-go="h1yes">Yes, we have it</button>
+            <button type="button" class="btn grey" data-go="h1no">No, we do not</button>
+          </div>
+          <button type="button" class="upl" data-sheet="shAuth"><i class="ph ph-file-text"></i><span>Guest authorization (e-signed)</span></button>
+          <p class="small">This service costs the hotel nothing and adds no work: hand the item over as it is, and Goodlugg packs and ships it.</p>
+        </div>
+      </div>
+      <div class="mail-foot">No answer after 1 business day: we send one reminder, then a Goodlugg team member calls.</div>
+    </div>
+  </section>
+
+  <section class="scr" id="h1yes">
+    <div class="wrap" style="text-align:center;padding-top:60px">
+      <div style="font-size:54px;color:var(--ok)"><i class="ph ph-check-circle"></i></div>
+      <h1 class="ttl">Thank you. That is all for now.</h1>
+      <p class="sub">We told the guest. Once they add their address and pay, we email you the pickup time. Please keep the item as it is.</p>
+      <button type="button" class="btn ghost" data-go="h2">See the pickup notice</button>
+    </div>
+  </section>
+  <section class="scr" id="h1no">
+    <div class="wrap" style="text-align:center;padding-top:60px">
+      <div style="font-size:54px;color:var(--sub)"><i class="ph ph-magnifying-glass"></i></div>
+      <h1 class="ttl">Thank you for checking.</h1>
+      <p class="sub">We told the guest. The request stays open for 14 days. If the item turns up, tap the button in the same email.</p>
+      <button type="button" class="btn ghost" data-go="h1yes">We found it later</button>
+    </div>
+  </section>
+
+  <!-- 1 alt: AI call -->
+  <section class="scr" id="call">
+    <div class="wrap">
+      <span class="eyebrow">STEP 1 (OPTION): AI CALL TO THE FRONT DESK</span>
+      <h1 class="ttl">Goodlugg AI calls the front desk</h1>
+      <p class="sub">The hotel only answers yes or no. The AI says it is an AI in the first sentence.</p>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--purple-soft);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:20px"><i class="ph ph-phone"></i></div>
+          <div style="flex:1"><b>Goodlugg AI assistant</b><div class="small">Lost item check call</div></div>
+          <span class="badge ok">Says "AI" first</span>
+        </div>
+        <div class="talk ai"><b>AI:</b> Hello, this is an AI assistant calling from Goodlugg. <span class="guest"></span>, who checked out on <span class="outDate"></span>, says they left a <span class="item"></span> in room <span class="room"></span>. Do you have it?</div>
+        <div class="talk ho"><b>Hotel:</b> Yes, we have it.</div>
+        <div class="talk ai"><b>AI:</b> Thank you. Goodlugg does the packing, so please hand it to our driver as it is. We will email the pickup time and the guest's authorization.</div>
+      </div>
+      <div class="row2">
+        <div class="card"><b>Call summary saved</b><div class="small">"Hotel has it" shows on the shared tracking page.</div></div>
+        <div class="card"><b>If the answer is "no"</b><div class="small">A person from our team tells the guest.</div></div>
+      </div>
+      <div class="note"><b>Not decided yet.</b> Recording and consent rules for AI calls in Korea need a legal check before this is used. The one-button link works without a call.</div>
+      <button type="button" class="btn ghost" data-go="h2">See the pickup notice</button>
+    </div>
+  </section>
+
+  <!-- 2 pickup notice -->
+  <section class="scr" id="h2">
+    <div class="mail">
+      <span class="eyebrow">STEP 2: SENT AUTOMATICALLY AFTER THE GUEST PAYS</span>
+      <h1 class="ttl">Pickup time and authorization by email</h1>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: pickup on <span class="pickDate"></span></div>
+      <div class="mail-card">
+        <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
+        <div class="mail-body">
+          <p style="margin-top:0">Thank you for confirming. A Goodlugg driver will visit at the time below. <b>Please just hand the item over at the front desk.</b></p>
+          <div class="card flat">
+            <div class="kv"><span>Pickup</span><span><span class="pickDate"></span>, 14:00 to 16:00</span></div>
+            <div class="kv"><span>Driver</span><span>Shows a Goodlugg QR code</span></div>
+            <div class="kv"><span>Item</span><span>Room <span class="room"></span>, <span class="guest"></span>, <span class="item"></span></span></div>
+            <div class="kv"><span>Packing</span><span>None needed. Goodlugg packs at its hub</span></div>
+          </div>
+          <button type="button" class="upl" data-sheet="shAuth"><i class="ph ph-file-text"></i><span>Guest authorization.pdf</span></button>
+          <a class="btn mt" href="lost-item.html?view=hotel#track">See the same tracking page as the guest</a>
+          <p class="small">Hand it over in the hotel bag as stored. The driver takes a photo of it as received.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 handover -->
+  <section class="scr" id="h3">
+    <div class="wrap">
+      <span class="eyebrow">STEP 3: HAND IT TO THE DRIVER</span>
+      <h1 class="ttl">Hand it over and you are done</h1>
+      <div class="card" style="display:flex;gap:14px;align-items:center">
+        <div id="qrBox" style="width:96px;height:96px;flex:none"></div>
+        <div><b>Photo as received, then one QR scan</b><div class="small">The driver photographs the item in the hotel bag and scans the code. The handover is recorded on the shared tracking page.</div></div>
+      </div>
+      <div class="card">
+        <ol class="tl">
+          <li class="done"><b>Hotel confirmed</b><span>One tap in the email</span></li>
+          <li class="done"><b>Handed to Goodlugg</b><span>Photo and QR scan at the front desk</span></li>
+          <li class="now"><b>Shipped</b><span>Packed at the Goodlugg hub</span></li>
+          <li><b>Received by the guest</b><span>The hotel's case closes automatically</span></li>
+        </ol>
+      </div>
+      <div class="okbox">Guest questions go to Goodlugg's team. The guest will not need to contact the hotel again.</div>
+      <button type="button" class="btn ghost" data-go="h4">See the closing email</button>
+    </div>
+  </section>
+
+  <!-- 4 done -->
+  <section class="scr" id="h4">
+    <div class="mail">
+      <span class="eyebrow">STEP 4: CLOSED AUTOMATICALLY</span>
+      <h1 class="ttl">The hotel is told when it arrives</h1>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: received by the guest, case closed</div>
+      <div class="mail-card">
+        <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
+        <div class="mail-body">
+          <span class="badge ok">Delivered</span>
+          <h3 style="margin-top:10px">The guest received the item</h3>
+          <p><span class="guest"></span> received the <span class="item"></span> in <span class="country"></span>. Goodlugg closed this case. Please close it in your lost and found log.</p>
+          <div class="tags"><span class="tag">Confirmed</span><span class="tag">Handed over</span><span class="tag">Shipped</span><span class="tag">Received</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 disposal -->
+  <section class="scr" id="h5">
+    <div class="mail">
+      <span class="eyebrow">WHEN THE GUEST CHOOSES NOT TO RECEIVE IT</span>
+      <h1 class="ttl">Goodlugg tells the hotel to dispose of it</h1>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: the guest does not need it back</div>
+      <div class="mail-card">
+        <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
+        <div class="mail-body">
+          <p style="margin-top:0">Thank you for keeping the item. After seeing the shipping cost, the guest <b>decided not to receive it</b>.</p>
+          <div class="card flat">
+            <div class="kv"><span>Guest</span><span><span class="guest"></span>, room <span class="room"></span></span></div>
+            <div class="kv"><span>Item</span><span class="item"></span></div>
+            <div class="kv"><span>Guest's choice</span><span>Will not collect (confirmed online)</span></div>
+            <div class="kv"><span>Next</span><span>Your own lost and found policy</span></div>
+          </div>
+          <button type="button" class="upl" data-sheet="shAuth"><i class="ph ph-file-text"></i><span>Guest waiver.pdf</span></button>
+          <p class="small">Goodlugg closed this case. No reply is needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="shAuth">
+  <button type="button" class="x" data-close aria-label="Close">&times;</button>
+  <h3>Guest authorization</h3>
+  <p class="small">Sample of the e-signed form the guest completes in the request.</p>
+  <div class="card flat">
+    <div class="kv"><span>Guest</span><span class="guest"></span></div>
+    <div class="kv"><span>Stay</span><span>Room <span class="room"></span>, checked out <span class="outDate"></span></span></div>
+    <div class="kv"><span>Authorizes</span><span>The hotel to hand the item to Goodlugg</span></div>
+    <div class="kv"><span>Signed</span><span>Online, with email verification</span></div>
+  </div>
+</div>
+
+<script src="assets/ship.js?v=g1"></script>
+<script>
+(function () {
+  var S = Ship, $ = S.$, $$ = S.$$;
+  var L = S.load("gls_lost", null) || {};
+  var guest = L.name || "John Smith", room = L.room || "1204", country = L.country || "Japan";
+  var item = ((L.desc || "Black charger with white cable").split(/[,.]/)[0]).toLowerCase();
+  function set(cls, v) { $$("." + cls).forEach(function (e) { e.textContent = v; }); }
+  set("guest", guest); set("room", room); set("item", item); set("country", country);
+  set("outDate", S.dateAdd(-3)); set("pickDate", S.dateAdd(2));
+  S.qr($("#qrBox"), 11);
+  var mode = "link";
+  $("#stepSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var s = b.getAttribute("data-s"); S.go(s === "h1" && mode === "call" ? "call" : s);
+  });
+  $("#askSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    $$("button", this).forEach(function (x) { x.classList.toggle("on", x === b); });
+    mode = b.getAttribute("data-m"); S.go(mode === "call" ? "call" : "h1");
+  });
+  S.afterShow = function (id) {
+    var key = { h1yes: "h1", h1no: "h1", call: "h1" }[id] || id;
+    $$("#stepSeg button").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-s") === key); });
+  };
+  S.first = "h1";
+  S.start();
+})();
+</script>
+</body>
+</html>
