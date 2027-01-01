@@ -377,15 +377,11 @@ details.mail[open] summary { border-bottom: 1px solid var(--border); background:
 .work h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.04em; }
 .topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 20px; }
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.metric { display: block; padding: 16px 18px; border: 1.5px solid #cdbfdb; border-radius: 14px; background: #fbf9fd; color: inherit; text-align: left; text-decoration: none; }
+.metric { display: block; padding: 16px 18px; border: 1.5px solid #b9a3cc; border-radius: 14px; background: #f6f1fa; color: inherit; text-align: left; text-decoration: none; }
 .metric:hover { box-shadow: 0 4px 16px rgba(56, 27, 87, 0.08); }
 .metric span { display: block; color: #5a5262; font-size: 13.5px; font-weight: 600; }
 .metric b { display: block; margin-top: 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.2; }
 .metric small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; }
-.metric.lime { border-color: #cfca4f; background: #fbfbea; }
-.metric.green { border-color: #9fd0b9; background: #f1f9f5; }
-.metric.blue { border-color: #a9c6e6; background: #f2f7fc; }
-.metric.orange { border-color: #e6c592; background: #fdf7ec; }
 .box { margin-top: 18px; border: 1px solid var(--border); border-radius: 14px; background: #fff; overflow: hidden; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 15px 20px; border-bottom: 1px solid var(--border); }
 .bar h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
