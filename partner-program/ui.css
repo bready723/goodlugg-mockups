@@ -119,9 +119,6 @@ html[lang="en"] .hero h1 { font-size: clamp(41px, 4.15vw, 58px); }
 /* partner type cards: the rate is the largest thing on the card */
 .types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
 .type { --a: #512a72; --bg: #f6f1fa; --bd: #b9a3cc; --chip: #512a72; --chipink: #fff; position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 24px 22px 20px; border: 1.5px solid var(--bd); border-radius: 18px; background: var(--bg); box-shadow: 0 8px 22px rgba(45, 25, 65, 0.07); color: inherit; text-align: left; text-decoration: none; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
-.type.t-employee { --a: #66630c; --bg: #fafae4; --bd: #cfca4f; --chip: #c7c22e; --chipink: #3b1f54; }
-.type.t-creator { --a: #1f5a8c; --bg: #eff6fc; --bd: #9dbfe2; --chip: #2f6fae; }
-.type.t-tour_guide { --a: #8a5a12; --bg: #fdf5e8; --bd: #e2bf84; --chip: #d39130; border-style: dashed; }
 .type:hover { border-color: var(--a); transform: translateY(-3px); box-shadow: 0 14px 30px rgba(45, 25, 65, 0.13); }
 .type .ticon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: var(--chip); color: var(--chipink); }
 .type .ticon svg { width: 28px; height: 28px; stroke-width: 1.6; }
@@ -131,7 +128,7 @@ html[lang="en"] .hero h1 { font-size: clamp(41px, 4.15vw, 58px); }
 .type .who { margin-top: 2px; color: var(--muted); font-size: 13.5px; min-height: 2.9em; }
 .type .rate { margin-top: 14px; font-size: 46px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--a); }
 .type .rate small { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 5px 11px; border: 1px solid var(--bd); border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--a); }
-.type .rate.soon { font-size: 26px; padding: 10px 0; }
+.type .rate.soon { font-size: 26px; padding: 10px 0; color: #7d6a8f; }
 .type .earn { margin-top: 10px; font-size: 15px; font-weight: 600; }
 .type ul { list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--bd); width: 100%; display: grid; gap: 5px; color: #4f4857; font-size: 14px; }
 .type li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; }
