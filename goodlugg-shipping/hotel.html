@@ -8,10 +8,29 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-<link rel="stylesheet" href="assets/studio.css?v=s2"></head>
-<body>
+<link rel="stylesheet" href="assets/studio.css?v=s2" />
+<link rel="stylesheet" href="assets/site.css?v=w2" /></head>
+<body class="hotel">
+<header class="site-hdr">
+  <div class="site-hdr-in">
+    <button type="button" class="sh-back" id="hdrBack" aria-label="Back" data-home="hub.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Back</span></button>
+    <a class="sh-logo" href="index.html"><img alt="Goodlugg" src="assets/img/logo.png" /></a>
+    <ul class="sh-menu" aria-label="Site menu">
+      <li class="sh-lang"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><line x1="4" y1="12" x2="20" y2="12"></line><path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path></svg> English <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></li>
+      <li>My Bookings</li>
+      <li>Tracking</li>
+      <li>Reviews</li>
+      <li>Contact Us</li>
+      <li>Notices</li>
+      <li class="sh-login">Log In</li>
+    </ul>
+    <button type="button" class="sh-globe" aria-label="Language"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><line x1="4" y1="12" x2="20" y2="12"></line><path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path></svg></button>
+    <button type="button" class="sh-burger" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button>
+  </div>
+</header>
 
-<div class="app"><header class="top"><a href="hub.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Shipping</a><a href="index.html"><img src="assets/img/logo.png" alt="Goodlugg"></a><button type="button" onclick="let t=document.querySelector('.tools');t.open=true;t.scrollIntoView()">Preview ≡</button></header>
+
+<div class="app">
 
   <!-- 1 confirm: one-tap link -->
   <section class="scr" id="h1">
@@ -67,7 +86,7 @@
           <div style="flex:1"><b>Goodlugg AI assistant</b><div class="small">Lost item check call</div></div>
           <span class="badge ok">Says "AI" first</span>
         </div>
-        <div class="talk ai"><b>AI:</b> Hello, this is an AI assistant calling from Goodlugg. <span class="guest"></span>, who checked out on <span class="outDate"></span>, says they left a <span class="item"></span> in room <span class="room"></span>. Do you have it?</div>
+        <div class="talk ai"><b>AI:</b> Hello, this is an AI assistant calling from Goodlugg. <span class="guest"></span>, who checked out on <span class="outDate"></span>, says they left this item in room <span class="room"></span>: <span class="item"></span>. Do you have it?</div>
         <div class="talk ho"><b>Hotel:</b> Yes, we have it.</div>
         <div class="talk ai"><b>AI:</b> Thank you. Goodlugg does the packing, so please hand it to our driver as it is. We will email the pickup time and the guest's authorization.</div>
       </div>
@@ -139,6 +158,7 @@
           <h3 style="margin-top:10px">The guest received the item</h3>
           <p><span class="guest"></span> received the <span class="item"></span> in <span class="country"></span>. Goodlugg closed this case. Please close it in your lost and found log.</p>
           <div class="tags"><span class="tag">Confirmed</span><span class="tag">Handed over</span><span class="tag">Shipped</span><span class="tag">Received</span></div>
+          <a class="btn ghost mt" href="lost-item.html?view=hotel#track">See the tracking page</a>
         </div>
       </div>
     </div>
@@ -160,7 +180,7 @@
             <div class="kv"><span>Guest's choice</span><span>Will not collect (confirmed online)</span></div>
             <div class="kv"><span>Next</span><span>Your own lost and found policy</span></div>
           </div>
-          <button type="button" class="upl" data-sheet="shAuth"><i class="ph ph-file-text"></i><span>Guest waiver.pdf</span></button>
+          <button type="button" class="upl" data-sheet="shWaiver"><i class="ph ph-file-text"></i><span>Guest waiver.pdf</span></button>
           <p class="small">Goodlugg closed this case. No reply is needed.</p>
         </div>
       </div>
@@ -169,6 +189,17 @@
 </div>
 
 <div class="ov" id="ov"></div>
+<div class="sheet" id="shWaiver">
+  <button type="button" class="x" data-close aria-label="Close">&times;</button>
+  <h3>Guest waiver</h3>
+  <p class="small">Sample of the e-signed form the guest completes when they choose not to receive the item.</p>
+  <div class="card flat">
+    <div class="kv"><span>Guest</span><span class="guest"></span></div>
+    <div class="kv"><span>Item</span><span class="item"></span></div>
+    <div class="kv"><span>States</span><span>The guest does not need the item back</span></div>
+    <div class="kv"><span>Signed</span><span>Online, with email verification</span></div>
+  </div>
+</div>
 <div class="sheet" id="shAuth">
   <button type="button" class="x" data-close aria-label="Close">&times;</button>
   <h3>Guest authorization</h3>
@@ -181,6 +212,32 @@
   </div>
 </div>
 
+<footer class="site-foot">
+  <div class="sf-in">
+    <div class="sf-left">
+      <div class="sf-title">Learn more about Goodlugg</div>
+      <ul class="sf-sns">
+        <li><a href="https://wa.me/821086930419" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_whatsapp.png" /><span>Official Whatsapp Channel</span></a></li>
+        <li><a href="https://pf.kakao.com/_AxoCxeC" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_kakaotalk.png" /><span>KakaoTalk</span></a></li>
+        <li><a href="https://www.instagram.com/goodlugg/" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_instagram.png" /><span>Instagram</span></a></li>
+        <li><a href="https://blog.naver.com/haveagoodlugg" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_blog.png" /><span>Official Blog</span></a></li>
+      </ul>
+    </div>
+    <div class="sf-co">
+      Goodlugg Company I CEO: Sohee Yun I Corporate Registration No.: 240-81-01436<br />
+      Online Business Registration No.: 2025-BusanNamgu-0728<br />
+      Busan Office: BIFC, 133 Jeonpo-daero, Nam-gu, Busan, Korea<br />
+      Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea
+    </div>
+    <div class="sf-contact">
+      <b>Contact Us</b>
+      Kakao Talk(ID: goodlugg): 24/7 live chat<br />
+      Service Inquiry: have@goodlugg.com<br />
+      Partnership Inquiry: contact@goodlugg.com
+      <span class="sf-terms">Terms of Service | Privacy Policy</span>
+    </div>
+  </div>
+</footer>
 <details class="tools"><summary>Preview controls</summary><div class="demo" id="demo">
   <span class="demo-tag">DEMO</span>
   <span class="demo-lbl">Hotel side</span>
@@ -195,16 +252,20 @@
   <span class="seg" id="askSeg"><button type="button" class="on" data-m="link">Link</button><button type="button" data-m="call">AI call</button></span>
   <a href="lost-item.html">Guest side</a>
 </div>
-</details><script src="assets/ship.js?v=g2"></script>
+</details>
+<script src="assets/ship.js?v=g3"></script>
+<script src="assets/site.js?v=w2"></script>
 <script>
 (function () {
   var S = Ship, $ = S.$, $$ = S.$$;
   var L = S.load("studio_gls_lost", null) || {};
-  var guest = L.name || "John Smith", room = L.room || "1204", country = L.country || "Japan";
+  /* the guest's own details when a request exists; sample details otherwise. A room the guest left blank is never invented. */
+  var guest = L.name || "John Smith", room = L.name ? (L.room || "(not given)") : "1204", country = L.country || "Japan";
+  function nice(day) { return new Date(day + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
   var item = ((L.desc || "Black charger with white cable").split(/[,.]/)[0]).toLowerCase();
   function set(cls, v) { $$("." + cls).forEach(function (e) { e.textContent = v; }); }
   set("guest", guest); set("room", room); set("item", item); set("country", country);
-  set("outDate", S.dateAdd(-3)); set("pickDate", S.dateAdd(2));
+  set("outDate", L.outD ? nice(L.outD) : S.dateAdd(-3)); set("pickDate", S.dateAdd(2));
   S.qr($("#qrBox"), 11);
   var mode = "link";
   $("#stepSeg").addEventListener("click", function (e) {

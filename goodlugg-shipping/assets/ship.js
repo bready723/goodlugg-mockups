@@ -15,6 +15,11 @@
     if (!el || !el.classList.contains("scr")) { id = S.first; el = document.getElementById(id); }
     S.$$(".scr").forEach(function (x) { x.classList.toggle("on", x === el); });
     S.cur = id;
+    /* depth of this screen in the page's own history, so Back never leaves a visitor stranded */
+    var st = history.state;
+    if (st && typeof st.d === "number") S._d = st.d;
+    else { S._d = S._rep ? (S._last || 0) : (S._last == null ? 0 : S._last + 1); try { history.replaceState({ d: S._d }, ""); } catch (e) {} }
+    S._last = S._d; S._rep = false;
     var prog = S.$("#prog"), lbl = S.$("#progLbl");
     if (prog) {
       var n = +el.getAttribute("data-step") || 0, of = +el.getAttribute("data-of") || 0, h = "";
@@ -29,10 +34,16 @@
     if (S.afterShow) S.afterShow(id, el);
   }
   window.addEventListener("hashchange", show);
+  /* send a visitor on without leaving the skipped screen in the Back history */
+  S.redirect = function (id) { S._rep = true; location.replace("#" + id); };
+  S.back = function () { if (S._d > 0) history.back(); else S.go(S.first); };
+  S.sync = function (group, val) {
+    S.$$('[data-g="' + group + '"]').forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-v") === val); });
+  };
 
   S.toast = function (msg) {
     var t = S.$("#toast");
-    if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
+    if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); document.body.appendChild(t); }
     t.textContent = msg; t.classList.add("on");
     clearTimeout(S._tt); S._tt = setTimeout(function () { t.classList.remove("on"); }, 1800);
   };
@@ -45,11 +56,17 @@
     if (!sh) return;
     sh.classList.toggle("on", open !== false);
     if (ov) ov.classList.toggle("on", open !== false);
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
+    document.documentElement.classList.toggle("sheet-open", open !== false);
+    if (open !== false) { S._opener = document.activeElement; var x = S.$(".x", sh); if (x) x.focus(); }
   };
   S.closeSheets = function () {
     S.$$(".sheet.on").forEach(function (x) { x.classList.remove("on"); });
     var ov = S.$("#ov"); if (ov) ov.classList.remove("on");
+    document.documentElement.classList.remove("sheet-open");
+    if (S._opener && S._opener.focus) { S._opener.focus(); S._opener = null; }
   };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && S.$(".sheet.on")) S.closeSheets(); });
   S.pick = function (group, btn) {
     S.$$('[data-g="' + group + '"]').forEach(function (b) { b.classList.toggle("on", b === btn); });
     return btn.getAttribute("data-v");
@@ -98,7 +115,7 @@
     if (t.id === "toTop") return window.scrollTo({ top: 0, behavior: "smooth" });
     if (t.id === "hdrBack") {
       var home = t.getAttribute("data-home");
-      if (S.cur === S.first && home) location.href = home; else history.back();
+      if (S.cur === S.first && home) location.href = home; else S.back();
       return;
     }
     if (t.hasAttribute("data-copy")) return S.copy(t.getAttribute("data-copy"), t.getAttribute("data-copy-label"));
@@ -110,5 +127,9 @@
   window.addEventListener("scroll", function () {
     var b = S.$("#toTop"); if (b) b.classList.toggle("on", window.scrollY > 500);
   });
-  S.start = function () { show(); };
+  S.start = function () {
+    show();
+    /* a link straight to a later step: the browser would scroll to that section and hide the progress bar */
+    window.addEventListener("load", function () { if (location.hash && S.cur !== S.first) setTimeout(function () { window.scrollTo(0, 0); }, 0); });
+  };
 })();

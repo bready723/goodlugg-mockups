@@ -8,11 +8,29 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-<link rel="stylesheet" href="assets/studio.css?v=s2"></head>
+<link rel="stylesheet" href="assets/studio.css?v=s2" />
+<link rel="stylesheet" href="assets/site.css?v=w2" /></head>
 <body>
+<header class="site-hdr">
+  <div class="site-hdr-in">
+    <button type="button" class="sh-back" id="hdrBack" aria-label="Back" data-home="hub.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Back</span></button>
+    <a class="sh-logo" href="index.html"><img alt="Goodlugg" src="assets/img/logo.png" /></a>
+    <ul class="sh-menu" aria-label="Site menu">
+      <li class="sh-lang"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><line x1="4" y1="12" x2="20" y2="12"></line><path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path></svg> English <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></li>
+      <li>My Bookings</li>
+      <li>Tracking</li>
+      <li>Reviews</li>
+      <li>Contact Us</li>
+      <li>Notices</li>
+      <li class="sh-login">Log In</li>
+    </ul>
+    <button type="button" class="sh-globe" aria-label="Language"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><line x1="4" y1="12" x2="20" y2="12"></line><path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path></svg></button>
+    <button type="button" class="sh-burger" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button>
+  </div>
+</header>
+
 
 <div class="app">
-  <header class="top"><button type="button" id="hdrBack" data-home="hub.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button><a href="index.html"><img src="assets/img/logo.png" alt="Goodlugg"></a><button type="button" onclick="let t=document.querySelector('.tools');t.open=true;t.scrollIntoView()">Preview ≡</button></header>
 
   <div class="prog" id="prog" hidden></div>
   <div class="prog-lbl" id="progLbl" hidden></div>
@@ -79,7 +97,7 @@
         <button type="button" class="chip" data-g="type" data-v="other">Other</button>
       </div>
       <div class="card flat mt" id="shipCheck"></div>
-      <label class="lbl" for="fDesc">Describe it (colour, brand, where you left it)<span class="req">*</span></label>
+      <label class="lbl" for="fDesc">Describe it (color, brand, where you left it)<span class="req">*</span></label>
       <textarea class="inp" id="fDesc" placeholder="e.g. Black charger with white cable, left on the desk by the window"></textarea>
       <button type="button" class="upl" id="uplPhoto"><i class="ph ph-camera"></i><span>Add a photo (optional)</span></button>
       <div class="note"><b>Cannot be shipped:</b> cash, bank cards, power banks on their own, perfume, liquids and sprays. We tell you before anything is sent.</div>
@@ -99,7 +117,7 @@
       <label class="lbl">Messenger <span class="opt-t">(optional)</span></label>
       <div class="row-m">
         <select class="inp" id="fMsg" aria-label="Messenger"><option>WhatsApp</option><option>LINE</option><option>WeChat</option><option>KakaoTalk</option></select>
-        <input class="inp" id="fMsgId" placeholder="ID or phone number" />
+        <input class="inp" id="fMsgId" placeholder="ID or phone number" aria-label="Messenger ID or phone number" />
       </div>
       <div class="card mt">
         <label class="chk"><input type="checkbox" id="cAuth" /><span>I authorize the hotel to tell Goodlugg about my item and to hand it to Goodlugg (e-signature).</span></label>
@@ -127,14 +145,13 @@
         <button type="button" class="linkbtn" data-go="r2">Edit details</button>
         <button type="button" class="linkbtn" data-go="dispose">Cancel my request</button>
       </div>
-      <p class="small mt">Demo: use "Hotel answer" in the dark bar at the top to see each email.</p>
     </div>
   </section>
 
   <!-- email: found -->
   <section class="scr" id="found">
     <div class="mail">
-      <div class="mail-meta"><b>From</b> Goodlugg &lt;noreply@goodlugg.com&gt;<br /><b>Subject</b> Good news: the hotel has your item (<span class="rhNo"></span>)</div>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> Good news: the hotel has your item (<span class="rhNo"></span>)</div>
       <div class="mail-card">
         <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
         <div class="mail-body">
@@ -153,7 +170,7 @@
   <!-- email: not found -->
   <section class="scr" id="notfound">
     <div class="mail">
-      <div class="mail-meta"><b>From</b> Goodlugg &lt;noreply@goodlugg.com&gt;<br /><b>Subject</b> The hotel has not found your item yet (<span class="rhNo"></span>)</div>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> The hotel has not found your item yet (<span class="rhNo"></span>)</div>
       <div class="mail-card">
         <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
         <div class="mail-body">
@@ -212,7 +229,7 @@
       <label class="lbl" for="aPhone">Phone<span class="req">*</span></label>
       <input class="inp" id="aPhone" placeholder="With country code" inputmode="tel" />
       <div class="ai">
-        <div class="ai-h"><i class="ph ph-sparkle" style="color:var(--purple)"></i>Ask AI: customs for <span class="countryName">Japan</span></div>
+        <div class="ai-h"><i class="ph ph-sparkle" style="color:var(--purple)"></i><span>Ask AI: customs for <span class="countryName">Japan</span></span></div>
         <div class="ai-q">
           <button type="button" data-q="tax">Will I pay import tax?</button>
           <button type="button" data-q="battery">Can you ship earbuds?</button>
@@ -291,7 +308,10 @@
       <button type="button" class="opt on" data-g="speed" data-v="eco"><span class="dot"></span><span><b>Economy</b><span class="d">Lowest price, 7 to 14 business days</span></span><span class="price" id="pEco"></span></button>
       <button type="button" class="opt" data-g="speed" data-v="exp"><span class="dot"></span><span><b>Express</b><span class="d">For urgent items, 3 to 5 business days</span></span><span class="price" id="pExp"></span></button>
       <div class="kv"><span>Pickup from the hotel</span><span class="free">Free</span></div>
-      <div class="kv"><span>Packing materials (pouch, bubble wrap)</span><span>At cost, included</span></div>
+      <div class="kv"><span>Fuel surcharge</span><span>8% of shipping</span></div>
+      <div class="kv"><span>Goodlugg service fee</span><span>$5.00</span></div>
+      <div class="kv"><span>Packing materials (pouch, bubble wrap)</span><span>$2.00</span></div>
+      <div class="kv total"><span>Estimated total</span><span id="s4Total"></span></div>
       <div class="okbox"><b>You pay the estimate now.</b> We weigh it at pickup: if it differs, we refund or charge the difference.</div>
       <p class="small">Sample prices and delivery times.</p>
     </div>
@@ -339,8 +359,7 @@
         <div class="kv hotelOnly" hidden style="margin-top:8px"><span>Hand over at</span><span>Front desk, as stored</span></div>
       </div>
       <div class="card"><ol class="tl" id="trTl"></ol></div>
-      <button type="button" class="btn grey">Talk to our team</button>
-      <p class="small mt guestOnly">Demo: tap "Next status" in the dark bar at the top.</p>
+      <button type="button" class="btn grey" data-sheet="shTeam">Talk to our team</button>
     </div>
   </section>
 
@@ -348,11 +367,11 @@
   <section class="scr" id="dispose">
     <div class="wrap">
       <span class="badge grey"><span class="rhNo"></span></span>
-      <h1 class="ttl">Let the hotel dispose of your item?</h1>
-      <p class="sub">We tell the hotel you do not need it back. They handle it under their own lost and found policy. You will not be charged.</p>
+      <h1 class="ttl" id="dispTtl">Let the hotel dispose of your item?</h1>
+      <p class="sub" id="dispSub">We tell the hotel you do not need it back. They handle it under their own lost and found policy. You will not be charged.</p>
       <div class="card"><b class="itemShortCap"></b><div class="small"><span class="hotelName"></span><span class="roomTxt"></span></div></div>
-      <label class="chk"><input type="checkbox" id="cDisp" /><span>I understand the item cannot be returned after this.</span></label>
-      <div class="note">Changed your mind? You can go back and ship it until the hotel is notified.</div>
+      <label class="chk" id="dispChk"><input type="checkbox" id="cDisp" /><span>I understand the item cannot be returned after this.</span></label>
+      <div class="note" id="dispNote">Changed your mind? You can go back and ship it until the hotel is notified.</div>
     </div>
     <div class="bar col"><button type="button" class="btn" id="dispBtn">Yes, close my request</button><button type="button" class="btn grey" id="dispBack">Go back</button></div>
   </section>
@@ -361,7 +380,7 @@
     <div class="wrap">
       <span class="badge grey">Closed</span>
       <h1 class="ttl">Your request is closed</h1>
-      <p class="sub">We told the hotel. You were not charged. We emailed you a confirmation.</p>
+      <p class="sub" id="closedSub">We told the hotel. You were not charged. We emailed you a confirmation.</p>
       <a class="btn ghost" href="hub.html">Back to Goodlugg Shipping</a>
     </div>
   </section>
@@ -369,6 +388,16 @@
 
 <button type="button" id="toTop" class="totop" aria-label="Back to top"><i class="ph ph-arrow-up"></i></button>
 <div class="ov" id="ov"></div>
+<div class="sheet" id="shTeam">
+  <button type="button" class="x" data-close aria-label="Close">&times;</button>
+  <h3>Talk to our team</h3>
+  <p class="small">Real people, every day. Have your request number <b class="rhNo"></b> ready.</p>
+  <div class="card flat">
+    <div class="kv"><span>WhatsApp</span><span>Official Goodlugg channel</span></div>
+    <div class="kv"><span>KakaoTalk</span><span>ID: goodlugg</span></div>
+    <div class="kv"><span>Email</span><span>have@goodlugg.com</span></div>
+  </div>
+</div>
 <div class="sheet" id="shCan">
   <button type="button" class="x" data-close aria-label="Close">&times;</button>
   <h3>What can be shipped</h3>
@@ -377,10 +406,36 @@
   <p><span class="badge cond">We check first</span></p>
   <ul><li>Phones, earbuds, laptops and other devices with a built-in battery</li><li>Cosmetics and creams</li><li>Passports and ID documents</li></ul>
   <p><span class="badge no">Cannot ship</span></p>
-  <ul><li>Cash, bank cards, jewellery and precious metals</li><li>Power banks and loose batteries</li><li>Perfume, liquids and sprays</li></ul>
+  <ul><li>Cash, bank cards, jewelry and precious metals</li><li>Power banks and loose batteries</li><li>Perfume, liquids and sprays</li></ul>
   <p class="small">We always tell you before anything is sent. If it cannot be shipped, you are not charged.</p>
 </div>
 
+<footer class="site-foot">
+  <div class="sf-in">
+    <div class="sf-left">
+      <div class="sf-title">Learn more about Goodlugg</div>
+      <ul class="sf-sns">
+        <li><a href="https://wa.me/821086930419" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_whatsapp.png" /><span>Official Whatsapp Channel</span></a></li>
+        <li><a href="https://pf.kakao.com/_AxoCxeC" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_kakaotalk.png" /><span>KakaoTalk</span></a></li>
+        <li><a href="https://www.instagram.com/goodlugg/" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_instagram.png" /><span>Instagram</span></a></li>
+        <li><a href="https://blog.naver.com/haveagoodlugg" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_blog.png" /><span>Official Blog</span></a></li>
+      </ul>
+    </div>
+    <div class="sf-co">
+      Goodlugg Company I CEO: Sohee Yun I Corporate Registration No.: 240-81-01436<br />
+      Online Business Registration No.: 2025-BusanNamgu-0728<br />
+      Busan Office: BIFC, 133 Jeonpo-daero, Nam-gu, Busan, Korea<br />
+      Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea
+    </div>
+    <div class="sf-contact">
+      <b>Contact Us</b>
+      Kakao Talk(ID: goodlugg): 24/7 live chat<br />
+      Service Inquiry: have@goodlugg.com<br />
+      Partnership Inquiry: contact@goodlugg.com
+      <span class="sf-terms">Terms of Service | Privacy Policy</span>
+    </div>
+  </div>
+</footer>
 <details class="tools"><summary>Preview controls</summary><div class="demo" id="demo">
   <span class="demo-tag">DEMO</span>
   <span class="demo-lbl">Entry</span>
@@ -390,7 +445,9 @@
   <button type="button" class="demo-btn" id="nextStatus" hidden>Next status</button>
   <a href="hotel.html">Hotel side</a>
 </div>
-</details><script src="assets/ship.js?v=g2"></script>
+</details>
+<script src="assets/ship.js?v=g3"></script>
+<script src="assets/site.js?v=w2"></script>
 <script>
 (function () {
   var S = Ship, $ = S.$, $$ = S.$$;
@@ -400,7 +457,7 @@
     clothing: { b: "ok", t: "Can ship", d: "Clothing, shoes and accessories are fine.", s: "clothing" },
     electronics: { b: "cond", t: "We check first", d: "Phones, earbuds, laptops and other devices with a built-in battery need a carrier check. We confirm before you pay.", s: "device" },
     cosmetics: { b: "cond", t: "We check first", d: "Creams are usually fine. Perfume, sprays and nail polish cannot be shipped.", s: "cosmetics" },
-    documents: { b: "cond", t: "We check first", d: "Passports, ID and bank cards follow special rules. We tell you the options before anything is sent.", s: "documents" },
+    documents: { b: "cond", t: "We check first", d: "Passports and ID documents follow special rules. We tell you the options before anything is sent. Bank cards cannot be shipped.", s: "documents" },
     other: { b: "cond", t: "We check first", d: "Tell us what it is and we confirm before you pay.", s: "item" }
   };
   var PRICE = { eco: { S: 17, M: 29, L: 48 }, exp: { S: 35, M: 54, L: 86 } };
@@ -436,7 +493,9 @@
   }
   function renderPrices() {
     $("#pEco").textContent = range("eco"); $("#pExp").textContent = range("exp"); $("#qVal").textContent = L.qty;
+    $("#s4Total").textContent = S.money(total().all);
   }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   var STEPS = [
     ["Booking confirmed", "Estimate paid. Pickup is being scheduled with the hotel."],
     ["Picked up from the hotel", "Received as stored, then weighed and packed at the Goodlugg hub."],
@@ -469,15 +528,34 @@
 
   S.onShow.r1 = function () {
     $("#fHotel").value = L.hotel; $("#fName").value = L.name; $("#fRoom").value = L.room;
+    $("#fIn").max = $("#fOut").max = today();
+    if (L.inD && !$("#fIn").value) $("#fIn").value = L.inD;
+    if (L.outD && !$("#fOut").value) $("#fOut").value = L.outD;
   };
+  S.onShow.r3 = function () { S.sync("conf", L.conf); $("#r3Next").textContent = L.conf === "yes" ? "Next: ship it home" : "Send my request"; };
+  S.onShow.found = function () { L.found = 1; save(); };
+  S.onShow.s0 = function () { L.found = 1; save(); };
+  S.onShow.s2 = function () { S.sync("tax", L.tax); $("#taxYes").hidden = L.tax !== "yes"; };
+  S.onShow.dispose = function () {
+    /* after payment there is nothing to dispose of or cancel here */
+    if (L.paid) return S.redirect("track");
+    var f = !!L.found;
+    $("#dispTtl").textContent = f ? "Let the hotel dispose of your item?" : "Cancel your request?";
+    $("#dispSub").textContent = f ? "We tell the hotel you do not need it back. They handle it under their own lost and found policy. You will not be charged." : "We tell the hotel to stop looking. You have not been charged.";
+    $("#dispChk").hidden = !f; $("#dispNote").hidden = !f;
+    $("#dispBtn").textContent = f ? "Yes, close my request" : "Yes, cancel my request";
+  };
+  S.onShow.closed = function () { $("#closedSub").textContent = L.found ? "We told the hotel. You were not charged. We emailed you a confirmation." : "We told the hotel to stop looking. You were not charged. We emailed you a confirmation."; };
   S.onShow.r2 = function () {
     $$('[data-g="type"]').forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-v") === L.type); });
     $("#fDesc").value = L.desc; renderCheck();
   };
   S.onShow.s1 = function () { $("#aName").value = $("#aName").value || L.name; $("#aCountry").value = L.country; $("#aiA").hidden = true; };
   S.onShow.s3 = function () { if (!$("#cWhat").value) $("#cWhat").value = (L.desc || "").split(/[,.]/)[0]; $("#cQty").value = L.qty; };
-  S.onShow.s4 = renderPrices;
+  S.onShow.s4 = function () { S.sync("size", L.size); S.sync("speed", L.speed); renderPrices(); };
   S.onShow.pay = function () {
+    /* already paid: the Pay button must not come back with the Back arrow */
+    if (L.paid) return S.redirect("track");
     var t = total(), short = itemShort();
     $("#paySum").textContent = short.charAt(0).toUpperCase() + short.slice(1) + ", " + L.qty + (L.qty > 1 ? " items, " : " item, ") + ({ S: "Small", M: "Medium", L: "Large" })[L.size];
     $("#payRoute").textContent = "From " + L.hotel + " to " + L.country + ", " + (L.speed === "exp" ? "Express" : "Economy");
@@ -491,7 +569,7 @@
     if (g === "conf") { L.conf = v; $("#r3Next").textContent = v === "yes" ? "Next: ship it home" : "Send my request"; }
     if (g === "tax") { L.tax = v; $("#taxYes").hidden = v !== "yes"; }
     if (g === "size") { L.size = v; renderPrices(); }
-    if (g === "speed") { L.speed = v; }
+    if (g === "speed") { L.speed = v; renderPrices(); }
     save();
   };
 
@@ -508,6 +586,10 @@
 
   $("#r1Next").addEventListener("click", function () {
     if (!S.need(["fHotel", "fIn", "fOut", "fName"])) return;
+    var dIn = $("#fIn").value, dOut = $("#fOut").value;
+    if (dOut < dIn) { $("#fOut").classList.add("bad"); return S.toast("Check-out must be after check-in"); }
+    if (dOut > today()) { $("#fOut").classList.add("bad"); return S.toast("Check-out cannot be in the future"); }
+    L.inD = dIn; L.outD = dOut;
     L.hotel = $("#fHotel").value.trim(); L.name = $("#fName").value.trim(); L.room = $("#fRoom").value.trim(); save(); S.go("r2");
   });
   $("#r2Next").addEventListener("click", function () {
@@ -516,10 +598,11 @@
   $("#r3Next").addEventListener("click", function () {
     if (!S.need(["fEmail"])) return;
     if (!$("#cAuth").checked || !$("#cTerms").checked) return S.toast("Please tick both boxes");
-    L.status = 0; save(); S.go(L.conf === "yes" ? "s0" : "wait");
+    L.status = 0; L.paid = 0; L.found = L.conf === "yes" ? 1 : 0; save(); S.go(L.conf === "yes" ? "s0" : "wait");
   });
   $("#s1Next").addEventListener("click", function () {
     if (!S.need(["aName", "aZip", "aAddr", "aCity", "aPhone"])) return;
+    if (!/^\+?[\d\s().-]{6,}$/.test($("#aPhone").value.trim())) { $("#aPhone").classList.add("bad"); return S.toast("Please enter a phone number with country code"); }
     L.country = $("#aCountry").value; L.city = $("#aCity").value.trim(); save(); S.go("s2");
   });
   $("#aCountry").addEventListener("change", function () { L.country = this.value; fill(); $("#aiA").hidden = true; });
@@ -529,14 +612,18 @@
   });
   $("#s3Next").addEventListener("click", function () {
     if (!S.need(["cWhat", "cVal"])) return;
+    var q = +$("#cQty").value, v = +$("#cVal").value;
+    if (!(q >= 1 && q <= 5 && q === Math.floor(q))) { $("#cQty").classList.add("bad"); return S.toast("Quantity must be 1 to 5"); }
+    if (!(v > 0)) { $("#cVal").classList.add("bad"); return S.toast("Please enter the value as a number above 0"); }
+    L.qty = q; save();
     if (!$("#cOwn").checked) return S.toast("Please confirm the form is correct");
     S.go("s4");
   });
   $("#qMinus").addEventListener("click", function () { L.qty = Math.max(1, L.qty - 1); renderPrices(); save(); });
   $("#qPlus").addEventListener("click", function () { L.qty = Math.min(5, L.qty + 1); renderPrices(); save(); });
   $("#payBtn").addEventListener("click", function () { L.paid = total().all; L.status = 0; save(); S.toast("Payment received"); S.go("track"); });
-  $("#dispBtn").addEventListener("click", function () { if (!$("#cDisp").checked) return S.toast("Please tick the box first"); S.go("closed"); });
-  $("#dispBack").addEventListener("click", function () { history.back(); });
+  $("#dispBtn").addEventListener("click", function () { if (L.found && !$("#cDisp").checked) return S.toast("Please tick the box first"); S.go("closed"); });
+  $("#dispBack").addEventListener("click", function () { S.back(); });
   ["uplPhoto", "uplTax"].forEach(function (id) {
     $("#" + id).addEventListener("click", function () { this.classList.add("done"); $("span", this).textContent = id === "uplTax" ? "Receipt added" : "Photo added"; });
   });
@@ -560,7 +647,9 @@
   $("#ansSeg").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     $$("button", this).forEach(function (x) { x.classList.toggle("on", x === b); });
-    if (!L.hotel) { L.hotel = HOTELS[0]; L.name = L.name || "John Smith"; L.room = L.room || "1204"; L.desc = L.desc || "Black charger with white cable"; save(); }
+    if (!L.hotel) { L.hotel = HOTELS[0]; L.name = L.name || "John Smith"; L.room = L.room || "1204"; L.desc = L.desc || "Black charger with white cable"; }
+    /* a new hotel answer starts the after-answer steps again */
+    L.paid = 0; L.status = 0; L.found = b.getAttribute("data-a") === "found" ? 1 : 0; save();
     S.go(b.getAttribute("data-a"));
   });
   $("#nextStatus").addEventListener("click", function () { L.status = (L.status + 1) % STEPS.length; save(); renderTrack(); });

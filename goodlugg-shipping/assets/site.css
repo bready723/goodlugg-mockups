@@ -1,0 +1,162 @@
+/* Real Goodlugg site chrome (header, footer) and the desktop layout.
+   Measured from www.goodlugg.com: header 61px in a 910px container, content 810px,
+   menu shown from 740px (the real site switches at 621px, where its menu already wraps), desktop home band from 858px. Loaded after studio.css. */
+body { background: #fff; }
+.app { box-shadow: none; }
+
+/* ---------- header ---------- */
+/* a link that opens a later step (#track) must not park its title under the sticky header */
+html { scroll-padding-top: 72px; }
+.site-hdr { position: sticky; top: 0; z-index: 40; background: #fff; height: 61px; }
+.site-hdr-in { position: relative; max-width: 910px; height: 61px; margin: 0 auto; padding: 0 15px; }
+.sh-logo { position: absolute; left: 50%; top: 0; height: 61px; transform: translateX(-50%); display: flex; align-items: center; }
+.sh-logo img { width: 100px; display: block; }
+.sh-back, .sh-globe, .sh-burger { position: absolute; top: 0; height: 61px; width: 44px; border: 0; background: none; padding: 0; color: #333; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; }
+.sh-back { left: 6px; }
+.sh-back span { display: none; }
+.sh-globe { right: 64px; }
+.sh-burger { right: 10px; }
+.sh-menu { display: none; }
+
+@media (min-width: 740px) {
+  .sh-logo { position: static; transform: none; float: left; }
+  .sh-globe, .sh-burger { display: none; }
+  .sh-menu { display: flex; float: right; height: 61px; align-items: center; gap: 24px; margin: 0; padding: 0; list-style: none; font-size: 15px; color: #313030; letter-spacing: 0; }
+  .sh-menu li { white-space: nowrap; cursor: default; }
+  .sh-menu .sh-lang { display: flex; align-items: center; gap: 7px; margin-right: 2px; }
+  .sh-menu .sh-lang svg { display: block; }
+  .sh-menu .sh-login { color: #512772; font-weight: 700; }
+  /* the real desktop header has no back arrow: show a quiet text link under it instead */
+  .sh-back { left: 15px; top: 72px; width: auto; height: 30px; gap: 2px; font-size: 14px; font-weight: 500; color: #6b6472; }
+  .sh-back span { display: inline; }
+  .sh-back svg { width: 18px; height: 18px; }
+  .sh-back:hover { color: #512a72; }
+  .sh-back { transition: opacity 0.15s; }
+  body.scrolled .sh-back { opacity: 0; pointer-events: none; }
+}
+
+/* ---------- footer ---------- */
+.site-foot { background: #f7f7f7; color: #000; text-align: center; padding: 37px 37px calc(37px + env(safe-area-inset-bottom)); letter-spacing: 0; }
+.site-foot a { color: inherit; text-decoration: none; }
+.sf-in { max-width: 430px; margin: 0 auto; }
+.sf-title { font-size: 12px; font-weight: 700; line-height: 17px; margin-bottom: 30px; }
+.sf-sns { display: flex; justify-content: space-between; max-width: 300px; margin: 0 auto; padding: 0; list-style: none; }
+.sf-sns img { width: 52px; height: 52px; display: block; margin: 0 auto; border-radius: 12px; }
+.sf-sns span { display: block; font-size: 10px; line-height: 15px; margin: 8px auto 0; width: 55px; }
+.sf-co { font-size: 10px; font-weight: 500; line-height: 17px; margin-top: 32px; }
+.sf-contact { font-size: 10px; font-weight: 500; line-height: 17px; margin-top: 34px; }
+.sf-contact b { display: block; font-size: 12px; line-height: 18px; margin-bottom: 17px; }
+.sf-terms { display: block; font-weight: 700; margin-top: 34px; }
+
+@media (min-width: 858px) {
+  .site-foot { background: #333; color: #fff; text-align: left; padding: 40px 0; }
+  .sf-in { max-width: 810px; display: flex; align-items: flex-start; }
+  .sf-left { flex: 0 0 auto; margin-right: 19px; }
+  .sf-title { font-size: 14px; line-height: 20px; margin-bottom: 16px; }
+  .sf-sns { width: 250px; max-width: none; margin: 0; }
+  .sf-sns img { width: 36px; height: 36px; border-radius: 8px; }
+  .sf-sns span { font-size: 10px; line-height: 14px; }
+  .sf-co { flex: 1; margin-top: 34px; font-size: 12px; font-weight: 400; line-height: 17px; text-align: center; }
+  .sf-contact { flex: 0 0 auto; margin-top: 0; font-weight: 400; line-height: 14px; text-align: right; }
+  .sf-contact b { font-size: 14px; line-height: 20px; margin-bottom: 16px; }
+  .sf-terms { margin-top: 28px; }
+}
+
+/* ---------- banner photos: same crops as Codex's photo sheet, as two small files ---------- */
+.cover:before { background: url(img/photo-lost.jpg) center 76% / cover no-repeat; }
+.cover.shop:before { background: url(img/iss_step1_image1.png) center 72% / cover no-repeat; }
+.cover.lost:before { background-position: center 76%; }
+.cover.addr:before { background-image: url(img/photo-addr.jpg); background-position: center 97%; }
+.lead.lost:before, .lead.addr:before { background-position: center bottom; }
+
+/* ---------- demo controls: a small light panel, never a bar across the page ---------- */
+/* phone and tablet: a slim tab on the right edge, inside the page's own 20px margin, so it never covers text, prices or buttons */
+details.tools { position: fixed; right: 0; top: 38%; z-index: 45; max-width: none; margin: 0; background: none; letter-spacing: 0; }
+details.tools .demo { position: absolute; right: 24px; top: 0; margin-top: 0; }
+.tools summary { list-style: none; display: flex; align-items: center; gap: 6px; writing-mode: vertical-rl; width: 18px; padding: 10px 0; justify-content: center; border-radius: 9px 0 0 9px; background: rgba(255, 255, 255, 0.96); border: 1px solid #d9d5de; border-right: 0; color: #5a5263; font-size: 10.5px; line-height: 1; font-weight: 600; box-shadow: -1px 2px 8px rgba(0, 0, 0, 0.12); cursor: pointer; }
+.tools summary::-webkit-details-marker { display: none; }
+.tools summary::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c7c22e; flex: 0 0 auto; }
+.tools .demo { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; width: 204px; margin-top: 6px; padding: 12px; background: #fff; color: #2a2530; border: 1px solid #d9d5de; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); font-size: 12px; }
+.tools .demo-tag { display: none; }
+.tools .demo-lbl { opacity: 1; color: #7a7382; font-weight: 600; margin-top: 2px; }
+.tools .demo .seg { flex-wrap: wrap; border-color: #cfcad6; border-radius: 8px; }
+.tools .demo .seg button, .tools .demo-btn { color: #2a2530; font-size: 12px; padding: 6px 10px; }
+.tools .demo .seg button.on { background: #512a72; color: #fff; }
+.tools .demo-btn { border-color: #cfcad6; border-radius: 8px; }
+.tools .demo a { color: #512a72; font-weight: 600; opacity: 1; }
+/* the toast sits above the pill, and both sit above the sticky button bar (height set by site.js) */
+.toast { bottom: calc(var(--bar-h, 0px) + 16px + env(safe-area-inset-bottom)); }
+/* screens that need a demo action: the pill's dot pulses instead of a note inside the real screen */
+@keyframes demoPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(199, 194, 46, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(199, 194, 46, 0); } }
+body:has(#wait.on, #track.on, #boxes.on) .tools:not([open]) summary::before { animation: demoPulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .tools summary::before { animation: none !important; } }
+html.sheet-open { overflow: hidden; }
+.inp:focus-visible { outline: 2px solid #512a72; outline-offset: 1px; }
+.inp::placeholder { text-transform: none; }
+.pitch .link { min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; }
+@media (min-width: 1100px) {
+  details.tools { left: max(8px, calc(50% - 220px - 246px)); right: auto; top: 118px; }
+  details.tools .demo { position: static; margin-top: 6px; }
+  .tools summary { display: inline-flex; writing-mode: horizontal-tb; width: auto; padding: 6px 12px; border-radius: 999px; border-right: 1px solid #d9d5de; font-size: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+  .hotel details.tools { left: max(8px, calc(50% - 280px - 246px)); }
+}
+
+.hub .app { min-height: 0; padding-bottom: 40px; }
+
+/* the suspended group is a plain part of the grid on a phone, a framed group on desktop */
+.svc-susp { display: contents; }
+
+/* ---------- tablet and desktop: white page, real widths ---------- */
+@media (min-width: 431px) {
+  .app { box-shadow: none; }
+}
+@media (min-width: 858px) {
+  .app { max-width: 440px; }
+  .hotel .app { max-width: 560px; }
+  .toast { bottom: calc(var(--bar-h, 0px) + 28px); }
+
+  /* home: banner in the 810 column, service cards on the purple band */
+  /* tall windows: the purple band (home) or the white page (hub) fills down to the footer, never a blank strip under it */
+  .home, .hub { display: flex; flex-direction: column; min-height: 100vh; }
+  .home .app { max-width: none; min-height: 0; width: 100%; flex: 1 0 auto; display: flex; flex-direction: column; padding-bottom: 0; }
+  .home .svc { flex: 1 0 auto; align-content: start; }
+  .home .banner { max-width: 810px; margin: 0 auto; }
+  .home .banner img { border-radius: 12px 12px 0 0; }
+  .home .svc { grid-template-columns: repeat(12, 1fr); gap: 40px 12px; padding: 42px max(15px, calc(50% - 405px)) 50px; background: #4d3866; }
+  .home .svc .svc-item, .home .svc .svc-item.w3 { grid-column: span 3; height: 108px; min-height: 0; padding: 16px; border: 0; border-radius: 12px; box-shadow: 2px 2px 11px rgba(0, 0, 0, 0.16); opacity: 1; }
+  .home .svc > .svc-item:nth-child(n + 5) { grid-column: span 2; }
+  .home .svc .svc-name, .home .svc .svc-item.w3 .svc-name { font-size: 16px; font-weight: 500; line-height: 1.32; color: #000; max-width: none; letter-spacing: -0.01em; }
+  .home .svc > .svc-item:first-child .svc-name { font-size: 14px; }
+  .home .svc > .svc-item:nth-child(n + 5) .svc-name, .home .svc-susp .svc-name { font-size: 15px; }
+  .home .svc .svc-sub { font-size: 12px; font-weight: 500; color: #512972; max-width: none; }
+  .home .svc .svc-sub::before { content: "- "; }
+  .home .svc .svc-item > img, .home .svc .svc-item.w3 > img, .home .svc .svc-item.w3.shipping > img { height: 47px; max-width: 46%; right: 8px; bottom: 6px; }
+  .home .svc > .svc-item:nth-child(n + 5) > img, .home .svc-susp .svc-item > img { height: 40px; }
+  .home .bubble { --b: #ff7706; top: -12px; left: 0; padding: 4px 8px; border-radius: 28px; background: var(--b); font-size: 10px; font-weight: 700; line-height: 15px; letter-spacing: 0; }
+  .home .bubble::after { content: ""; position: absolute; bottom: -5px; left: 17px; transform: translateX(-50%); border-style: solid; border-width: 6px 2px 0; border-color: var(--b) transparent transparent; }
+  .home .bubble.green { --b: #9cc300; color: #512772; }
+  .home .bubble.pink { --b: hotpink; }
+  .home .bubble.blue { --b: #4c89f7; }
+  .home .bubble.orange { --b: #ff7706; }
+  .home .bubble.purple { --b: #512a72; box-shadow: 0 0 0 1.5px #fff; }
+  .home .svc-susp { grid-column: span 4; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; }
+  .home .svc-susp::before { content: ""; position: absolute; inset: -17px -6px -6px; border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 14px; pointer-events: none; }
+  .home .svc-susp .svc-item { grid-column: auto; }
+  .home .svc-susp .svc-div { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); z-index: 1; display: block; padding: 3px 26px; border-radius: 28px; background: #9cc300; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .home .svc-susp .svc-div::before, .home .svc-susp .svc-div::after { display: none; }
+
+  /* hub: three photo banners in a row, like the real home card rows */
+  .hub .app { max-width: 840px; min-height: 0; padding: 0 15px 56px; width: 100%; flex: 1 0 auto; }
+  .hub .intro { padding: 44px 0 26px; }
+  .hub .intro h1 { font-size: 38px; }
+  .hub .intro p { font-size: 17px; margin-top: 10px; }
+  .hub .routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .hub .route { margin: 0; min-height: 360px; padding: 24px 56px 24px 22px; border-radius: 22px; }
+  .hub .route:after { background: linear-gradient(transparent 28%, rgba(16, 10, 23, 0.5) 60%, rgba(16, 10, 23, 0.9)); }
+  .hub .route h2 { font-size: 27px; }
+  .hub .route p { font-size: 14.5px; max-width: none; }
+  .hub .route b { bottom: 22px; right: 18px; }
+  .hub .cover.lost:before, .hub .cover.addr:before { background-position: center; }
+  .hub .cover.shop:before { background-position: 62% center; }
+  .hub .staff { padding: 26px 14px 0; }
+}

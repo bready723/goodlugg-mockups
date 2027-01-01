@@ -8,15 +8,33 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-<link rel="stylesheet" href="assets/studio.css?v=s2"></head>
+<link rel="stylesheet" href="assets/studio.css?v=s2" />
+<link rel="stylesheet" href="assets/site.css?v=w2" /></head>
 <body>
+<header class="site-hdr">
+  <div class="site-hdr-in">
+    <button type="button" class="sh-back" id="hdrBack" aria-label="Back" data-home="hub.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Back</span></button>
+    <a class="sh-logo" href="index.html"><img alt="Goodlugg" src="assets/img/logo.png" /></a>
+    <ul class="sh-menu" aria-label="Site menu">
+      <li class="sh-lang"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><line x1="4" y1="12" x2="20" y2="12"></line><path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path></svg> English <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></li>
+      <li>My Bookings</li>
+      <li>Tracking</li>
+      <li>Reviews</li>
+      <li>Contact Us</li>
+      <li>Notices</li>
+      <li class="sh-login">Log In</li>
+    </ul>
+    <button type="button" class="sh-globe" aria-label="Language"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><line x1="4" y1="12" x2="20" y2="12"></line><path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path></svg></button>
+    <button type="button" class="sh-burger" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button>
+  </div>
+</header>
+
 
 <div class="app">
-  <header class="top"><button type="button" id="hdrBack" data-home="hub.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button><a href="index.html"><img src="assets/img/logo.png" alt="Goodlugg"></a><button type="button" onclick="let t=document.querySelector('.tools');t.open=true;t.scrollIntoView()">Preview ≡</button></header>
 
   <!-- landing -->
   <section class="scr" id="home">
-    <div class="cover lead addr"><span class="kicker">COEX, Seoul</span><h1>Your Korean<br>shipping address</h1></div><div class="pitch">Use your free COEX address at checkout. Pick up your order in person at Goodlugg Station. This service is for pickup only.<div class="buttons"><button type="button" class="btn pill" data-go="k1">Get my address</button><button type="button" class="link" style="border:0;background:none" data-sheet="shShops">Which shops work <i class="ph ph-caret-right"></i></button></div></div>
+    <div class="cover lead addr"><span class="kicker">COEX, Seoul</span><h1>Your Korean<br>shipping address</h1></div><div class="pitch">Use your free COEX address at checkout. Pick up your order in person at Goodlugg Station. This service is for pickup only.<div class="buttons"><button type="button" class="btn pill startBtn" data-go="k1">Get my address</button><button type="button" class="link" style="border:0;background:none" data-sheet="shShops">Which shops work <i class="ph ph-caret-right"></i></button></div></div>
     <div class="wrap">
       <div class="card">
         <div style="display:flex;gap:10px;align-items:center"><i class="ph ph-map-pin" style="font-size:22px;color:var(--purple)"></i><b style="font-size:16px">Goodlugg Station @COEX</b></div>
@@ -39,13 +57,13 @@
         <table class="tbl">
           <tr><td>S<small>Shopping bag size</small></td><td>&#8361;7,000</td></tr>
           <tr><td>M<small>Up to 22 inch (115 cm total)</small></td><td>&#8361;9,000</td></tr>
-          <tr><td>L<small>22 to 30 inch (170 cm total)</small></td><td>&#8361;11,000</td></tr>
+          <tr><td>L<small>Over 22 to 30 inch (170 cm total)</small></td><td>&#8361;11,000</td></tr>
         </table>
         <p class="small" style="margin:8px 0 0">Nothing to pay now. Fees are charged at pickup. Sample prices.</p>
       </div>
       <button type="button" class="linkbtn" data-sheet="shRules">Good to know before you order</button>
     </div>
-    <div class="bar"><button type="button" class="btn" data-go="k1">Get my address</button></div>
+    <div class="bar"><button type="button" class="btn startBtn" data-go="k1">Get my address</button></div>
   </section>
 
   <!-- get address -->
@@ -60,7 +78,7 @@
       <label class="lbl">Messenger for arrival alerts <span class="opt-t">(optional)</span></label>
       <div class="row-m">
         <select class="inp" id="kMsg" aria-label="Messenger"><option>WhatsApp</option><option>LINE</option><option>WeChat</option><option>KakaoTalk</option></select>
-        <input class="inp" id="kMsgId" placeholder="ID or phone number" />
+        <input class="inp" id="kMsgId" placeholder="ID or phone number" aria-label="Messenger ID or phone number" />
       </div>
       <div class="info">We send arrival alerts and your pickup QR here. Bring the passport with this name to collect.</div>
       <div class="card">
@@ -137,7 +155,6 @@
       </div>
       <div id="boxList"></div>
       <button type="button" class="btn ghost" data-go="order">+ Add another order</button>
-      <p class="small mt">Demo: tap "Box arrives at COEX" in the dark bar at the top.</p>
     </div>
   </section>
 
@@ -145,13 +162,13 @@
   <section class="scr" id="arrived">
     <div class="wrap">
       <span class="badge ok">Arrived <span id="arrAt"></span></span>
-      <h1 class="ttl">Your <span class="shop"></span> box is here</h1>
+      <h1 class="ttl">Your <span class="shopH"></span> box is here</h1>
       <div class="card">
         <div class="box-ph"><i class="ph ph-package"></i><small>Photo of the outside</small></div>
         <div style="margin-top:10px"><b><span id="arrCount"></span> received</b><div class="small">Outside checked, no damage. We do not open your box.</div></div>
       </div>
-      <h2 class="h2">Pick up at COEX</h2><p>Goodlugg Station, Starfield Library B2</p>
-      <div class="opt-body" id="bodyPickup">
+      <h2 class="h2">Pick up at COEX</h2><p>Goodlugg Station @COEX, COEX Mall B2 by Starfield Library</p>
+      <div class="card" id="bodyPickup">
         <div class="row2">
           <div><label class="lbl">Arrived</label><div class="inp" style="background:var(--bg)" id="arrDate"></div></div>
           <div><label class="lbl" for="pDate">You pick up</label><input class="inp" id="pDate" type="date" /></div>
@@ -180,7 +197,7 @@
       <div class="card" style="text-align:center">
         <div class="qr" id="qrBox"></div>
         <b>Your QR and your passport</b>
-        <div class="small">Goodlugg Station @COEX, Starfield Library B2<br />Open 365 days, 10:30 to 20:30</div>
+        <div class="small">Goodlugg Station @COEX, COEX Mall B2 by Starfield Library<br />Open 365 days, 10:30 to 20:30</div>
       </div>
       <div class="card">
         <div class="kv"><span>Box</span><span><span class="shop"></span>, <span id="puCount"></span></span></div>
@@ -218,13 +235,41 @@
   </ul>
 </div>
 
+<footer class="site-foot">
+  <div class="sf-in">
+    <div class="sf-left">
+      <div class="sf-title">Learn more about Goodlugg</div>
+      <ul class="sf-sns">
+        <li><a href="https://wa.me/821086930419" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_whatsapp.png" /><span>Official Whatsapp Channel</span></a></li>
+        <li><a href="https://pf.kakao.com/_AxoCxeC" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_kakaotalk.png" /><span>KakaoTalk</span></a></li>
+        <li><a href="https://www.instagram.com/goodlugg/" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_instagram.png" /><span>Instagram</span></a></li>
+        <li><a href="https://blog.naver.com/haveagoodlugg" target="_blank" rel="noopener"><img alt="" src="assets/img/sns_blog.png" /><span>Official Blog</span></a></li>
+      </ul>
+    </div>
+    <div class="sf-co">
+      Goodlugg Company I CEO: Sohee Yun I Corporate Registration No.: 240-81-01436<br />
+      Online Business Registration No.: 2025-BusanNamgu-0728<br />
+      Busan Office: BIFC, 133 Jeonpo-daero, Nam-gu, Busan, Korea<br />
+      Seoul Office: 85 Cheonggyecheon-ro (Samil Building), Jongno-gu, Seoul, Korea
+    </div>
+    <div class="sf-contact">
+      <b>Contact Us</b>
+      Kakao Talk(ID: goodlugg): 24/7 live chat<br />
+      Service Inquiry: have@goodlugg.com<br />
+      Partnership Inquiry: contact@goodlugg.com
+      <span class="sf-terms">Terms of Service | Privacy Policy</span>
+    </div>
+  </div>
+</footer>
 <details class="tools"><summary>Preview controls</summary><div class="demo" id="demo">
   <span class="demo-tag">DEMO</span>
   <span class="demo-lbl">Courier</span>
   <button type="button" class="demo-btn" id="demoArrive">Box arrives at COEX</button>
   <button type="button" class="demo-btn" id="demoReset">Reset</button>
 </div>
-</details><script src="assets/ship.js?v=g2"></script>
+</details>
+<script src="assets/ship.js?v=g3"></script>
+<script src="assets/site.js?v=w2"></script>
 <script>
 (function () {
   var S = Ship, $ = S.$, $$ = S.$$;
@@ -234,7 +279,12 @@
   function code() { return K.code || "GL-7K2M"; }
   function ord() { return K.orders[K.cur] || K.orders[0]; }
   function fmt(d) { return d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""; }
-  function iso(days) { var d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); }
+  /* dates in the visitor's own time zone (toISOString would give the UTC day, a day early in Korea before 09:00) */
+  function ymd(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function iso(days) { var d = new Date(); d.setDate(d.getDate() + days); return ymd(d); }
+  function plus(day, n) { var d = new Date(day + "T00:00:00"); d.setDate(d.getDate() + n); return ymd(d); }
+  function gap(a, b) { return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5); }
+  function pickDay(o) { return plus(o.arr, o.days - 1); }
   function fill() {
     var c = code(), nm = (K.name || "SMITH JOHN").toUpperCase();
     $$(".code").forEach(function (e) { e.textContent = c; });
@@ -242,6 +292,8 @@
     $("#aKo").textContent = "서울특별시 강남구 영동대로 513, 코엑스몰 지하 2층 굿럭 스테이션 (" + c + ")";
     $("#aEn").textContent = "B2 Goodlugg Station, COEX Mall, 513 Yeongdong-daero, Gangnam-gu, Seoul (" + c + ")";
     var o = ord(); $$(".shop").forEach(function (e) { e.textContent = o ? o.shop : "Olive Young"; });
+    $$(".shopH").forEach(function (e) { e.textContent = o && o.shop !== "Other shop" ? o.shop : ""; });
+    $$(".startBtn").forEach(function (e) { e.textContent = K.code ? "My address and boxes" : "Get my address"; e.setAttribute("data-go", K.code ? "boxes" : "k1"); });
   }
   function boxTxt(n) { return n + (n > 1 ? " boxes" : " box"); }
   function renderBoxes() {
@@ -252,7 +304,7 @@
       h += '<button type="button" class="card" style="display:block;width:100%;text-align:left" data-box="' + i + '">' +
         '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + o.shop + '</b><span class="badge ' + st[0] + '">' + st[1] + "</span></div>" +
         '<div class="small">Order ' + o.no + ", " + boxTxt(o.boxes) + ", " + o.inside.toLowerCase() + "</div>" +
-        '<div class="small">' + (o.status === "expected" ? "Expected " + fmt(o.eta) : "Arrived " + fmt(o.arr) + ", storage day " + (o.days || 1)) + "</div></button>";
+        '<div class="small">' + (o.status === "expected" ? "Expected " + fmt(o.eta) : "Arrived " + fmt(o.arr) + ", storage day " + Math.max(1, gap(o.arr, iso(0)) + 1)) + "</div></button>";
     });
     $("#boxList").innerHTML = h;
   }
@@ -264,18 +316,18 @@
 
   S.onShow.boxes = renderBoxes;
   S.onShow.arrived = function () {
-    var o = ord(); if (!o || o.status === "expected") return S.go("boxes");
+    var o = ord(); if (!o || o.status === "expected") return S.redirect("boxes");
     $("#arrAt").textContent = fmt(o.arr) + ", 14:20"; $("#arrDate").textContent = fmt(o.arr); $("#arrCount").textContent = o.boxes + " of " + boxTxt(o.boxes);
-    $("#pDate").value = o.pick || iso(o.days - 1);
+    $("#pDate").min = o.arr; $("#pDate").max = plus(o.arr, 29); $("#pDate").value = pickDay(o);
     renderEst();
   };
   S.onShow.pickup = function () {
-    var o = ord(); if (!o) return S.go("boxes");
+    var o = ord(); if (!o || o.status === "expected") return S.redirect("boxes");
     S.qr($("#qrBox"), 23); $("#puCount").textContent = boxTxt(o.boxes) + ", size " + o.size;
-    $("#puDate").textContent = fmt(o.pick || iso(o.days - 1)) + " (" + o.days + (o.days > 1 ? " days)" : " day)");
+    $("#puDate").textContent = fmt(pickDay(o)) + " (" + o.days + (o.days > 1 ? " days)" : " day)");
     $("#puFee").textContent = S.won(FEE[o.size] * o.days * o.boxes);
   };
-  S.onShow.order = function () { if (!$("#oEta").value) $("#oEta").value = iso(2); };
+  S.onShow.order = function () { $("#oEta").min = iso(0); if (!$("#oEta").value) $("#oEta").value = iso(2); };
   S.afterShow = function () { fill(); };
   S.onPick = function (g, v) {
     var o = ord();
@@ -285,6 +337,7 @@
 
   $("#k1Next").addEventListener("click", function () {
     if (!S.need(["kName", "kEmail"])) return;
+    if (!/^[A-Za-z][A-Za-z .'-]+$/.test($("#kName").value.trim())) { $("#kName").classList.add("bad"); return S.toast("Please enter your name in English letters, as on your passport"); }
     if (!$("#kC1").checked || !$("#kC2").checked) return S.toast("Please tick both boxes");
     K.name = $("#kName").value.trim(); K.code = "GL-7K2M"; save(); S.go("addr");
   });
@@ -294,6 +347,8 @@
   $("#uplOrder").addEventListener("click", function () { this.classList.add("done"); $("span", this).textContent = "Screenshot added"; });
   $("#orderSave").addEventListener("click", function () {
     if (!S.need(["oNo", "oEta"])) return;
+    if ($("#oEta").value < iso(0)) { $("#oEta").classList.add("bad"); return S.toast("Expected arrival cannot be in the past"); }
+    if ($("#oPaid").value.trim() && !/^[\d,.\s]+$/.test($("#oPaid").value.trim())) { $("#oPaid").classList.add("bad"); return S.toast("Please enter the total as a number"); }
     if (!$("#uplOrder").classList.contains("done")) return S.toast("Please upload the order confirmation screenshot");
     K.orders.push({ shop: S.val("shop") || "Olive Young", no: $("#oNo").value.trim(), eta: $("#oEta").value, boxes: +$("#oBoxes").value, inside: $("#oIn").value, status: "expected", size: "M", days: 2 });
     K.cur = K.orders.length - 1; save();
@@ -307,12 +362,20 @@
     if (o.status === "expected") return S.toast("We will message you when it arrives");
     S.go(o.status === "ready" ? "pickup" : "arrived");
   });
-  $("#dMinus").addEventListener("click", function () { var o = ord(); o.days = Math.max(1, o.days - 1); $("#pDate").value = iso(o.days - 1); renderEst(); save(); });
-  $("#dPlus").addEventListener("click", function () { var o = ord(); o.days = Math.min(30, o.days + 1); $("#pDate").value = iso(o.days - 1); renderEst(); save(); });
-  $("#arrNext").addEventListener("click", function () {
-    var o = ord(); o.pick = $("#pDate").value; o.status = "ready"; save(); S.go("pickup");
+  $("#dMinus").addEventListener("click", function () { var o = ord(); o.days = Math.max(1, o.days - 1); $("#pDate").value = pickDay(o); renderEst(); save(); });
+  $("#dPlus").addEventListener("click", function () { var o = ord(); o.days = Math.min(30, o.days + 1); $("#pDate").value = pickDay(o); renderEst(); save(); });
+  /* typing a pickup date sets the number of storage days (arrival day counts as day 1) */
+  $("#pDate").addEventListener("change", function () {
+    var o = ord(); if (!o) return;
+    var n = this.value ? gap(o.arr, this.value) + 1 : 0;
+    if (n < 1) { S.toast("Pickup cannot be before the box arrived"); n = 1; }
+    if (n > 30) { S.toast("Storage is up to 30 days"); n = 30; }
+    o.days = n; this.value = pickDay(o); renderEst(); save();
   });
-  $("#dirBtn").addEventListener("click", function () { S.toast("Opens the map app (demo)"); });
+  $("#arrNext").addEventListener("click", function () {
+    var o = ord(); o.pick = pickDay(o); o.status = "ready"; save(); S.go("pickup");
+  });
+  $("#dirBtn").addEventListener("click", function () { S.toast("Opens your map app"); });
 
   /* demo controls */
   $("#demoArrive").addEventListener("click", function () {
