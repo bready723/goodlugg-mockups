@@ -406,6 +406,7 @@ details.mail[open] summary { border-bottom: 1px solid var(--border); background:
 .kv div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid #efedf2; font-size: 14.5px; }
 .kv div:first-child { border-top: 0; }
 .kv span { color: var(--muted); }
+.kv.info span { flex: none; white-space: nowrap; }
 .kv b { font-weight: 600; text-align: right; }
 .todo { display: grid; gap: 8px; }
 .todo div { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14.5px; }

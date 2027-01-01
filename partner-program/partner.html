@@ -6,13 +6,13 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners: Dashboard</title>
-    <link rel="stylesheet" href="nav.css?v=20270101b" />
-    <link rel="stylesheet" href="ui.css?v=20270101b" />
+    <link rel="stylesheet" href="nav.css?v=20270101c" />
+    <link rel="stylesheet" href="ui.css?v=20270101c" />
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   </head>
   <body>
     <main id="app"></main>
-    <script src="app.js?v=20270101b"></script>
+    <script src="app.js?v=20270101c"></script>
     <script>
       var Q = new URLSearchParams(location.search);
       var TOKEN = /^[0-9a-f-]{36}$/i.test(Q.get("t") || "") ? Q.get("t") : null;
@@ -202,15 +202,32 @@
           '<div class="box"><div class="bar"><h3>' + T("신청 내역", "Requests") + '</h3></div><div class="tw"><table class="tbl stack"><thead><tr><th>' + T("항목", "Item") + '</th><th class="n">' + T("수량", "Qty") + "</th><th>" + T("신청일", "Requested") + "</th><th>" + T("상태", "Status") + "</th></tr></thead><tbody>" + (reqs.join("") || '<tr><td colspan="4"><div class="empty">' + T("신청 내역이 없습니다.", "No requests yet.") + "</div></td></tr>") + "</tbody></table></div></div>" + posts
         );
       }
+      function payLines(c) {
+        var min = num(D.settings.cash_min_krw);
+        if (c.reward_type === "POINT")
+          return T(
+            ["포인트 적립", "수령 계정: " + (c.reward_account || ""), "제출 서류 없음", "배송 완료 다음 날 자동 적립", "굿럭 전 서비스에서 현금처럼 사용"],
+            ["Goodlugg points", "Account: " + (c.reward_account || ""), "No documents needed", "Added the day after delivery", "Usable like cash on Goodlugg"]
+          );
+        if (!isBiz(c.type))
+          return T(
+            ["현금 정산 (PayPal 또는 계좌)", "대시보드에서 정산 정보 1회 등록", "잔액 " + min + "원 이상인 달에 명세서 발행", "미만이면 다음 달로 이월"],
+            ["Cash by PayPal or bank transfer", "Add payout details once", "Statement from a " + min + " KRW balance", "Smaller balances roll over"]
+          );
+        return T(
+          ["사업자 계좌로 현금 정산", "사업자 정보와 계좌 1회 등록", "잔액 " + min + "원 이상인 달에 지급", "세금계산서는 굿럭이 작성, 파트너는 승인만", "미만이면 다음 달로 이월"],
+          ["Cash to your business account", "Register business details once", "Paid from a " + min + " KRW balance", "Goodlugg prepares the tax invoice", "You only approve it", "Smaller balances roll over"]
+        );
+      }
       function info() {
         var a = D.application, c = D.config;
         var rows = [[T("유형", "Type"), typeShort(c.type) + (a.business_kind ? " / " + kindName(a.business_kind) : "")], [a.type === "EMPLOYEE" ? T("소속 호텔", "Hotel") : T("이름", "Name"), a.business_name], [T("담당자", "Contact"), a.contact_name], [T("이메일", "Email"), a.contact_email], [T("도시", "City"), a.city || ""]];
         if (a.department) rows.push([T("부서", "Department"), a.department]);
-        rows.push([T("보상 조건", "Reward terms"), LANG === "en" ? c.terms_en : c.terms_ko], [T("지급 방식", "Payout"), LANG === "en" ? c.route_en : c.route_ko], [T("파트너 코드", "Partner code"), D.code.code + " (" + T("유효 기간 ", "valid until ") + D.code.end_at + ")"]);
+        rows.push([T("보상 조건", "Reward terms"), LANG === "en" ? c.terms_en : c.terms_ko], [T("지급 방식", "Payout"), payLines(c).map(esc).join("<br />"), true], [T("파트너 코드", "Partner code"), D.code.code + " (" + T("유효 기간 ", "valid until ") + D.code.end_at + ")"]);
         if (isBiz(c.type)) rows.push([T("실적 인정", "What counts"), c.typed_code_allowed ? T("전용 페이지 예약, 코드 직접 입력 예약", "Bookings from your page and bookings with your typed code") : T("전용 페이지 예약만", "Bookings from your page only")]);
         if (c.type === "EMPLOYEE") rows.push([T("실적 인정", "What counts"), T("손님이 파트너코드 란에 코드를 입력한 예약", "Bookings where the guest typed your code")]);
         return (
-          '<div class="topline"><h1>' + T("내 정보", "My details") + '</h1></div><div class="box"><div class="pad"><div class="kv">' + rows.map(function (x) { return "<div><span>" + x[0] + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div></div></div>" +
+          '<div class="topline"><h1>' + T("내 정보", "My details") + '</h1></div><div class="box"><div class="pad"><div class="kv info">' + rows.map(function (x) { return "<div><span>" + x[0] + "</span><b>" + (x[2] ? x[1] : esc(x[1])) + "</b></div>"; }).join("") + "</div></div></div>" +
           '<div class="box"><div class="bar"><h3>' + T("받은 메일", "Emails") + '</h3><a class="link" href="mail.html?t=' + TOKEN + '&amp;role=PARTNER">' + T("메일함에서 보기", "Open inbox") + ic("chev") + '</a></div><div class="pad">' + ((D.mails || []).map(function (m) { return mailCard(m, { to: a.contact_email }); }).join("") || '<div class="empty">' + T("받은 메일이 없습니다.", "No emails.") + "</div>") + "</div></div>"
         );
       }
