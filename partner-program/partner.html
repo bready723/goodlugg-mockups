@@ -6,13 +6,13 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners: Dashboard</title>
-    <link rel="stylesheet" href="nav.css" />
-    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="nav.css?v=20270101a" />
+    <link rel="stylesheet" href="ui.css?v=20270101a" />
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   </head>
   <body>
     <main id="app"></main>
-    <script src="app.js"></script>
+    <script src="app.js?v=20270101a"></script>
     <script>
       var Q = new URLSearchParams(location.search);
       var TOKEN = /^[0-9a-f-]{36}$/i.test(Q.get("t") || "") ? Q.get("t") : null;
@@ -92,7 +92,7 @@
         var g = Number(c.guest_discount_rate);
         return (
           '<div class="box" id="splitBox"><div class="bar"><h3>' + T("혜택 나누기", "Share the benefit") + '</h3><span class="small muted">' + T("총 " + pct(tot), "Total " + pct(tot)) + '</span></div><div class="pad"><div class="splitbox" style="margin: 0"><div class="splitnums"><div><span>' + T("손님 할인", "Guest discount") + '</span><b id="spG">' + pct(g) + "</b></div><em>+</em><div><span>" + T("내 현금", "My cash") + '</span><b id="spC">' + pct(tot - g) + "</b></div></div>" +
-          '<input type="range" id="spRange" min="0" max="' + tot + '" step="1" value="' + g + '" aria-label="' + T("손님 할인 비율", "Guest discount rate") + '" /><div class="splitbar"><i id="spFill" style="width: ' + (g / tot) * 100 + '%"></i><u></u></div></div>' +
+          '<input type="range" class="tug" id="spRange" min="0" max="' + tot + '" step="1" value="' + (tot - g) + '" aria-label="' + T("내 현금 비율", "My cash rate") + '" /><div class="tugends"><span>' + T("손님 " + pct(tot), "Guest " + pct(tot)) + "</span><span>" + T("내 현금 " + pct(tot), "My cash " + pct(tot)) + "</span></div></div>" +
           '<div class="row" style="margin-top: 14px; justify-content: space-between"><span class="small muted">' + T("변경하면 이후 새 예약부터 적용됩니다.", "A change applies to new bookings from then on.") + '</span><button type="button" class="btn sm" id="spSave" disabled>' + T("변경 저장", "Save change") + "</button></div></div></div>"
         );
       }
@@ -259,14 +259,13 @@
         if ($("spRange")) {
           var tot = Number(D.config.total_rate), cur = Number(D.config.guest_discount_rate);
           $("spRange").oninput = function () {
-            var g = Number(this.value);
+            var g = tot - Number(this.value);
             $("spG").textContent = pct(g);
             $("spC").textContent = pct(tot - g);
-            $("spFill").style.width = (g / tot) * 100 + "%";
             $("spSave").disabled = g === cur;
           };
           $("spSave").onclick = function () {
-            var g = Number($("spRange").value);
+            var g = tot - Number($("spRange").value);
             this.disabled = true;
             act("split", { guest: g }).then(function (ok) { if (ok) toast(T("저장했습니다. 손님 할인 " + pct(g) + ", 내 현금 " + pct(tot - g), "Saved. Guest discount " + pct(g) + ", my cash " + pct(tot - g))); });
           };

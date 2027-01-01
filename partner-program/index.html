@@ -6,13 +6,13 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners</title>
-    <link rel="stylesheet" href="nav.css" />
-    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="nav.css?v=20270101a" />
+    <link rel="stylesheet" href="ui.css?v=20270101a" />
   </head>
   <body>
     <main id="app"></main>
     <div class="stickycta" id="sticky"></div>
-    <script src="app.js"></script>
+    <script src="app.js?v=20270101a"></script>
     <script>
       var D = { total: 10, bizGuest: 5, empGuest: 5, empRate: 5, crRate: 10, min: 50000 };
       var calc = { type: "BUSINESS", price: 50000, n: 30, guest: 5 };
@@ -72,9 +72,7 @@
         show("splitRow", t === "BUSINESS");
         $("vPrice").textContent = won(calc.price);
         $("vN").textContent = T(calc.n + "건", calc.n + "");
-        $("splitFill").style.width = (calc.guest / D.total) * 100 + "%";
-        $("vGuest").textContent = T("손님 할인 ", "Guest discount ") + pct(calc.guest);
-        $("vCash").textContent = T("내 현금 ", "My cash ") + pct(D.total - calc.guest);
+        $("vSplit").textContent = T("손님 " + pct(calc.guest) + " + 내 현금 " + pct(D.total - calc.guest), "Guest " + pct(calc.guest) + " + my cash " + pct(D.total - calc.guest));
         $("calcOut").innerHTML =
           '<p class="cap">' + T("월 예상 수익", "Estimated monthly earnings") + '</p><p class="big">' + won(month) + "<small>" + (points ? T("포인트", "points") : T("현금", "cash")) + "</small></p><dl>" +
           "<div><dt>" + T("손님 할인", "Guest discount") + "</dt><dd>" + (g ? pct(g) + " (" + won(calc.price - guestPays) + ")" : T("없음", "None")) + "</dd></div>" +
@@ -133,8 +131,8 @@
           '<div class="tabs" id="calcTabs"><button type="button" data-t="BUSINESS">' + T("호텔/사업자", "Hotel / Business") + '</button><button type="button" data-t="EMPLOYEE">' + T("호텔 임직원", "Hotel employee") + '</button><button type="button" data-t="CREATOR">' + T("크리에이터", "Creator") + '</button></div><div class="calcin"><div>' +
           '<div class="slider"><label for="sPrice">' + T("예약 1건당 금액", "Price per booking") + '<b id="vPrice"></b></label><input type="range" id="sPrice" min="20000" max="150000" step="5000" value="' + calc.price + '" /></div>' +
           '<div class="slider"><label for="sN">' + T("한 달 배송 완료 건수", "Completed deliveries a month") + '<b id="vN"></b></label><input type="range" id="sN" min="1" max="200" step="1" value="' + calc.n + '" /></div>' +
-          '<div class="slider" id="splitRow"><label for="sSplit">' + T("혜택 나누기 (총 " + pct(D.total) + ")", "Split the " + pct(D.total)) + '</label><input type="range" id="sSplit" min="0" max="' + D.total + '" step="1" value="' + calc.guest + '" />' +
-          '<div class="splitbar"><i id="splitFill"></i><u></u></div><div class="splitlegend"><span id="vGuest"></span><span id="vCash"></span></div></div>' +
+          '<div class="slider" id="splitRow"><label for="sSplit">' + T("혜택 나누기 (총 " + pct(D.total) + ")", "Split the " + pct(D.total)) + '<b id="vSplit"></b></label><input type="range" class="tug" id="sSplit" min="0" max="' + D.total + '" step="1" value="' + (D.total - calc.guest) + '" />' +
+          '<div class="tugends"><span>' + T("손님 " + pct(D.total), "Guest " + pct(D.total)) + "</span><span>" + T("내 현금 " + pct(D.total), "My cash " + pct(D.total)) + "</span></div></div>" +
           '</div><div class="calcout" id="calcOut"></div></div></div></div></section>' +
 
           '<section class="section tint"><div class="wrap"><h2 class="reveal">' + T('<span class="lt">세상 편한</span> 프로세스', '<span class="lt">Convenient</span> Process') + '</h2><div class="steps">' +
@@ -154,7 +152,7 @@
         };
         $("sPrice").oninput = function () { calc.price = Number(this.value); calcRender(); };
         $("sN").oninput = function () { calc.n = Number(this.value); calcRender(); };
-        $("sSplit").oninput = function () { calc.guest = Number(this.value); calcRender(); };
+        $("sSplit").oninput = function () { calc.guest = D.total - Number(this.value); calcRender(); };
         calcRender();
 
         if ("IntersectionObserver" in window) {

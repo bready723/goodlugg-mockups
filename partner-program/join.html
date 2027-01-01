@@ -6,12 +6,12 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners: Apply</title>
-    <link rel="stylesheet" href="nav.css" />
-    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="nav.css?v=20270101a" />
+    <link rel="stylesheet" href="ui.css?v=20270101a" />
   </head>
   <body>
     <main class="stage"><div class="narrow" id="app"></div></main>
-    <script src="app.js"></script>
+    <script src="app.js?v=20270101a"></script>
     <script>
       var Q = new URLSearchParams(location.search);
       var TYPES = ["BUSINESS", "EMPLOYEE", "CREATOR", "TOUR_GUIDE"];
@@ -52,8 +52,8 @@
         return (
           '<div class="fsection"><h3>' + T("혜택 나누기", "Share the benefit") + "</h3><p>" + T("총 " + pct(D.total) + "를 손님 할인과 내 현금으로 나눕니다. 승인 후 대시보드에서 언제든 바꿀 수 있습니다.", "Split the total " + pct(D.total) + " between a guest discount and your cash. You can change it later in your dashboard.") + "</p>" +
           '<div class="splitbox"><div class="splitnums"><div><span>' + T("손님 할인", "Guest discount") + "</span><b>" + pct(g) + "</b></div><em>+</em><div><span>" + T("내 현금", "My cash") + "</span><b>" + pct(D.total - g) + "</b></div></div>" +
-          '<input type="range" id="f_guest_split" min="0" max="' + D.total + '" step="1" value="' + g + '" aria-label="' + T("손님 할인 비율", "Guest discount rate") + '" />' +
-          '<div class="splitbar"><i style="width: ' + (g / D.total) * 100 + '%"></i><u></u></div>' +
+          '<input type="range" class="tug" id="f_guest_split" min="0" max="' + D.total + '" step="1" value="' + (D.total - g) + '" aria-label="' + T("내 현금 비율", "My cash rate") + '" />' +
+          '<div class="tugends"><span>' + T("손님 " + pct(D.total), "Guest " + pct(D.total)) + "</span><span>" + T("내 현금 " + pct(D.total), "My cash " + pct(D.total)) + "</span></div>" +
           '<p class="eg">' + T("예: " + num(eg) + "원 예약이면 손님은 " + num(pay) + "원을 결제하고, 파트너는 현금 " + num(cash) + "원을 받습니다.", "Example: on a " + num(eg) + " KRW booking the guest pays " + num(pay) + " KRW and you receive " + num(cash) + " KRW in cash.") + "</p></div>" +
           '<p class="hint" style="margin-top: 10px; color: var(--muted); font-size: 13.5px">' + T("현금은 누적 " + num(D.min) + "원 이상인 달에 사업자 계좌로 지급됩니다. 사업자 정보와 계좌는 승인 후 한 번만 등록하시면 됩니다.", "Cash is paid to your business account in any month the balance reaches " + num(D.min) + " KRW. You register your business details and account once, after approval.") + "</p></div>"
         );
@@ -144,12 +144,11 @@
           if (e.target.id === "c_pop") F.c_pop = e.target.checked;
           if (e.target.id === "c_agree") F.c_agree = e.target.checked;
           if (e.target.id === "f_guest_split") {
-            F.guest_split = Number(e.target.value);
+            F.guest_split = D.total - Number(e.target.value);
             var box = e.target.closest(".fsection");
             var tmp = document.createElement("div");
             tmp.innerHTML = splitBox();
             box.querySelector(".splitnums").innerHTML = tmp.querySelector(".splitnums").innerHTML;
-            box.querySelector(".splitbar").innerHTML = tmp.querySelector(".splitbar").innerHTML;
             box.querySelector(".eg").innerHTML = tmp.querySelector(".eg").innerHTML;
           }
           if (k === "business_name" || k === "business_name_en" || k === "address") {
