@@ -115,6 +115,7 @@ function termsText(c) {
   if (!rate && !gd) return T("조건 준비 중", "Terms being prepared");
   if (isBiz(c.type)) return T("손님 할인 " + pct(gd) + " + 파트너 현금 " + pct(rate), "Guest discount " + pct(gd) + " + your cash " + pct(rate));
   if (c.type === "EMPLOYEE") return T("손님 " + pct(gd) + " 할인, 결제 금액의 " + pct(rate) + " 포인트", "Guest " + pct(gd) + " off, " + pct(rate) + " of the amount paid in points");
+  if (c.type === "TOUR_GUIDE") return T("손님 " + pct(gd) + " 할인, 결제 금액의 " + pct(rate) + " 현금", "Guest " + pct(gd) + " off, " + pct(rate) + " of the amount paid in cash");
   return T("결제 금액의 " + pct(rate), pct(rate) + " of the amount paid") + (gd ? T(", 손님 " + pct(gd) + " 할인", ", guest " + pct(gd) + " off") : "");
 }
 function rewardStatus(s, method) {
@@ -365,8 +366,8 @@ function demoGuide() {
         .join("") +
       '</ol><p class="pn-note">' +
       T(
-        "예시 데이터로 움직이는 작동 모델입니다. 실제 굿럭 사이트, 데이터베이스와 연결되어 있지 않고 메일은 발송되지 않습니다. 중복 알림을 보려면 상호를 라임호텔 명동으로 신청해 보세요. 관리자 화면은 비밀번호가 필요합니다.",
-        "A working model on sample data. It is not connected to the live Goodlugg site or database, and no email is sent. To see the duplicate alert, apply with the name Lime Hotel Myeongdong. The admin screen needs a passcode."
+        "예시 데이터로 움직이는 작동 모델입니다. 실제 굿럭 사이트, 데이터베이스와 연결되어 있지 않고 메일은 발송되지 않습니다. 중복 알림을 보려면 상호를 라임호텔 명동으로 신청해 보세요. 단체 견적 문의는 투어가이드 신청에서 [제가 한 번에 결제해요]를 고르면 볼 수 있습니다. 관리자 화면은 비밀번호가 필요합니다.",
+        "A working model on sample data. It is not connected to the live Goodlugg site or database, and no email is sent. To see the duplicate alert, apply with the name Lime Hotel Myeongdong. To see the group quote request, choose [I pay for the whole group] on the tour guide form. The admin screen needs a passcode."
       ) +
       "</p>",
     '<a class="pn-btn line" href="how.html">' + T("달라지는 점", "What changes") + '</a><a class="pn-btn" href="join.html">' + T("시작하기", "Start") + "</a>"

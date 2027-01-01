@@ -6,13 +6,13 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg: Review and Payment</title>
-    <link rel="stylesheet" href="nav.css?v=20270101d" />
-    <link rel="stylesheet" href="ui.css?v=20270101d" />
+    <link rel="stylesheet" href="nav.css?v=20270101e" />
+    <link rel="stylesheet" href="ui.css?v=20270101e" />
   </head>
   <body class="d2d-on">
     <div class="demostrip" id="strip"></div>
     <main class="d2d" id="app"></main>
-    <script src="app.js?v=20270101d"></script>
+    <script src="app.js?v=20270101e"></script>
     <script>
       var Q = new URLSearchParams(location.search);
       var PUB = { demo_partners: [], coupons: [], discount_codes: [] };
@@ -29,7 +29,7 @@
         code_invalid: ["유효하지 않은 파트너코드입니다.", "This partner code is not valid."],
         code_inactive: ["사용 기간이 지났거나 중지된 코드입니다.", "This code has expired or is inactive."],
         code_service: ["이 서비스에는 사용할 수 없는 코드입니다.", "This code cannot be used for this service."],
-        code_self: ["본인의 파트너코드는 본인 예약에 사용할 수 없습니다.", "You cannot use your own partner code on your own booking."],
+        code_self: ["본인의 파트너코드는 본인 예약에 사용할 수 없습니다. 단체 짐을 한 번에 결제하실 때는 단체 견적으로 안내드립니다.", "You cannot use your own partner code on your own booking. Paying once for a whole group? We handle that with a group quote."],
         code_typed_off: ["이 코드는 파트너 전용 페이지에서 예약할 때만 적용됩니다.", "This code only applies when you book from the partner's dedicated page."],
         discount_invalid: ["유효하지 않은 할인코드입니다.", "This discount code is not valid."],
         discount_is_partner: ["파트너코드는 아래 파트너코드 란에 입력해 주세요.", "Please enter a partner code in the Partner code box below."],
@@ -85,6 +85,7 @@
         return quote(trial).then(function (q) {
           if (!q.ok) {
             $(errId).textContent = errText(q.error);
+            if (q.error === "code_self") $(errId).insertAdjacentHTML("beforeend", ' <a href="join.html?type=TOUR_GUIDE&amp;mode=group" style="color: inherit; text-decoration: underline; white-space: nowrap">' + T("단체 견적 문의", "Ask for a group quote") + "</a>");
             return false;
           }
           S = trial;

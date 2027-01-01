@@ -6,13 +6,13 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners: Dashboard</title>
-    <link rel="stylesheet" href="nav.css?v=20270101d" />
-    <link rel="stylesheet" href="ui.css?v=20270101d" />
+    <link rel="stylesheet" href="nav.css?v=20270101e" />
+    <link rel="stylesheet" href="ui.css?v=20270101e" />
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   </head>
   <body>
     <main id="app"></main>
-    <script src="app.js?v=20270101d"></script>
+    <script src="app.js?v=20270101e"></script>
     <script>
       var Q = new URLSearchParams(location.search);
       var TOKEN = /^[0-9a-f-]{36}$/i.test(Q.get("t") || "") ? Q.get("t") : null;
@@ -96,6 +96,21 @@
           '<div class="row" style="margin-top: 14px; justify-content: space-between"><span class="small muted">' + T("변경하면 이후 새 예약부터 적용됩니다.", "A change applies to new bookings from then on.") + '</span><button type="button" class="btn sm" id="spSave" disabled>' + T("변경 저장", "Save change") + "</button></div></div></div>"
         );
       }
+      function guestMsgs() {
+        var c = D.config, code = D.code.code, g = Number(c.guest_discount_rate), link = partnerLink();
+        return [
+          ["English", "en", "Travel light in Korea with Goodlugg luggage delivery." + (g ? " Enter my partner code " + code + " when you book and get " + g + "% off." : " Enter my partner code " + code + " when you book.") + "\n" + link],
+          ["日本語", "ja", "韓国旅行は手ぶらで。Goodluggの荷物配送を予約するとき、パートナーコード " + code + " を入力" + (g ? "すると" + g + "%割引になります。" : "してください。") + "\n" + link],
+          ["中文", "zh", "在韩国轻松出行。预订 Goodlugg 行李配送时输入合作伙伴代码 " + code + (g ? "，可享 " + g + "% 折扣。" : "。") + "\n" + link],
+        ];
+      }
+      function guestBox() {
+        return (
+          '<div class="box" id="gmsgBox"><div class="bar"><h3>' + T("손님에게 보낼 안내문", "Message for your guests") + '</h3><span class="small muted">' + T("복사해서 단체 채팅방이나 문자로 보내세요", "Copy and send by group chat or text") + '</span></div><div class="pad"><div class="gmsgs">' +
+          guestMsgs().map(function (m, i) { return '<div class="gmsg"><div class="gmsghead"><b>' + m[0] + '</b><button type="button" class="btn sm line" data-gmsg="' + i + '">' + T("복사", "Copy") + '</button></div><p lang="' + m[1] + '">' + esc(m[2]).replace("\n", "<br />") + "</p></div>"; }).join("") +
+          '</div><p class="small muted" style="margin-top: 12px">' + T("손님이 코드를 입력하거나 링크, QR로 예약하면 모두 내 실적으로 인정됩니다. 단체 짐을 한 번에 결제하실 때는 ", "A booking counts as yours whether the guest types the code or uses the link or QR. Paying for a whole group at once? ") + '<a class="link" href="join.html?type=TOUR_GUIDE&amp;mode=group">' + T("단체 견적 문의", "Ask for a group quote") + "</a></p></div></div>"
+        );
+      }
       function dash() {
         var a = D.application, c = D.config, s = sums();
         var point = c.reward_type === "POINT";
@@ -133,7 +148,7 @@
         return (
           '<div class="topline"><h1>' + esc(nameOf(a)) + '</h1><span class="tag pur">' + typeShort(c.type) + (a.business_kind ? " / " + kindName(a.business_kind) : "") + "</span></div>" + panel + terms +
           (none ? '<div class="okbox" style="margin-top: 14px"><b>' + T("조건 준비 중", "Terms being prepared") + "</b>" + T("코드는 발급되었습니다. 보상 조건이 확정되면 이메일로 안내드리고, 그 뒤 예약부터 적용됩니다.", "Your code is issued. Once reward terms are set we will email you, and they apply to bookings from then on.") + "</div>" : "") +
-          kpis + '<div class="cols2">' + chart + status + "</div>" + (isBiz(c.type) && Number(c.total_rate) > 0 ? splitPanel() : "")
+          kpis + (c.type === "TOUR_GUIDE" ? guestBox() : "") + '<div class="cols2">' + chart + status + "</div>" + (isBiz(c.type) && Number(c.total_rate) > 0 ? splitPanel() : "")
         );
       }
       function bookings() {
@@ -164,23 +179,52 @@
         }
         var biz = isBiz(c.type);
         var need = D.settings.cash_min_krw;
-        var todo = biz
-          ? [[c.business_number_set, T("사업자등록번호", "Business registration number")], [c.document_set, T("사업자등록증 사본", "Copy of business registration")], [!!c.bank_name && !!c.account_number, T("정산 계좌", "Bank account")]]
-          : [[!!c.paypal || (!!c.bank_name && !!c.account_number), T("PayPal 이메일 또는 계좌", "PayPal email or bank account")]];
-        var form = biz
-          ? '<div class="dgrid"><div class="field"><label for="p_bn">' + T("사업자등록번호", "Business registration number") + '</label><input id="p_bn" inputmode="numeric" maxlength="12" placeholder="' + (c.business_number_set ? T("등록됨", "Saved") : "000-00-00000") + '" /></div><div class="field"><label for="p_bank">' + T("은행", "Bank") + '</label><input id="p_bank" maxlength="30" placeholder="' + esc(c.bank_name || "") + '" /></div><div class="field"><label for="p_acc">' + T("계좌번호 끝 4자리", "Last 4 digits of account") + '</label><input id="p_acc" inputmode="numeric" maxlength="4" placeholder="' + esc(c.account_number || "") + '" /></div><div class="field"><label for="p_holder">' + T("예금주", "Account holder") + '</label><input id="p_holder" maxlength="40" placeholder="' + esc(c.account_holder_name || "") + '" /></div><label class="check full"><input type="checkbox" id="p_doc"' + (c.document_set ? " checked disabled" : "") + " /><span>" + T("사업자등록증 사본을 첨부했습니다. (이 모델에서는 파일을 올리지 않습니다)", "Business registration copy attached. (No file is uploaded in this model)") + "</span></label></div>"
-          : '<div class="dgrid"><div class="field full"><label for="p_pp">' + T("PayPal 이메일", "PayPal email") + '</label><input id="p_pp" type="email" maxlength="120" placeholder="' + esc(c.paypal || "name@example.com") + '" /></div><div class="field"><label for="p_bank">' + T("또는 은행", "Or bank") + '</label><input id="p_bank" maxlength="30" placeholder="' + esc(c.bank_name || "") + '" /></div><div class="field"><label for="p_acc">' + T("계좌번호 끝 4자리", "Last 4 digits of account") + '</label><input id="p_acc" inputmode="numeric" maxlength="4" placeholder="' + esc(c.account_number || "") + '" /></div></div>';
+        var kind = biz ? "" : c.payee_kind || "";
+        var bankOk = !!c.bank_name && !!c.account_number;
+        var bizTodo = [[c.business_number_set, T("사업자등록번호", "Business registration number")], [c.document_set, T("사업자등록증 사본", "Copy of business registration")], [bankOk, T("정산 계좌", "Bank account")]];
+        var bankFields = function (bankLabel) {
+          return '<div class="field"><label for="p_bank">' + bankLabel + '</label><input id="p_bank" maxlength="30" placeholder="' + esc(c.bank_name || "") + '" /></div><div class="field"><label for="p_acc">' + T("계좌번호 끝 4자리", "Last 4 digits of account") + '</label><input id="p_acc" inputmode="numeric" maxlength="4" placeholder="' + esc(c.account_number || "") + '" /></div>';
+        };
+        var holder = function (label) {
+          return '<div class="field"><label for="p_holder">' + label + '</label><input id="p_holder" maxlength="40" placeholder="' + esc(c.account_holder_name || "") + '" /></div>';
+        };
+        var bizForm = '<div class="dgrid"><div class="field"><label for="p_bn">' + T("사업자등록번호", "Business registration number") + '</label><input id="p_bn" inputmode="numeric" maxlength="12" placeholder="' + (c.business_number_set ? T("등록됨", "Saved") : "000-00-00000") + '" /></div>' + bankFields(T("은행", "Bank")) + holder(T("예금주", "Account holder")) + '<label class="check full"><input type="checkbox" id="p_doc"' + (c.document_set ? " checked disabled" : "") + " /><span>" + T("사업자등록증 사본을 첨부했습니다. (이 모델에서는 파일을 올리지 않습니다)", "Business registration copy attached. (No file is uploaded in this model)") + "</span></label></div>";
+        var todo, form, once;
+        if (biz || kind === "BUSINESS") {
+          todo = bizTodo;
+          form = bizForm;
+          once = T("한 번만 등록하면 됩니다. 세금계산서는 굿럭이 작성하고 파트너는 승인만 합니다.", "You only do this once. Goodlugg prepares the tax invoice and you just approve it.");
+        } else if (kind === "KR_INDIVIDUAL") {
+          todo = [[c.tax_id_set, T("주민등록번호 또는 외국인등록번호", "Resident or alien registration number")], [bankOk, T("국내 계좌", "Bank account in Korea")]];
+          form = '<div class="dgrid">' + holder(T("이름 (예금주)", "Name (account holder)")) + '<div class="field"><label for="p_tid">' + T("주민등록번호 또는 외국인등록번호", "Resident or alien registration number") + '</label><input id="p_tid" type="password" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="' + (c.tax_id_set ? T("등록됨", "Saved") : "000000-0000000") + '" /><p class="hint">' + T("이 모델은 번호를 저장하거나 전송하지 않고, 입력 여부만 기록합니다.", "This model does not store or send the number. It only records that one was entered.") + "</p></div>" + bankFields(T("은행", "Bank")) + "</div>";
+          once = T("한 번만 등록하면 됩니다. 지급할 때 3.3%를 원천징수하고, 명세서에 원천징수 금액과 실지급액을 함께 표시합니다.", "You only do this once. We withhold 3.3% at payout, and each statement shows the tax withheld and the amount you receive.");
+        } else if (kind === "OVERSEAS") {
+          todo = [[c.id_doc_set, T("여권 사본", "Copy of passport")], [!!c.paypal || bankOk, T("PayPal 이메일 또는 해외 계좌", "PayPal email or overseas bank account")]];
+          form = '<div class="dgrid"><div class="field full"><label for="p_pp">' + T("PayPal 이메일", "PayPal email") + '</label><input id="p_pp" type="email" maxlength="120" placeholder="' + esc(c.paypal || "name@example.com") + '" /></div>' + bankFields(T("또는 은행", "Or bank")) + '<label class="check full"><input type="checkbox" id="p_iddoc"' + (c.id_doc_set ? " checked disabled" : "") + " /><span>" + T("여권 사본을 첨부했습니다. (이 모델에서는 파일을 올리지 않습니다)", "Passport copy attached. (No file is uploaded in this model)") + "</span></label></div>";
+          once = T("한 번만 등록하면 됩니다. 거주 국가에 따라 세금 처리가 달라질 수 있어 첫 지급 전에 이메일로 안내드립니다.", "You only do this once. Tax handling can differ by country of residence, so we email you before the first payment.");
+        } else {
+          todo = [[false, T("받는 분 유형 선택", "Choose who receives the payment")]];
+          form = '<div class="empty">' + T("위에서 받는 분 유형을 먼저 골라 주세요.", "Choose who receives the payment above first.") + "</div>";
+          once = T("유형에 따라 필요한 서류가 달라집니다.", "The documents needed depend on the type.");
+        }
+        var taxCol = biz || kind === "BUSINESS";
+        var kinds = [["BUSINESS", T("사업자", "Registered business"), T("여행사, 개인사업자: 세금계산서 발행", "Agency or sole proprietor: tax invoice")], ["KR_INDIVIDUAL", T("국내 개인", "Individual in Korea"), T("3.3% 원천징수 후 지급", "Paid after 3.3% withholding")], ["OVERSEAS", T("해외 개인", "Individual abroad"), T("여권 사본, PayPal 또는 해외 계좌", "Passport copy, PayPal or overseas bank")]];
+        var kindBox = biz
+          ? ""
+          : '<div class="box"><div class="bar"><h3>' + T("받는 분 유형", "Who receives the payment") + '</h3></div><div class="pad"><div class="paykinds" id="payKind" role="radiogroup" aria-label="' + T("받는 분 유형", "Who receives the payment") + '">' +
+            kinds.map(function (k) { return '<button type="button" class="forkbtn' + (kind === k[0] ? " on" : "") + '" data-kind="' + k[0] + '" role="radio" aria-checked="' + (kind === k[0] ? "true" : "false") + '"><i></i><b>' + k[1] + "</b><span>" + k[2] + "</span></button>"; }).join("") + "</div></div></div>";
         var inv = (D.invoices || []).map(function (v) {
           var st = v.status === "PAID" ? '<span class="tag ok">' + T("지급 완료", "Paid") + "</span>" : '<span class="tag wait">' + T("지급 대기", "Awaiting payment") + "</span>";
-          var tax = !biz ? "" : v.tax_invoice_status === "DRAFTED" ? '<button type="button" class="btn sm" data-tax="' + v.id + '">' + T("세금계산서 승인", "Approve tax invoice") + "</button>" : v.tax_invoice_status === "APPROVED" ? '<span class="tag ok">' + T("승인 완료", "Approved") + "</span>" : "";
-          return '<tr><td data-label="' + T("정산 월", "Month") + '">' + v.year + "-" + String(v.month).padStart(2, "0") + "<small>" + T(v.count + "건", v.count + " bookings") + '</small></td><td class="n" data-label="' + T("금액", "Amount") + '"><b>' + won(v.amount) + '</b></td><td data-label="' + T("상태", "Status") + '">' + st + (v.paid_at ? "<small>" + day(v.paid_at) + "</small>" : "") + "</td>" + (biz ? '<td data-label="' + T("세금계산서", "Tax invoice") + '">' + tax + "</td>" : "") + "</tr>";
+          var tax = !taxCol ? "" : v.tax_invoice_status === "DRAFTED" ? '<button type="button" class="btn sm" data-tax="' + v.id + '">' + T("세금계산서 승인", "Approve tax invoice") + "</button>" : v.tax_invoice_status === "APPROVED" ? '<span class="tag ok">' + T("승인 완료", "Approved") + "</span>" : "";
+          return '<tr><td data-label="' + T("정산 월", "Month") + '">' + v.year + "-" + String(v.month).padStart(2, "0") + "<small>" + T(v.count + "건", v.count + " bookings") + '</small></td><td class="n" data-label="' + T("금액", "Amount") + '"><span class="cellv"><b>' + won(v.amount) + "</b>" + (Number(v.withheld) ? "<small>" + T("원천징수 ", "Tax withheld ") + won(v.withheld) + "</small><small>" + T("실지급액 ", "You receive ") + won(Number(v.amount) - Number(v.withheld)) + "</small>" : "") + '</span></td><td data-label="' + T("상태", "Status") + '">' + st + (v.paid_at ? "<small>" + day(v.paid_at) + "</small>" : "") + "</td>" + (taxCol ? '<td data-label="' + T("세금계산서", "Tax invoice") + '">' + tax + "</td>" : "") + "</tr>";
         });
         return (
           '<div class="topline"><h1>' + T("수수료 정산", "Payouts") + '</h1></div><div class="metrics"><div class="metric"><span>' + T("정산 대기 잔액", "Balance awaiting payout") + "</span><b>" + won(s.CREATED) + "</b><small>" + T("지급 기준 " + num(need) + "원", "Minimum " + num(need) + " KRW") + '</small></div><div class="metric lime"><span>' + T("명세서 발행", "On a statement") + "</span><b>" + won(s.PENDING) + '</b></div><div class="metric green"><span>' + T("지급 완료", "Paid") + "</span><b>" + won(s.PAID) + '</b></div><div class="metric orange"><span>' + T("보류", "On hold") + "</span><b>" + won(s.HOLD) + "</b></div></div>" +
           '<p class="pinline" style="margin-top: 14px">' + esc(LANG === "en" ? c.route_en : c.route_ko) + "</p>" +
-          '<div class="cols2"><div class="box"><div class="bar"><h3>' + T("정산 준비", "Payout checklist") + "</h3>" + (c.cash_ready ? '<span class="tag ok">' + T("준비 완료", "Ready") + "</span>" : '<span class="tag wait">' + T("등록 필요", "Details needed") + "</span>") + '</div><div class="pad"><div class="todo">' + todo.map(function (t) { return '<div class="' + (t[0] ? "done" : "") + '"><i>' + (t[0] ? ic("check") : "") + "</i><span>" + t[1] + "</span></div>"; }).join("") + '</div><p class="small muted" style="margin-top: 12px">' + (biz ? T("한 번만 등록하면 됩니다. 세금계산서는 굿럭이 작성하고 파트너는 승인만 합니다.", "You only do this once. Goodlugg prepares the tax invoice and you just approve it.") : T("한 번만 등록하면 됩니다.", "You only do this once.")) + "</p></div></div>" +
+          kindBox +
+          '<div class="cols2"><div class="box"><div class="bar"><h3>' + T("정산 준비", "Payout checklist") + "</h3>" + (c.cash_ready ? '<span class="tag ok">' + T("준비 완료", "Ready") + "</span>" : '<span class="tag wait">' + T("등록 필요", "Details needed") + "</span>") + '</div><div class="pad"><div class="todo">' + todo.map(function (t) { return '<div class="' + (t[0] ? "done" : "") + '"><i>' + (t[0] ? ic("check") : "") + "</i><span>" + t[1] + "</span></div>"; }).join("") + '</div><p class="small muted" style="margin-top: 12px">' + once + "</p></div></div>" +
           '<div class="box"><div class="bar"><h3>' + T("정산 정보", "Payout details") + '</h3></div><div class="pad">' + form + '<div class="msg err hide" id="pMsg"></div><div class="row" style="margin-top: 14px; justify-content: flex-end"><button type="button" class="btn sm" id="pSave">' + T("저장", "Save") + "</button></div></div></div></div>" +
-          '<div class="box"><div class="bar"><h3>' + T("정산 명세서", "Statements") + '</h3></div><div class="tw"><table class="tbl stack"><thead><tr><th>' + T("정산 월", "Month") + '</th><th class="n">' + T("금액", "Amount") + "</th><th>" + T("상태", "Status") + "</th>" + (biz ? "<th>" + T("세금계산서", "Tax invoice") + "</th>" : "") + "</tr></thead><tbody>" + (inv.join("") || '<tr><td colspan="4"><div class="empty">' + T("아직 발행된 명세서가 없습니다. 잔액이 " + num(need) + "원 이상인 달에 발행됩니다.", "No statements yet. One is issued in any month the balance reaches " + num(need) + " KRW.") + "</div></td></tr>") + "</tbody></table></div></div>"
+          '<div class="box"><div class="bar"><h3>' + T("정산 명세서", "Statements") + '</h3></div><div class="tw"><table class="tbl stack"><thead><tr><th>' + T("정산 월", "Month") + '</th><th class="n">' + T("금액", "Amount") + "</th><th>" + T("상태", "Status") + "</th>" + (taxCol ? "<th>" + T("세금계산서", "Tax invoice") + "</th>" : "") + "</tr></thead><tbody>" + (inv.join("") || '<tr><td colspan="4"><div class="empty">' + T("아직 발행된 명세서가 없습니다. 잔액이 " + num(need) + "원 이상인 달에 발행됩니다.", "No statements yet. One is issued in any month the balance reaches " + num(need) + " KRW.") + "</div></td></tr>") + "</tbody></table></div></div>"
         );
       }
       function materials() {
@@ -209,10 +253,20 @@
             ["포인트 적립", "수령 계정: " + (c.reward_account || ""), "제출 서류 없음", "배송 완료 다음 날 자동 적립", "굿럭 전 서비스에서 현금처럼 사용"],
             ["Goodlugg points", "Account: " + (c.reward_account || ""), "No documents needed", "Added the day after delivery", "Usable like cash on Goodlugg"]
           );
-        if (!isBiz(c.type))
+        if (!isBiz(c.type) && c.payee_kind === "KR_INDIVIDUAL")
           return T(
-            ["현금 정산 (PayPal 또는 계좌)", "대시보드에서 정산 정보 1회 등록", "잔액 " + min + "원 이상인 달에 명세서 발행", "미만이면 다음 달로 이월"],
-            ["Cash by PayPal or bank transfer", "Add payout details once", "Statement from a " + min + " KRW balance", "Smaller balances roll over"]
+            ["국내 계좌로 현금 정산", "이름, 주민등록번호(또는 외국인등록번호), 계좌 1회 등록", "잔액 " + min + "원 이상인 달에 지급", "지급할 때 3.3% 원천징수", "미만이면 다음 달로 이월"],
+            ["Cash to your bank account in Korea", "Register name, registration number and account once", "Paid from a " + min + " KRW balance", "3.3% tax withheld at payout", "Smaller balances roll over"]
+          );
+        if (!isBiz(c.type) && c.payee_kind === "OVERSEAS")
+          return T(
+            ["현금 정산 (PayPal 또는 해외 계좌)", "여권 사본과 정산 계정 1회 등록", "잔액 " + min + "원 이상인 달에 명세서 발행", "미만이면 다음 달로 이월"],
+            ["Cash by PayPal or bank transfer", "Register a passport copy and payout account once", "Statement from a " + min + " KRW balance", "Smaller balances roll over"]
+          );
+        if (!isBiz(c.type) && c.payee_kind !== "BUSINESS")
+          return T(
+            ["현금 정산", "받는 분 유형(사업자, 국내 개인, 해외 개인) 선택", "정산 정보 1회 등록", "잔액 " + min + "원 이상인 달에 명세서 발행", "미만이면 다음 달로 이월"],
+            ["Cash", "Choose who receives the payment", "Add payout details once", "Statement from a " + min + " KRW balance", "Smaller balances roll over"]
           );
         return T(
           ["사업자 계좌로 현금 정산", "사업자 정보와 계좌 1회 등록", "잔액 " + min + "원 이상인 달에 지급", "세금계산서는 굿럭이 작성, 파트너는 승인만", "미만이면 다음 달로 이월"],
@@ -226,6 +280,11 @@
         rows.push([T("보상 조건", "Reward terms"), LANG === "en" ? c.terms_en : c.terms_ko], [T("지급 방식", "Payout"), payLines(c).map(esc).join("<br />"), true], [T("파트너 코드", "Partner code"), D.code.code + " (" + T("유효 기간 ", "valid until ") + D.code.end_at + ")"]);
         if (isBiz(c.type)) rows.push([T("실적 인정", "What counts"), c.typed_code_allowed ? T("전용 페이지 예약, 코드 직접 입력 예약", "Bookings from your page and bookings with your typed code") : T("전용 페이지 예약만", "Bookings from your page only")]);
         if (c.type === "EMPLOYEE") rows.push([T("실적 인정", "What counts"), T("손님이 파트너코드 란에 코드를 입력한 예약", "Bookings where the guest typed your code")]);
+        if (c.type === "TOUR_GUIDE") {
+          rows.splice(2, 0, [T("소속", "Affiliation"), a.guide_affiliation === "AGENCY" ? T("여행사 소속", "With an agency") + (a.agency_name ? " (" + a.agency_name + ")" : "") : T("프리랜서", "Freelance")]);
+          rows.push([T("실적 인정", "What counts"), T("손님이 코드를 입력한 예약, 내 링크 또는 QR로 들어온 예약", "Bookings with your typed code, and bookings from your link or QR")]);
+          rows.push([T("단체 결제", "Group payment"), T("가이드가 한 번에 결제할 때는 코드 대신 ", "When you pay for the group yourself, use a ") + '<a class="link" href="join.html?type=TOUR_GUIDE&amp;mode=group">' + T("단체 견적 문의", "group quote request") + "</a>", true]);
+        }
         return (
           '<div class="topline"><h1>' + T("내 정보", "My details") + '</h1></div><div class="box"><div class="pad"><div class="kv info">' + rows.map(function (x) { return "<div><span>" + x[0] + "</span><b>" + (x[2] ? x[1] : esc(x[1])) + "</b></div>"; }).join("") + "</div></div></div>" +
           '<div class="box"><div class="bar"><h3>' + T("받은 메일", "Emails") + '</h3><a class="link" href="mail.html?t=' + TOKEN + '&amp;role=PARTNER">' + T("메일함에서 보기", "Open inbox") + ic("chev") + '</a></div><div class="pad">' + ((D.mails || []).map(function (m) { return mailCard(m, { to: a.contact_email }); }).join("") || '<div class="empty">' + T("받은 메일이 없습니다.", "No emails.") + "</div>") + "</div></div>"
@@ -270,6 +329,17 @@
           var tax = e.target.closest("[data-tax]");
           if (tax) act("approve_tax", { invoice_id: tax.getAttribute("data-tax") }).then(function (ok) { if (ok) toast(T("세금계산서를 승인했습니다.", "Tax invoice approved.")); });
         };
+        if ($("gmsgBox"))
+          $("gmsgBox").onclick = function (e) {
+            var b = e.target.closest("[data-gmsg]");
+            if (b) copyText(guestMsgs()[Number(b.getAttribute("data-gmsg"))][2], b);
+          };
+        if ($("payKind"))
+          $("payKind").onclick = function (e) {
+            var b = e.target.closest("[data-kind]");
+            if (!b || b.classList.contains("on")) return;
+            act("payout_info", { payee_kind: b.getAttribute("data-kind") }).then(function (ok) { if (ok) toast(T("받는 분 유형을 저장했습니다.", "Payee type saved.")); });
+          };
         if ($("cpCode")) $("cpCode").onclick = function () { copyText(D.code.code, this); };
         if ($("cpLink")) $("cpLink").onclick = function () { copyText(partnerLink(), this); };
         if ($("dlQr")) $("dlQr").onclick = function () { qrDownload(partnerLink(true), "goodlugg-" + D.code.code + "-qr.png"); };
@@ -297,7 +367,13 @@
           if ($("p_acc") && $("p_acc").value.trim()) p.account_last4 = $("p_acc").value.trim();
           if ($("p_holder") && $("p_holder").value.trim()) p.account_holder_name = $("p_holder").value.trim();
           if ($("p_pp") && $("p_pp").value.trim()) p.paypal_email = $("p_pp").value.trim();
-          if ($("p_doc") && $("p_doc").checked) p.document = "true";
+          if ($("p_doc") && $("p_doc").checked && !$("p_doc").disabled) p.document = "true";
+          if ($("p_iddoc") && $("p_iddoc").checked && !$("p_iddoc").disabled) p.id_document = "true";
+          /* The ID number itself never leaves the browser. Only the fact that one was typed is sent. */
+          if ($("p_tid") && $("p_tid").value.trim()) {
+            if ($("p_tid").value.replace(/[^0-9]/g, "").length !== 13) return msg("pMsg", T("주민등록번호 또는 외국인등록번호 13자리를 입력해 주세요.", "Enter the 13 digit registration number."), true);
+            p.tax_id_entered = "true";
+          }
           if (!Object.keys(p).length) return msg("pMsg", T("변경할 내용을 입력해 주세요.", "Enter something to save."), true);
           act("payout_info", p, "pMsg").then(function (ok) { if (ok) toast(T("정산 정보를 저장했습니다.", "Payout details saved.")); });
         };

@@ -6,12 +6,12 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners: Inbox</title>
-    <link rel="stylesheet" href="nav.css?v=20270101d" />
-    <link rel="stylesheet" href="ui.css?v=20270101d" />
+    <link rel="stylesheet" href="nav.css?v=20270101e" />
+    <link rel="stylesheet" href="ui.css?v=20270101e" />
   </head>
   <body>
     <main class="stage"><div class="wrap" id="app"></div></main>
-    <script src="app.js?v=20270101d"></script>
+    <script src="app.js?v=20270101e"></script>
     <script>
       var Q = new URLSearchParams(location.search);
       if (/^[0-9a-f-]{36}$/i.test(Q.get("t") || "")) addToken(Q.get("t"));
@@ -25,12 +25,13 @@
         admin_partner_application_submitted: 0, admin_partner_application_received: 0,
         admin_partner_application_approved: 1, admin_employee_application_approved: 1, partner_application_rejected: 1,
         partner_documents_needed: 2, partner_monthly_statement: 2, partner_payment_sent: 3,
+        group_inquiry_received: 0, group_inquiry_submitted: 0,
       };
       function shown() {
         return LIST.filter(function (m) { return role === "ALL" || m.to_role === role; });
       }
       function toName(m) {
-        return m.to_role === "STAFF" ? T("굿럭 운영팀", "Goodlugg team") : T("파트너", "Partner");
+        return m.to_role === "STAFF" ? T("굿럭 운영팀", "Goodlugg team") : m.type === "GROUP" ? T("문의자", "Requester") : T("파트너", "Partner");
       }
       function listHtml() {
         var rows = shown();
@@ -49,20 +50,20 @@
         var hasAlt = !!cur.body_alt;
         var lang = mlang || cur.lang;
         var st = STAGE[cur.template];
-        var flow = [T("신청 접수", "Application"), T("승인과 코드 발급", "Approval and code"), T("정산 명세서", "Statement"), T("지급 완료", "Payment")];
+        var flow = cur.type === "GROUP" ? [T("단체 견적 문의", "Group quote request"), T("견적 회신", "Quote sent"), T("인보이스 결제", "Invoice payment")] : [T("신청 접수", "Application"), T("승인과 코드 발급", "Approval and code"), T("정산 명세서", "Statement"), T("지급 완료", "Payment")];
         return (
           '<div class="mailbar"><div class="row"><span class="tag ' + (cur.to_role === "STAFF" ? "blue" : "pur") + '">' + toName(cur) + '</span><span class="small muted">' + esc(cur.to) + "</span></div>" +
           (hasAlt ? '<div class="seg" id="mlang"><button type="button" data-l="ko"' + (lang === "ko" ? ' class="on"' : "") + '>KOR</button><button type="button" data-l="en"' + (lang === "en" ? ' class="on"' : "") + ">ENG</button></div>" : '<span class="small muted">' + T("운영팀 메일은 한 가지 언어입니다", "Team emails are in one language") + "</span>") +
           "</div>" + mailView(cur, lang) +
           '<div class="flow">' + flow.map(function (x, i) { return (i ? "<span>›</span>" : "") + (i === st ? "<b>" + x + "</b>" : "<span>" + x + "</span>"); }).join("") + "</div>" +
-          (cur.to_role === "STAFF" ? '<div class="pad"><a class="btn" href="admin.html?app=' + cur.app_id + '">' + T("관리자에서 신청서 검토", "Review in admin") + "</a></div>" : "")
+          (cur.to_role !== "STAFF" ? "" : cur.type === "GROUP" ? '<div class="pad"><a class="btn" href="admin.html?tab=groups">' + T("관리자에서 단체 문의 보기", "See it in admin") + "</a></div>" : '<div class="pad"><a class="btn" href="admin.html?app=' + cur.app_id + '">' + T("관리자에서 신청서 검토", "Review in admin") + "</a></div>")
         );
       }
       function render() {
         $("app").innerHTML =
           '<div class="between"><h1>' + T("메일함", "Inbox") + '</h1><div class="tabs" id="roleTabs" style="min-width: min(100%, 420px)">' +
           [["ALL", T("전체 메일", "All")], ["STAFF", T("굿럭 운영팀 수신", "To the Goodlugg team")], ["PARTNER", T("파트너 수신", "To the partner")]].map(function (x) { return '<button type="button" data-r="' + x[0] + '"' + (role === x[0] ? ' class="on"' : "") + ">" + x[1] + "</button>"; }).join("") +
-          '</div></div><p class="sub">' + T("신청, 승인, 정산 때마다 실제로 발송될 메일입니다. 이 모델에서는 발송하지 않고 여기에 모아 보여 드립니다.", "These are the emails that would be sent on application, approval and payout. This model does not send them. It collects them here.") + "</p>" +
+          '</div></div><p class="sub">' + T("신청, 승인, 정산, 단체 문의 때마다 실제로 발송될 메일입니다. 이 모델에서는 발송하지 않고 여기에 모아 보여 드립니다.", "These are the emails that would be sent on application, approval, payout and group inquiry. This model does not send them. It collects them here.") + "</p>" +
           '<div class="mailgrid"><div class="letters" id="letters">' + listHtml() + '</div><div class="mailpane" id="pane">' + paneHtml() + "</div></div>";
         $("roleTabs").onclick = function (e) {
           var b = e.target.closest("button");
@@ -100,7 +101,8 @@
           var list = res[0];
           LIST = list || [];
           var app = Number(Q.get("app") || 0) || (res[1] && res[1].ok ? res[1].application.id : 0);
-          var first = shown().filter(function (m) { return app ? m.app_id === app : m.mine; })[0] || shown()[0] || null;
+          var grp = Number(Q.get("group") || 0);
+          var first = shown().filter(function (m) { return grp ? m.group_id === grp : app ? m.app_id === app : m.mine; })[0] || shown()[0] || null;
           cur = first;
           render();
           var top = LIST.reduce(function (a, m) { return m.mine ? Math.max(a, m.id) : a; }, seen);

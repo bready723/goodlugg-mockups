@@ -6,17 +6,17 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners: Admin</title>
-    <link rel="stylesheet" href="nav.css?v=20270101d" />
-    <link rel="stylesheet" href="ui.css?v=20270101d" />
+    <link rel="stylesheet" href="nav.css?v=20270101e" />
+    <link rel="stylesheet" href="ui.css?v=20270101e" />
   </head>
   <body>
     <main id="app"></main>
-    <script src="app.js?v=20270101d"></script>
+    <script src="app.js?v=20270101e"></script>
     <script>
       var Q = new URLSearchParams(location.search);
       var PASS = sessionStorage.getItem("gl_admin") || "";
       var S = null;
-      var TABS = ["home", "bookings", "apps", "partners", "rewards", "invoices", "requests", "posts", "settings", "mails", "log"];
+      var TABS = ["home", "bookings", "apps", "groups", "partners", "rewards", "invoices", "requests", "posts", "settings", "mails", "log"];
       var tab = TABS.indexOf(Q.get("tab")) >= 0 ? Q.get("tab") : Q.get("app") ? "apps" : Q.get("booking") ? "bookings" : "home";
       var bFilter = "all";
       var bSearch = "";
@@ -113,12 +113,14 @@
           invOpen: S.invoices.filter(function (i) { return i.status !== "PAID"; }).length,
           reqOpen: S.requests.filter(function (r) { return r.status === "REQUESTED"; }).length,
           postOpen: S.posts.filter(function (p) { return p.status === "REPORTED"; }).length,
+          groupOpen: (S.groups || []).filter(function (g) { return g.status === "NEW"; }).length,
         };
       }
       function home() {
         var c = counts();
         var todo = [];
         if (c.pending) todo.push([T("검토할 파트너 신청 " + c.pending + "건", c.pending + " partner applications to review"), "apps"]);
+        if (c.groupOpen) todo.push([T("견적을 보낼 단체 문의 " + c.groupOpen + "건", c.groupOpen + " group inquiries to quote"), "groups"]);
         if (c.toDeliver) todo.push([T("배송 완료 처리 전인 추천 예약 " + c.toDeliver + "건", c.toDeliver + " referred bookings not yet delivered"), "bookings"]);
         if (c.pointsDue) todo.push([T("포인트 적립 대기 " + c.pointsDue + "건", c.pointsDue + " rewards waiting for the points job"), "rewards"]);
         if (c.invOpen) todo.push([T("지급 대기 명세서 " + c.invOpen + "건", c.invOpen + " statements awaiting payment"), "invoices"]);
@@ -239,19 +241,54 @@
       function invoicesTab() {
         var rows = S.invoices.map(function (v) {
           var biz = isBiz(v.partner_type);
-          var tax = !biz ? '<span class="muted">' + T("해당 없음", "Not needed") + "</span>" : v.tax_invoice_status === "APPROVED" ? tag("ok", T("파트너 승인 완료", "Approved by partner")) : tag("wait", T("파트너 승인 대기", "Waiting for partner"));
-          var canPay = v.status !== "PAID" && (!biz || v.tax_invoice_status === "APPROVED");
+          var taxNeeded = biz || v.payee_kind === "BUSINESS";
+          var wh = Number(v.withholding_amount || 0);
+          var tax = !taxNeeded ? (v.payee_kind === "KR_INDIVIDUAL" ? tag("pur", T("3.3% 원천징수", "3.3% withheld")) : v.payee_kind === "OVERSEAS" ? tag("wait", T("해외 개인: 세무사 확인", "Abroad: tax accountant check")) : '<span class="muted">' + T("해당 없음", "Not needed") + "</span>") : v.tax_invoice_status === "APPROVED" ? tag("ok", T("파트너 승인 완료", "Approved by partner")) : tag("wait", T("파트너 승인 대기", "Waiting for partner"));
+          var canPay = v.status !== "PAID" && (!taxNeeded || v.tax_invoice_status === "APPROVED");
           return {
             cells: [
               esc(v.partner) + "<small>" + typeShort(v.partner_type) + "</small>",
               v.invoice_year + "-" + String(v.invoice_month).padStart(2, "0") + "<small>" + T(v.commission_count + "건", v.commission_count + " bookings") + "</small>",
-              "<b>" + won(v.total_commission_amount) + "</b>",
+              '<span class="cellv"><b>' + won(v.total_commission_amount) + "</b>" + (wh ? "<small>" + T("원천징수 ", "Withheld ") + won(wh) + "</small><small>" + T("실지급액 ", "Net ") + won(Number(v.total_commission_amount) - wh) + "</small>" : "") + "</span>",
               tax,
               v.status === "PAID" ? tag("ok", T("지급 완료", "Paid")) + "<small>" + day(v.paid_at) + "</small>" : canPay ? '<button type="button" class="btn sm" data-paid="' + v.id + '">' + T("지급 완료 처리", "Mark paid") + "</button>" : tag("wait", T("지급 대기", "Awaiting")),
             ],
           };
         });
-        return '<div class="topline"><h1>' + T("정산 명세서", "Partner invoices") + '</h1></div><p class="small muted">' + T("사업자 파트너는 굿럭이 작성한 세금계산서를 파트너가 승인한 뒤 지급합니다.", "For business partners, payment follows the partner's approval of the tax invoice Goodlugg prepared.") + '</p><div class="box">' + tbl([[T("파트너", "Partner")], [T("정산 월", "Month")], [T("금액", "Amount"), "n"], [T("세금계산서", "Tax invoice")], [T("지급", "Payment")]], rows, T("발행된 명세서가 없습니다.", "No statements yet.")) + "</div>";
+        return '<div class="topline"><h1>' + T("정산 명세서", "Partner invoices") + '</h1></div><p class="small muted">' + T("사업자 파트너는 굿럭이 작성한 세금계산서를 파트너가 승인한 뒤 지급합니다. 국내 개인(크리에이터, 투어가이드)은 3.3%를 원천징수하고 실지급액을 지급합니다.", "For business partners, payment follows the partner's approval of the tax invoice Goodlugg prepared. Individuals in Korea (creators, tour guides) are paid after 3.3% withholding.") + '</p><div class="box">' + tbl([[T("파트너", "Partner")], [T("정산 월", "Month")], [T("금액", "Amount"), "n"], [T("세금계산서", "Tax invoice")], [T("지급", "Payment")]], rows, T("발행된 명세서가 없습니다.", "No statements yet.")) + "</div>";
+      }
+      var GSTATUS = { NEW: ["신규", "New", "wait"], QUOTED: ["견적 발송", "Quote sent", "pur"], CLOSED: ["종료", "Closed", "ok"] };
+      function groupsTab() {
+        var rows = (S.groups || []).map(function (g) {
+          var st = GSTATUS[g.status] || GSTATUS.NEW;
+          return {
+            attr: ' data-group="' + g.id + '" style="cursor: pointer"',
+            cells: [
+              "G" + g.id + " " + esc(g.org_name) + "<small>" + esc(g.contact_name) + "</small>",
+              esc(g.travel_dates || "") + "<small>" + T(num(g.people) + "명 / 짐 " + num(g.bags) + "개", num(g.people) + " people / " + num(g.bags) + " bags") + "</small>",
+              esc(g.route || ""),
+              day(g.created_at),
+              tag(st[2], T(st[0], st[1])),
+              g.status === "NEW" ? '<button type="button" class="btn sm" data-gstatus="QUOTED" data-gid="' + g.id + '">' + T("견적 발송 처리", "Mark quote sent") + "</button>" : g.status === "QUOTED" ? '<button type="button" class="btn sm line" data-gstatus="CLOSED" data-gid="' + g.id + '">' + T("종료 처리", "Close") + "</button>" : '<button type="button" class="btn sm line" data-gstatus="NEW" data-gid="' + g.id + '">' + T("다시 열기", "Reopen") + "</button>",
+            ],
+          };
+        });
+        return (
+          '<div class="topline"><h1>' + T("단체 문의", "Group inquiries") + '</h1></div><p class="small muted">' + T("가이드나 여행사가 단체 짐을 한 번에 결제하려는 문의입니다. 파트너 프로그램 밖에서 견적과 인보이스로 처리하며, 코드와 보상은 발급되지 않습니다.", "Requests from guides or agencies who pay once for a whole group. Handled outside the partner program by quote and invoice. No code or reward is issued.") + '</p><div class="box">' +
+          tbl([[T("단체, 담당자", "Group, contact")], [T("일정, 규모", "Dates, size")], [T("구간", "Route")], [T("접수일", "Received")], [T("상태", "Status")], [T("처리", "Action")]], rows, T("단체 문의가 없습니다.", "No group inquiries.")) + "</div>"
+        );
+      }
+      function groupDialog(id) {
+        var g = (S.groups || []).filter(function (x) { return x.id === id; })[0];
+        if (!g) return;
+        var st = GSTATUS[g.status] || GSTATUS.NEW;
+        var rows = [[T("단체 또는 여행사", "Group or agency"), g.org_name], [T("담당자", "Contact"), g.contact_name + " / " + g.contact_email + (g.contact_phone ? " / " + g.contact_phone : "")], [T("일정", "Dates"), g.travel_dates || ""], [T("인원", "People"), num(g.people)], [T("짐 개수", "Bags"), num(g.bags)], [T("구간", "Route"), g.route || ""], [T("메모", "Notes"), g.message || ""], [T("안내 메일 언어", "Email language"), g.email_lang === "en" ? "English" : "한국어"], [T("접수일", "Received"), day(g.created_at)]];
+        modal(
+          T("단체 문의", "Group inquiry") + " G" + g.id,
+          '<div class="kv">' + rows.map(function (x) { return "<div><span>" + x[0] + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "<div><span>" + T("상태", "Status") + "</span><b>" + tag(st[2], T(st[0], st[1])) + '</b></div></div><p class="small muted" style="margin-top: 14px">' + T("견적은 담당자 이메일로 직접 회신합니다. 회신한 뒤 상태를 [견적 발송]으로 바꿔 주세요.", "Reply with the quote by email to the contact, then set the status to Quote sent.") + "</p>",
+          '<a class="pn-btn line" href="mail.html?group=' + g.id + '&amp;role=STAFF">' + T("접수 메일 보기", "View the emails") + '</a><button type="button" class="pn-btn" data-close>' + T("닫기", "Close") + "</button>",
+          true
+        );
       }
       var REQ = { POP: ["POP", "POP"], TAG: ["러기지 태그", "Luggage tags"], QR_STAND: ["QR 스탠드", "QR stand"], POSTER: ["포스터", "Poster"], CARD: ["안내 카드", "Info cards"], CODE_EXTEND: ["코드 기간 연장", "Extend code"], OTHER: ["기타", "Other"] };
       function requestsTab() {
@@ -277,14 +314,14 @@
           '<div class="box"><div class="bar"><h3>' + T("호텔/사업자", "Hotel / Business") + '</h3><span class="small muted">' + T("현금만, 파트너가 직접 나눔", "Cash only, partner picks the split") + '</span></div><div class="pad"><div class="dgrid">' + numField("s_b_total", T("총 혜택 (%)", "Total benefit (%)"), b.total_rate, 50) + numField("s_b_guest", T("기본 손님 할인 (%)", "Default guest discount (%)"), b.guest_discount_rate, 30) + "</div></div></div>" +
           '<div class="box"><div class="bar"><h3>' + T("호텔 임직원", "Hotel employee") + '</h3><span class="small muted">' + T("포인트, 코드 입력 예약만", "Points, typed code only") + '</span></div><div class="pad"><div class="dgrid">' + numField("s_e_guest", T("손님 할인 (%)", "Guest discount (%)"), e.guest_discount_rate, 50) + numField("s_e_rate", T("임직원 포인트 (%)", "Staff points (%)"), e.commission_rate, 50) + "</div></div></div>" +
           '<div class="box"><div class="bar"><h3>' + T("크리에이터", "Creator") + '</h3><span class="small muted">' + T("현금, 고정 금액 없음", "Cash, no fixed amount") + '</span></div><div class="pad"><div class="dgrid">' + numField("s_c_rate", T("보상 (%)", "Reward (%)"), c.commission_rate, 50) + numField("s_c_guest", T("손님 할인 (%)", "Guest discount (%)"), c.guest_discount_rate, 50) + "</div></div></div>" +
-          '<div class="box"><div class="bar"><h3>' + T("투어가이드", "Tour guide") + '</h3><span class="small muted">' + T("조건 미정: 0이면 [조건 준비 중]으로 표시", "Not decided: 0 shows as Terms coming soon") + '</span></div><div class="pad"><div class="dgrid">' + numField("s_g_rate", T("보상 (%)", "Reward (%)"), g.commission_rate, 50) + numField("s_g_guest", T("손님 할인 (%)", "Guest discount (%)"), g.guest_discount_rate, 50) + "</div></div></div>" +
+          '<div class="box"><div class="bar"><h3>' + T("투어가이드", "Tour guide") + '</h3><span class="small muted">' + T("손님 할인은 마지막에 적용, 보상은 현금. 둘 다 0이면 [조건 준비 중]", "Guest discount applies last, reward is cash. Both 0 shows Terms coming soon") + '</span></div><div class="pad"><div class="dgrid">' + numField("s_g_rate", T("보상 (%)", "Reward (%)"), g.commission_rate, 50) + numField("s_g_guest", T("손님 할인 (%)", "Guest discount (%)"), g.guest_discount_rate, 50) + "</div></div></div>" +
           '<div class="box"><div class="bar"><h3>' + T("공통", "Common") + '</h3></div><div class="pad"><div class="dgrid">' + numField("s_min", T("현금 지급 기준 (원)", "Cash payout minimum (KRW)"), S.settings.cash_min_krw, 1000000) + numField("s_days", T("링크 방문 인정 기간 (일)", "Link credit window (days)"), S.settings.referral_days, 365) + '</div><div class="row" style="margin-top: 16px; justify-content: space-between"><button type="button" class="btn sm red" id="resetDemo">' + T("예시 데이터 초기화", "Reset sample data") + '</button><button type="button" class="btn" id="saveSettings">' + T("설정 저장", "Save settings") + "</button></div></div></div>"
         );
       }
       function mailsTab() {
         return (
           '<div class="topline"><h1>' + T("발송 메일", "Emails sent") + '</h1><a class="link" href="mail.html">' + T("메일함에서 보기", "Open inbox") + ic("chev") + '</a></div><div class="box"><div class="pad">' +
-          (S.mails.map(function (m) { return mailCard(m, { to: m.to_role === "STAFF" ? "contact@goodlugg.com" : m.to_email, tag: tag(m.to_role === "STAFF" ? "blue" : "pur", m.to_role === "STAFF" ? T("운영팀", "Team") : T("파트너", "Partner")) }); }).join("") || '<div class="empty">' + T("메일이 없습니다.", "No emails.") + "</div>") + "</div></div>"
+          (S.mails.map(function (m) { return mailCard(m, { to: m.to_role === "STAFF" ? "contact@goodlugg.com" : m.to_email, tag: tag(m.to_role === "STAFF" ? "blue" : "pur", m.to_role === "STAFF" ? T("운영팀", "Team") : String(m.template || "").indexOf("group_") === 0 ? T("문의자", "Requester") : T("파트너", "Partner")) }); }).join("") || '<div class="empty">' + T("메일이 없습니다.", "No emails.") + "</div>") + "</div></div>"
         );
       }
       function logTab() {
@@ -309,6 +346,12 @@
         if (a.website) rows.push([T("웹사이트", "Website"), a.website]);
         if (a.channel_platform && a.type === "CREATOR") rows.push([T("채널", "Channel"), a.channel_platform + " / " + T("구독자 ", "followers ") + num(a.channel_followers) + " / " + T("평균 조회 ", "avg views ") + num(a.channel_avg_views)]);
         if (a.content_plan) rows.push([T("콘텐츠 계획", "Content plan"), a.content_plan]);
+        if (a.type === "TOUR_GUIDE") {
+          rows.push([T("소속", "Affiliation"), a.guide_affiliation === "AGENCY" ? T("여행사 소속", "With an agency") + (a.agency_name ? " (" + a.agency_name + ")" : "") : T("프리랜서", "Freelance")]);
+          if (a.audience_country) rows.push([T("주요 손님 국가", "Main guest countries"), a.audience_country]);
+          if (a.monthly_guests != null) rows.push([T("월 평균 인솔 인원", "Guests per month"), num(a.monthly_guests)]);
+          rows.push([T("방식", "Lane"), T("손님이 각자 예약하고 가이드 코드를 입력 (현금 보상)", "Guests book on their own with the guide's code (cash reward)")]);
+        }
         if (a.message) rows.push([T("소개", "Message"), a.message]);
         if (biz && a.guest_split != null) rows.push([T("신청한 나누기", "Requested split"), T("손님 할인 " + pct(a.guest_split) + " + 현금 " + pct(total - a.guest_split), "Guest discount " + pct(a.guest_split) + " + cash " + pct(total - a.guest_split))]);
         if (biz || a.type === "EMPLOYEE") rows.push([T("중복 확인", "Duplicate check"), T("같은 상호, 주소로 등록된 파트너 없음 (신청 때 자동 확인)", "No partner with the same name or address (checked at application)")]);
@@ -367,13 +410,18 @@
           });
         };
       }
+      function payeeText(p) {
+        if (isBiz(p.type) || p.reward_type === "POINT") return "";
+        var k = { BUSINESS: T("사업자: 세금계산서", "Business: tax invoice"), KR_INDIVIDUAL: T("국내 개인: 3.3% 원천징수", "Individual in Korea: 3.3% withheld"), OVERSEAS: T("해외 개인: 세무사 확인 필요", "Individual abroad: tax accountant check needed") }[p.payee_kind];
+        return " / " + (k || T("받는 분 유형 미선택", "Payee type not chosen"));
+      }
       function partnerDialog(id) {
         var p = S.partners.filter(function (x) { return x.id === id; })[0];
         if (!p) return;
         var biz = isBiz(p.type);
         modal(
           p.business_name,
-          '<div class="kv"><div><span>' + T("유형", "Type") + "</span><b>" + typeShort(p.type) + "</b></div><div><span>" + T("담당자", "Contact") + "</span><b>" + esc((p.person || "") + " / " + p.contact_email) + "</b></div><div><span>" + T("코드", "Code") + "</span><b>" + esc(p.code) + " (" + T("유효 기간 ", "valid until ") + esc(p.code_end_at) + ")</b></div><div><span>" + T("정산", "Payout") + "</span><b>" + (p.reward_type === "POINT" ? T("포인트 ", "Points ") + num(p.point_balance) + "P" : p.cash_ready ? T("정산 정보 등록 완료", "Payout details on file") : T("정산 정보 미등록", "Payout details missing")) + "</b></div></div>" +
+          '<div class="kv"><div><span>' + T("유형", "Type") + "</span><b>" + typeShort(p.type) + "</b></div><div><span>" + T("담당자", "Contact") + "</span><b>" + esc((p.person || "") + " / " + p.contact_email) + "</b></div><div><span>" + T("코드", "Code") + "</span><b>" + esc(p.code) + " (" + T("유효 기간 ", "valid until ") + esc(p.code_end_at) + ")</b></div><div><span>" + T("정산", "Payout") + "</span><b>" + (p.reward_type === "POINT" ? T("포인트 ", "Points ") + num(p.point_balance) + "P" : (p.cash_ready ? T("정산 정보 등록 완료", "Payout details on file") : T("정산 정보 미등록", "Payout details missing")) + payeeText(p)) + "</b></div></div>" +
             '<h3 style="margin: 18px 0 10px; font-size: 16px">' + T("조건 변경", "Change terms") + '</h3><div class="dgrid">' + numField("p_guest", T("손님 할인 (%)", "Guest discount (%)"), p.guest_discount_rate, 50) + numField("p_rate", p.reward_type === "POINT" ? T("임직원 포인트 (%)", "Staff points (%)") : T("파트너 보상 (%)", "Partner reward (%)"), p.commission_rate, 50) +
             '<div class="field"><label for="p_svc">' + T("적용 서비스", "Services") + '</label><select id="p_svc">' + [["KD,D2D", "Korea Delivery + Door2Door"], ["KD", "Korea Delivery"], ["D2D", "Door2Door"]].map(function (x) { return '<option value="' + x[0] + '"' + (p.services === x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select></div>" +
             '<label class="switch"><span>' + T("운영 중", "Active") + '</span><input type="checkbox" id="p_on"' + (p.is_active ? " checked" : "") + " /></label>" +
@@ -461,10 +509,10 @@
       function render() {
         var c = counts();
         var menu = [
-          ["home", "grid", T("현황", "Overview"), 0], ["bookings", "table", T("예약 목록", "Booking List"), 0], ["apps", "file", T("파트너 신청", "Applications"), c.pending], ["partners", "users", T("승인 파트너", "Approved Partners"), 0], ["rewards", "won", T("파트너 수수료", "Partner Commissions"), c.pointsDue], ["invoices", "card", T("정산 명세서", "Partner Invoices"), c.invOpen],
+          ["home", "grid", T("현황", "Overview"), 0], ["bookings", "table", T("예약 목록", "Booking List"), 0], ["apps", "file", T("파트너 신청", "Applications"), c.pending], ["groups", "pin", T("단체 문의", "Group Inquiries"), c.groupOpen], ["partners", "users", T("승인 파트너", "Approved Partners"), 0], ["rewards", "won", T("파트너 수수료", "Partner Commissions"), c.pointsDue], ["invoices", "card", T("정산 명세서", "Partner Invoices"), c.invOpen],
           ["requests", "bag", T("파트너 요청", "Requests"), c.reqOpen], ["posts", "play", T("크리에이터 콘텐츠", "Creator Campaigns"), c.postOpen], ["settings", "sliders", T("파트너 설정", "Partner Settings"), 0], ["mails", "mail", T("발송 메일", "Emails"), 0], ["log", "clock", T("활동 기록", "Activity Log"), 0],
         ];
-        var body = { home: home, bookings: bookingsTab, apps: appsTab, partners: partnersTab, rewards: rewardsTab, invoices: invoicesTab, requests: requestsTab, posts: postsTab, settings: settingsTab, mails: mailsTab, log: logTab }[tab]();
+        var body = { home: home, bookings: bookingsTab, apps: appsTab, groups: groupsTab, partners: partnersTab, rewards: rewardsTab, invoices: invoicesTab, requests: requestsTab, posts: postsTab, settings: settingsTab, mails: mailsTab, log: logTab }[tab]();
         $("app").innerHTML =
           '<div class="shell"><aside class="side"><div class="sidehead"><div><b>Goodlugg Admin</b><small>' + T("파트너 프로그램", "Partner program") + '</small></div><button type="button" class="link small" id="signOut" style="border: 0; background: none">' + T("로그아웃", "Sign out") + '</button></div><nav class="sidelist" id="menu">' +
           menu.map(function (m) { return '<button type="button" data-tab="' + m[0] + '"' + (tab === m[0] ? ' class="on"' : "") + ">" + ic(m[1]) + m[2] + (m[3] ? '<span class="cnt">' + m[3] + "</span>" : "") + "</button>"; }).join("") + '</nav></aside><section class="work">' + body + "</section></div>";
@@ -480,10 +528,12 @@
       }
       function wire() {
         $("app").onclick = function (e) {
-          var el = e.target.closest("[data-tab],[data-bk],[data-app],[data-partner],[data-job],[data-paid],[data-req],[data-post]");
+          var el = e.target.closest("[data-gstatus],[data-tab],[data-bk],[data-app],[data-partner],[data-job],[data-paid],[data-req],[data-post],[data-group]");
           if (!el || e.target.closest("a:not([data-tab])")) return;
           var g = el.dataset;
           if (g.tab) { e.preventDefault(); return go(g.tab); }
+          if (g.gstatus) return run("pp_admin_group", { p_id: Number(g.gid), p_status: g.gstatus }, T("상태를 바꿨습니다.", "Status updated."));
+          if (g.group) return groupDialog(Number(g.group));
           if (g.job) return run("pp_admin_run", { p_job: g.job, p_base: baseUrl() }).then(function (r) { if (r) jobResult(g.job, r); });
           if (g.paid) return run("pp_admin_invoice", { p_id: Number(g.paid), p_action: "paid", p_base: baseUrl() }, T("지급 완료 처리하고 안내 메일을 보냈습니다.", "Marked paid and the email sent."));
           if (g.req) return run("pp_admin_request", { p_id: Number(g.req) }, T("처리했습니다.", "Done."));
