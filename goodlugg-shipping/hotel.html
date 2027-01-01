@@ -8,32 +8,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-</head>
+<link rel="stylesheet" href="assets/studio.css?v=s2"></head>
 <body>
 
-<div class="demo" id="demo">
-  <span class="demo-tag">DEMO</span>
-  <span class="demo-lbl">Hotel side</span>
-  <span class="seg" id="stepSeg">
-    <button type="button" class="on" data-s="h1">1 Confirm</button>
-    <button type="button" data-s="h2">2 Pickup</button>
-    <button type="button" data-s="h3">3 Handover</button>
-    <button type="button" data-s="h4">4 Done</button>
-    <button type="button" data-s="h5">Disposal</button>
-  </span>
-  <span class="demo-lbl">Ask by</span>
-  <span class="seg" id="askSeg"><button type="button" class="on" data-m="link">Link</button><button type="button" data-m="call">AI call</button></span>
-  <a href="lost-item.html">Guest side</a>
-</div>
-<div class="app">
+<div class="app"><header class="top"><a href="hub.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Shipping</a><a href="index.html"><img src="assets/img/logo.png" alt="Goodlugg"></a><button type="button" onclick="let t=document.querySelector('.tools');t.open=true;t.scrollIntoView()">Preview ≡</button></header>
 
   <!-- 1 confirm: one-tap link -->
   <section class="scr" id="h1">
-    <div class="mail">
-      <span class="eyebrow">STEP 1: THE HOTEL ANSWERS "YES" OR "NO"</span>
-      <h1 class="ttl">A confirmation request with one button</h1>
-      <p class="sub">Sent by email and KakaoTalk to the front desk. No login, nothing to install.</p>
-      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span>: is this guest item with you? (<span class="guest"></span>, checked out <span class="outDate"></span>)</div>
+    <div class="cover  lost"><span class="kicker">Hotel desk</span><h1>Lost item request</h1></div><div class="mail"><div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span>: is this guest item with you? (<span class="guest"></span>, checked out <span class="outDate"></span>)</div>
       <div class="mail-card">
         <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
         <div class="mail-body">
@@ -199,11 +181,25 @@
   </div>
 </div>
 
-<script src="assets/ship.js?v=g2"></script>
+<details class="tools"><summary>Preview controls</summary><div class="demo" id="demo">
+  <span class="demo-tag">DEMO</span>
+  <span class="demo-lbl">Hotel side</span>
+  <span class="seg" id="stepSeg">
+    <button type="button" class="on" data-s="h1">1 Confirm</button>
+    <button type="button" data-s="h2">2 Pickup</button>
+    <button type="button" data-s="h3">3 Handover</button>
+    <button type="button" data-s="h4">4 Done</button>
+    <button type="button" data-s="h5">Disposal</button>
+  </span>
+  <span class="demo-lbl">Ask by</span>
+  <span class="seg" id="askSeg"><button type="button" class="on" data-m="link">Link</button><button type="button" data-m="call">AI call</button></span>
+  <a href="lost-item.html">Guest side</a>
+</div>
+</details><script src="assets/ship.js?v=g2"></script>
 <script>
 (function () {
   var S = Ship, $ = S.$, $$ = S.$$;
-  var L = S.load("gls_lost", null) || {};
+  var L = S.load("studio_gls_lost", null) || {};
   var guest = L.name || "John Smith", room = L.room || "1204", country = L.country || "Japan";
   var item = ((L.desc || "Black charger with white cable").split(/[,.]/)[0]).toLowerCase();
   function set(cls, v) { $$("." + cls).forEach(function (e) { e.textContent = v; }); }

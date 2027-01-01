@@ -7,18 +7,9 @@
   <title>Goodlugg: Home with Goodlugg Shipping</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-</head>
+<style>.svc-item.shipping{color:inherit;text-decoration:none}.svc-item.shipping:hover{border-color:#512a72}.svc-item.w3>img{max-width:36%;object-fit:contain;object-position:right bottom}.svc-item.w3:nth-child(n+5) .svc-name{max-width:88%}.svc-item.w3:nth-child(n+5)>img{height:44px}.svc-item.w3.shipping>img{height:53px} @media(max-width:380px){.svc-item.w3{padding:14px 9px;min-height:115px}.svc-item.w3 .svc-name{font-size:13px}.svc-item.w3>img{height:38px;max-width:31%}.svc-item.w3:nth-child(n+5)>img{height:37px}}</style></head>
 <body>
 
-<div class="demo">
-  <span class="demo-tag">DEMO</span>
-  <span class="demo-lbl">Home layout</span>
-  <span class="seg" id="layoutSeg">
-    <button type="button" class="on" data-l="a">A: One grouped card</button>
-    <button type="button" data-l="b">B: Three cards</button>
-  </span>
-</div>
 <div class="app">
   <header class="hdr">
     <button type="button" id="hdrBack" aria-label="Back" style="visibility:hidden">
@@ -33,7 +24,7 @@
     </button>
   </header>
 
-  <div class="banner"><img alt="Visa and Goodlugg: 1 bag delivered free" src="assets/img/visa-banner-m.jpg" width="1000" height="486" /></div>
+  <div class="banner"><img alt="Visa and Goodlugg: 1 bag delivered free" src="assets/img/visa-banner-m.jpg" width="1000" style="height:auto" /></div>
   <div class="svc" id="svc"></div>
   <div class="foot">
     <b>Goodlugg</b><br />
@@ -53,42 +44,20 @@
         (icon ? '<i class="ph ph-' + icon + ' svc-ic"></i>' : "") +
         "</" + tag + ">";
     }
-    function link(href, icon, label) {
-      return '<a href="' + href + '"><span><i class="ph ph-' + icon + '"></i>' + label + '</span><i class="ph ph-caret-right"></i></a>';
-    }
-    var group =
-      '<div class="svc-item w6" id="grpCard"><span class="bubble green">Global Shipping</span>' +
-      '<a class="grp-head" href="hub.html"><div><div class="svc-name">Goodlugg Shipping</div>' +
-      '<div class="grp-sub">Send it home, or receive it in Korea</div></div><img alt="" src="assets/img/service_iss.svg" /></a>' +
-      '<div class="grp-links">' +
-      link("../skdg-booking/", "shopping-bag", "Shop Korea, Ship Home") +
-      link("lost-item.html", "magnifying-glass", "Left Something at Your Hotel?") +
-      link("korea-address.html", "map-pin", "Your Korea Shipping Address") +
-      "</div></div>";
-    var three =
-      item("", ["green", "Global Shipping"], "Shop Korea,<br/>Ship Home", "", "service_iss.svg", false, "../skdg-booking/") +
-      item("", ["purple", "NEW"], "Hotel Lost<br/>Item Delivery", "", "", false, "lost-item.html", "magnifying-glass") +
-      item("", ["purple", "NEW"], "Korea Shipping<br/>Address", "", "", false, "korea-address.html", "map-pin");
     function render(l) {
       document.getElementById("svc").innerHTML =
         item("w3", ["green", "PREMIUM"], "Door2Door Delivery<br/>across Korea", "Any Routes", "service_d2d.png") +
         item("w3", ["pink", "Ask Goodlugg AI"], "Korea Luggage Delivery", "Selected Routes", "standing_tiger.png") +
         item("w3", ["blue", "Global 20 Cities"], "Hotel-Airport Delivery", "", "service_sdd_small.png") +
         item("w3", ["orange", "Global 700+ Cities"], "Realtime Storage", "", "service_rs.svg") +
-        (l === "a" ? group : three) +
-        item("", ["orange", "Incheon Airport"], "Baggage Free<br/>(for Disability)", "", "service_bf_disability.svg") +
-        item("", null, "Baggage Free<br/>(for PRMs)", "", "service_bf_prms.svg") +
-        item("", null, "Dubai<br/>Delivery", "", "service_icd.svg") +
+        item("w3 shipping", ["purple", "NEW"], "Goodlugg<br/>Shipping", "", "service_iss.svg", false, "hub.html") +
+        item("w3", ["orange", "Incheon Airport"], "Baggage Free<br/>(for Disability)", "", "service_bf_disability.svg") +
+        item("w3", null, "Baggage Free<br/>(for PRMs)", "", "service_bf_prms.svg") +
+        item("w3", null, "Dubai<br/>Delivery", "", "service_icd.svg") +
         '<div class="svc-div">Temporarily Suspended</div>' +
         item("", null, "Golf Club<br/>Delivery", "", "service_gcd.svg", true) +
         item("", null, "US VIP<br/>Delivery", "", "service_usd.svg", true);
     }
-    var seg = document.getElementById("layoutSeg");
-    seg.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      Array.prototype.forEach.call(seg.children, function (x) { x.classList.toggle("on", x === b); });
-      render(b.getAttribute("data-l"));
-    });
     render("a");
   })();
 </script>

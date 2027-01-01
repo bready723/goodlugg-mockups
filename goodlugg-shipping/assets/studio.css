@@ -1,0 +1,59 @@
+body{background:#f1f1f3;color:#1d1c21;letter-spacing:-.025em}
+.app{box-shadow:none;padding-bottom:24px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 19px;height:65px;background:white}
+.top img{width:101px;display:block}
+.top a,.top button{color:#242029;background:none;border:0;font-size:14px;font-weight:600;text-decoration:none;padding:0;display:flex;align-items:center;gap:5px;min-height:44px}
+.top svg{width:22px;height:22px}
+.cover{display:flex;position:relative;isolation:isolate;overflow:hidden;background:#333;color:white!important;flex-direction:column;justify-content:flex-end;text-decoration:none;padding:24px;line-height:1.2}
+.cover:before,.cover:after{content:'';position:absolute;inset:0;z-index:-1}
+.cover:before{background:url(photos.png) 0 0/200% auto no-repeat;transition:transform .5s}
+.cover:after{background:linear-gradient(transparent 19%,#100c1a33 42%,#100c1ad9)}
+.cover.shop:before{background:url(img/iss_step1_image1.png) center 72%/cover no-repeat}
+.cover.lost:before{background-position:0 92%}
+.cover.addr:before{background-position:100% 99%}
+.feature{margin:0 14px;border-radius:24px;aspect-ratio:1.12}
+.cover h1,.cover h2,.intro h1{font-weight:650;letter-spacing:-.047em;margin:8px 0;line-height:1.04;font-size:clamp(30px,8.7vw,38px)}
+.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:650}
+.cover p{font-size:15px;line-height:1.4;margin:0;color:white}
+.action{background:white;color:#201927;padding:11px 17px;border-radius:40px;align-self:flex-start;margin-top:18px;font-size:14px;font-weight:600}
+.sectionTitle{margin:26px 21px 14px;font-size:23px;letter-spacing:-.04em}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 15px}
+.services div{background:#f6f5f8;border-radius:18px;padding:16px;font-weight:600;font-size:16px;line-height:1.2}
+.services svg{display:block;color:#512a72;width:26px;margin-bottom:13px}
+.services small{display:block;font-size:13px;color:#69646f;margin-top:4px;font-weight:400}
+.more{margin:0 21px;padding:14px 0;border-bottom:1px solid #eee;font-size:15px}
+.intro{padding:12px 21px 13px}
+.intro h1{font-size:34px}
+.route{margin:0 14px 12px;border-radius:21px;min-height:184px;padding:20px 48px 20px 20px}
+.route:after{background:linear-gradient(70deg,#100a17e6,#100a1755 68%,transparent)}
+.route h2{font-size:26px;margin:0 0 7px}
+.route p{font-size:14px;max-width:235px}
+.route b{position:absolute;bottom:18px;right:15px;background:white;color:#15141a;width:32px;line-height:32px;border-radius:50%;text-align:center;font-size:18px}
+.staff{display:block;text-align:center;font-weight:600;color:#512a72;padding:14px}
+.lead{aspect-ratio:1.12}
+.lead.lost:before{background-position:0 100%}
+.lead.addr:before{background-position:100% 100%}
+.lead:after{background:linear-gradient(transparent 42%,#120e18de)}
+.lead h1{margin-bottom:0}
+.pitch{padding:21px 22px 0;font-size:17px;line-height:1.45;color:#47434b}
+.pitch .buttons{display:flex;flex-direction:column;align-items:center;gap:13px;margin:19px 0 0}
+.pitch .btn,.bar .btn:not(.back){border-radius:30px;width:100%;min-height:49px}
+.pitch .link{font-size:14px;color:#512a72;font-weight:600}
+#home>.bar,#home>.wrap>.tags{display:none}
+details.tools{max-width:430px;margin:auto;background:white}
+.tools summary{cursor:pointer;font-size:13px;color:#61596a;padding:15px 20px;text-align:center}
+.tools .demo{position:static;background:#342840;border-radius:14px}
+.card,.mail-card{border-radius:18px;border-color:#e9e7eb}
+#h1 .mail{padding-top:22px}
+#h1 .cover{min-height:190px}
+#h1 .mail-meta{font-size:13px}
+@media(hover:hover){a.cover:hover:before{transform:scale(1.035)}}
+@media(max-width:365px){.route h2{font-size:23px}.feature{padding:18px}.route{min-height:168px}.top img{width:88px}}
+.feature:after{background:linear-gradient(transparent 10%,#0e071d75 44%,#100b1cda)}
+.route:after{background:linear-gradient(65deg,#100a17eb,#100a1770 62%,transparent)}
+.cover h1,.cover h2,.cover .kicker,.cover p{text-shadow:0 1px 6px #110a2140}
+.lead:after{background:linear-gradient(transparent 37%,#120e18ea)}
+.intro{padding:12px 18px 21px}
+.intro h1{margin:0;font-size:clamp(22px,7.15vw,31px);line-height:1.14}
+.intro h1 span{color:var(--purple)}
+.intro p{margin:7px 0 0;color:#615d68;font-size:clamp(13px,3.8vw,16px);line-height:1.4;text-wrap:balance}
