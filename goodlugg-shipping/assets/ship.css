@@ -323,3 +323,4 @@ a.grp-head { color: inherit; }
 .hero-label .lab-addr { margin-top: 3px; font-size: 13px; line-height: 1.45; color: #5e5767; }
 .hero-label .lab-foot { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #d9d5df; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: #5e5767; }
 .hero-label .lab-bars { flex: 1; height: 26px; max-width: 150px; background: repeating-linear-gradient(90deg, #2d1745 0 2px, transparent 2px 4px, #2d1745 4px 5px, transparent 5px 9px, #2d1745 9px 12px, transparent 12px 14px); border-radius: 2px; }
+.hero-art { display: block; width: calc(100% - 20px); height: auto; margin: 12px 10px 0; }
