@@ -32,7 +32,7 @@ html { scroll-padding-top: 72px; }
   .sh-back svg { width: 18px; height: 18px; }
   .sh-back:hover { color: #512a72; }
   .sh-back { transition: opacity 0.15s; }
-  body.scrolled .sh-back { opacity: 0; pointer-events: none; }
+  body.scrolled .sh-back { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 /* ---------- footer ---------- */
@@ -85,12 +85,20 @@ details.tools .demo { position: absolute; right: 24px; top: 0; margin-top: 0; }
 .tools .demo-btn { border-color: #cfcad6; border-radius: 8px; }
 .tools .demo a { color: #512a72; font-weight: 600; opacity: 1; }
 /* the toast sits above the pill, and both sit above the sticky button bar (height set by site.js) */
-.toast { bottom: calc(var(--bar-h, 0px) + 16px + env(safe-area-inset-bottom)); }
+.toast { bottom: calc(var(--bar-h, 0px) + 70px + env(safe-area-inset-bottom)); }
 /* screens that need a demo action: the pill's dot pulses instead of a note inside the real screen */
 @keyframes demoPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(199, 194, 46, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(199, 194, 46, 0); } }
 body:has(#wait.on, #track.on, #boxes.on) .tools:not([open]) summary::before { animation: demoPulse 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .tools summary::before { animation: none !important; } }
 html.sheet-open { overflow: hidden; }
+.totop { bottom: calc(var(--bar-h, 0px) + 16px + env(safe-area-inset-bottom)); }
+/* a long word, link or name typed by a visitor wraps instead of running off the screen */
+.app, .sheet { overflow-wrap: break-word; }
+/* the label keeps its own width; only the value gives way */
+.kv > span:first-child { flex: none; max-width: 50%; }
+.kv > span:last-child, .card b, .ttl, .sub, .mail-meta, .mail-body p { min-width: 0; overflow-wrap: anywhere; }
+/* below the side-panel width the mail screens keep the page's 20px margin, clear of the demo tab */
+@media (max-width: 1099px) { .mail { padding-left: 20px; padding-right: 20px; } }
 .inp:focus-visible { outline: 2px solid #512a72; outline-offset: 1px; }
 .inp::placeholder { text-transform: none; }
 .pitch .link { min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; }
@@ -113,7 +121,6 @@ html.sheet-open { overflow: hidden; }
 @media (min-width: 858px) {
   .app { max-width: 440px; }
   .hotel .app { max-width: 560px; }
-  .toast { bottom: calc(var(--bar-h, 0px) + 28px); }
 
   /* home: banner in the 810 column, service cards on the purple band */
   /* tall windows: the purple band (home) or the white page (hub) fills down to the footer, never a blank strip under it */

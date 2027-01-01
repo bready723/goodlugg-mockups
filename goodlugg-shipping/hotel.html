@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <link rel="stylesheet" href="assets/studio.css?v=s2" />
-<link rel="stylesheet" href="assets/site.css?v=w2" /></head>
+<link rel="stylesheet" href="assets/site.css?v=w3" /></head>
 <body class="hotel">
 <header class="site-hdr">
   <div class="site-hdr-in">
@@ -116,7 +116,7 @@
             <div class="kv"><span>Packing</span><span>None needed. Goodlugg packs at its hub</span></div>
           </div>
           <button type="button" class="upl" data-sheet="shAuth"><i class="ph ph-file-text"></i><span>Guest authorization.pdf</span></button>
-          <a class="btn mt" href="lost-item.html?view=hotel#track">See the same tracking page as the guest</a>
+          <a class="btn mt" href="lost-item.html?view=hotel&amp;from=h2#track">See the same tracking page as the guest</a>
           <p class="small">Hand it over in the hotel bag as stored. The driver takes a photo of it as received.</p>
         </div>
       </div>
@@ -158,7 +158,7 @@
           <h3 style="margin-top:10px">The guest received the item</h3>
           <p><span class="guest"></span> received the <span class="item"></span> in <span class="country"></span>. Goodlugg closed this case. Please close it in your lost and found log.</p>
           <div class="tags"><span class="tag">Confirmed</span><span class="tag">Handed over</span><span class="tag">Shipped</span><span class="tag">Received</span></div>
-          <a class="btn ghost mt" href="lost-item.html?view=hotel#track">See the tracking page</a>
+          <a class="btn ghost mt" href="lost-item.html?view=hotel&amp;from=h4#track">See the tracking page</a>
         </div>
       </div>
     </div>
@@ -253,18 +253,30 @@
   <a href="lost-item.html">Guest side</a>
 </div>
 </details>
-<script src="assets/ship.js?v=g3"></script>
-<script src="assets/site.js?v=w2"></script>
+<script src="assets/ship.js?v=g4"></script>
+<script src="assets/site.js?v=w3"></script>
 <script>
 (function () {
   var S = Ship, $ = S.$, $$ = S.$$;
-  var L = S.load("studio_gls_lost", null) || {};
+  var raw = S.load("studio_gls_lost", null), L = {};
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) ["name", "room", "country", "desc", "outD"].forEach(function (k) { if (typeof raw[k] === "string") L[k] = raw[k].trim(); });
+  if (!/^\d{4}-\d\d-\d\d$/.test(L.outD || "")) L.outD = "";
   /* the guest's own details when a request exists; sample details otherwise. A room the guest left blank is never invented. */
-  var guest = L.name || "John Smith", room = L.name ? (L.room || "(not given)") : "1204", country = L.country || "Japan";
+  var guest = L.name || "John Smith", hasRoom = !L.name || !!L.room, room = L.name ? L.room : "1204", country = L.country || "Japan";
   function nice(day) { return new Date(day + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
-  var item = ((L.desc || "Black charger with white cable").split(/[,.]/)[0]).toLowerCase();
+  /* first phrase of the guest's description; only an ordinary capital is lowered, so "iPhone" and "USB" stay as typed */
+  var item = ((L.desc || "Black charger with white cable").split(/[,.]/)[0]).trim().replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); }) || "item";
   function set(cls, v) { $$("." + cls).forEach(function (e) { e.textContent = v; }); }
   set("guest", guest); set("room", room); set("item", item); set("country", country);
+  /* no room on the request: subjects name the guest, sentences say "their room", tables say "not given" */
+  if (!hasRoom) $$(".room").forEach(function (e) {
+    var p = e.previousSibling, lead = p && p.nodeType === 3 ? p.nodeValue : "";
+    if (e.closest(".mail-meta") && /Room $/.test(lead)) { p.nodeValue = lead.replace(/Room $/, "Guest "); e.textContent = guest; }
+    else if (/in room $/.test(lead)) { p.nodeValue = lead.replace(/in room $/, "in their room"); e.textContent = ""; }
+    else e.textContent = /room $/i.test(lead) ? "not given" : "Not given";
+  });
+  /* the guest changed the request in another tab or frame: show the new details */
+  window.addEventListener("storage", function (e) { if (e.key === "studio_gls_lost" || e.key === null) location.reload(); });
   set("outDate", L.outD ? nice(L.outD) : S.dateAdd(-3)); set("pickDate", S.dateAdd(2));
   S.qr($("#qrBox"), 11);
   var mode = "link";

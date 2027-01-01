@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <link rel="stylesheet" href="assets/studio.css?v=s2" />
-<link rel="stylesheet" href="assets/site.css?v=w2" /></head>
+<link rel="stylesheet" href="assets/site.css?v=w3" /></head>
 <body>
 <header class="site-hdr">
   <div class="site-hdr-in">
@@ -268,14 +268,38 @@
   <button type="button" class="demo-btn" id="demoReset">Reset</button>
 </div>
 </details>
-<script src="assets/ship.js?v=g3"></script>
-<script src="assets/site.js?v=w2"></script>
+<script src="assets/ship.js?v=g4"></script>
+<script src="assets/site.js?v=w3"></script>
 <script>
 (function () {
   var S = Ship, $ = S.$, $$ = S.$$;
   var FEE = { S: 7000, M: 9000, L: 11000 };
-  var K = S.load("studio_gls_addr", null) || { name: "", code: "", orders: [], cur: 0 };
-  function save() { S.save("studio_gls_addr", K); }
+  var KEY = "studio_gls_addr", DAY = /^\d{4}-\d\d-\d\d$/;
+  /* always a complete, well-typed record, whatever an older version of the page or another tab left behind */
+  function read() {
+    var raw = S.load(KEY, null), k = { name: "", code: "", orders: [], cur: 0 };
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return k;
+    if (typeof raw.name === "string") k.name = raw.name;
+    if (typeof raw.code === "string") k.code = raw.code;
+    (Array.isArray(raw.orders) ? raw.orders : []).forEach(function (o) {
+      if (!o || typeof o !== "object") return;
+      var n = {
+        shop: typeof o.shop === "string" && o.shop ? o.shop : "Other shop", no: typeof o.no === "string" ? o.no : "",
+        eta: DAY.test(o.eta) ? o.eta : iso(0), boxes: Math.min(9, Math.max(1, Math.round(o.boxes) || 1)),
+        inside: typeof o.inside === "string" && o.inside ? o.inside : "Other",
+        status: /^(expected|arrived|ready|collected)$/.test(o.status) ? o.status : "expected",
+        size: FEE[o.size] ? o.size : "M", days: Math.min(30, Math.max(1, Math.round(o.days) || 2))
+      };
+      if (n.status !== "expected") n.arr = DAY.test(o.arr) ? o.arr : iso(0);
+      k.orders.push(n);
+    });
+    k.cur = Math.min(Math.max(0, Math.round(raw.cur) || 0), Math.max(0, k.orders.length - 1));
+    return k;
+  }
+  var K = read();
+  function save() { S.save(KEY, K); }
+  /* another tab changed the boxes: show that version here too, so one tab never overwrites the other */
+  window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) { K = read(); S.go(S.cur); } });
   function code() { return K.code || "GL-7K2M"; }
   function ord() { return K.orders[K.cur] || K.orders[0]; }
   function fmt(d) { return d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""; }
@@ -285,6 +309,9 @@
   function plus(day, n) { var d = new Date(day + "T00:00:00"); d.setDate(d.getDate() + n); return ymd(d); }
   function gap(a, b) { return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5); }
   function pickDay(o) { return plus(o.arr, o.days - 1); }
+  /* storage is charged from the arrival day, so a box already here N days cannot be booked for fewer */
+  function minDays(o) { return Math.min(30, Math.max(1, gap(o.arr, iso(0)) + 1)); }
+  function settle(o) { var m = minDays(o); if (o.days < m) { o.days = m; save(); } return m; }
   function fill() {
     var c = code(), nm = (K.name || "SMITH JOHN").toUpperCase();
     $$(".code").forEach(function (e) { e.textContent = c; });
@@ -302,8 +329,8 @@
     K.orders.forEach(function (o, i) {
       var st = { expected: ["grey", "Expected"], arrived: ["ok", "Arrived"], ready: ["ok", "Ready for pickup"], collected: ["grey", "Collected"] }[o.status];
       h += '<button type="button" class="card" style="display:block;width:100%;text-align:left" data-box="' + i + '">' +
-        '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + o.shop + '</b><span class="badge ' + st[0] + '">' + st[1] + "</span></div>" +
-        '<div class="small">Order ' + o.no + ", " + boxTxt(o.boxes) + ", " + o.inside.toLowerCase() + "</div>" +
+        '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + S.esc(o.shop) + '</b><span class="badge ' + st[0] + '">' + st[1] + "</span></div>" +
+        '<div class="small">Order ' + S.esc(o.no) + ", " + boxTxt(o.boxes) + ", " + S.esc(o.inside.toLowerCase()) + "</div>" +
         '<div class="small">' + (o.status === "expected" ? "Expected " + fmt(o.eta) : "Arrived " + fmt(o.arr) + ", storage day " + Math.max(1, gap(o.arr, iso(0)) + 1)) + "</div></button>";
     });
     $("#boxList").innerHTML = h;
@@ -318,17 +345,23 @@
   S.onShow.arrived = function () {
     var o = ord(); if (!o || o.status === "expected") return S.redirect("boxes");
     $("#arrAt").textContent = fmt(o.arr) + ", 14:20"; $("#arrDate").textContent = fmt(o.arr); $("#arrCount").textContent = o.boxes + " of " + boxTxt(o.boxes);
-    $("#pDate").min = o.arr; $("#pDate").max = plus(o.arr, 29); $("#pDate").value = pickDay(o);
+    var m = settle(o);
+    $("#pDate").min = plus(o.arr, m - 1); $("#pDate").max = plus(o.arr, 29); $("#pDate").value = pickDay(o);
     renderEst();
   };
   S.onShow.pickup = function () {
     var o = ord(); if (!o || o.status === "expected") return S.redirect("boxes");
+    settle(o);
     S.qr($("#qrBox"), 23); $("#puCount").textContent = boxTxt(o.boxes) + ", size " + o.size;
     $("#puDate").textContent = fmt(pickDay(o)) + " (" + o.days + (o.days > 1 ? " days)" : " day)");
     $("#puFee").textContent = S.won(FEE[o.size] * o.days * o.boxes);
   };
-  S.onShow.order = function () { $("#oEta").min = iso(0); if (!$("#oEta").value) $("#oEta").value = iso(2); };
-  S.afterShow = function () { fill(); };
+  S.onShow.order = function () { $("#oEta").min = iso(0); $("#oEta").max = iso(365); if (!$("#oEta").value) $("#oEta").value = iso(2); };
+  S.afterShow = function (id) {
+    /* the address, order and box screens need an address first */
+    if (!K.code && /^(addr|order|boxes|arrived|pickup)$/.test(id)) return S.redirect("home");
+    fill();
+  };
   S.onPick = function (g, v) {
     var o = ord();
     if (g === "bsize" && o) { o.size = v; renderEst(); }
@@ -348,6 +381,7 @@
   $("#orderSave").addEventListener("click", function () {
     if (!S.need(["oNo", "oEta"])) return;
     if ($("#oEta").value < iso(0)) { $("#oEta").classList.add("bad"); return S.toast("Expected arrival cannot be in the past"); }
+    if ($("#oEta").value > iso(365)) { $("#oEta").classList.add("bad"); return S.toast("Please check the expected arrival date"); }
     if ($("#oPaid").value.trim() && !/^[\d,.\s]+$/.test($("#oPaid").value.trim())) { $("#oPaid").classList.add("bad"); return S.toast("Please enter the total as a number"); }
     if (!$("#uplOrder").classList.contains("done")) return S.toast("Please upload the order confirmation screenshot");
     K.orders.push({ shop: S.val("shop") || "Olive Young", no: $("#oNo").value.trim(), eta: $("#oEta").value, boxes: +$("#oBoxes").value, inside: $("#oIn").value, status: "expected", size: "M", days: 2 });
@@ -362,18 +396,27 @@
     if (o.status === "expected") return S.toast("We will message you when it arrives");
     S.go(o.status === "ready" ? "pickup" : "arrived");
   });
-  $("#dMinus").addEventListener("click", function () { var o = ord(); o.days = Math.max(1, o.days - 1); $("#pDate").value = pickDay(o); renderEst(); save(); });
+  $("#dMinus").addEventListener("click", function () { var o = ord(); o.days = Math.max(minDays(o), o.days - 1); $("#pDate").value = pickDay(o); renderEst(); save(); });
   $("#dPlus").addEventListener("click", function () { var o = ord(); o.days = Math.min(30, o.days + 1); $("#pDate").value = pickDay(o); renderEst(); save(); });
-  /* typing a pickup date sets the number of storage days (arrival day counts as day 1) */
+  /* a pickup date sets the number of storage days (arrival day counts as day 1).
+     While the date is being typed it is half-finished, so nothing is corrected until the field is left. */
+  function daysFor(o, v) { return DAY.test(v) ? gap(o.arr, v) + 1 : 0; }
   $("#pDate").addEventListener("change", function () {
     var o = ord(); if (!o) return;
-    var n = this.value ? gap(o.arr, this.value) + 1 : 0;
-    if (n < 1) { S.toast("Pickup cannot be before the box arrived"); n = 1; }
-    if (n > 30) { S.toast("Storage is up to 30 days"); n = 30; }
-    o.days = n; this.value = pickDay(o); renderEst(); save();
+    var n = daysFor(o, this.value);
+    if (n >= minDays(o) && n <= 30) { o.days = n; renderEst(); save(); }
+  });
+  $("#pDate").addEventListener("blur", function () {
+    var o = ord(); if (!o) return;
+    var n = daysFor(o, this.value), m = minDays(o);
+    if (n >= m && n <= 30) return;
+    if (n > 30) { o.days = 30; S.toast("Storage is up to 30 days"); }
+    else if (n) { o.days = m; S.toast(m > 1 ? "Pickup cannot be before today" : "Pickup cannot be before the box arrived"); }
+    else S.toast("Please choose a pickup date");
+    this.value = pickDay(o); renderEst(); save();
   });
   $("#arrNext").addEventListener("click", function () {
-    var o = ord(); o.pick = pickDay(o); o.status = "ready"; save(); S.go("pickup");
+    var o = ord(); settle(o); o.pick = pickDay(o); o.status = "ready"; save(); S.go("pickup");
   });
   $("#dirBtn").addEventListener("click", function () { S.toast("Opens your map app"); });
 
