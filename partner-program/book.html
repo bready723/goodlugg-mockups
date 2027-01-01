@@ -6,18 +6,18 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg: Review and Payment</title>
-    <link rel="stylesheet" href="nav.css?v=20270101c" />
-    <link rel="stylesheet" href="ui.css?v=20270101c" />
+    <link rel="stylesheet" href="nav.css?v=20270101d" />
+    <link rel="stylesheet" href="ui.css?v=20270101d" />
   </head>
   <body class="d2d-on">
     <div class="demostrip" id="strip"></div>
     <main class="d2d" id="app"></main>
-    <script src="app.js?v=20270101c"></script>
+    <script src="app.js?v=20270101d"></script>
     <script>
       var Q = new URLSearchParams(location.search);
       var PUB = { demo_partners: [], coupons: [], discount_codes: [] };
       var S = {
-        service: Q.get("service") === "KD" ? "KD" : "D2D", bags: 1, price: 50000, member: true,
+        service: Q.get("service") === "KD" ? "KD" : "D2D", bags: Math.min(Math.max(parseInt(Q.get("bags"), 10) || 1, 1), 5), price: 50000, member: true,
         email: "guest" + Math.floor(1000 + Math.random() * 9000) + "@traveler.example",
         discount_code: "", coupon_code: "", points: 0, partner_code: "", pay: "card", ref: getRef(),
       };
@@ -149,7 +149,7 @@
       function strip() {
         $("strip").innerHTML =
           '<div class="in"><b>DEMO</b><label>' + T("서비스", "Service") + '<select id="dService"><option value="D2D">Door2Door</option><option value="KD">Korea Delivery</option></select></label>' +
-          "<label>" + T("짐", "Bags") + '<select id="dBags">' + [1, 2, 3, 4, 5].map(function (n) { return "<option>" + n + "</option>"; }).join("") + "</select></label>" +
+          "<label>" + T("짐", "Bags") + '<select id="dBags">' + [1, 2, 3, 4, 5].map(function (n) { return "<option" + (n === S.bags ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></label>" +
           "<label>" + T("1개당", "Per bag") + '<input type="number" id="dPrice" min="10000" max="300000" step="1000" value="' + S.price + '" /></label>' +
           '<label><input type="checkbox" id="dMember" checked />' + T("로그인 회원", "Logged in") + '</label><button type="button" class="btn sm line" id="dExample">' + T("예시 조합 적용", "Apply sample combination") + "</button></div>";
         $("dService").value = S.service;

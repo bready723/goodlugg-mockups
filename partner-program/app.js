@@ -391,6 +391,18 @@ function demoGuide() {
   };
   var head = document.createElement("header");
   head.className = "pn-head";
+  if (window.PP_GUEST) {
+    // guest pages: the real site's phone header (back, centred logo, language, menu)
+    head.className = "gl-head";
+    head.innerHTML =
+      '<div class="gl-head-in"><button type="button" class="gl-hbtn" id="glBack" aria-label="' + T("뒤로", "Back") + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>' +
+      '<a class="gl-logo" href="index.html"><img src="assets/logo.svg" alt="Goodlugg" width="117" height="27" /></a>' +
+      '<div class="gl-right"><button type="button" class="gl-hbtn" id="pnLang" aria-label="' + T("언어 선택", "Language") + '"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><line x1="4" y1="12" x2="20" y2="12"></line><path d="M12 4a12 12 0 0 1 0 16 12 12 0 0 1 0-16z"></path></svg></button>' +
+      '<button type="button" class="gl-hbtn" id="glMenu" aria-label="' + T("메뉴", "Menu") + '" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button></div></div>' +
+      '<nav class="gl-menu" id="glMenuBox" hidden>' +
+      nav.map(function (p) { return '<a href="' + p[0] + '">' + T(p[1], p[2]) + "</a>"; }).join("") +
+      '<a href="mail.html">' + T("메일함", "Inbox") + '</a><button type="button" id="pnDemo">DEMO ' + T("안내", "guide") + "</button></nav>";
+  } else
   head.innerHTML =
     '<div class="pn-in">' + brand() + '<nav class="pn-links">' +
     nav
@@ -403,6 +415,17 @@ function demoGuide() {
     '<a href="mail.html" id="pnMail"' + (here === "mail.html" ? ' class="on"' : "") + ">" + ic("mail") + '<span class="pn-hidemob">' + T("메일함", "Inbox") + "</span></a>" +
     '<button type="button" class="pn-demo" id="pnDemo">' + ic("help") + " DEMO</button></div></div>";
   document.body.insertBefore(head, document.body.firstChild);
+  if (window.PP_GUEST) {
+    $("glBack").onclick = function () {
+      if (history.length > 1) history.back();
+      else location.href = "index.html";
+    };
+    $("glMenu").onclick = function () {
+      var box = $("glMenuBox");
+      box.hidden = !box.hidden;
+      this.setAttribute("aria-expanded", String(!box.hidden));
+    };
+  }
   // phones: the menu scrolls sideways, so bring the current page's item into view
   var pnLinks = head.querySelector(".pn-links"), pnOn = head.querySelector(".pn-links a.on");
   if (pnLinks && pnOn && pnLinks.scrollWidth > pnLinks.clientWidth + 1) {
