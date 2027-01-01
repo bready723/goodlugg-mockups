@@ -115,21 +115,21 @@
           '<div class="buttons"><a class="btn pill" href="join.html">' + T("굿럭 파트너 되기", "Become a partner") + '</a><a class="link" href="partner.html">' + T("파트너 로그인", "Partner sign in") + ic("chev") + "</a></div></div>" +
           '<img class="herophoto" src="assets/hero.jpg" width="1536" height="1024" fetchpriority="high" alt="' + T("굿럭 태그를 단 실버 캐리어", "Silver suitcase with a Goodlugg tag") + '" /></div></section>' +
 
-          '<section class="section tint why"><div class="wrap"><h2 class="reveal">' + T("손님은 짐에서 가벼워지고,<br /><em>파트너는 수익이 생깁니다.</em>", "Your guests travel lighter.<br /><em>You earn from every delivery.</em>") + "</h2>" +
+          '<section class="section tint why"><div class="wrap"><h2 class="reveal">' + T('<span class="lt">굿럭 파트너</span> 혜택', '<span class="lt">Partner</span> Benefits') + '</h2><p class="lead reveal">' + T("손님은 짐에서 가벼워지고, 파트너는 수익이 생깁니다.", "Your guests travel lighter. You earn from every delivery.") + "</p>" +
           '<div class="stats"><div class="stat reveal"><b>0<small>' + T("원", " KRW") + "</small></b><span>" + T("가입비, 유지비 없음", "No joining or running fee") + "</span><p>" + T("신청 2분, 승인 후 바로 시작", "Apply in 2 minutes, start on approval") + "</p></div>" +
           '<div class="stat reveal"><b>' + D.total + "<small>%</small></b><span>" + T("손님 할인 + 파트너 수익", "Guest discount + your earnings") + "</span><p>" + T("호텔/사업자가 비율을 직접 정합니다", "Hotels and businesses choose the split") + "</p></div>" +
           '<div class="stat reveal"><b class="word">' + T("매월", "Monthly") + "</b><span>" + T("현금 정산", "Cash payout") + "</span><p>" + T("누적 " + num(D.min) + "원 이상이면 지급, 포인트는 다음 날", "Paid from " + num(D.min) + " KRW, points the next day") + "</p></div></div>" +
           '<div class="benefits">' + bens.map(function (b) { return '<div class="benefit reveal">' + ic(b[0]) + "<div><b>" + b[1] + "</b><p>" + b[2] + "</p></div></div>"; }).join("") + "</div>" +
           '<div class="trust reveal">' + [T("2019년 설립", "Founded in 2019"), T("인천공항 카운터 운영", "Counters at Incheon Airport"), T("5개 언어 지원", "Service in 5 languages"), T("아시아 20개 이상 도시 배송", "Delivery in 20+ cities in Asia")].map(function (t) { return "<span>" + ic("check") + t + "</span>"; }).join("") + "</div></div></section>" +
 
-          '<section class="section" id="types"><div class="wrap"><div class="between"><h2>' + T("어떤 파트너로 시작하시나요?", "Choose your partner type") + '</h2><a class="link" href="#calc">' + T("보상 계산해 보기", "Try the calculator") + ic("chev") + "</a></div>" +
+          '<section class="section" id="types"><div class="wrap"><div class="between"><h2>' + T('<span class="lt">나에게 맞는</span> 파트너 유형', '<span class="lt">Partner</span> Types') + '</h2><a class="link" href="#calc">' + T("보상 계산해 보기", "Try the calculator") + ic("chev") + "</a></div>" +
           '<div class="types">' + typeCards() + "</div>" +
           '<div class="glance reveal"><div><span>' + T("지급 방식", "How you are paid") + "</span><b>" + T("사업자, 크리에이터는 현금 / 임직원은 포인트", "Cash for businesses and creators / points for staff") + "</b></div>" +
           "<div><span>" + T("현금 지급 기준", "Cash payout") + "</span><b>" + T("누적 " + num(D.min) + "원 이상, 매월", "Monthly, from " + num(D.min) + " KRW") + "</b></div>" +
           "<div><span>" + T("실적 인정", "What counts") + "</span><b>" + T("배송이 완료된 예약", "Bookings with a completed delivery") + "</b></div>" +
           "<div><span>" + T("실적 확인", "Tracking") + "</span><b>" + T("파트너 대시보드에서 실시간", "Live in your partner dashboard") + "</b></div></div></div></section>" +
 
-          '<section class="section" id="calc" style="padding-top: 0"><div class="wrap"><h2>' + T("얼마나 받을 수 있을까요?", "How much could you earn?") + '</h2><div class="calc reveal">' +
+          '<section class="section" id="calc" style="padding-top: 0"><div class="wrap"><h2>' + T('<span class="lt">미리 보는</span> 예상 수익', '<span class="lt">Estimated</span> Earnings') + '</h2><div class="calc reveal">' +
           '<div class="tabs" id="calcTabs"><button type="button" data-t="BUSINESS">' + T("호텔/사업자", "Hotel / Business") + '</button><button type="button" data-t="EMPLOYEE">' + T("호텔 임직원", "Hotel employee") + '</button><button type="button" data-t="CREATOR">' + T("크리에이터", "Creator") + '</button></div><div class="calcin"><div>' +
           '<div class="slider"><label for="sPrice">' + T("예약 1건당 금액", "Price per booking") + '<b id="vPrice"></b></label><input type="range" id="sPrice" min="20000" max="150000" step="5000" value="' + calc.price + '" /></div>' +
           '<div class="slider"><label for="sN">' + T("한 달 배송 완료 건수", "Completed deliveries a month") + '<b id="vN"></b></label><input type="range" id="sN" min="1" max="200" step="1" value="' + calc.n + '" /></div>' +
@@ -137,13 +137,13 @@
           '<div class="splitbar"><i id="splitFill"></i><u></u></div><div class="splitlegend"><span id="vGuest"></span><span id="vCash"></span></div></div>' +
           '</div><div class="calcout" id="calcOut"></div></div></div></div></section>' +
 
-          '<section class="section tint"><div class="wrap"><h2 class="reveal">' + T("시작은 간단합니다", "Getting started is simple") + '</h2><div class="steps">' +
+          '<section class="section tint"><div class="wrap"><h2 class="reveal">' + T('<span class="lt">세상 편한</span> 프로세스', '<span class="lt">Convenient</span> Process') + '</h2><div class="steps">' +
           steps.map(function (s, i) { return '<div class="step reveal"><i>0' + (i + 1) + "</i><b>" + s[0] + "</b><p>" + s[1] + "</p></div>"; }).join("") + "</div></div></section>" +
 
-          '<section class="section"><div class="wrap"><h2>' + T("자주 묻는 질문", "Questions") + '</h2><div class="faqs">' +
+          '<section class="section"><div class="wrap"><h2>' + T('<span class="lt">자주 묻는</span> 질문', '<span class="lt">Frequent</span> Questions') + '</h2><div class="faqs">' +
           faqs.map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("") + "</div></div></section>" +
 
-          '<section class="cta"><div class="wrap"><h2>' + T("손님에게 가벼운 여행을 소개해 보세요", "Offer your guests a lighter trip") + "</h2><p>" + T("가입비 없이 2분이면 신청할 수 있습니다.", "No fee, and applying takes two minutes.") + '</p><a class="btn pill" href="join.html">' + T("굿럭 파트너 되기", "Become a partner") + "</a></div></section>";
+          '<section class="cta"><div class="wrap"><h2>' + T('<span class="lt">손님에게 드리는</span> 가벼운 여행', '<span class="lt">For your guests,</span> a lighter trip') + "</h2><p>" + T("가입비 없이 2분이면 신청할 수 있습니다.", "No fee, and applying takes two minutes.") + '</p><a class="btn pill" href="join.html">' + T("굿럭 파트너 되기", "Become a partner") + "</a></div></section>";
 
         $("sticky").innerHTML = '<a class="btn block" href="join.html">' + T("굿럭 파트너 되기", "Become a partner") + "</a>";
         $("calcTabs").onclick = function (e) {
