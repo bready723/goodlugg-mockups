@@ -134,7 +134,7 @@
         document.body.classList.add("has-bookbar");
         $("app").style.background = "#fff";
         $("app").innerHTML =
-          '<div class="qs-wrap"><div class="d2d-qrp-banner"><img src="assets/banner/b' + bannerOf(P.code) + '.jpg" alt="" width="1200" height="600" /><div class="d2d-qrp-hero"><div class="d2d-qrp-hero-name">' + esc(name) + "</div></div></div>" +
+          '<div class="qs-wrap"><div class="d2d-qrp-banner"><img src="assets/banner/b' + bannerOf(P.code) + '.jpg?v=2" alt="" width="1200" height="600" /><div class="d2d-qrp-hero"><div class="d2d-qrp-hero-name">' + esc(name) + "</div></div></div>" +
           '<div class="qs-page"><section class="qs-intro"><h1>' + T("전국 여행짐 당일배송", "SAME-DAY LUGGAGE DELIVERY<br />ACROSS KOREA") + '</h1><p class="qs-lead">' + T("<strong>" + esc(name) + "</strong>에 짐을 맡기시면", "Drop your bags<br /><strong>at " + esc(name) + ".</strong>") + '</p><p class="qs-also">' +
           T("다음 호텔, 공항 등 <strong>전국 어디든</strong> 배송해드립니다.", "We deliver to your next hotel, airport, and beyond<br /><strong>anywhere in Korea.</strong>") + "</p></section>" +
           (seoul ? hours() : "") + promo(gd) + '<div id="qsCalc">' + qcalc(name) + "</div>" + process(seoul) + notice() + "</div>" +
