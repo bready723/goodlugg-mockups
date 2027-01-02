@@ -104,12 +104,13 @@ html[lang="en"] .hero h1 { font-size: clamp(41px, 4.15vw, 58px); }
 .stat { display: flex; flex-direction: column; min-height: 236px; padding: 26px 26px 24px; border: 1.5px solid #b9a3cc; border-radius: 20px; background: #f6f1fa; }
 .stat b { display: block; font-size: clamp(44px, 4.6vw, 58px); font-weight: 600; letter-spacing: -0.05em; line-height: 1.05; color: var(--p); }
 .stat b small { font-size: 0.5em; font-weight: 600; letter-spacing: -0.03em; margin-left: 2px; }
+.stat b.word { font-size: clamp(35px, 3.7vw, 46px); line-height: 1.31; }
 .stat b.word:lang(en) { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.38; white-space: nowrap; }
 .stat .st { margin-top: auto; padding-top: 22px; }
 .stat .st span { display: block; text-wrap: balance; font-size: 18px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.35; }
 .stat .st p { margin-top: 5px; text-wrap: balance; color: #615a6b; font-size: 15px; line-height: 1.5; }
 .stattop { display: flex; align-items: center; gap: 28px; }
-.stat.lead10 b { flex: none; font-size: clamp(64px, 6.6vw, 84px); line-height: 1; }
+.stat.lead10 b { flex: none; }
 .splitviz { flex: 1; min-width: 0; max-width: 250px; margin-left: auto; }
 .splitviz i { position: relative; display: block; height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--p) 0 50%, var(--lime) 50% 100%); }
 .splitviz i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 2px solid var(--p); border-radius: 50%; background: #fff; box-shadow: 0 2px 7px rgba(45, 25, 65, 0.22); }
@@ -237,7 +238,7 @@ input[type="range"].tug::-moz-range-thumb { width: 26px; height: 26px; border: 2
   .stat { min-height: 0; padding: 18px 16px 16px; border-radius: 16px; }
   .stat.lead10 { grid-column: 1 / -1; padding: 20px 18px 18px; }
   .stat b { font-size: 40px; }
-  .stat.lead10 b { font-size: 58px; }
+  .stat b.word { font-size: 32px; }
   .stattop { gap: 20px; }
   .splitviz div { margin-top: 12px; font-size: 12.5px; }
   .stat .st { padding-top: 14px; }
