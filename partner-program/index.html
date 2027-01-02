@@ -6,13 +6,13 @@
     <link rel="icon" href="data:," />
     <meta name="robots" content="noindex" />
     <title>Goodlugg Partners</title>
-    <link rel="stylesheet" href="nav.css?v=20270101e" />
-    <link rel="stylesheet" href="ui.css?v=20270101e" />
+    <link rel="stylesheet" href="nav.css?v=20270101f" />
+    <link rel="stylesheet" href="ui.css?v=20270101f" />
   </head>
   <body>
     <main id="app"></main>
     <div class="stickycta" id="sticky"></div>
-    <script src="app.js?v=20270101e"></script>
+    <script src="app.js?v=20270101f"></script>
     <script>
       var D = { total: 10, bizGuest: 5, empGuest: 5, empRate: 5, crRate: 10, tgGuest: 5, tgRate: 5, min: 50000 };
       var calc = { type: "BUSINESS", price: 50000, n: 30, guest: 5 };
@@ -121,10 +121,12 @@
           '<img class="herophoto" src="assets/hero.jpg" width="1536" height="1024" fetchpriority="high" alt="' + T("굿럭 태그를 단 실버 캐리어", "Silver suitcase with a Goodlugg tag") + '" /></div></section>' +
 
           '<section class="section tint why"><div class="wrap"><h2 class="reveal">' + T('<span class="lt">굿럭 파트너</span> 혜택', '<span class="lt">Partner</span> Benefits') + '</h2><p class="lead reveal">' + T("손님은 짐에서 가벼워지고, 파트너는 수익이 생깁니다.", "Your guests travel lighter. You earn from every delivery.") + "</p>" +
-          '<div class="stats"><div class="stat reveal"><b>0<small>' + T("원", " KRW") + "</small></b><span>" + T("가입비, 유지비 없음", "No joining or running fee") + "</span><p>" + T("신청 2분, 승인 후 바로 시작", "Apply in 2 minutes, start on approval") + "</p></div>" +
-          '<div class="stat reveal"><b>' + D.total + "<small>%</small></b><span>" + T("손님 할인 + 파트너 수익", "Guest discount + your earnings") + "</span><p>" + T("호텔/사업자가 비율을 직접 정합니다", "Hotels and businesses choose the split") + "</p></div>" +
-          '<div class="stat reveal"><b class="word">' + T("매월", "Monthly") + "</b><span>" + T("현금 정산", "Cash payout") + "</span><p>" + T("누적 " + num(D.min) + "원 이상이면 지급, 포인트는 다음 날", "Paid from " + num(D.min) + " KRW, points the next day") + "</p></div></div>" +
-          '<div class="benefits">' + bens.map(function (b) { return '<div class="benefit reveal">' + ic(b[0]) + "<div><b>" + b[1] + "</b><p>" + b[2] + "</p></div></div>"; }).join("") + "</div>" +
+          '<div class="stats"><div class="stat lead10 reveal"><div class="stattop"><b>' + D.total + '<small>%</small></b><div class="splitviz" aria-hidden="true"><i></i><div><em>' + T("손님 할인", "Guests") + "</em><em>" + T("파트너 수익", "You") + "</em></div></div></div>" +
+          '<div class="st"><span>' + T("손님 할인 + 파트너 수익", "Guest discount + your earnings") + "</span><p>" + T("호텔/사업자가 비율을 직접 정합니다", "Hotels and businesses choose the split") + "</p></div></div>" +
+          '<div class="stat reveal"><b>0<small>' + T("원", " KRW") + '</small></b><div class="st"><span>' + T("가입비, 유지비 없음", "No joining or running fee") + "</span><p>" + T("신청 2분, 승인 후 바로 시작", "Apply in 2 minutes, start on approval") + "</p></div></div>" +
+          '<div class="stat reveal"><b class="word">' + T("매월", "Monthly") + '</b><div class="st"><span>' + T("현금 정산", "Cash payout") + "</span><p>" + T("누적 " + num(D.min) + "원 이상이면 지급, 포인트는 다음 날", "Paid from " + num(D.min) + " KRW, points the next day") + "</p></div></div></div>" +
+          '<h3 class="subh reveal">' + T('<span class="lt">파트너가 받는</span> 지원', '<span class="lt">What partners</span> get') + "</h3>" +
+          '<div class="benefits">' + bens.map(function (b) { return '<div class="benefit reveal"><i class="chip">' + ic(b[0]) + "</i><div><b>" + b[1] + "</b><p>" + b[2] + "</p></div></div>"; }).join("") + "</div>" +
           '<div class="trust reveal">' + [T("2019년 설립", "Founded in 2019"), T("인천공항 카운터 운영", "Counters at Incheon Airport"), T("5개 언어 지원", "Service in 5 languages"), T("아시아 20개 이상 도시 배송", "Delivery in 20+ cities in Asia")].map(function (t) { return "<span>" + ic("check") + t + "</span>"; }).join("") + "</div></div></section>" +
 
           '<section class="section" id="types"><div class="wrap"><div class="between"><h2>' + T('<span class="lt">나에게 맞는</span> 파트너 유형', '<span class="lt">Partner</span> Types') + '</h2><a class="link" href="#calc">' + T("보상 계산해 보기", "Try the calculator") + ic("chev") + "</a></div>" +
