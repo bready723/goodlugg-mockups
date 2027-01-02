@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Goodlugg Admin: Shipping Studio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    :root { --text: #343a40; --sub: #6c757d; --line: #dee2e6; --bg: #f8f9fa; --purple: #512a72; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: Pretendard, -apple-system, "Noto Sans KR", sans-serif; font-size: 13.5px; line-height: 1.45; color: var(--text); background: var(--bg); word-break: keep-all; overflow-wrap: anywhere; }
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .side { position: fixed; top: 0; left: 0; bottom: 0; width: 240px; background: #fff; border-right: 1px solid var(--line); padding: 18px 0; overflow: auto; }
+    .side .brand { font-size: 20px; font-weight: 700; padding: 0 26px 18px; }
+    .side .item { display: flex; align-items: center; gap: 10px; padding: 11px 26px; font-size: 14px; color: #495057; }
+    .side .item i { width: 16px; text-align: center; color: #868e96; }
+    .side .item.active { background: #f3eef8; color: var(--purple); font-weight: 700; }
+    .side .item.active i { color: var(--purple); }
+    .new { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--purple); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; vertical-align: middle; }
+    .main { margin-left: 240px; padding: 22px 28px 90px; max-width: 1440px; }
+    .mtop { display: none; }
+    h1 { font-size: 20px; font-weight: 700; margin: 6px 0 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tabs { display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid var(--line); margin: 14px 0 16px; }
+    .tab { padding: 10px 16px; font-size: 14px; color: #495057; border: 0; background: transparent; border-bottom: 3px solid transparent; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+    .tab.on { color: var(--purple); font-weight: 700; border-bottom-color: var(--purple); }
+    .cnt { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: #e9ecef; color: #495057; font-size: 11.5px; font-weight: 700; text-align: center; }
+    .tab.on .cnt { background: var(--purple); color: #fff; }
+    .pv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 16px; padding: 10px 14px; border: 1px dashed #b9a9cc; border-radius: 10px; background: #faf8fc; font-size: 13px; color: #4a4a4a; }
+    .pv-tag { flex: none; padding: 2px 8px; border-radius: 999px; background: #ece6f3; color: var(--purple); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .pv a { color: var(--purple); font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi { text-align: left; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--c); background: var(--b); display: flex; flex-direction: column; gap: 2px; min-height: 78px; }
+    .kpi .n { font-size: 26px; font-weight: 700; line-height: 1.1; color: var(--c); }
+    .kpi .l { font-size: 12.5px; font-weight: 600; color: #343a40; }
+    .kpi.on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 28%, transparent); }
+    .k1 { --c: #5f6b7a; --b: #f4f6f8; } .k2 { --c: #c77700; --b: #fff8ec; } .k3 { --c: #1e8e3e; --b: #f1faf3; } .k4 { --c: #512a72; --b: #f7f2fb; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 12px; }
+    .inp { border: 1px solid #ced4da; border-radius: 6px; padding: 8px 10px; background: #fff; min-height: 38px; }
+    .inp.search { flex: 1 1 320px; max-width: 460px; }
+    .chip { border: 1px solid #ced4da; background: #fff; color: #495057; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; min-height: 34px; }
+    .chip.on { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 600; }
+    .tblwrap { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 12px; font-weight: 600; color: #495057; background: #f1f3f5; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 11px 12px; border-bottom: 1px solid #edf0f2; vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    tr.me td { background: #fcfaff; }
+    td small { display: block; color: var(--sub); font-size: 12px; }
+    td.act { text-align: right; white-space: nowrap; }
+    td[data-l="Boxes"], td[data-l="Date"] { white-space: nowrap; }
+    .code { font-weight: 700; font-size: 14px; letter-spacing: 0.02em; }
+    .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #ece6f3; color: var(--purple); font-size: 10.5px; font-weight: 700; vertical-align: 1px; }
+    .st { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .st.grey { background: #eef0f2; color: #495057; } .st.amber { background: #fff1d6; color: #8a5200; } .st.green { background: #e2f5e7; color: #176c30; }
+    .st.blue { background: #e4eefc; color: #1d4f9c; } .st.purple { background: #ece6f3; color: var(--purple); } .st.done { background: #f1f3f5; color: #6c757d; }
+    .btn { border: 1px solid #ced4da; background: #fff; border-radius: 6px; padding: 7px 12px; font-size: 13px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+    .btn.pri { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 600; }
+    .btn[disabled] { background: #c9c3d1; border-color: #c9c3d1; color: #fff; cursor: default; }
+    .btn + .btn { margin-left: 6px; }
+    .muted { color: var(--sub); font-size: 12.5px; }
+    .empty { padding: 26px 12px; text-align: center; color: var(--sub); }
+    .guide { margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px; }
+    .guide summary { padding: 10px 0; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .guide ol { margin: 0 0 14px; padding-left: 20px; }
+    .guide li { margin: 7px 0; }
+    .ov { position: fixed; inset: 0; background: rgba(20, 16, 28, 0.45); z-index: 40; }
+    .modal { position: fixed; z-index: 41; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 28px)); max-height: calc(100vh - 40px); overflow: auto; background: #fff; border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25); }
+    .modal h2 { font-size: 17px; margin: 0 0 12px; }
+    .info { background: var(--bg); border-radius: 10px; padding: 6px 12px; margin-bottom: 12px; }
+    .kv { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-bottom: 1px solid #edf0f2; }
+    .kv:last-child { border-bottom: 0; }
+    .kv > span:first-child { color: var(--sub); flex: none; }
+    .kv > span:last-child { text-align: right; font-weight: 600; min-width: 0; }
+    .kv.total > span { font-size: 15px; color: var(--text); font-weight: 700; }
+    .ck { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; font-size: 14px; }
+    .ck input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--purple); }
+    .upl { width: 100%; margin: 6px 0; padding: 12px; border: 1px dashed #adb5bd; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; min-height: 46px; }
+    .upl.done { border-style: solid; border-color: #1e8e3e; color: #176c30; background: #f1faf3; }
+    .hint { color: var(--sub); font-size: 12.5px; margin: 8px 0 0; }
+    .lbl { display: block; font-size: 12.5px; font-weight: 600; margin: 10px 0 5px; }
+    .modal .inp { width: 100%; min-height: 42px; font-size: 15px; }
+    .mact { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .mact .btn { min-height: 42px; padding: 8px 16px; font-size: 14px; margin: 0; }
+    .toast { position: fixed; z-index: 50; left: 50%; bottom: 26px; transform: translateX(-50%); max-width: calc(100vw - 32px); background: #1f1a26; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity 0.2s; text-align: center; }
+    .toast.on { opacity: 1; }
+    .totop { position: fixed; right: 18px; bottom: 22px; z-index: 30; border: 1px solid #ced4da; background: #fff; border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); display: none; }
+    .totop.on { display: inline-flex; align-items: center; gap: 5px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 1100px) { .side { display: none; } .main { margin-left: 0; } .mtop { display: flex; align-items: center; gap: 8px; margin: -22px -28px 14px; padding: 13px 18px; background: #fff; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--sub); } .mtop b { font-size: 16px; color: var(--text); } }
+    @media (max-width: 760px) {
+      .main { padding: 0 14px 90px; } .mtop { margin: 0 -14px 12px; }
+      h1 { font-size: 18px; }
+      .tabs { gap: 0; } .tab { flex: 1 1 0; justify-content: center; padding: 10px 4px; font-size: 13.5px; min-height: 48px; }
+      .kpis { grid-template-columns: 1fr 1fr; gap: 10px; } .kpi { padding: 12px; }
+      .inp.search { flex-basis: 100%; max-width: none; min-height: 44px; font-size: 16px; }
+      .tblwrap { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+      table, tbody, tr, td { display: block; width: 100%; } thead { display: none; }
+      tr { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+      tr.me { background: #fcfaff; border-color: #cbb8e0; }
+      td, tr.me td { padding: 3px 0; border: 0; background: transparent; }
+      td[data-l]::before { content: attr(data-l); display: inline-block; min-width: 82px; color: var(--sub); font-size: 12px; }
+      td small { display: inline; margin-left: 6px; }
+      td.act { text-align: left; white-space: normal; padding-top: 10px; display: flex; gap: 8px; }
+      td.act .btn { flex: 1; min-height: 44px; font-size: 14.5px; margin: 0; }
+      td.act:empty { display: none; }
+      .modal { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: 100%; border-radius: 18px 18px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+      .mact .btn { flex: 1; min-height: 48px; }
+      .totop { right: 12px; bottom: 16px; }
+      .toast { top: 12px; bottom: auto; width: max-content; }
+    }
+  </style>
+</head>
+<body>
+<nav class="side" aria-label="Admin menu">
+  <div class="brand">Goodlugg Admin</div>
+  <div class="item"><i class="ph ph-user"></i>goodlugg 관리자</div>
+  <div class="item"><i class="ph ph-table"></i>Booking List</div>
+  <div class="item"><i class="ph ph-briefcase"></i>Service Operations</div>
+  <div class="item active"><i class="ph ph-package"></i>Shipping Studio <span class="new">NEW</span></div>
+  <div class="item"><i class="ph ph-truck"></i>국내 배송사 연동</div>
+  <div class="item"><i class="ph ph-chat-dots"></i>Ask AI</div>
+  <div class="item"><i class="ph ph-users"></i>Users</div>
+  <div class="item"><i class="ph ph-storefront"></i>Partner</div>
+  <div class="item"><i class="ph ph-ticket"></i>Promotions</div>
+  <div class="item"><i class="ph ph-envelope"></i>Hotel Email</div>
+  <div class="item"><i class="ph ph-megaphone"></i>Notices</div>
+</nav>
+<main class="main">
+  <div class="mtop"><b>Goodlugg Admin</b><span>Shipping Studio</span></div>
+  <h1>Shipping Studio <span class="new">New menu</span></h1>
+  <div class="tabs">
+    <button type="button" class="tab" data-tab="addr">Shipping Address <span class="cnt" id="cntAddr">0</span></button>
+    <button type="button" class="tab" data-tab="lost">Hotel Lost Item <span class="cnt" id="cntLost">0</span></button>
+  </div>
+
+  <section id="pAddr">
+    <div class="pv" id="pvAddr"></div>
+    <div class="kpis" id="kpiAddr"></div>
+    <div class="bar" id="boxesAddr">
+      <input class="inp search" id="qAddr" type="search" placeholder="Scan or type the code on the label, e.g. GL-7K2M" aria-label="Search by code, order number or shop" maxlength="40" />
+      <span id="fAddr"></span>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th scope="col">Code</th><th scope="col">Shop and order</th><th scope="col">Boxes</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Storage</th><th scope="col"><span class="muted">Action</span></th></tr></thead>
+        <tbody id="tAddr"></tbody>
+      </table>
+    </div>
+    <details class="guide">
+      <summary>How to handle each step</summary>
+      <ol>
+        <li><b>A box arrives.</b> Find the code on the label (GL and four characters), search it here and tap Mark arrived. Take a photo of the outside. Do not open the box.</li>
+        <li><b>No code on the label.</b> Hold the box, search by shop or order number, and ask the customer for the order details.</li>
+        <li><b>Not accepted.</b> Cash-on-delivery orders, chilled or frozen food, live plants and restricted items.</li>
+        <li><b>The customer comes to the counter.</b> Scan the pickup QR, check the passport name, collect the storage fee, then tap Hand over.</li>
+        <li><b>Storage.</b> Counted per box, per day, from the arrival day. Limit 30 days: contact the customer before the limit. Sample prices and limit.</li>
+        <li><b>Returns.</b> The customer arranges the return with the shop. Hand the box to the shop's courier at the counter.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="pLost" hidden>
+    <div class="pv" id="pvLost"></div>
+    <div class="kpis" id="kpiLost"></div>
+    <div class="bar" id="boxesLost">
+      <input class="inp search" id="qLost" type="search" placeholder="Search by request number, hotel or item" aria-label="Search by request number, hotel or item" maxlength="40" />
+      <span id="fLost"></span>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th scope="col">Request</th><th scope="col">Hotel</th><th scope="col">Item</th><th scope="col">Ship to</th><th scope="col">Status</th><th scope="col">Paid</th><th scope="col"><span class="muted">Action</span></th></tr></thead>
+        <tbody id="tLost"></tbody>
+      </table>
+    </div>
+    <details class="guide">
+      <summary>How to handle each step</summary>
+      <ol>
+        <li><b>New request.</b> The hotel gets the email with the guest's signed authorization automatically. Nothing to do yet.</li>
+        <li><b>No answer after 1 business day.</b> One reminder goes out, then call the hotel and tap Record hotel answer.</li>
+        <li><b>Item marked "We check first".</b> Confirm with the carrier before the guest pays (devices with a built-in battery, cosmetics, documents).</li>
+        <li><b>After the guest pays.</b> Book the pickup with the hotel. At the front desk: photograph the item as received, scan the hotel's QR, then tap Mark picked up.</li>
+        <li><b>At the hub.</b> Weigh, pack and ship. Enter the carrier tracking number with Mark shipped. The guest and the hotel see the same tracking page.</li>
+        <li><b>Guest does not want the item back.</b> The request closes and the hotel gets the guest's waiver.</li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<div class="ov" id="ov" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <h2 id="mTitle">Action</h2>
+  <div id="mBody"></div>
+  <div class="mact"><button type="button" class="btn" id="mCancel">Cancel</button><button type="button" class="btn pri" id="mOk">Save</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="totop" id="toTop"><i class="ph ph-arrow-up"></i>Back to top</button>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KA = "studio_gls_addr", KL = "studio_gls_lost", FEE = { S: 7000, M: 9000, L: 11000 }, DAY = /^\d{4}-\d\d-\d\d$/;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function load(k) { try { var v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" && !Array.isArray(v) ? v : null; } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ymd(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function iso(n) { var d = new Date(); d.setDate(d.getDate() + n); return ymd(d); }
+  function plus(day, n) { var d = new Date(day + "T00:00:00"); d.setDate(d.getDate() + n); return ymd(d); }
+  function gap(a, b) { return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5); }
+  function fmt(day) { return DAY.test(day) ? new Date(day + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""; }
+  function won(n) { return "\u20A9" + Math.round(n).toLocaleString("en-US"); }
+  function money(n) { return "$" + (+n).toFixed(2); }
+  function boxTxt(n) { return n + (n > 1 ? " boxes" : " box"); }
+  var tt = 0;
+  function toast(msg) { var t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("on"); }, 2600); }
+  function kv(a, b, cls) { return '<div class="kv' + (cls ? " " + cls : "") + '"><span>' + a + "</span><span>" + b + "</span></div>"; }
+
+  /* ---------- pop-up for one action: the Save button wakes up once every required box is ticked or filled ---------- */
+  var onOk = null, opener = null;
+  function check() {
+    var ok = $$("#mBody [data-req]").every(function (e) { return e.type === "checkbox" || e.type === "radio" ? (e.type === "radio" ? !!$('#mBody input[name="' + e.name + '"]:checked') : e.checked) : e.classList.contains("upl") ? e.classList.contains("done") : !!e.value.trim(); });
+    $("#mOk").disabled = !ok;
+  }
+  function open(title, body, okText, fn) {
+    opener = document.activeElement;
+    $("#mTitle").textContent = title; $("#mBody").innerHTML = body; $("#mOk").textContent = okText; onOk = fn;
+    $("#ov").hidden = false; $("#modal").hidden = false; check(); $("#mCancel").focus();
+  }
+  function close() { $("#ov").hidden = true; $("#modal").hidden = true; onOk = null; if (opener && opener.focus) opener.focus(); }
+  $("#mBody").addEventListener("click", function (e) { var u = e.target.closest(".upl"); if (u) { u.classList.add("done"); $("span", u).textContent = "Photo added"; check(); } });
+  $("#mBody").addEventListener("input", check); $("#mBody").addEventListener("change", check);
+  $("#mCancel").addEventListener("click", close); $("#ov").addEventListener("click", close);
+  $("#mOk").addEventListener("click", function () { if ($("#mOk").disabled || !onOk) return; var f = onOk; f(); close(); render(); });
+  document.addEventListener("keydown", function (e) {
+    if ($("#modal").hidden) return;
+    if (e.key === "Escape") return close();
+    if (e.key !== "Tab") return;
+    var f = $$("button, input, select, a[href]", $("#modal")).filter(function (x) { return !x.disabled; }), a = document.activeElement;
+    if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
+  /* ================= Shipping Address ================= */
+  /* sample boxes from other customers, so the list reads like a working day. Kept in memory only. */
+  var SA = [
+    { code: "GL-3F9Q", name: "TANAKA YUKI", shop: "Musinsa", no: "MS-88120431", track: "Lotte 4071-2299-5530", eta: iso(0), boxes: 2, inside: "Clothing", status: "expected", size: "M", days: 2 },
+    { code: "GL-8T1W", name: "MULLER ANNA", shop: "Coupang", no: "CP-5530921", track: "", eta: iso(-2), boxes: 1, inside: "Snacks", status: "arrived", arr: iso(-2), size: "L", days: 3 },
+    { code: "GL-5M2K", name: "NGUYEN LINH", shop: "Olive Young", no: "OY-1182-0093", track: "CJ 6620-1185-0093", eta: iso(-1), boxes: 1, inside: "Cosmetics", status: "ready", arr: iso(-1), size: "S", days: 2, pick: iso(0) },
+    { code: "GL-2R7D", name: "GARCIA SOFIA", shop: "29CM", no: "29-7781203", track: "", eta: iso(-3), boxes: 1, inside: "Shoes", status: "collected", arr: iso(-3), size: "M", days: 2, out: iso(-2), fee: 18000 }
+  ];
+  function normA(o) {
+    var st = /^(expected|arrived|ready|collected)$/.test(o.status) ? o.status : "expected";
+    var n = {
+      shop: typeof o.shop === "string" && o.shop ? o.shop : "Other shop", no: typeof o.no === "string" ? o.no : "", track: typeof o.track === "string" ? o.track : "",
+      eta: DAY.test(o.eta) ? o.eta : iso(0), boxes: Math.min(9, Math.max(1, Math.round(o.boxes) || 1)), inside: typeof o.inside === "string" && o.inside ? o.inside : "Other",
+      status: st, size: FEE[o.size] ? o.size : "M", days: Math.min(30, Math.max(1, Math.round(o.days) || 2))
+    };
+    if (st !== "expected") n.arr = DAY.test(o.arr) ? o.arr : iso(0);
+    if (DAY.test(o.pick)) n.pick = o.pick;
+    if (st === "collected") { n.out = DAY.test(o.out) ? o.out : iso(0); n.fee = o.fee >= 0 && isFinite(o.fee) ? Math.round(o.fee) : FEE[n.size] * n.days * n.boxes; }
+    return n;
+  }
+  function custA() { var r = load(KA); return r && typeof r.code === "string" && r.code ? r : null; }
+  function rowsA() {
+    var out = [], r = custA();
+    if (r) {
+      (Array.isArray(r.orders) ? r.orders : []).forEach(function (o, i) {
+        if (!o || typeof o !== "object") return;
+        var n = normA(o); n.mine = 1; n.i = i; n.code = r.code; n.name = String(r.name || "").toUpperCase(); n.ch = r.msg ? "email and " + (/^(LINE|WeChat|KakaoTalk)$/.test(r.msgApp) ? r.msgApp : "WhatsApp") : "email"; out.push(n);
+      });
+      if (!out.length) out.push({ mine: 1, status: "none", code: r.code, name: String(r.name || "").toUpperCase() });
+    }
+    SA.forEach(function (o, i) { var n = normA(o); n.si = i; n.code = o.code; n.name = o.name; n.ch = "email"; out.push(n); });
+    return out;
+  }
+  function patchA(row, p) {
+    var k;
+    if (row.mine) { var r = custA(); if (!r || !Array.isArray(r.orders) || !r.orders[row.i]) return; for (k in p) r.orders[row.i][k] = p[k]; r.cur = row.i; save(KA, r); }
+    else for (k in p) SA[row.si][k] = p[k];
+  }
+  function dayN(o) { return Math.min(30, Math.max(1, gap(o.arr, iso(0)) + 1)); }
+  var ST_A = {
+    none: function () { return ["grey", "Registered, no order yet"]; },
+    expected: function () { return ["grey", "Expected"]; },
+    arrived: function () { return ["amber", "Arrived: customer has not chosen a pickup day"]; },
+    ready: function (o) { return ["green", "Ready for pickup " + fmt(o.pick || plus(o.arr, o.days - 1))]; },
+    collected: function (o) { return ["done", "Collected " + fmt(o.out)]; }
+  };
+  var KPI_A = [["expected", "k1", "Expected"], ["arrived", "k2", "Arrived, no pickup day yet"], ["ready", "k3", "Ready for pickup"], ["collected", "k4", "Collected"]];
+  var fA = "all", curA = [];
+  function renderA() {
+    var all = rowsA(), q = $("#qAddr").value.trim().toLowerCase();
+    $("#cntAddr").textContent = all.filter(function (o) { return o.status !== "collected" && o.status !== "none"; }).length;
+    $("#kpiAddr").innerHTML = KPI_A.map(function (k) {
+      return '<button type="button" class="kpi ' + k[1] + (fA === k[0] ? " on" : "") + '" data-f="' + k[0] + '" aria-pressed="' + (fA === k[0]) + '"><span class="n">' + all.filter(function (o) { return o.status === k[0]; }).length + '</span><span class="l">' + k[2] + "</span></button>";
+    }).join("");
+    $("#fAddr").innerHTML = fA === "all" ? "" : '<button type="button" class="chip on" data-f="all">Showing: ' + KPI_A.filter(function (k) { return k[0] === fA; })[0][2] + " \u00D7</button>";
+    curA = all.filter(function (o) {
+      if (fA !== "all" && o.status !== fA) return false;
+      return !q || [o.code, o.shop, o.no, o.track].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    $("#tAddr").innerHTML = curA.map(function (o, n) {
+      var st = ST_A[o.status](o), me = o.mine ? '<span class="tag">Your test customer</span>' : "";
+      if (o.status === "none") return '<tr class="me"><td data-l="Code"><span class="code">' + esc(o.code) + "</span>" + me + '</td><td colspan="3" class="muted">No order details yet</td><td data-l="Status"><span class="st ' + st[0] + '">' + st[1] + '</span></td><td></td><td class="act"></td></tr>';
+      var date = o.status === "expected" ? "Expected " + fmt(o.eta) : "Arrived " + fmt(o.arr);
+      var sto = o.status === "expected" ? '<span class="muted">Starts on arrival</span>' : o.status === "collected" ? won(o.fee) + " paid<small>" + (gap(o.arr, o.out) + 1) + " days, size " + o.size + "</small>" : "Day " + dayN(o) + "<small>" + won(FEE[o.size] * dayN(o) * o.boxes) + " so far, size " + o.size + "</small>";
+      var act = o.status === "expected" ? '<button type="button" class="btn pri" data-act="arrive" data-n="' + n + '">Mark arrived</button>'
+        : o.status === "arrived" ? '<button type="button" class="btn" data-act="nudge" data-n="' + n + '">Resend alert</button>'
+        : o.status === "ready" ? '<button type="button" class="btn pri" data-act="hand" data-n="' + n + '">Hand over</button>' : '<span class="muted">Receipt sent</span>';
+      return "<tr" + (o.mine ? ' class="me"' : "") + '><td data-l="Code"><span class="code">' + esc(o.code) + "</span>" + me + '</td><td data-l="Shop">' + esc(o.shop) + "<small>Order " + esc(o.no) + (o.track ? ", " + esc(o.track) : "") + '</small></td><td data-l="Boxes">' + boxTxt(o.boxes) + "<small>" + esc(o.inside.toLowerCase()) + '</small></td><td data-l="Date">' + date + '</td><td data-l="Status"><span class="st ' + st[0] + '">' + st[1] + '</span></td><td data-l="Storage">' + sto + '</td><td class="act">' + act + "</td></tr>";
+    }).join("") || '<tr><td colspan="7" class="empty">No boxes match.</td></tr>';
+    var c = custA();
+    $("#pvAddr").innerHTML = '<span class="pv-tag">Preview</span>' + (c
+      ? "<span>Your test customer " + esc(c.code) + ' is in the list.</span><a href="korea-address.html#boxes">Customer page</a><a href="korea-address.html#msgs">Messages sent to the customer</a>'
+      : '<span>No test customer yet. The rows below are samples.</span><a href="korea-address.html#k1">Register as a customer</a>');
+  }
+  function actA(act, o) {
+    var who = esc(o.code);
+    if (act === "nudge") return toast("Arrival alert sent again to " + o.code + " by " + o.ch);
+    if (act === "arrive") return open("Mark arrived: " + o.code,
+      '<div class="info">' + kv("Customer", esc(o.name)) + kv("Shop", esc(o.shop)) + kv("Order number", esc(o.no)) + (o.track ? kv("Courier tracking", esc(o.track)) : "") + kv("Expected", boxTxt(o.boxes) + ", " + esc(o.inside.toLowerCase())) + "</div>" +
+      '<label class="ck"><input type="checkbox" data-req /><span>The label shows the code <b>' + who + "</b></span></label>" +
+      '<label class="ck"><input type="checkbox" data-req /><span>' + (o.boxes > 1 ? "All " + o.boxes + " boxes" : "The box") + " received, outside not damaged</span></label>" +
+      '<button type="button" class="upl" data-req><i class="ph ph-camera"></i><span>Take a photo of the outside</span></button>' +
+      '<p class="hint">Saving sends the arrival alert with this photo by ' + o.ch + ". Storage day 1 is today. Do not open the box.</p>",
+      "Save and send alert", function () { patchA(o, { status: "arrived", arr: iso(0) }); toast("Arrival alert sent to " + o.code + " by " + o.ch); });
+    if (act === "hand") {
+      var n = dayN(o), fee = FEE[o.size] * n * o.boxes;
+      var pk = o.pick || plus(o.arr, o.days - 1), est = FEE[o.size] * (gap(o.arr, pk) + 1) * o.boxes;
+      return open("Hand over: " + o.code,
+        '<div class="info">' + kv("Passport name", esc(o.name)) + kv("Box", esc(o.shop) + ", " + boxTxt(o.boxes) + ", size " + o.size) + kv("Arrived", fmt(o.arr)) + kv("Storage", n + (n > 1 ? " days" : " day") + " \u00D7 " + won(FEE[o.size]) + (o.boxes > 1 ? " \u00D7 " + o.boxes : "")) + kv("Storage fee to collect", won(fee), "total") + "</div>" +
+        '<label class="ck"><input type="checkbox" data-req /><span>Pickup QR scanned</span></label>' +
+        '<label class="ck"><input type="checkbox" data-req /><span>Passport name matches <b>' + esc(o.name) + "</b></span></label>" +
+        '<label class="ck"><input type="checkbox" data-req /><span>Storage fee ' + won(fee) + " received at the counter</span></label>" +
+        '<p class="hint">' + (est !== fee ? "Charged for the actual days in storage. The customer's QR showed " + won(est) + " for pickup on " + fmt(pk) + ". " : "") + "Saving closes the box and emails the receipt to the customer.</p>",
+        "Hand over and send receipt", function () { patchA(o, { status: "collected", out: iso(0), fee: fee, days: n }); toast("Handed over. Receipt sent to " + o.code); });
+    }
+  }
+
+  /* ================= Hotel Lost Item ================= */
+  var SL = [
+    { no: "RH-240121", hotel: "Sample Hotel Gangnam", room: "803", out: iso(-1), item: "passport wallet", chk: "cond", stage: "asking", guest: "Lucas Martin", country: "", paid: 0 },
+    { no: "RH-240109", hotel: "Sample Stay Hongdae", room: "", out: iso(-4), item: "white earbuds case", chk: "cond", stage: "found", guest: "Chloe Tan", country: "", paid: 0 },
+    { no: "RH-240098", hotel: "Sample Hotel Busan Haeundae", room: "1102", out: iso(-6), item: "grey hoodie", chk: "ok", stage: "p0", guest: "Noah Lim", country: "Singapore", paid: 33.4 },
+    { no: "RH-240083", hotel: "Sample Residence Jeju", room: "412", out: iso(-12), item: "blue umbrella", chk: "ok", stage: "p4", guest: "Mia Sato", country: "Japan", paid: 24.8, trk: "EG123456789KR" }
+  ];
+  function reqL() { var r = load(KL); return r && typeof r.name === "string" && r.name && (r.sent || r.ans || r.found || r.paid || r.closed) ? r : null; }
+  function rowsL() {
+    var out = [], r = reqL();
+    if (r) {
+      var desc = String(r.desc || "").split(/[,.]/)[0].trim(), st = Math.min(4, Math.max(0, Math.round(r.status) || 0));
+      out.push({
+        mine: 1, no: typeof r.no === "string" && r.no ? r.no : "RH-240117", hotel: String(r.hotel || ""), room: String(r.room || ""), out: r.outD, item: desc ? desc.charAt(0).toLowerCase() + desc.slice(1) : "item",
+        chk: /^(charger|clothing)$/.test(r.type || "charger") ? "ok" : "cond", guest: r.name, paid: r.paid > 0 ? +r.paid : 0, trk: typeof r.trk === "string" ? r.trk : "",
+        country: r.paid || r.addr ? (r.city ? r.city + ", " : "") + (r.country || "") : "",
+        stage: r.closed ? "closed" : r.paid > 0 ? "p" + st : r.found ? "found" : r.ans === "no" ? "notfound" : "asking"
+      });
+    }
+    SL.forEach(function (o, i) { var n = {}, k; for (k in o) n[k] = o[k]; n.si = i; out.push(n); });
+    return out;
+  }
+  function patchL(row, p) {
+    var k;
+    if (!row.mine) { for (k in p) SL[row.si][k] = p[k]; return; }
+    var r = reqL(); if (!r) return;
+    if (p.stage === "found") { r.ans = "yes"; r.found = 1; }
+    else if (p.stage === "notfound") { r.ans = "no"; r.found = 0; }
+    else if (/^p\d$/.test(p.stage)) r.status = +p.stage.slice(1);
+    if (p.trk) r.trk = p.trk;
+    save(KL, r);
+  }
+  var ST_L = {
+    asking: ["amber", "Asking the hotel"], notfound: ["grey", "Not found yet, open 14 days"], found: ["blue", "Hotel has it: waiting for address and payment"],
+    p0: ["purple", "Paid: book the hotel pickup"], p1: ["purple", "Picked up: pack and ship"], p2: ["green", "Shipped"], p3: ["green", "Arrived in the country"], p4: ["done", "Delivered"], closed: ["done", "Closed by the guest"]
+  };
+  var GROUP = { asking: "hotel", notfound: "hotel", found: "guest", p0: "us", p1: "us", p2: "us", p3: "us", p4: "end", closed: "end" };
+  var KPI_L = [["hotel", "k2", "Waiting for the hotel"], ["guest", "k1", "Waiting for the guest"], ["us", "k4", "Our turn"], ["end", "k3", "Done"]];
+  var fL = "all", curL = [];
+  function renderL() {
+    var all = rowsL(), q = $("#qLost").value.trim().toLowerCase();
+    $("#cntLost").textContent = all.filter(function (o) { return GROUP[o.stage] !== "end"; }).length;
+    $("#kpiLost").innerHTML = KPI_L.map(function (k) {
+      return '<button type="button" class="kpi ' + k[1] + (fL === k[0] ? " on" : "") + '" data-f="' + k[0] + '" aria-pressed="' + (fL === k[0]) + '"><span class="n">' + all.filter(function (o) { return GROUP[o.stage] === k[0]; }).length + '</span><span class="l">' + k[2] + "</span></button>";
+    }).join("");
+    $("#fLost").innerHTML = fL === "all" ? "" : '<button type="button" class="chip on" data-f="all">Showing: ' + KPI_L.filter(function (k) { return k[0] === fL; })[0][2] + " \u00D7</button>";
+    curL = all.filter(function (o) {
+      if (fL !== "all" && GROUP[o.stage] !== fL) return false;
+      return !q || [o.no, o.hotel, o.item].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    $("#tLost").innerHTML = curL.map(function (o, n) {
+      var st = ST_L[o.stage], me = o.mine ? '<span class="tag">Your test request</span>' : "", b = function (a, t, pri) { return '<button type="button" class="btn' + (pri ? " pri" : "") + '" data-act="' + a + '" data-n="' + n + '">' + t + "</button>"; };
+      var act = o.stage === "asking" ? b("answer", "Record hotel answer", 1) + b("remind", "Send reminder") : o.stage === "notfound" ? b("answer", "Record hotel answer", 1)
+        : o.stage === "found" ? b("resend", "Resend email") : o.stage === "p0" ? b("pick", "Mark picked up", 1) : o.stage === "p1" ? b("ship", "Mark shipped", 1)
+        : o.stage === "p2" ? b("land", "Mark arrived", 1) : o.stage === "p3" ? b("dlv", "Mark delivered", 1) : "";
+      return "<tr" + (o.mine ? ' class="me"' : "") + '><td data-l="Request"><span class="code">' + esc(o.no) + "</span>" + me + '</td><td data-l="Hotel">' + esc(o.hotel) + "<small>" + (o.room ? "Room " + esc(o.room) : "Room not given") + (fmt(o.out) ? ", out " + fmt(o.out) : "") + '</small></td><td data-l="Item">' + esc(o.item) + "<small>" + (o.chk === "ok" ? "Can ship" : "We check first") + '</small></td><td data-l="Ship to">' + (o.country ? esc(o.country) : '<span class="muted">Not given yet</span>') + '</td><td data-l="Status"><span class="st ' + st[0] + '">' + st[1] + "</span>" + (o.trk && /^p[234]$/.test(o.stage) ? "<small>" + esc(o.trk) + "</small>" : "") + '</td><td data-l="Paid">' + (o.paid ? money(o.paid) + "<small>estimate</small>" : '<span class="muted">Not yet</span>') + '</td><td class="act">' + act + "</td></tr>";
+    }).join("") || '<tr><td colspan="7" class="empty">No requests match.</td></tr>';
+    var r = reqL();
+    $("#pvLost").innerHTML = '<span class="pv-tag">Preview</span>' + (r
+      ? '<span>Your test request is in the list.</span><a href="lost-item.html#msgs">Messages sent to the guest</a><a href="hotel.html">Hotel page</a>' + (r.paid > 0 && !r.closed ? '<a href="lost-item.html#track">Guest tracking</a>' : "")
+      : '<span>No test request yet. The rows below are samples.</span><a href="lost-item.html#r1">Send a request as the guest</a>');
+  }
+  function actL(act, o) {
+    var head = '<div class="info">' + kv("Guest", esc(o.guest)) + kv("Hotel", esc(o.hotel) + (o.room ? ", room " + esc(o.room) : "")) + kv("Item", esc(o.item)) + "</div>";
+    if (act === "remind") return toast("Reminder sent to the front desk of " + o.hotel);
+    if (act === "resend") return toast("Found email sent again to the guest (" + o.no + ")");
+    if (act === "answer") return open("Record hotel answer: " + o.no, head +
+      '<label class="ck"><input type="radio" name="ans" value="found" data-req /><span>The hotel has the item</span></label><label class="ck"><input type="radio" name="ans" value="notfound" data-req /><span>The hotel does not have it</span></label>' +
+      '<p class="hint">The button in the hotel email records this automatically. Use this after a phone call. Saving emails the answer to the guest.</p>',
+      "Save and tell the guest", function () { var v = $('#mBody input[name="ans"]:checked').value; patchL(o, { stage: v }); toast(v === "found" ? "Saved. The guest gets the found email." : "Saved. The guest gets the not found email."); });
+    if (act === "pick") return open("Mark picked up: " + o.no, head +
+      '<label class="ck"><input type="checkbox" data-req /><span>Item received at the front desk as stored</span></label><label class="ck"><input type="checkbox" data-req /><span>Hotel QR scanned</span></label>' +
+      '<button type="button" class="upl" data-req><i class="ph ph-camera"></i><span>Take a photo of the item as received</span></button>' +
+      '<p class="hint">Saving updates the tracking page that the guest and the hotel share.</p>', "Save", function () { patchL(o, { stage: "p1" }); toast("Picked up. Guest and hotel notified."); });
+    if (act === "ship") return open("Mark shipped: " + o.no, head + kv("Ship to", esc(o.country)) +
+      '<label class="lbl" for="mTrk">Carrier tracking number</label><input class="inp" id="mTrk" data-req maxlength="40" placeholder="e.g. EG123456789KR" autocomplete="off" />' +
+      '<p class="hint">Saving emails the tracking number to the guest.</p>', "Save and send tracking", function () { patchL(o, { stage: "p2", trk: $("#mTrk").value.trim() }); toast("Shipped. Tracking number sent to the guest."); });
+    if (act === "land") return open("Mark arrived: " + o.no, head + '<p class="hint">Use when the carrier shows the parcel in ' + esc(o.country) + ".</p>", "Save", function () { patchL(o, { stage: "p3" }); toast("Status updated."); });
+    if (act === "dlv") return open("Mark delivered: " + o.no, head + '<p class="hint">Saving closes the request and the hotel\'s case, and emails the guest.</p>', "Save and close", function () { patchL(o, { stage: "p4" }); toast("Delivered. Request closed."); });
+  }
+
+  /* ================= page ================= */
+  function tab() { return location.hash === "#lost" ? "lost" : "addr"; }
+  function render() {
+    var t = tab();
+    $$(".tab").forEach(function (b) { var on = b.getAttribute("data-tab") === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    $("#pAddr").hidden = t !== "addr"; $("#pLost").hidden = t !== "lost";
+    renderA(); renderL();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab],[data-f],[data-act],#toTop"); if (!b) return;
+    if (b.id === "toTop") return window.scrollTo({ top: 0, behavior: "smooth" });
+    if (b.hasAttribute("data-tab")) { location.replace("#" + b.getAttribute("data-tab")); return; }
+    var lost = !!b.closest("#pLost");
+    if (b.hasAttribute("data-f")) {
+      var f = b.getAttribute("data-f");
+      if (lost) fL = fL === f ? "all" : f; else fA = fA === f ? "all" : f;
+      render();
+      if (b.classList.contains("kpi")) $(lost ? "#boxesLost" : "#boxesAddr").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var row = (lost ? curL : curA)[+b.getAttribute("data-n")]; if (!row) return;
+    (lost ? actL : actA)(b.getAttribute("data-act"), row);
+  });
+  $("#qAddr").addEventListener("input", renderA); $("#qLost").addEventListener("input", renderL);
+  window.addEventListener("hashchange", render);
+  /* the customer page changed something in another tab, or this page came back with the Back button */
+  window.addEventListener("storage", function (e) { if (e.key === KA || e.key === KL || e.key === null) render(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) render(); });
+  window.addEventListener("scroll", function () { $("#toTop").classList.toggle("on", window.scrollY > 500); }, { passive: true });
+  render();
+})();
+</script>
+</body>
+</html>

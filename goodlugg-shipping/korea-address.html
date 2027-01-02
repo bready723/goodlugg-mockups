@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <link rel="stylesheet" href="assets/studio.css?v=s2" />
-<link rel="stylesheet" href="assets/site.css?v=w7" /></head>
+<link rel="stylesheet" href="assets/site.css?v=w8" /></head>
 <body>
 <header class="site-hdr">
   <div class="site-hdr-in">
@@ -34,7 +34,7 @@
 
   <!-- landing -->
   <section class="scr" id="home">
-    <div class="cover lead addr"><span class="kicker">COEX, Seoul</span><h1>Your Korean<br>shipping address</h1></div><div class="pitch">Use your free COEX address at checkout. Pick up your order in person at the Goodlugg Luggage Center. This service is for pickup only.<div class="buttons"><button type="button" class="btn pill startBtn" data-go="k1">Get my address</button><button type="button" class="link" style="border:0;background:none" data-sheet="shShops">Which shops work <i class="ph ph-caret-right"></i></button></div></div>
+    <div class="cover lead addr"><span class="kicker">COEX, Seoul</span><h1>Your Korean<br>shipping address</h1></div><div class="pitch">Use your free COEX address at checkout. Pick up your order in person at the Goodlugg Luggage Center. This service is for pickup only.<div class="buttons"><button type="button" class="link" style="border:0;background:none" data-sheet="shShops">Which shops work <i class="ph ph-caret-right"></i></button></div></div>
     <div class="wrap">
       <div class="card loc">
         <img class="loc-img" src="assets/img/coex-luggage-center.jpg" alt="The Goodlugg Luggage Center counter at Coex" width="960" height="567" />
@@ -73,7 +73,7 @@
   <!-- get address -->
   <section class="scr" id="k1">
     <div class="wrap">
-      <h1 class="ttl">Get your address</h1>
+      <div class="ttl-row"><h1 class="ttl">Get your address</h1><button type="button" class="btn-sample" data-sample="k1">Fill sample info</button></div>
       <p class="sub">It takes a minute. You get your code right away.</p>
       <label class="lbl" for="kName">Full name as on your passport<span class="req">*</span></label>
       <input class="inp" id="kName" placeholder="e.g. SMITH JOHN" style="text-transform:uppercase" />
@@ -109,6 +109,7 @@
       <div class="note"><b>Always include <span class="code"></span></b> in the name and address. A box without it takes longer to match.</div>
       <div class="info"><b>About the phone number:</b> it is for the courier only. We cannot receive verification codes or sign up to shops for you.</div>
       <p class="small">Sample phone number and address.</p>
+      <div class="pv" data-pv></div>
     </div>
     <div class="bar col"><button type="button" class="btn" data-go="order">I placed an order: add details</button><button type="button" class="btn grey" data-go="boxes">My boxes</button></div>
   </section>
@@ -116,7 +117,7 @@
   <!-- add order -->
   <section class="scr" id="order">
     <div class="wrap">
-      <h1 class="ttl">What did you order?</h1>
+      <div class="ttl-row"><h1 class="ttl">What did you order?</h1><button type="button" class="btn-sample" data-sample="order">Fill sample info</button></div>
       <p class="sub">So we can match the box to you when it arrives.</p>
       <label class="lbl">Where did you buy it?<span class="req">*</span></label>
       <div class="chips grid3" id="shopChips">
@@ -159,6 +160,7 @@
       </div>
       <div id="boxList"></div>
       <button type="button" class="btn ghost" data-go="order">+ Add another order</button>
+      <div class="pv" data-pv></div>
     </div>
   </section>
 
@@ -189,6 +191,7 @@
         </div>
         <p class="small" style="margin:8px 0 0">Days count from arrival to pickup. Pay at the counter. Show your QR and passport to collect.</p>
       </div>
+      <div class="pv" data-pv></div>
     </div>
     <div class="bar"><button type="button" class="btn" id="arrNext">Get my pickup QR</button></div>
   </section>
@@ -210,8 +213,31 @@
         <div class="kv total"><span>Storage, pay at the counter</span><span id="puFee"></span></div>
         <p class="small" style="margin:8px 0 0">If you come later, extra days are added at the counter.</p>
       </div>
+      <div class="pv" data-pv></div>
     </div>
     <div class="bar"><button type="button" class="btn grey" style="flex:1" data-go="arrived">Change pickup date</button><button type="button" class="btn" style="flex:1" id="dirBtn">Get directions</button></div>
+  </section>
+
+  <!-- preview: what the customer receives -->
+  <section class="scr" id="msgs">
+    <div class="wrap">
+      <span class="pv-tag">Preview</span>
+      <h1 class="ttl">Messages sent to the customer</h1>
+      <p class="sub">Each step sends one message. Tap a message to open it.</p>
+      <div id="msgList"></div>
+      <div class="pv"><span class="pv-tag">Preview</span><span>What Goodlugg staff see and do:</span><a href="admin.html#addr">Open the admin</a></div>
+    </div>
+  </section>
+  <section class="scr" id="msg">
+    <div class="mail">
+      <div class="mail-meta" id="msgMeta"></div>
+      <div class="mail-card">
+        <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Your Korean shipping address</div>
+        <div class="mail-body" id="msgBody"></div>
+      </div>
+      <div class="mail-foot">Questions? Reply to this email and a person from our team will help.</div>
+      <div id="msgChat"></div>
+    </div>
   </section>
 
 </div>
@@ -271,6 +297,7 @@
   <span class="demo-lbl">Courier</span>
   <button type="button" class="demo-btn" id="demoArrive">Box arrives at COEX</button>
   <button type="button" class="demo-btn" id="demoReset">Reset</button>
+  <a href="admin.html#addr">Admin side</a>
 </div>
 </details>
 <script src="assets/ship.js?v=g4"></script>
@@ -282,10 +309,14 @@
   var KEY = "studio_gls_addr", DAY = /^\d{4}-\d\d-\d\d$/;
   /* always a complete, well-typed record, whatever an older version of the page or another tab left behind */
   function read() {
-    var raw = S.load(KEY, null), k = { name: "", code: "", orders: [], cur: 0 };
+    var raw = S.load(KEY, null), k = { name: "", code: "", email: "", msg: "", msgApp: "WhatsApp", reg: "", orders: [], cur: 0 };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return k;
     if (typeof raw.name === "string") k.name = raw.name;
     if (typeof raw.code === "string") k.code = raw.code;
+    if (typeof raw.email === "string") k.email = raw.email;
+    if (typeof raw.msg === "string") k.msg = raw.msg;
+    if (/^(WhatsApp|LINE|WeChat|KakaoTalk)$/.test(raw.msgApp)) k.msgApp = raw.msgApp;
+    if (DAY.test(raw.reg)) k.reg = raw.reg;
     (Array.isArray(raw.orders) ? raw.orders : []).forEach(function (o) {
       if (!o || typeof o !== "object") return;
       var n = {
@@ -296,6 +327,11 @@
         size: FEE[o.size] ? o.size : "M", days: Math.min(30, Math.max(1, Math.round(o.days) || 2))
       };
       if (n.status !== "expected") n.arr = DAY.test(o.arr) ? o.arr : iso(0);
+      if (typeof o.track === "string") n.track = o.track.slice(0, 40);
+      if (DAY.test(o.add)) n.add = o.add;
+      if (DAY.test(o.pick)) n.pick = o.pick;
+      /* handed over at the counter by staff: the day it left and the storage fee paid */
+      if (n.status === "collected") { n.out = DAY.test(o.out) ? o.out : iso(0); n.fee = o.fee >= 0 && isFinite(o.fee) ? Math.round(o.fee) : FEE[n.size] * n.days * n.boxes; }
       k.orders.push(n);
     });
     k.cur = Math.min(Math.max(0, Math.round(raw.cur) || 0), Math.max(0, k.orders.length - 1));
@@ -326,6 +362,7 @@
     var o = ord(); $$(".shop").forEach(function (e) { e.textContent = o ? o.shop : "Olive Young"; });
     $$(".shopH").forEach(function (e) { e.textContent = o && o.shop !== "Other shop" ? o.shop : ""; });
     $$(".startBtn").forEach(function (e) { e.textContent = K.code ? "My address and boxes" : "Get my address"; e.setAttribute("data-go", K.code ? "boxes" : "k1"); });
+    $$("[data-pv]").forEach(function (e) { e.innerHTML = '<span class="pv-tag">Preview</span><a href="#msgs">Messages sent to the customer (' + msgs().length + ')</a><a href="admin.html#addr">Goodlugg admin</a>'; });
   }
   function boxTxt(n) { return n + (n > 1 ? " boxes" : " box"); }
   function renderBoxes() {
@@ -336,7 +373,7 @@
       h += '<button type="button" class="card" style="display:block;width:100%;text-align:left" data-box="' + i + '">' +
         '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + S.esc(o.shop) + '</b><span class="badge ' + st[0] + '">' + st[1] + "</span></div>" +
         '<div class="small">Order ' + S.esc(o.no) + ", " + boxTxt(o.boxes) + ", " + S.esc(o.inside.toLowerCase()) + "</div>" +
-        '<div class="small">' + (o.status === "expected" ? "Expected " + fmt(o.eta) : "Arrived " + fmt(o.arr) + ", storage day " + Math.max(1, gap(o.arr, iso(0)) + 1)) + "</div></button>";
+        '<div class="small">' + (o.status === "expected" ? "Expected " + fmt(o.eta) : o.status === "collected" ? "Collected " + fmt(o.out) + ", storage paid " + S.won(o.fee) : "Arrived " + fmt(o.arr) + ", storage day " + Math.max(1, gap(o.arr, iso(0)) + 1)) + "</div></button>";
     });
     $("#boxList").innerHTML = h;
   }
@@ -348,14 +385,14 @@
 
   S.onShow.boxes = renderBoxes;
   S.onShow.arrived = function () {
-    var o = ord(); if (!o || o.status === "expected") return S.redirect("boxes");
+    var o = ord(); if (!o || o.status === "expected" || o.status === "collected") return S.redirect("boxes");
     $("#arrAt").textContent = fmt(o.arr) + ", 14:20"; $("#arrDate").textContent = fmt(o.arr); $("#arrCount").textContent = o.boxes + " of " + boxTxt(o.boxes);
     var m = settle(o);
     $("#pDate").min = plus(o.arr, m - 1); $("#pDate").max = plus(o.arr, 29); $("#pDate").value = pickDay(o);
     renderEst();
   };
   S.onShow.pickup = function () {
-    var o = ord(); if (!o || o.status === "expected") return S.redirect("boxes");
+    var o = ord(); if (!o || o.status === "expected" || o.status === "collected") return S.redirect("boxes");
     settle(o);
     S.qr($("#qrBox"), 23); $("#puCount").textContent = boxTxt(o.boxes) + ", size " + o.size;
     $("#puDate").textContent = fmt(pickDay(o)) + " (" + o.days + (o.days > 1 ? " days)" : " day)");
@@ -364,7 +401,7 @@
   S.onShow.order = function () { $("#oEta").min = iso(0); $("#oEta").max = iso(365); if (!$("#oEta").value) $("#oEta").value = iso(2); };
   S.afterShow = function (id) {
     /* the address, order and box screens need an address first */
-    if (!K.code && /^(addr|order|boxes|arrived|pickup)$/.test(id)) return S.redirect("home");
+    if (!K.code && /^(addr|order|boxes|arrived|pickup|msgs|msg)$/.test(id)) return S.redirect("home");
     fill();
   };
   S.onPick = function (g, v) {
@@ -377,7 +414,7 @@
     if (!S.need(["kName", "kEmail"])) return;
     if (!/^[A-Za-z][A-Za-z .'-]+$/.test($("#kName").value.trim())) { $("#kName").classList.add("bad"); return S.toast("Please enter your name in English letters, as on your passport"); }
     if (!$("#kC1").checked || !$("#kC2").checked) return S.toast("Please tick both boxes");
-    K.name = $("#kName").value.trim(); K.code = "GL-7K2M"; save(); S.go("addr");
+    K.name = $("#kName").value.trim(); K.code = "GL-7K2M"; K.email = $("#kEmail").value.trim(); K.msg = $("#kMsgId").value.trim(); K.msgApp = $("#kMsg").value; K.reg = iso(0); save(); S.go("addr");
   });
   $("#cpRec").addEventListener("click", function () { S.copy($("#aRec").textContent, "Recipient"); });
   $("#cpKo").addEventListener("click", function () { S.copy($("#aKo").textContent, "Korean address"); });
@@ -389,7 +426,7 @@
     if ($("#oEta").value > iso(365)) { $("#oEta").classList.add("bad"); return S.toast("Please check the expected arrival date"); }
     if ($("#oPaid").value.trim() && !/^[\d,.\s]+$/.test($("#oPaid").value.trim())) { $("#oPaid").classList.add("bad"); return S.toast("Please enter the total as a number"); }
     if (!$("#uplOrder").classList.contains("done")) return S.toast("Please upload the order confirmation screenshot");
-    K.orders.push({ shop: S.val("shop") || "Olive Young", no: $("#oNo").value.trim(), eta: $("#oEta").value, boxes: +$("#oBoxes").value, inside: $("#oIn").value, status: "expected", size: "M", days: 2 });
+    K.orders.push({ shop: S.val("shop") || "Olive Young", no: $("#oNo").value.trim(), eta: $("#oEta").value, boxes: +$("#oBoxes").value, inside: $("#oIn").value, status: "expected", size: "M", days: 2, track: $("#oTrack").value.trim(), add: iso(0) });
     K.cur = K.orders.length - 1; save();
     $("#oNo").value = ""; $("#oTrack").value = ""; $("#oPaid").value = ""; $("#uplOrder").classList.remove("done"); $("#uplOrder span").textContent = "Upload order confirmation screenshot";
     S.toast("Order saved"); S.go("boxes");
@@ -399,6 +436,7 @@
     K.cur = +b.getAttribute("data-box"); save();
     var o = ord();
     if (o.status === "expected") return S.toast("We will message you when it arrives");
+    if (o.status === "collected") { CUR = { t: "done", i: K.cur }; return S.go("msg"); }
     S.go(o.status === "ready" ? "pickup" : "arrived");
   });
   $("#dMinus").addEventListener("click", function () { var o = ord(); o.days = Math.max(minDays(o), o.days - 1); $("#pDate").value = pickDay(o); renderEst(); save(); });
@@ -425,6 +463,99 @@
   });
   $("#dirBtn").addEventListener("click", function () { S.toast("Opens your map app"); });
 
+  /* preview: the messages each step sends to the customer, worked out from the saved record */
+  var CUR = null;
+  function bx(o) { return (o.shop !== "Other shop" ? o.shop + " " : "") + "box"; }
+  function chan() { return K.msg ? "Email and " + K.msgApp : "Email"; }
+  function msgs() {
+    var m = [];
+    if (!K.code) return m;
+    m.push({ t: "addr", i: 0, s: "Your Korean shipping address (" + code() + ")", w: K.reg, ch: "Email" });
+    K.orders.forEach(function (o, i) {
+      m.push({ t: "order", i: i, s: "We are expecting your " + bx(o), w: o.add, ch: "Email" });
+      if (o.status !== "expected") m.push({ t: "arr", i: i, s: "Your " + bx(o) + " arrived at COEX", w: o.arr, ch: chan() });
+      if (o.status === "ready" || o.status === "collected") m.push({ t: "qr", i: i, s: "Your pickup QR for " + fmt(o.pick || pickDay(o)), w: "", ch: chan() });
+      if (o.status === "collected") m.push({ t: "done", i: i, s: "Picked up: your receipt (" + code() + ")", w: o.out, ch: "Email" });
+    });
+    return m;
+  }
+  function kv(a, b) { return '<div class="kv"><span>' + a + "</span><span>" + b + "</span></div>"; }
+  S.onShow.msgs = function () {
+    var list = msgs();
+    $("#msgList").innerHTML = list.map(function (m, n) {
+      return '<button type="button" class="card msg-row" data-msg="' + n + '"><span class="msg-n">' + (n + 1) + '</span><span class="msg-t"><b>' + S.esc(m.s) + '</b><span class="small">' + m.ch + (m.w ? ", " + fmt(m.w) : "") + '</span></span><i class="ph ph-caret-right"></i></button>';
+    }).join("");
+  };
+  $("#msgList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-msg]"); if (!b) return;
+    var m = msgs()[+b.getAttribute("data-msg")]; if (!m) return;
+    CUR = { t: m.t, i: m.i }; S.go("msg");
+  });
+  S.onShow.msg = function () {
+    var m = null, o = CUR ? K.orders[CUR.i] : null, c = code(), h = "", chat = "";
+    fill();
+    if (CUR) msgs().forEach(function (x) { if (x.t === CUR.t && x.i === CUR.i) m = x; });
+    if (!m) return S.redirect("msgs");
+    var LOC = "Goodlugg Luggage Center at Coex<br />COEX Mall B2 (B201), directly below Starbucks at Starfield Library<br />Open 365 days, 10:30 to 20:30";
+    if (m.t === "addr") {
+      h = '<h3>Your address at COEX is ready</h3><p>Paste it at checkout in a Korean online shop. Your code <b>' + c + '</b> tells us the box is yours.</p><div class="card flat">' +
+        kv("Recipient", S.esc($("#aRec").textContent)) + kv("Phone", "02-0000-0000") + kv("Postal code", "06164") + kv("Address (Korean)", S.esc($("#aKo").textContent)) + kv("Address (English)", S.esc($("#aEn").textContent)) +
+        '</div><div class="note"><b>Always include ' + c + '</b> in the name and address. A box without it takes longer to match.</div>' +
+        '<button type="button" class="btn" data-go="order">I placed an order: add details</button><p class="small" style="margin:12px 0 0">Nothing to pay now. Storage is paid at the counter when you pick up. Sample phone number and address.</p>';
+    } else if (m.t === "order") {
+      h = '<h3>We are expecting your ' + S.esc(bx(o)) + '</h3><p>We will message you as soon as it arrives at COEX.</p><div class="card flat">' +
+        kv("Shop", S.esc(o.shop)) + kv("Order number", S.esc(o.no)) + (o.track ? kv("Courier tracking", S.esc(o.track)) : "") + kv("Expected", fmt(o.eta)) + kv("Boxes", o.boxes) + kv("Inside", S.esc(o.inside)) +
+        '</div><button type="button" class="btn" data-go="boxes">My boxes</button>';
+    } else if (m.t === "arr") {
+      h = '<span class="badge ok">Arrived ' + fmt(o.arr) + ', 14:20</span><h3 style="margin-top:10px">Your ' + S.esc(bx(o)) + ' is here</h3>' +
+        '<div class="box-ph" style="position:relative"><i class="ph ph-package"></i><small>Photo of the outside</small></div>' +
+        '<p><b>' + o.boxes + " of " + boxTxt(o.boxes) + ' received.</b> Outside checked, no damage. We do not open your box.</p>' +
+        '<p>Choose your pickup day to get your pickup QR. Storage is counted from today and paid at the counter.</p>' +
+        '<button type="button" class="btn" data-msg-go="arrived">Choose my pickup day</button>';
+      if (K.msg) chat = "Goodlugg: your " + bx(o) + " arrived at COEX. Choose your pickup day to get your pickup QR.";
+    } else if (m.t === "qr") {
+      var d = o.pick || pickDay(o), n = gap(o.arr, d) + 1;
+      h = '<span class="badge ok">Ready for pickup</span><h3 style="margin-top:10px">Show this at the counter</h3><div class="qr" id="msgQr" style="margin:0 auto 12px"></div>' +
+        '<div class="card flat">' + kv("Box", S.esc(o.shop) + ", " + boxTxt(o.boxes) + ", size " + o.size) + kv("Pickup", fmt(d) + " (" + n + (n > 1 ? " days)" : " day)")) + kv("Storage, pay at the counter", S.won(FEE[o.size] * n * o.boxes)) + "</div>" +
+        '<p class="small">Bring the passport with the name ' + S.esc((K.name || "").toUpperCase()) + '. If you come later, extra days are added at the counter.</p><p class="small">' + LOC + "</p>" +
+        '<div class="loc-act mid"><a class="btn sm ghost" href="https://www.goodlugg.com/delivery/19/location/446366" target="_blank" rel="noopener">View Location</a></div>';
+      if (K.msg) chat = "Goodlugg: your pickup QR for " + fmt(d) + " is ready. Show it with your passport at the Goodlugg Luggage Center at Coex.";
+    } else {
+      var days = gap(o.arr, o.out) + 1;
+      h = '<span class="badge grey">Collected ' + fmt(o.out) + '</span><h3 style="margin-top:10px">Thank you. Here is your receipt</h3><div class="card flat">' +
+        kv("Box", S.esc(o.shop) + ", " + boxTxt(o.boxes) + ", size " + o.size) + kv("Order number", S.esc(o.no)) + kv("Arrived", fmt(o.arr)) + kv("Picked up", fmt(o.out)) + kv("Storage", days + (days > 1 ? " days" : " day")) +
+        '<div class="kv total"><span>Paid at the counter</span><span>' + S.won(o.fee) + "</span></div></div>" +
+        '<button type="button" class="btn ghost" data-go="boxes">My boxes</button>';
+    }
+    $("#msgMeta").innerHTML = "<b>From</b> Goodlugg &lt;have@goodlugg.com&gt;<br /><b>To</b> " + S.esc(K.email || "the customer's email") + "<br /><b>Subject</b> " + S.esc(m.s);
+    $("#msgBody").innerHTML = h;
+    $("#msgChat").innerHTML = chat ? '<div class="chat"><span class="small">Also sent on ' + K.msgApp + " to " + S.esc(K.msg) + '</span><div class="chat-b">' + S.esc(chat) + "</div></div>" : "";
+    if ($("#msgQr")) S.qr($("#msgQr"), 23);
+  };
+  /* a button inside an email opens that box's own screen */
+  $("#msgBody").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-msg-go]"); if (!b || !CUR) return;
+    K.cur = CUR.i; save(); var o = ord();
+    S.go(o.status === "arrived" ? "arrived" : o.status === "ready" ? "pickup" : "boxes");
+  });
+
+  /* sample details, so the whole flow can be walked through quickly */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sample]"); if (!b) return;
+    if (b.getAttribute("data-sample") === "k1") {
+      $("#kName").value = "WILSON EMMA"; $("#kEmail").value = "emma.wilson@example.com"; $("#kMsg").value = "WhatsApp"; $("#kMsgId").value = "+1 212 555 0142";
+      $("#kC1").checked = $("#kC2").checked = true;
+    } else {
+      S.sync("shop", "Olive Young"); $("#oNo").value = "OY-20270103-5521"; $("#oEta").value = iso(2); $("#oBoxes").value = "1"; $("#oIn").value = "Cosmetics"; $("#oPaid").value = "85,000"; $("#oTrack").value = "CJ 5512-8830-1274";
+      $("#uplOrder").classList.add("done"); $("#uplOrder span").textContent = "Screenshot added";
+    }
+    $$(".inp.bad").forEach(function (x) { x.classList.remove("bad"); });
+    var next = $("#" + S.cur + " .bar .btn:not(.back)");
+    S.toast("Sample info filled. Tap [" + (next ? next.textContent.trim() : "Next") + "].");
+  });
+  /* back from the admin with the browser's Back button: staff may have changed a box meanwhile */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { K = read(); S.go(S.cur); } });
+
   /* demo controls */
   $("#demoArrive").addEventListener("click", function () {
     if (!K.code) { K.name = "SMITH JOHN"; K.code = "GL-7K2M"; }
@@ -433,7 +564,7 @@
     K.orders[i].status = "arrived"; K.orders[i].arr = iso(0); K.cur = i; save();
     S.toast("Arrival alert sent to the customer"); S.go("arrived");
   });
-  $("#demoReset").addEventListener("click", function () { K = { name: "", code: "", orders: [], cur: 0 }; save(); S.go("home"); });
+  $("#demoReset").addEventListener("click", function () { K = { name: "", code: "", email: "", msg: "", msgApp: "WhatsApp", reg: "", orders: [], cur: 0 }; save(); S.go("home"); });
 
   S.first = "home";
   S.start();

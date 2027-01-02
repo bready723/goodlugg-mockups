@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <link rel="stylesheet" href="assets/studio.css?v=s2" />
-<link rel="stylesheet" href="assets/site.css?v=w7" /></head>
+<link rel="stylesheet" href="assets/site.css?v=w8" /></head>
 <body>
 <header class="site-hdr">
   <div class="site-hdr-in">
@@ -37,7 +37,7 @@
 
   <!-- landing -->
   <section class="scr" id="home">
-    <div class="cover lead lost"><span class="kicker">Hotel lost &amp; found</span><h1>Left something<br>at your hotel?</h1></div><div class="pitch">We'll check with your hotel in Korea. If they find your item, you can pay to have it shipped home.<div class="buttons"><button type="button" class="btn pill" data-go="r1">Start my request</button><button type="button" class="link" style="border:0;background:none" data-sheet="shCan">What can be shipped <i class="ph ph-caret-right"></i></button></div></div>
+    <div class="cover lead lost"><span class="kicker">Hotel lost &amp; found</span><h1>Left something<br>at your hotel?</h1></div><div class="pitch">We'll check with your hotel in Korea. If they find your item, you can pay to have it shipped home.<div class="buttons"><button type="button" class="link" style="border:0;background:none" data-sheet="shCan">What can be shipped <i class="ph ph-caret-right"></i></button></div></div>
     <div class="wrap">
       <div class="info" id="qrNote" hidden><b>Requesting from <span class="hotelName"></span></b><br />You scanned this hotel's Goodlugg code, so the hotel is already filled in.</div>
       <div class="tags" style="margin-top:0"><span class="tag">Free to ask</span><span class="tag">We contact the hotel</span><span class="tag">Real people</span></div>
@@ -145,7 +145,8 @@
         <button type="button" class="linkbtn" data-go="r2">Edit details</button>
         <button type="button" class="linkbtn" data-go="dispose">Cancel my request</button>
       </div>
-      <div class="pv"><span class="pv-tag">Preview</span><span>Now play the hotel's part.</span><a href="hotel.html">Open the email the front desk gets</a></div>
+      <div class="pv"><span class="pv-tag">Preview</span><span>Now play the hotel's part:</span><a href="hotel.html">Open the email the front desk gets</a></div>
+      <div class="pv" data-pv></div>
     </div>
   </section>
 
@@ -361,6 +362,7 @@
       </div>
       <div class="card"><ol class="tl" id="trTl"></ol></div>
       <button type="button" class="btn grey" data-sheet="shTeam">Talk to our team</button>
+      <div class="pv guestOnly" data-pv></div>
     </div>
   </section>
 
@@ -383,6 +385,28 @@
       <h1 class="ttl">Your request is closed</h1>
       <p class="sub" id="closedSub">We told the hotel. You were not charged. We emailed you a confirmation.</p>
       <a class="btn ghost" href="hub.html">Back to Goodlugg Shipping</a>
+      <div class="pv" data-pv></div>
+    </div>
+  </section>
+
+  <!-- preview: what the guest receives -->
+  <section class="scr" id="msgs">
+    <div class="wrap">
+      <span class="pv-tag">Preview</span>
+      <h1 class="ttl">Messages sent to the guest</h1>
+      <p class="sub">Each step sends one message. Tap a message to open it.</p>
+      <div id="msgList"></div>
+      <div class="pv"><span class="pv-tag">Preview</span><span>What Goodlugg staff see and do:</span><a href="admin.html#lost">Open the admin</a></div>
+    </div>
+  </section>
+  <section class="scr" id="msg">
+    <div class="mail">
+      <div class="mail-meta" id="msgMeta"></div>
+      <div class="mail-card">
+        <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
+        <div class="mail-body" id="msgBody"></div>
+      </div>
+      <div class="mail-foot">Questions? Reply to this email and a person from our team will help.</div>
     </div>
   </section>
 </div>
@@ -445,6 +469,7 @@
   <span class="seg" id="ansSeg"><button type="button" data-a="found">Has it</button><button type="button" data-a="notfound">Not found</button></span>
   <button type="button" class="demo-btn" id="nextStatus" hidden>Next status</button>
   <a href="hotel.html">Hotel side</a>
+  <a href="admin.html#lost">Admin side</a>
 </div>
 </details>
 <script src="assets/ship.js?v=g4"></script>
@@ -465,7 +490,7 @@
   function range(speed) { var p = PRICE[speed][L.size] * (1 + (L.qty - 1) * 0.5); return "$" + Math.round(p * 0.86) + " to $" + Math.round(p * 1.15); }
   var view = /[?&]view=hotel/.test(location.search) ? "hotel" : "guest";
   var KEY = "studio_gls_lost";
-  var DEF = { hotel: "", name: "", room: "", type: "charger", desc: "", conf: "no", country: "Japan", city: "", qty: 1, size: "S", speed: "eco", tax: "no", status: 0, paid: 0, no: "RH-240117", found: 0, closed: 0, ans: "", inD: "", outD: "", email: "", zip: "", addr: "", phone: "", taxUp: 0, photoUp: 0 };
+  var DEF = { hotel: "", name: "", room: "", type: "charger", desc: "", conf: "no", country: "Japan", city: "", qty: 1, size: "S", speed: "eco", tax: "no", status: 0, paid: 0, no: "RH-240117", found: 0, closed: 0, ans: "", sent: 0, trk: "", inD: "", outD: "", email: "", zip: "", addr: "", phone: "", taxUp: 0, photoUp: 0 };
   function read() {
     var raw = S.load(KEY, null), o = {}, k;
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) raw = {};
@@ -480,6 +505,7 @@
     if (!/^\d{4}-\d\d-\d\d$/.test(o.outD)) o.outD = "";
     if (o.paid) o.found = 1;
     if (o.ans !== "yes" && o.ans !== "no") o.ans = "";
+    o.sent = o.sent || o.ans || o.found || o.paid || o.closed ? 1 : 0; o.trk = o.trk.slice(0, 40);
     return o;
   }
   var L = read();
@@ -505,6 +531,7 @@
     $$(".roomTxt").forEach(function (e) { e.textContent = L.room ? " (room " + L.room + ")" : ""; });
     $$(".keepUntil").forEach(function (e) { e.textContent = S.dateAdd(21); });
     $$(".countryName").forEach(function (e) { e.textContent = L.country; });
+    $$("[data-pv]").forEach(function (e) { e.innerHTML = '<span class="pv-tag">Preview</span><a href="#msgs">Messages sent to the guest (' + msgs().length + ')</a><a href="admin.html#lost">Goodlugg admin</a>'; });
   }
   function total() {
     var ship = PRICE[L.speed][L.size] * (1 + (L.qty - 1) * 0.5), fuel = ship * 0.08, fee = 5, pack = 2;
@@ -544,6 +571,7 @@
       if (L.status >= STEPS.length - 1) cls = "done";
       h += '<li class="' + cls + '"><b>' + s[0].replace("{c}", L.country) + "</b><span>" + s[1] + "</span>" +
         (i === 1 && L.status >= 1 ? '<div class="photos"><div><i class="ph ph-image"></i></div><div><i class="ph ph-image"></i></div></div><em>Photos taken at handover</em>' : "") +
+        (i === 2 && L.status >= 2 && L.trk ? "<em>Tracking number " + S.esc(L.trk) + "</em>" : "") +
         (i < L.status || L.status >= STEPS.length - 1 ? "<em>" + S.dateAdd(i * 2 - L.status * 2) + "</em>" : "") + "</li>";
     });
     $("#trTl").innerHTML = h;
@@ -643,7 +671,7 @@
     if (!S.need(["fEmail"])) return;
     L.email = $("#fEmail").value.trim();
     if (!$("#cAuth").checked || !$("#cTerms").checked) return S.toast("Please tick both boxes");
-    L.status = 0; L.paid = 0; L.closed = 0; L.found = L.conf === "yes" ? 1 : 0; L.ans = L.conf === "yes" ? "yes" : ""; save(); S.go(L.conf === "yes" ? "s0" : "wait");
+    L.status = 0; L.paid = 0; L.closed = 0; L.trk = ""; L.sent = 1; L.found = L.conf === "yes" ? 1 : 0; L.ans = L.conf === "yes" ? "yes" : ""; save(); S.go(L.conf === "yes" ? "s0" : "wait");
   });
   $("#s1Next").addEventListener("click", function () {
     if (!S.need(["aName", "aZip", "aAddr", "aCity", "aPhone"])) return;
@@ -696,7 +724,7 @@
     $$("button", this).forEach(function (x) { x.classList.toggle("on", x === b); });
     if (!L.hotel) { L.hotel = HOTELS[0]; L.name = L.name || "John Smith"; L.room = L.room || "1204"; L.desc = L.desc || "Black charger with white cable"; }
     /* a new hotel answer starts the after-answer steps again */
-    L.paid = 0; L.status = 0; L.closed = 0; L.found = b.getAttribute("data-a") === "found" ? 1 : 0; L.ans = L.found ? "yes" : "no"; save();
+    L.paid = 0; L.status = 0; L.closed = 0; L.trk = ""; L.sent = 1; L.found = b.getAttribute("data-a") === "found" ? 1 : 0; L.ans = L.found ? "yes" : "no"; save();
     S.go(b.getAttribute("data-a"));
   });
   $("#nextStatus").addEventListener("click", function () { L.status = (L.status + 1) % STEPS.length; save(); renderTrack(); });
@@ -707,6 +735,60 @@
     S.first = "track";
     $("#hdrBack").setAttribute("data-home", "hotel.html" + (from ? "#" + from : ""));
   }
+  /* preview: the messages each step sends to the guest, worked out from the saved request */
+  var CUR = "";
+  function msgs() {
+    var m = [];
+    if (!L.sent) return m;
+    m.push({ t: "req", s: "We received your request (" + L.no + ")" });
+    if (L.ans === "no" && !L.found) m.push({ to: "notfound", s: "The hotel has not found your item yet (" + L.no + ")" });
+    if (L.found && L.conf !== "yes") m.push({ to: "found", s: "Good news: the hotel has your item (" + L.no + ")" });
+    if (L.paid) {
+      m.push({ t: "paid", s: "Payment received (" + L.no + ")" });
+      if (L.status >= 1) m.push({ t: "pick", s: "We picked up your item from the hotel" });
+      if (L.status >= 2) m.push({ t: "ship", s: "Your item is on its way to " + L.country });
+      if (L.status >= 4) m.push({ t: "dlv", s: "Delivered: your request is complete" });
+    }
+    if (L.closed) m.push({ t: "closed", s: "Your request is closed (" + L.no + ")" });
+    return m;
+  }
+  function kv(a, b) { return '<div class="kv"><span>' + a + "</span><span>" + b + "</span></div>"; }
+  S.onShow.msgs = function () {
+    $("#msgList").innerHTML = msgs().map(function (m, n) {
+      return '<button type="button" class="card msg-row" data-msg="' + n + '"><span class="msg-n">' + (n + 1) + '</span><span class="msg-t"><b>' + S.esc(m.s) + '</b><span class="small">Email</span></span><i class="ph ph-caret-right"></i></button>';
+    }).join("");
+  };
+  $("#msgList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-msg]"); if (!b) return;
+    var m = msgs()[+b.getAttribute("data-msg")]; if (!m) return;
+    if (m.to) return S.go(m.to);
+    CUR = m.t; S.go("msg");
+  });
+  S.onShow.msg = function () {
+    var m = null, h = "";
+    msgs().forEach(function (x) { if (x.t && x.t === CUR) m = x; });
+    if (!m) return S.redirect("msgs");
+    var it = S.esc(itemShort()), cap = it.charAt(0).toUpperCase() + it.slice(1), ht = S.esc(L.hotel || "your hotel"), room = L.room ? " (room " + S.esc(L.room) + ")" : "";
+    var to = (L.city ? S.esc(L.city) + ", " : "") + L.country, svc = L.speed === "exp" ? "Express" : "Economy";
+    if (m.t === "req") {
+      h = '<span class="badge cond">Request ' + L.no + '</span><h3 style="margin-top:10px">We received your request</h3><p>We asked the front desk of <b>' + ht + "</b> about your " + it + room + '. Most hotels answer within 1 business day. <em class="small">Sample time</em></p>' +
+        '<div class="card flat">' + kv("Hotel", ht) + kv("Item", cap) + "</div><p>Nothing to pay yet. You only pay once the hotel has your item.</p>" + '<button type="button" class="btn" data-go="wait">See my request</button>';
+    } else if (m.t === "paid") {
+      h = '<span class="badge ok">Paid</span><h3 style="margin-top:10px">Payment received</h3><p>Thank you. We are scheduling the pickup with <b>' + ht + '</b>.</p><div class="card flat">' +
+        kv("Item", cap + ", " + L.qty + (L.qty > 1 ? " items" : " item")) + kv("Ship to", to) + kv("Service", svc) + '<div class="kv total"><span>Estimate paid</span><span>' + S.money(L.paid) + "</span></div></div>" + '<button type="button" class="btn" data-go="track">Track my item</button>';
+    } else if (m.t === "pick") {
+      h = '<h3>We picked up your item</h3><p>Your ' + it + " was received from <b>" + ht + '</b> as stored and photographed at handover. It is being weighed and packed at the Goodlugg hub.</p><button type="button" class="btn" data-go="track">Track my item</button>';
+    } else if (m.t === "ship") {
+      h = '<h3>Your item left Korea</h3><p>Your ' + it + " is on its way to " + L.country + '.</p><div class="card flat">' + kv("Tracking number", L.trk ? S.esc(L.trk) : "Sent as soon as the carrier confirms") + kv("Ship to", to) + kv("Service", svc) + "</div>" + '<button type="button" class="btn" data-go="track">Track my item</button>';
+    } else if (m.t === "dlv") {
+      h = '<span class="badge ok">Delivered</span><h3 style="margin-top:10px">Your item was delivered</h3><p>Your ' + it + " was handed over at the delivery address in " + L.country + ". The hotel's case is closed. Thank you for using Goodlugg.</p>";
+    } else {
+      h = '<span class="badge grey">Closed</span><h3 style="margin-top:10px">Your request is closed</h3><p>' + (L.found ? "We told the hotel you do not need the item back. They handle it under their own lost and found policy." : "We told the hotel to stop looking.") + " You were not charged.</p>";
+    }
+    $("#msgMeta").innerHTML = "<b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>To</b> " + S.esc(L.email || "the guest's email") + "<br /><b>Subject</b> " + S.esc(m.s);
+    $("#msgBody").innerHTML = h;
+  };
+
   /* sample request: fills the three request steps so the whole flow can be walked through */
   function iso(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   document.addEventListener("click", function (e) {
