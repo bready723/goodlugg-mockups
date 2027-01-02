@@ -183,3 +183,19 @@ html.sheet-open { overflow: hidden; }
   .hub .cover.shop:before { background-position: 62% center; }
   .hub .staff { padding: 26px 14px 0; }
 }
+
+/* sample filler beside a form title, and the preview link boxes that connect the guest and hotel pages */
+.ttl-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ttl-row .ttl { flex: 1; min-width: 0; }
+.btn-sample { flex: none; margin-top: 5px; min-height: 40px; padding: 6px 12px; border: 1.5px solid #512a72; border-radius: 10px; background: #faf8fc; color: #512a72; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 20px 0 0; padding: 12px 14px; border: 1px dashed #b9a9cc; border-radius: 12px; background: #faf8fc; font-size: 13.5px; color: #4a4a4a; text-align: left; }
+.pv-tag { flex: none; padding: 2px 8px; border-radius: 999px; background: #ece6f3; color: #512a72; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.pv a { color: #512a72; font-weight: 600; }
+
+/* the real COEX counter: photo, name, where it is and a map link */
+.card.loc { padding: 0; overflow: hidden; }
+.loc-img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 567; object-fit: cover; }
+.loc-body { padding: 14px 16px 16px; }
+.loc-act { display: flex; justify-content: flex-end; margin-top: 12px; }
+.loc-act.mid { justify-content: center; }
+.loc-act .btn { text-decoration: none; }

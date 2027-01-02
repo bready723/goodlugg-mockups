@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <link rel="stylesheet" href="assets/studio.css?v=s2" />
-<link rel="stylesheet" href="assets/site.css?v=w3" /></head>
+<link rel="stylesheet" href="assets/site.css?v=w7" /></head>
 <body>
 <header class="site-hdr">
   <div class="site-hdr-in">
@@ -34,11 +34,15 @@
 
   <!-- landing -->
   <section class="scr" id="home">
-    <div class="cover lead addr"><span class="kicker">COEX, Seoul</span><h1>Your Korean<br>shipping address</h1></div><div class="pitch">Use your free COEX address at checkout. Pick up your order in person at Goodlugg Station. This service is for pickup only.<div class="buttons"><button type="button" class="btn pill startBtn" data-go="k1">Get my address</button><button type="button" class="link" style="border:0;background:none" data-sheet="shShops">Which shops work <i class="ph ph-caret-right"></i></button></div></div>
+    <div class="cover lead addr"><span class="kicker">COEX, Seoul</span><h1>Your Korean<br>shipping address</h1></div><div class="pitch">Use your free COEX address at checkout. Pick up your order in person at the Goodlugg Luggage Center. This service is for pickup only.<div class="buttons"><button type="button" class="btn pill startBtn" data-go="k1">Get my address</button><button type="button" class="link" style="border:0;background:none" data-sheet="shShops">Which shops work <i class="ph ph-caret-right"></i></button></div></div>
     <div class="wrap">
-      <div class="card">
-        <div style="display:flex;gap:10px;align-items:center"><i class="ph ph-map-pin" style="font-size:22px;color:var(--purple)"></i><b style="font-size:16px">Goodlugg Station @COEX</b></div>
-        <div class="small" style="margin:6px 0 0 32px">COEX Mall B2, by Starfield Library, Seoul<br />Open 365 days, 10:30 to 20:30</div>
+      <div class="card loc">
+        <img class="loc-img" src="assets/img/coex-luggage-center.jpg" alt="The Goodlugg Luggage Center counter at Coex" width="960" height="567" />
+        <div class="loc-body">
+          <div style="display:flex;gap:8px;align-items:center"><i class="ph ph-map-pin" style="font-size:22px;color:var(--purple)"></i><b style="font-size:16px">Goodlugg Luggage Center at Coex</b></div>
+          <div class="small" style="margin:6px 0 0 30px">COEX Mall B2 (B201), directly below Starbucks at Starfield Library<br />Open 365 days, 10:30 to 20:30</div>
+          <div class="loc-act"><a class="btn sm" href="https://www.goodlugg.com/delivery/19/location/446366" target="_blank" rel="noopener">View Location</a></div>
+        </div>
       </div>
       <h2 class="h2">How it works</h2>
       <div class="card">
@@ -46,8 +50,8 @@
           <li><b>Get your address and code</b><span>Free. Name and email only.</span></li>
           <li><b>Shop and paste it at checkout</b><span>Your code goes in the name and address lines.</span></li>
           <li><b>Tell us what is coming</b><span>Shop, order number and when it arrives.</span></li>
-          <li><b>We send a photo when it arrives</b><span>Your box is kept safely at the station.</span></li>
-          <li><b>Pick up at COEX</b><span>Show your pickup QR code and passport at Goodlugg Station.</span></li>
+          <li><b>We send a photo when it arrives</b><span>Your box is kept safely at the Luggage Center.</span></li>
+          <li><b>Pick up at COEX</b><span>Show your pickup QR code and passport at the Goodlugg Luggage Center.</span></li>
         </ol>
       </div>
       <h2 class="h2">Price</h2>
@@ -167,7 +171,7 @@
         <div class="box-ph"><i class="ph ph-package"></i><small>Photo of the outside</small></div>
         <div style="margin-top:10px"><b><span id="arrCount"></span> received</b><div class="small">Outside checked, no damage. We do not open your box.</div></div>
       </div>
-      <h2 class="h2">Pick up at COEX</h2><p>Goodlugg Station @COEX, COEX Mall B2 by Starfield Library</p>
+      <h2 class="h2">Pick up at COEX</h2><p>Goodlugg Luggage Center at Coex, COEX Mall B2 (B201), directly below Starbucks at Starfield Library</p>
       <div class="card" id="bodyPickup">
         <div class="row2">
           <div><label class="lbl">Arrived</label><div class="inp" style="background:var(--bg)" id="arrDate"></div></div>
@@ -183,7 +187,7 @@
           <span class="stepper"><button type="button" id="dMinus" aria-label="Fewer days">&minus;</button><b id="dVal">2</b><span>days</span><button type="button" id="dPlus" aria-label="More days">+</button></span>
           <span style="text-align:right"><span class="small">Est. storage</span><br /><b id="estSto" style="color:var(--purple);font-size:17px"></b></span>
         </div>
-        <p class="small" style="margin:8px 0 0">Days count from arrival to pickup. Pay at the station. Show your QR and passport to collect.</p>
+        <p class="small" style="margin:8px 0 0">Days count from arrival to pickup. Pay at the counter. Show your QR and passport to collect.</p>
       </div>
     </div>
     <div class="bar"><button type="button" class="btn" id="arrNext">Get my pickup QR</button></div>
@@ -193,17 +197,18 @@
   <section class="scr" id="pickup">
     <div class="wrap">
       <span class="badge ok">Ready for pickup</span>
-      <h1 class="ttl">Show this at the station</h1>
+      <h1 class="ttl">Show this at the counter</h1>
       <div class="card" style="text-align:center">
         <div class="qr" id="qrBox"></div>
         <b>Your QR and your passport</b>
-        <div class="small">Goodlugg Station @COEX, COEX Mall B2 by Starfield Library<br />Open 365 days, 10:30 to 20:30</div>
+        <div class="small">Goodlugg Luggage Center at Coex<br />COEX Mall B2 (B201), directly below Starbucks at Starfield Library<br />Open 365 days, 10:30 to 20:30</div>
+        <div class="loc-act mid"><a class="btn sm ghost" href="https://www.goodlugg.com/delivery/19/location/446366" target="_blank" rel="noopener">View Location</a></div>
       </div>
       <div class="card">
         <div class="kv"><span>Box</span><span><span class="shop"></span>, <span id="puCount"></span></span></div>
         <div class="kv"><span>Pickup</span><span id="puDate"></span></div>
-        <div class="kv total"><span>Storage, pay at the station</span><span id="puFee"></span></div>
-        <p class="small" style="margin:8px 0 0">If you come later, extra days are added at the station.</p>
+        <div class="kv total"><span>Storage, pay at the counter</span><span id="puFee"></span></div>
+        <p class="small" style="margin:8px 0 0">If you come later, extra days are added at the counter.</p>
       </div>
     </div>
     <div class="bar"><button type="button" class="btn grey" style="flex:1" data-go="arrived">Change pickup date</button><button type="button" class="btn" style="flex:1" id="dirBtn">Get directions</button></div>
@@ -230,7 +235,7 @@
     <li><b>Not accepted:</b> cash-on-delivery orders, chilled or frozen food, live plants, and restricted items.</li>
     <li><b>Box without your code:</b> we hold it and ask you for the order details. It may take longer.</li>
     <li><b>Arrival photo:</b> outside of the box only. We do not open it.</li>
-    <li><b>Returns to the shop:</b> please arrange the return with the shop. We can hand the box to their courier at the station.</li>
+    <li><b>Returns to the shop:</b> please arrange the return with the shop. We can hand the box to their courier at the counter.</li>
     <li><b>Storage limit:</b> 30 days from arrival. We contact you before the limit. <span class="small">Sample</span></li>
   </ul>
 </div>
@@ -316,8 +321,8 @@
     var c = code(), nm = (K.name || "SMITH JOHN").toUpperCase();
     $$(".code").forEach(function (e) { e.textContent = c; });
     $("#aRec").textContent = nm + " " + c;
-    $("#aKo").textContent = "서울특별시 강남구 영동대로 513, 코엑스몰 지하 2층 굿럭 스테이션 (" + c + ")";
-    $("#aEn").textContent = "B2 Goodlugg Station, COEX Mall, 513 Yeongdong-daero, Gangnam-gu, Seoul (" + c + ")";
+    $("#aKo").textContent = "서울 강남구 영동대로 513, 코엑스몰 B2 B201 굿럭 (" + c + ")";
+    $("#aEn").textContent = "Goodlugg Luggage Center, B201, B2 COEX Mall, 513 Yeongdong-daero, Gangnam-gu, Seoul (" + c + ")";
     var o = ord(); $$(".shop").forEach(function (e) { e.textContent = o ? o.shop : "Olive Young"; });
     $$(".shopH").forEach(function (e) { e.textContent = o && o.shop !== "Other shop" ? o.shop : ""; });
     $$(".startBtn").forEach(function (e) { e.textContent = K.code ? "My address and boxes" : "Get my address"; e.setAttribute("data-go", K.code ? "boxes" : "k1"); });

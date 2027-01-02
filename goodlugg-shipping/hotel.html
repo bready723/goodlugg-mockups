@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <link rel="stylesheet" href="assets/studio.css?v=s2" />
-<link rel="stylesheet" href="assets/site.css?v=w3" /></head>
+<link rel="stylesheet" href="assets/site.css?v=w7" /></head>
 <body class="hotel">
 <header class="site-hdr">
   <div class="site-hdr-in">
@@ -34,7 +34,7 @@
 
   <!-- 1 confirm: one-tap link -->
   <section class="scr" id="h1">
-    <div class="cover  lost"><span class="kicker">Hotel desk</span><h1>Lost item request</h1></div><div class="mail"><div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span>: is this guest item with you? (<span class="guest"></span>, checked out <span class="outDate"></span>)</div>
+    <div class="cover  lost"><span class="kicker">Hotel desk</span><h1>Lost item request</h1></div><div class="mail"><div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>To</b> Front desk, <span class="hotelNm"></span><br /><b>Subject</b> [Goodlugg] Room <span class="room"></span>: is this guest item with you? (<span class="guest"></span>, checked out <span class="outDate"></span>)</div>
       <div class="mail-card">
         <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
         <div class="mail-body">
@@ -63,6 +63,7 @@
       <h1 class="ttl">Thank you. That is all for now.</h1>
       <p class="sub">We told the guest. Once they add their address and pay, we email you the pickup time. Please keep the item as it is.</p>
       <button type="button" class="btn ghost" data-go="h2">See the pickup notice</button>
+      <div class="pv" data-pv="found"></div>
     </div>
   </section>
   <section class="scr" id="h1no">
@@ -71,6 +72,7 @@
       <h1 class="ttl">Thank you for checking.</h1>
       <p class="sub">We told the guest. The request stays open for 14 days. If the item turns up, tap the button in the same email.</p>
       <button type="button" class="btn ghost" data-go="h1yes">We found it later</button>
+      <div class="pv" data-pv="notfound"></div>
     </div>
   </section>
 
@@ -104,7 +106,7 @@
     <div class="mail">
       <span class="eyebrow">STEP 2: SENT AUTOMATICALLY AFTER THE GUEST PAYS</span>
       <h1 class="ttl">Pickup time and authorization by email</h1>
-      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: pickup on <span class="pickDate"></span></div>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>To</b> Front desk, <span class="hotelNm"></span><br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: pickup on <span class="pickDate"></span></div>
       <div class="mail-card">
         <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
         <div class="mail-body">
@@ -150,7 +152,7 @@
     <div class="mail">
       <span class="eyebrow">STEP 4: CLOSED AUTOMATICALLY</span>
       <h1 class="ttl">The hotel is told when it arrives</h1>
-      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: received by the guest, case closed</div>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>To</b> Front desk, <span class="hotelNm"></span><br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: received by the guest, case closed</div>
       <div class="mail-card">
         <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
         <div class="mail-body">
@@ -169,7 +171,7 @@
     <div class="mail">
       <span class="eyebrow">WHEN THE GUEST CHOOSES NOT TO RECEIVE IT</span>
       <h1 class="ttl">Goodlugg tells the hotel to dispose of it</h1>
-      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: the guest does not need it back</div>
+      <div class="mail-meta"><b>From</b> Goodlugg &lt;lostitem@goodlugg.com&gt;<br /><b>To</b> Front desk, <span class="hotelNm"></span><br /><b>Subject</b> [Goodlugg] Room <span class="room"></span> lost item: the guest does not need it back</div>
       <div class="mail-card">
         <div class="mail-head"><img alt="Goodlugg" src="assets/img/logo.png" />Hotel Lost Item Delivery</div>
         <div class="mail-body">
@@ -259,7 +261,7 @@
 (function () {
   var S = Ship, $ = S.$, $$ = S.$$;
   var raw = S.load("studio_gls_lost", null), L = {};
-  if (raw && typeof raw === "object" && !Array.isArray(raw)) ["name", "room", "country", "desc", "outD"].forEach(function (k) { if (typeof raw[k] === "string") L[k] = raw[k].trim(); });
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) ["name", "room", "country", "desc", "outD", "hotel"].forEach(function (k) { if (typeof raw[k] === "string") L[k] = raw[k].trim(); });
   if (!/^\d{4}-\d\d-\d\d$/.test(L.outD || "")) L.outD = "";
   /* the guest's own details when a request exists; sample details otherwise. A room the guest left blank is never invented. */
   var guest = L.name || "John Smith", hasRoom = !L.name || !!L.room, room = L.name ? L.room : "1204", country = L.country || "Japan";
@@ -267,7 +269,7 @@
   /* first phrase of the guest's description; only an ordinary capital is lowered, so "iPhone" and "USB" stay as typed */
   var item = ((L.desc || "Black charger with white cable").split(/[,.]/)[0]).trim().replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); }) || "item";
   function set(cls, v) { $$("." + cls).forEach(function (e) { e.textContent = v; }); }
-  set("guest", guest); set("room", room); set("item", item); set("country", country);
+  set("guest", guest); set("room", room); set("item", item); set("country", country); set("hotelNm", (L.name && L.hotel) || "Sample Hotel Seoul Myeongdong");
   /* no room on the request: subjects name the guest, sentences say "their room", tables say "not given" */
   if (!hasRoom) $$(".room").forEach(function (e) {
     var p = e.previousSibling, lead = p && p.nodeType === 3 ? p.nodeValue : "";
@@ -275,6 +277,19 @@
     else if (/in room $/.test(lead)) { p.nodeValue = lead.replace(/in room $/, "in their room"); e.textContent = ""; }
     else e.textContent = /room $/i.test(lead) ? "not given" : "Not given";
   });
+  /* the front desk's answer goes into the guest's request, so the guest page shows it */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest('[data-go="h1yes"], [data-go="h1no"]'); if (!b) return;
+    var r = S.load("studio_gls_lost", null);
+    if (!r || typeof r !== "object" || Array.isArray(r) || !r.name || r.paid || r.closed) return;
+    r.ans = b.getAttribute("data-go") === "h1yes" ? "yes" : "no"; r.found = r.ans === "yes" ? 1 : 0; S.save("studio_gls_lost", r);
+  });
+  $$("[data-pv]").forEach(function (box) {
+    box.innerHTML = '<span class="pv-tag">Preview</span>' + (L.name
+      ? '<span>The guest has been told.</span><a href="lost-item.html#' + box.getAttribute("data-pv") + '">See the email the guest gets</a>'
+      : '<span>No guest request yet.</span><a href="lost-item.html#r1">Start one as the guest</a>');
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
   /* the guest changed the request in another tab or frame: show the new details */
   window.addEventListener("storage", function (e) { if (e.key === "studio_gls_lost" || e.key === null) location.reload(); });
   set("outDate", L.outD ? nice(L.outD) : S.dateAdd(-3)); set("pickDate", S.dateAdd(2));

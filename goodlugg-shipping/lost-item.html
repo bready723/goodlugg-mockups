@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 <link rel="stylesheet" href="assets/studio.css?v=s2" />
-<link rel="stylesheet" href="assets/site.css?v=w3" /></head>
+<link rel="stylesheet" href="assets/site.css?v=w7" /></head>
 <body>
 <header class="site-hdr">
   <div class="site-hdr-in">
@@ -65,7 +65,7 @@
   <!-- request 1 -->
   <section class="scr" id="r1" data-flow="Request" data-step="1" data-of="3">
     <div class="wrap">
-      <h1 class="ttl">Where did you stay?</h1>
+      <div class="ttl-row"><h1 class="ttl">Where did you stay?</h1><button type="button" class="btn-sample" data-sample>Fill sample info</button></div>
       <p class="sub">We use this to ask the right front desk.</p>
       <label class="lbl" for="fHotel">Hotel name<span class="req">*</span></label>
       <input class="inp" id="fHotel" placeholder="Search hotel name" autocomplete="off" />
@@ -86,7 +86,7 @@
   <!-- request 2 -->
   <section class="scr" id="r2" data-flow="Request" data-step="2" data-of="3">
     <div class="wrap">
-      <h1 class="ttl">What did you leave behind?</h1>
+      <div class="ttl-row"><h1 class="ttl">What did you leave behind?</h1><button type="button" class="btn-sample" data-sample>Fill sample info</button></div>
       <p class="sub">Pick the closest type.</p>
       <div class="chips" id="typeChips">
         <button type="button" class="chip on" data-g="type" data-v="charger">Charger / cable</button>
@@ -108,7 +108,7 @@
   <!-- request 3 -->
   <section class="scr" id="r3" data-flow="Request" data-step="3" data-of="3">
     <div class="wrap">
-      <h1 class="ttl">How can we reach you?</h1>
+      <div class="ttl-row"><h1 class="ttl">How can we reach you?</h1><button type="button" class="btn-sample" data-sample>Fill sample info</button></div>
       <label class="lbl" style="margin-top:8px">Has the hotel already confirmed they have your item?</label>
       <button type="button" class="opt on" data-g="conf" data-v="no"><span class="dot"></span><span><b>No, please check for me</b><span class="d">Goodlugg contacts the hotel and emails you the answer.</span></span></button>
       <button type="button" class="opt" data-g="conf" data-v="yes"><span class="dot"></span><span><b>Yes, the hotel has it</b><span class="d">Go straight to shipping and payment.</span></span></button>
@@ -145,6 +145,7 @@
         <button type="button" class="linkbtn" data-go="r2">Edit details</button>
         <button type="button" class="linkbtn" data-go="dispose">Cancel my request</button>
       </div>
+      <div class="pv"><span class="pv-tag">Preview</span><span>Now play the hotel's part.</span><a href="hotel.html">Open the email the front desk gets</a></div>
     </div>
   </section>
 
@@ -464,7 +465,7 @@
   function range(speed) { var p = PRICE[speed][L.size] * (1 + (L.qty - 1) * 0.5); return "$" + Math.round(p * 0.86) + " to $" + Math.round(p * 1.15); }
   var view = /[?&]view=hotel/.test(location.search) ? "hotel" : "guest";
   var KEY = "studio_gls_lost";
-  var DEF = { hotel: "", name: "", room: "", type: "charger", desc: "", conf: "no", country: "Japan", city: "", qty: 1, size: "S", speed: "eco", tax: "no", status: 0, paid: 0, no: "RH-240117", found: 0, closed: 0, inD: "", outD: "", email: "", zip: "", addr: "", phone: "", taxUp: 0, photoUp: 0 };
+  var DEF = { hotel: "", name: "", room: "", type: "charger", desc: "", conf: "no", country: "Japan", city: "", qty: 1, size: "S", speed: "eco", tax: "no", status: 0, paid: 0, no: "RH-240117", found: 0, closed: 0, ans: "", inD: "", outD: "", email: "", zip: "", addr: "", phone: "", taxUp: 0, photoUp: 0 };
   function read() {
     var raw = S.load(KEY, null), o = {}, k;
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) raw = {};
@@ -478,6 +479,7 @@
     if (!/^\d{4}-\d\d-\d\d$/.test(o.inD)) o.inD = "";
     if (!/^\d{4}-\d\d-\d\d$/.test(o.outD)) o.outD = "";
     if (o.paid) o.found = 1;
+    if (o.ans !== "yes" && o.ans !== "no") o.ans = "";
     return o;
   }
   var L = read();
@@ -485,6 +487,8 @@
   function save() { S.save(KEY, L); }
   /* another tab (or the preview frames) changed the request: show that version here too */
   window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) { L = read(); if (view === "hotel" && !L.hotel) { L.hotel = HOTELS[0]; L.name = "John Smith"; L.room = "1204"; L.desc = "Black charger with white cable"; } S.go(S.cur); } });
+
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { L = read(); S.go(S.cur); } });
 
   function itemShort() {
     var d = (L.desc || "").trim();
@@ -555,6 +559,7 @@
     if (L.outD && !$("#fOut").value) $("#fOut").value = L.outD;
   };
   S.onShow.r3 = function () { S.sync("conf", L.conf); $("#r3Next").textContent = L.conf === "yes" ? "Next: ship it home" : "Send my request"; if (!$("#fEmail").value) $("#fEmail").value = L.email; };
+  S.onShow.wait = function () { if (view !== "hotel" && L.ans) S.redirect(L.ans === "yes" ? "found" : "notfound"); };
   S.onShow.found = function () { L.found = 1; save(); };
   S.onShow.s2 = function () {
     S.sync("tax", L.tax); $("#taxYes").hidden = L.tax !== "yes";
@@ -638,7 +643,7 @@
     if (!S.need(["fEmail"])) return;
     L.email = $("#fEmail").value.trim();
     if (!$("#cAuth").checked || !$("#cTerms").checked) return S.toast("Please tick both boxes");
-    L.status = 0; L.paid = 0; L.closed = 0; L.found = L.conf === "yes" ? 1 : 0; save(); S.go(L.conf === "yes" ? "s0" : "wait");
+    L.status = 0; L.paid = 0; L.closed = 0; L.found = L.conf === "yes" ? 1 : 0; L.ans = L.conf === "yes" ? "yes" : ""; save(); S.go(L.conf === "yes" ? "s0" : "wait");
   });
   $("#s1Next").addEventListener("click", function () {
     if (!S.need(["aName", "aZip", "aAddr", "aCity", "aPhone"])) return;
@@ -691,7 +696,7 @@
     $$("button", this).forEach(function (x) { x.classList.toggle("on", x === b); });
     if (!L.hotel) { L.hotel = HOTELS[0]; L.name = L.name || "John Smith"; L.room = L.room || "1204"; L.desc = L.desc || "Black charger with white cable"; }
     /* a new hotel answer starts the after-answer steps again */
-    L.paid = 0; L.status = 0; L.closed = 0; L.found = b.getAttribute("data-a") === "found" ? 1 : 0; save();
+    L.paid = 0; L.status = 0; L.closed = 0; L.found = b.getAttribute("data-a") === "found" ? 1 : 0; L.ans = L.found ? "yes" : "no"; save();
     S.go(b.getAttribute("data-a"));
   });
   $("#nextStatus").addEventListener("click", function () { L.status = (L.status + 1) % STEPS.length; save(); renderTrack(); });
@@ -702,6 +707,21 @@
     S.first = "track";
     $("#hdrBack").setAttribute("data-home", "hotel.html" + (from ? "#" + from : ""));
   }
+  /* sample request: fills the three request steps so the whole flow can be walked through */
+  function iso(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-sample]")) return;
+    L.hotel = HOTELS[0]; L.name = "Emma Wilson"; L.room = "1507"; L.inD = iso(-4); L.outD = iso(-2);
+    L.type = "clothing"; L.desc = "Navy wool scarf, left in the wardrobe"; L.conf = "no"; L.email = "emma.wilson@example.com"; save();
+    $("#fHotel").value = L.hotel; $("#fName").value = L.name; $("#fRoom").value = L.room; $("#fIn").value = L.inD; $("#fOut").value = L.outD;
+    $("#fDesc").value = L.desc; $("#fEmail").value = L.email; $("#fMsgId").value = "+1 212 555 0142"; $("#cAuth").checked = $("#cTerms").checked = true;
+    $$('[data-g="type"]').forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-v") === L.type); x.setAttribute("aria-pressed", x.getAttribute("data-v") === L.type); });
+    renderCheck(); S.sync("conf", L.conf); $("#r3Next").textContent = "Send my request"; sug.hidden = true;
+    $$(".inp.bad").forEach(function (x) { x.classList.remove("bad"); });
+    var next = $("#" + S.cur + " .bar .btn:not(.back)");
+    S.toast("Sample info filled. Tap [" + (next ? next.textContent.trim() : "Next") + "].");
+  });
+
   /* what a visitor has typed survives a reload or a phone that drops the tab */
   var BIND = { fHotel: "hotel", fName: "name", fRoom: "room", fIn: "inD", fOut: "outD", fDesc: "desc", fEmail: "email", aZip: "zip", aAddr: "addr", aCity: "city", aPhone: "phone" }, draft = 0;
   Object.keys(BIND).forEach(function (id) {
