@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/ship.css?v=g2" />
 <style>.svc-item.shipping{color:inherit;text-decoration:none}.svc-item.shipping:hover{border-color:#512a72}.svc-item.w3>img{max-width:36%;object-fit:contain;object-position:right bottom}.svc-item.w3:nth-child(n+5) .svc-name{max-width:88%}.svc-item.w3:nth-child(n+5)>img{height:44px}.svc-item.w3.shipping>img{height:53px} @media(max-width:380px){.svc-item.w3{padding:14px 9px;min-height:115px}.svc-item.w3 .svc-name{font-size:13px}.svc-item.w3>img{height:38px;max-width:31%}.svc-item.w3:nth-child(n+5)>img{height:37px}}</style>
-<link rel="stylesheet" href="assets/site.css?v=w4" />
+<link rel="stylesheet" href="assets/site.css?v=w6" />
 </head>
 <body class="home">
 <header class="site-hdr">
@@ -74,18 +74,14 @@
     }
     function render(l) {
       document.getElementById("svc").innerHTML =
-        item("w3", ["green", "PREMIUM"], "Door2Door Delivery<br/>across Korea", "Any Routes", "service_d2d.png") +
-        item("w3", ["pink", "Ask Goodlugg AI"], "Korea Luggage Delivery", "Selected Routes", "standing_tiger.png") +
-        item("w3", ["blue", "Global 20 Cities"], "Hotel-Airport Delivery", "", "service_sdd_small.png") +
-        item("w3", ["orange", "Global 700+ Cities"], "Realtime Storage", "", "service_rs.svg") +
-        item("w3 shipping", ["purple", "NEW"], "Goodlugg<br/>Shipping <span class=\"studio\">Studio</span>", "", "service_iss.svg", false, "hub.html") +
-        item("w3", ["orange", "Incheon Airport"], "Baggage Free<br/>(for Disability)", "", "service_bf_disability.svg") +
-        item("w3", null, "Baggage Free<br/>(for PRMs)", "", "service_bf_prms.svg") +
-        item("w3", null, "Dubai<br/>Delivery", "", "service_icd.svg") +
-        '<div class="svc-susp"><div class="svc-div">Temporarily Suspended</div>' +
-        item("", null, "Golf Club<br/>Delivery", "", "service_gcd.svg", true) +
-        item("", null, "US VIP<br/>Delivery", "", "service_usd.svg", true) +
-        "</div>";
+        item("big", ["green", "PREMIUM"], "Door2Door Delivery<br/>across Korea", "Any Routes", "service_d2d.png") +
+        item("big", ["pink", "Ask Goodlugg AI"], "Korea Luggage Delivery", "Selected Routes", "standing_tiger.png") +
+        item("big", ["blue", "Global 20 Cities"], "Hotel-Airport Delivery", "", "service_sdd_small.png") +
+        item("big", ["orange", "Global 700+ Cities"], "Realtime Storage", "", "service_rs.svg") +
+        item("sm", ["orange", "Incheon Airport"], "Baggage Free<br/>(for Disability)", "", "service_bf_disability.svg") +
+        item("sm", null, "Baggage Free<br/>(for PRMs)", "", "service_bf_prms.svg") +
+        item("sm", null, "Dubai<br/>Delivery", "", "service_icd.svg") +
+        item("wide shipping", ["purple", "NEW"], "Goodlugg Shipping Studio", "From shopping finds to forgotten belongings.", "service_iss.svg", false, "hub.html");
     }
     render("a");
   })();

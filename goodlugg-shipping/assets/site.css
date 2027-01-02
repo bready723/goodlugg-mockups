@@ -90,8 +90,6 @@ details.tools .demo { position: absolute; right: 24px; top: 0; margin-top: 0; }
 @keyframes demoPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(199, 194, 46, 0.7); } 50% { box-shadow: 0 0 0 6px rgba(199, 194, 46, 0); } }
 body:has(#wait.on, #track.on, #boxes.on) .tools:not([open]) summary::before { animation: demoPulse 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .tools summary::before { animation: none !important; } }
-/* home card: same wordmark as the hub, "Studio" in Goodlugg purple */
-.svc-name .studio { color: #512a72; }
 html.sheet-open { overflow: hidden; }
 .totop { bottom: calc(var(--bar-h, 0px) + 16px + env(safe-area-inset-bottom)); }
 /* a long word, link or name typed by a visitor wraps instead of running off the screen */
@@ -113,8 +111,34 @@ html.sheet-open { overflow: hidden; }
 
 .hub .app { min-height: 0; padding-bottom: 40px; }
 
-/* the suspended group is a plain part of the grid on a phone, a framed group on desktop */
-.svc-susp { display: contents; }
+/* home service cards, measured on www.goodlugg.com at 393px: six columns, large cards span three,
+   small cards span two, white cards with a soft shadow, speech-bubble badges.
+   The large Goodlugg Shipping Studio card takes the place of the suspended row. */
+.home .svc { grid-template-columns: repeat(6, 1fr); gap: 12px 8px; padding: 25px 12px 20px; }
+.home .svc .svc-item { grid-column: span 3; height: 108px; min-height: 0; padding: 16px; border: 0; border-radius: 12px; background: #fff; box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.16); color: #333; text-decoration: none; }
+.home .svc .svc-item.sm { grid-column: span 2; height: 84px; padding: 8px; }
+.home .svc .svc-item.wide { grid-column: 1 / -1; }
+.home .svc .svc-name { font-size: 14px; font-weight: 500; line-height: 20px; color: #000; max-width: none; letter-spacing: -0.1px; }
+.home .svc .sm .svc-name { font-size: 12px; line-height: 17px; }
+.home .svc .wide .svc-name { font-size: 16px; line-height: 22px; }
+.home .svc .svc-sub { position: absolute; left: 16px; bottom: 14px; margin: 0; max-width: 62%; font-size: 12px; font-weight: 500; line-height: 17px; color: #512972; }
+.home .svc .svc-sub::before { content: "- "; }
+.home .svc .wide .svc-sub::before { content: none; }
+.home .svc .svc-item > img { position: absolute; height: 54px; right: 5%; bottom: 0; max-width: 46%; }
+.home .svc .svc-item > img[src*="service_sdd"] { height: 65px; }
+.home .svc .svc-item > img[src*="service_rs"] { height: 47px; right: 8px; bottom: 6px; }
+.home .svc .sm > img { height: 40px; right: 3px; bottom: 11px; }
+.home .svc .sm > img[src*="bf_prms"] { height: 50px; bottom: 5px; }
+.home .svc .sm > img[src*="service_icd"] { height: 34px; right: 7px; bottom: 10px; }
+.home .svc .wide > img { height: 64px; right: 16px; bottom: 10px; }
+.home .bubble { --b: #ff7706; top: -12px; left: 0; padding: 4px 8px; border-radius: 28px; background: var(--b); color: #fff; font-size: 10px; font-weight: 700; line-height: 15px; letter-spacing: 0; }
+.home .bubble::after { content: ""; position: absolute; bottom: -5px; left: 17px; transform: translateX(-50%); border-style: solid; border-width: 6px 2px 0; border-color: var(--b) transparent transparent; }
+.home .bubble.green { --b: #9cc300; color: #512772; }
+.home .bubble.pink { --b: hotpink; }
+.home .bubble.blue { --b: #4c89f7; }
+.home .bubble.orange { --b: #ff7706; }
+.home .bubble.purple { --b: #512a72; box-shadow: 0 0 0 1.5px #fff; }
+.home .svc > .svc-item:nth-child(-n + 2) .bubble, .home .svc .sm .bubble { top: -17px; }
 
 /* ---------- tablet and desktop: white page, real widths ---------- */
 @media (min-width: 431px) {
@@ -132,27 +156,17 @@ html.sheet-open { overflow: hidden; }
   .home .banner { max-width: 810px; margin: 0 auto; }
   .home .banner img { border-radius: 12px 12px 0 0; }
   .home .svc { grid-template-columns: repeat(12, 1fr); gap: 40px 12px; padding: 42px max(15px, calc(50% - 405px)) 50px; background: #4d3866; }
-  .home .svc .svc-item, .home .svc .svc-item.w3 { grid-column: span 3; height: 108px; min-height: 0; padding: 16px; border: 0; border-radius: 12px; box-shadow: 2px 2px 11px rgba(0, 0, 0, 0.16); opacity: 1; }
-  .home .svc > .svc-item:nth-child(n + 5) { grid-column: span 2; }
-  .home .svc .svc-name, .home .svc .svc-item.w3 .svc-name { font-size: 16px; font-weight: 500; line-height: 1.32; color: #000; max-width: none; letter-spacing: -0.01em; }
+  .home .svc .svc-item { grid-column: span 3; height: 108px; padding: 16px; box-shadow: 2px 2px 11px rgba(0, 0, 0, 0.16); }
+  .home .svc .svc-item.sm { grid-column: span 2; height: 108px; padding: 16px; }
+  .home .svc .svc-item.wide { grid-column: span 6; }
+  .home .svc .svc-name { font-size: 16px; line-height: 1.32; letter-spacing: -0.01em; }
   .home .svc > .svc-item:first-child .svc-name { font-size: 14px; }
-  .home .svc > .svc-item:nth-child(n + 5) .svc-name, .home .svc-susp .svc-name { font-size: 15px; }
-  .home .svc .svc-sub { font-size: 12px; font-weight: 500; color: #512972; max-width: none; }
-  .home .svc .svc-sub::before { content: "- "; }
-  .home .svc .svc-item > img, .home .svc .svc-item.w3 > img, .home .svc .svc-item.w3.shipping > img { height: 47px; max-width: 46%; right: 8px; bottom: 6px; }
-  .home .svc > .svc-item:nth-child(n + 5) > img, .home .svc-susp .svc-item > img { height: 40px; }
-  .home .bubble { --b: #ff7706; top: -12px; left: 0; padding: 4px 8px; border-radius: 28px; background: var(--b); font-size: 10px; font-weight: 700; line-height: 15px; letter-spacing: 0; }
-  .home .bubble::after { content: ""; position: absolute; bottom: -5px; left: 17px; transform: translateX(-50%); border-style: solid; border-width: 6px 2px 0; border-color: var(--b) transparent transparent; }
-  .home .bubble.green { --b: #9cc300; color: #512772; }
-  .home .bubble.pink { --b: hotpink; }
-  .home .bubble.blue { --b: #4c89f7; }
-  .home .bubble.orange { --b: #ff7706; }
-  .home .bubble.purple { --b: #512a72; box-shadow: 0 0 0 1.5px #fff; }
-  .home .svc-susp { grid-column: span 4; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; }
-  .home .svc-susp::before { content: ""; position: absolute; inset: -17px -6px -6px; border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 14px; pointer-events: none; }
-  .home .svc-susp .svc-item { grid-column: auto; }
-  .home .svc-susp .svc-div { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); z-index: 1; display: block; padding: 3px 26px; border-radius: 28px; background: #9cc300; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
-  .home .svc-susp .svc-div::before, .home .svc-susp .svc-div::after { display: none; }
+  .home .svc .sm .svc-name { font-size: 15px; line-height: 1.32; }
+  .home .svc .wide .svc-name { font-size: 18px; line-height: 1.32; }
+  .home .svc .svc-item > img, .home .svc .svc-item > img[src*="service_sdd"], .home .svc .svc-item > img[src*="service_rs"] { height: 47px; max-width: 46%; right: 8px; bottom: 6px; }
+  .home .svc .sm > img, .home .svc .sm > img[src*="bf_prms"], .home .svc .sm > img[src*="service_icd"] { height: 40px; right: 8px; bottom: 6px; }
+  .home .svc .wide > img { height: 70px; right: 20px; bottom: 10px; }
+  .home .svc > .svc-item:nth-child(-n + 2) .bubble, .home .svc .sm .bubble { top: -12px; }
 
   /* hub: three photo banners in a row, like the real home card rows */
   .hub .app { max-width: 840px; min-height: 0; padding: 0 15px 56px; width: 100%; flex: 1 0 auto; }
